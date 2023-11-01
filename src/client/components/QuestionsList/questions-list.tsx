@@ -9,7 +9,6 @@ import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import QuestionListItem from './question-list-item'
-import styles from './question-list.module.scss'
 
 type Props = {
   questionsData: TQuestionsData
@@ -76,7 +75,7 @@ const QuestionsList = ({
   }
 
   return (
-    <div className={styles.container}>
+    <>
       <AppList
         data={questionsData}
         renderItem={renderItem}
@@ -96,7 +95,7 @@ const QuestionsList = ({
           isInModal
         />
       )}
-    </div>
+    </>
   )
 }
 

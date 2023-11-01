@@ -37,6 +37,8 @@ import AuthInfo from './AuthInfo/auth-info'
 import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
 import PageContainer from './PageContainer/page-container'
 
+import styles from './root-page.module.scss'
+
 const RootPage = () => {
   const { t, i18n } = useTranslation()
   const { pathname, search } = useLocation()
@@ -147,7 +149,7 @@ const RootPage = () => {
 
   return useMemo(() => {
     if (isAppLoading) {
-      return <AppLoader fixed />
+      return <AppLoader absolute />
     }
 
     if (['/', '/auth'].includes(pathname) && authUser) {
@@ -162,24 +164,34 @@ const RootPage = () => {
       <>
         <NoAccessModal />
         <DeleteAccountModal />
-        <TopBar />
-        <AuthInfo />
-        <PageContainer>
-          <AccountActivationMsg />
-          <Routes>
-            <Route path="/auth" element={<AuthPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/question" element={<QuestionPage />} />
-            <Route path="/home" element={<HomePage />} />
-            <Route path="/browse" element={<BrowseQuestionsPage />} />
-            <Route path="/random" element={<RandomQuestionPage />} />
-            <Route path="/create" element={<CreateQuestionPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/" element={null} />
-          </Routes>
-        </PageContainer>
-        {pathname !== '/about' && <Footer />}
+        <div className={styles.rootPage}>
+          <div>
+            <TopBar />
+          </div>
+          <div className={styles.mainContent}>
+            <AuthInfo />
+            <PageContainer>
+              <AccountActivationMsg />
+              <Routes>
+                <Route path="/auth" element={<AuthPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/question" element={<QuestionPage />} />
+                <Route path="/home" element={<HomePage />} />
+                <Route path="/browse" element={<BrowseQuestionsPage />} />
+                <Route path="/random" element={<RandomQuestionPage />} />
+                <Route path="/create" element={<CreateQuestionPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/" element={null} />
+              </Routes>
+            </PageContainer>
+          </div>
+          {pathname !== '/about' && (
+            <div>
+              <Footer />
+            </div>
+          )}
+        </div>
       </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps

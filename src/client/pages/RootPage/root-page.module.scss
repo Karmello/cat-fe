@@ -1,0 +1,9 @@
+.rootPage {
+  display: flex;
+  flex-flow: column nowrap;
+
+  div.mainContent {
+    flex: 1;
+    min-height: 100vh;
+  }
+}

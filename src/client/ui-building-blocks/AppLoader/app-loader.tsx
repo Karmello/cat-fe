@@ -1,5 +1,4 @@
 import { ReactNode } from 'react'
-import classNames from 'classnames'
 
 import { Loader } from 'client/semantic-imports'
 
@@ -9,18 +8,18 @@ import classes from '../classes.module.scss'
 type AppLoaderProps = {
   children?: ReactNode
   active?: boolean
-  fixed?: boolean
+  absolute?: boolean
 }
 
 const AppLoader = (props: AppLoaderProps) => {
-  const { children = null, active = true, fixed = false } = props
+  const { children = null, active = true, absolute = false } = props
 
   return (
-    <span className={fixed && classes.fixed}>
+    <span className={absolute && classes.absolute}>
       {active ? (
         <Loader
           data-testid="app-loader"
-          className={classNames(styles.appLoader, fixed && classes.fixed)}
+          className={styles.appLoader}
           size="small"
           active
         />

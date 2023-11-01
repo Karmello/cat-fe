@@ -53,7 +53,7 @@ const RandomQuestionPage = () => {
   const noIds = randomIdsData?.data.length === 0
 
   return (
-    <AppLoader active={loading} fixed={loading || noIds}>
+    <AppLoader active={loading} absolute={loading || noIds}>
       {noIds ? (
         <>
           <AppParagraph

@@ -41,12 +41,9 @@
     position: relative;
     display: flex;
 
-    > div {
-      padding: 0 10px;
-    }
-
     .leftCell {
       width: 40px;
+      padding: 0 10px 0 0;
       text-align: center;
 
       .checkBox {
