@@ -12,6 +12,8 @@ import {
   AppSegment,
 } from '..'
 
+import styles from './app-list.module.scss'
+
 type Props = {
   data?: { count: number; data: unknown[] }
   renderItem: (item: unknown, i: number) => ReactNode
@@ -49,7 +51,7 @@ const AppList = ({
   const displayLoader = isLoading || (isFetching && !data?.data.length)
 
   return (
-    <div data-testid="app-list">
+    <div data-testid="app-list" className={styles.appList}>
       <AppSegment headerText={title}>
         {displayNavigation && (
           <AppNavigation
