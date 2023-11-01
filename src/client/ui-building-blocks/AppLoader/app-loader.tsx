@@ -16,7 +16,7 @@ const AppLoader = (props: AppLoaderProps) => {
   const { children = null, active = true, fixed = false } = props
 
   return (
-    <div className={fixed && classes.fixed}>
+    <span className={fixed && classes.fixed}>
       {active ? (
         <Loader
           data-testid="app-loader"
@@ -27,7 +27,7 @@ const AppLoader = (props: AppLoaderProps) => {
       ) : (
         children
       )}
-    </div>
+    </span>
   )
 }
 
