@@ -104,10 +104,10 @@ const AnswersListItem = ({
           <div className={classNames(styles.table, styles.summary)}>
             <div className={styles.cellsContainer}>
               <div className={styles.contentCell}>
-                <AppParagraph text={t('question.content.total')} />
+                <AppParagraph text={t('question.content.total')} size="small" />
               </div>
               <div className={styles.rightCell}>
-                <AppParagraph text={count.total} />
+                <AppParagraph text={count.total} size="small" />
               </div>
             </div>
           </div>
@@ -115,10 +115,10 @@ const AnswersListItem = ({
             <div className={classNames(styles.table, styles.summary)}>
               <div className={styles.cellsContainer}>
                 <div className={styles.contentCell}>
-                  <AppParagraph text={t('question.content.average')} />
+                  <AppParagraph text={t('question.content.average')} size="small" />
                 </div>
                 <div className={styles.rightCell}>
-                  <AppParagraph text={count.average} />
+                  <AppParagraph text={count.average} size="small" />
                 </div>
               </div>
             </div>

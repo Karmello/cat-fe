@@ -59,7 +59,7 @@ const Badge = ({ data, isLoading }: Props) => {
         iconColor="yellow"
         iconPopupText={t('profilePage.badge.fullAccount')}
         loading={isLoading}
-        marginBottom="xsmall"
+        marginBottom="small"
       />
       <AppHeader
         text={data?.user.email}
@@ -70,7 +70,6 @@ const Badge = ({ data, isLoading }: Props) => {
           window.location.href = 'mailto:' + data?.user.email
         }}
         loading={isLoading}
-        marginBottom="small"
       />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}

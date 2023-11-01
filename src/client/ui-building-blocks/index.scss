@@ -62,14 +62,20 @@ button {
 }
 
 // padding
-.appFormInput input,
+.appFormInput input {
+  padding-top: 14px !important;
+}
+
 .appFormSelect div[role='listbox'] {
-  padding-top: 15px !important;
+  padding-top: 16px !important;
+}
+
+.appFormInput input {
   padding-right: 45px !important;
 }
 
 .appFormAutoComplete div[role='combobox'] {
-  padding-top: 15px !important;
+  padding-top: 16px !important;
 }
 
 .appDatePicker input {
