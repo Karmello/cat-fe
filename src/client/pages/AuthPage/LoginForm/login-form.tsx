@@ -7,7 +7,7 @@ import { Filter } from 'atw-shared/utils'
 import { useAuthenticateUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
-import { AppButton, AppDivider, AppParagraph } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup, AppParagraph } from 'client/ui-building-blocks'
 
 import {
   DEFAULT_LANG,
@@ -106,23 +106,20 @@ const LoginForm = ({ setActiveForm }: Props) => {
         <AppDivider />
         <PasswordInput isLoading={isAuthenticating} />
         <AppDivider size="large" />
-        <AppButton
-          text={t('common.buttons.submit')}
-          type="submit"
-          loading={isAuthenticating}
-          disabled={!isDirty || !isEmpty(errors)}
-          fullWidth
-          centered
-        />
-        <AppDivider size="small" />
-        <AppButton
-          variant="blank"
-          text={t('common.buttons.clear')}
-          disabled={isAuthenticating || !isDirty}
-          fullWidth
-          centered
-          onClick={onClearClick}
-        />
+        <AppGroup fullWidth alignment="vertical">
+          <AppButton
+            text={t('common.buttons.submit')}
+            type="submit"
+            loading={isAuthenticating}
+            disabled={!isDirty || !isEmpty(errors)}
+          />
+          <AppButton
+            variant="blank"
+            text={t('common.buttons.clear')}
+            disabled={isAuthenticating || !isDirty}
+            onClick={onClearClick}
+          />
+        </AppGroup>
         <AppDivider size="large" border />
         <AppButton
           variant="outlined"

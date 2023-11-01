@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
-import { AppButton, AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
 
 import {
@@ -111,24 +111,25 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
           getRecoveryLinkSuccess={getRecoveryLinkSuccess}
         />
         <AppDivider size="large" />
-        <AppButton
-          text={recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')}
-          loading={isLoading}
-          disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
-          type="submit"
-          fullWidth
-        />
-        <AppDivider size="small" />
-        <AppButton
-          variant="blank"
-          text={t('common.buttons.clear')}
-          onClick={onClearClick}
-          disabled={
-            isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
-          }
-          type="reset"
-          fullWidth
-        />
+        <AppGroup fullWidth alignment="vertical">
+          <AppButton
+            text={
+              recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
+            }
+            loading={isLoading}
+            disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
+            type="submit"
+          />
+          <AppButton
+            variant="blank"
+            text={t('common.buttons.clear')}
+            onClick={onClearClick}
+            disabled={
+              isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
+            }
+            type="reset"
+          />
+        </AppGroup>
         <AppDivider size="large" border />
         <AppButton
           variant="outlined"

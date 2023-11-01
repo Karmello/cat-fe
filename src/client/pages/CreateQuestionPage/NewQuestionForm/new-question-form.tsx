@@ -5,7 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { Form } from 'client/semantic-imports'
-import { AppButton, AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
@@ -95,29 +95,25 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
         </>
       )}
       <AppDivider size="large" />
-      <AppButton
-        type="submit"
-        loading={isCreatingQuestion}
-        text={t('common.buttons.create')}
-        centered
-        fullWidth
-      />
-      <AppDivider size="small" />
-      <AppButton
-        variant="outlined"
-        text={t('common.buttons.preview')}
-        onClick={onTogglePreview}
-        disabled={isCreatingQuestion}
-        fullWidth
-      />
-      <AppDivider size="small" />
-      <AppButton
-        variant="blank"
-        text={t('common.buttons.reset')}
-        onClick={onResetBtnClick}
-        disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
-        fullWidth
-      />
+      <AppGroup fullWidth alignment="vertical">
+        <AppButton
+          type="submit"
+          loading={isCreatingQuestion}
+          text={t('common.buttons.create')}
+        />
+        <AppButton
+          variant="outlined"
+          text={t('common.buttons.preview')}
+          onClick={onTogglePreview}
+          disabled={isCreatingQuestion}
+        />
+        <AppButton
+          variant="blank"
+          text={t('common.buttons.reset')}
+          onClick={onResetBtnClick}
+          disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
+        />
+      </AppGroup>
     </Form>
   )
 }

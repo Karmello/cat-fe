@@ -8,7 +8,7 @@ import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
 import { Form } from 'client/semantic-imports'
-import { AppButton, AppDivider, AppSegment } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup, AppSegment } from 'client/ui-building-blocks'
 
 import {
   NewEmailInput,
@@ -89,21 +89,20 @@ const UpdateUserDetailsForm = () => {
           <AppDivider />
           <SexCheckbox isLoading={isUpdatingUser} />
           <AppDivider size="large" />
-          <AppButton
-            text={t('common.buttons.save')}
-            loading={isUpdatingUser}
-            disabled={!isDirty}
-            type="submit"
-            fullWidth
-          />
-          <AppDivider size="small" />
-          <AppButton
-            variant="blank"
-            text={t('common.buttons.reset')}
-            disabled={isUpdatingUser || !isDirty}
-            onClick={onResetClick}
-            fullWidth
-          />
+          <AppGroup fullWidth alignment="vertical">
+            <AppButton
+              text={t('common.buttons.save')}
+              loading={isUpdatingUser}
+              disabled={!isDirty}
+              type="submit"
+            />
+            <AppButton
+              variant="blank"
+              text={t('common.buttons.reset')}
+              disabled={isUpdatingUser || !isDirty}
+              onClick={onResetClick}
+            />
+          </AppGroup>
         </Form>
       </AppSegment>
     </FormProvider>

@@ -1,7 +1,7 @@
 import { ReactNode, useState } from 'react'
 import isArray from 'lodash/isArray'
 
-import { AppButton, AppDivider, IconName } from '..'
+import { AppButton, AppDivider, AppGroup, IconName } from '..'
 
 import styles from './app-fluid-menu.module.scss'
 
@@ -25,7 +25,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
   return (
     <div data-testid="app-fluid-menu" className={styles.appFluidMenu}>
       <div className={styles.menu}>
-        <div className={styles.menuItems}>
+        <AppGroup fullWidth alignment="vertical">
           {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
             if (hide) return null
 
@@ -38,7 +38,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
             const isActive = activeItemIndex !== -1 && i === activeItemIndex
 
             return (
-              <div data-testid="menu-item" key={i} className={styles.menuItem}>
+              <div data-testid="menu-item" key={i}>
                 <AppButton
                   variant={isActive ? 'filled' : 'blank'}
                   data-testid="fluid-menu-btn"
@@ -52,7 +52,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
               </div>
             )
           })}
-        </div>
+        </AppGroup>
         <AppDivider />
       </div>
       <div className={styles.content}>

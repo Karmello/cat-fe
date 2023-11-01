@@ -12,6 +12,7 @@ import {
   AppButton,
   AppDivider,
   AppFormSelect,
+  AppGroup,
   AppSegment,
 } from 'client/ui-building-blocks'
 
@@ -111,20 +112,15 @@ const AppSettingsForm = () => {
           }}
         />
         <AppDivider size="large" />
-        <AppButton
-          text={t('common.buttons.save')}
-          type="submit"
-          disabled={!isDirty}
-          fullWidth
-        />
-        <AppDivider size="small" />
-        <AppButton
-          variant="blank"
-          text={t('common.buttons.reset')}
-          disabled={!isDirty}
-          onClick={onResetClick}
-          fullWidth
-        />
+        <AppGroup fullWidth alignment="vertical">
+          <AppButton text={t('common.buttons.save')} type="submit" disabled={!isDirty} />
+          <AppButton
+            variant="blank"
+            text={t('common.buttons.reset')}
+            disabled={!isDirty}
+            onClick={onResetClick}
+          />
+        </AppGroup>
       </Form>
     </AppSegment>
   )

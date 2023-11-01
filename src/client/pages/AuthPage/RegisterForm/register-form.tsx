@@ -9,7 +9,7 @@ import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
 import { getLocalLastUserConfig, parseApiErrors, startUserSocket } from 'client/services'
 import { useEnvContext, useAppContext, usePage } from 'client/hooks'
 import { useRegisterUser } from 'client/api'
-import { AppButton, AppDivider, AppParagraph } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup, AppParagraph } from 'client/ui-building-blocks'
 
 import {
   NewEmailInput,
@@ -135,22 +135,21 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           />
         </div>
         <AppDivider size="large" />
-        <AppButton
-          text={t('common.buttons.submit')}
-          type="submit"
-          loading={isRegistering}
-          disabled={!recaptchaSelected || !isDirty}
-          fullWidth
-        />
-        <AppDivider size="small" />
-        <AppButton
-          variant="blank"
-          type="reset"
-          text={t('common.buttons.clear')}
-          onClick={onClearClick}
-          disabled={isRegistering || !isDirty}
-          fullWidth
-        />
+        <AppGroup fullWidth alignment="vertical">
+          <AppButton
+            text={t('common.buttons.submit')}
+            type="submit"
+            loading={isRegistering}
+            disabled={!recaptchaSelected || !isDirty}
+          />
+          <AppButton
+            variant="blank"
+            type="reset"
+            text={t('common.buttons.clear')}
+            onClick={onClearClick}
+            disabled={isRegistering || !isDirty}
+          />
+        </AppGroup>
       </Form>
       <AppDivider size="large" border />
       <AppParagraph

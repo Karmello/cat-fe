@@ -6,7 +6,13 @@ import { AppMsgType } from 'atw-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'
-import { AppHeader, AppButton, AppDivider, AppSegment } from 'client/ui-building-blocks'
+import {
+  AppHeader,
+  AppButton,
+  AppDivider,
+  AppSegment,
+  AppGroup,
+} from 'client/ui-building-blocks'
 
 import CropperSection from './CropperSection/cropper-section'
 import cropperDefaults from './defaults'
@@ -187,29 +193,26 @@ const UploadAvatarForm = ({ userId }: Props) => {
             />
           </div>
           <AppDivider size="large" />
-          <AppButton
-            text={t('settingsPage.buttons.upload')}
-            onClick={onUploadClick}
-            disabled={disabled}
-            fullWidth
-            loading={isLoading}
-          />
-          <AppDivider size="small" />
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.reset')}
-            disabled={disabled}
-            onClick={onResetClick}
-            fullWidth
-          />
-          <AppDivider size="small" />
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.cancel')}
-            disabled={disabled}
-            onClick={onCancelClick}
-            fullWidth
-          />
+          <AppGroup fullWidth alignment="vertical">
+            <AppButton
+              text={t('settingsPage.buttons.upload')}
+              onClick={onUploadClick}
+              disabled={disabled}
+              loading={isLoading}
+            />
+            <AppButton
+              variant="outlined"
+              text={t('common.buttons.reset')}
+              disabled={disabled}
+              onClick={onResetClick}
+            />
+            <AppButton
+              variant="outlined"
+              text={t('common.buttons.cancel')}
+              disabled={disabled}
+              onClick={onCancelClick}
+            />
+          </AppGroup>
         </div>
       </div>
     </AppSegment>

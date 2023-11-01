@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Form } from 'client/semantic-imports'
 
-import { AppButton, AppDivider, AppSegment } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup, AppSegment } from 'client/ui-building-blocks'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdatePassword } from 'client/api'
 import { UpdatePasswordFormValues } from 'client/utils'
@@ -76,24 +76,23 @@ const UpdatePasswordForm = () => {
           <AppDivider />
           <NewPasswordInput isLoading={isUpdatingPassword} />
           <AppDivider size="large" />
-          <AppButton
-            text={t('common.buttons.save')}
-            type="submit"
-            disabled={!isDirty}
-            loading={isUpdatingPassword}
-            fullWidth
-          />
-          <AppDivider size="small" />
-          <AppButton
-            variant="blank"
-            text={t('common.buttons.clear')}
-            disabled={!isDirty || isUpdatingPassword}
-            onClick={e => {
-              e.preventDefault()
-              onClearBtnClick()
-            }}
-            fullWidth
-          />
+          <AppGroup fullWidth alignment="vertical">
+            <AppButton
+              text={t('common.buttons.save')}
+              type="submit"
+              disabled={!isDirty}
+              loading={isUpdatingPassword}
+            />
+            <AppButton
+              variant="blank"
+              text={t('common.buttons.clear')}
+              disabled={!isDirty || isUpdatingPassword}
+              onClick={e => {
+                e.preventDefault()
+                onClearBtnClick()
+              }}
+            />
+          </AppGroup>
         </Form>
       </AppSegment>
     </FormProvider>

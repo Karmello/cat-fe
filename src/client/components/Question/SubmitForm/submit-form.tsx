@@ -9,7 +9,7 @@ import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
-import { AppButton, AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { Form } from 'client/semantic-imports'
 
 import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
@@ -164,35 +164,30 @@ const SubmitForm = ({
         {!previewMode && (
           <>
             <AppDivider size="large" />
-            <AppButton
-              text={t('common.buttons.vote')}
-              disabled={isSubmitBtnDisabled}
-              loading={isSubmitting}
-              type="submit"
-              fullWidth
-            />
-            <AppDivider size="small" />
-            <AppButton
-              variant="blank"
-              text={t('common.buttons.reset')}
-              disabled={isResetBtnDisabled}
-              onClick={onResetClick}
-              type="reset"
-              fullWidth
-              id="submit-form-reset-btn"
-            />
-            {isInReanswerMode && (
-              <>
-                <AppDivider size="small" />
+            <AppGroup fullWidth alignment="vertical">
+              <AppButton
+                text={t('common.buttons.vote')}
+                disabled={isSubmitBtnDisabled}
+                loading={isSubmitting}
+                type="submit"
+              />
+              <AppButton
+                variant="blank"
+                text={t('common.buttons.reset')}
+                disabled={isResetBtnDisabled}
+                onClick={onResetClick}
+                type="reset"
+                id="submit-form-reset-btn"
+              />
+              {isInReanswerMode && (
                 <AppButton
                   variant="blank"
                   text={t('common.buttons.cancel')}
                   disabled={isAnswerListItemDisabled}
                   onClick={onCancelClick}
-                  fullWidth
                 />
-              </>
-            )}
+              )}
+            </AppGroup>
             <AppDivider size="large" />
           </>
         )}
