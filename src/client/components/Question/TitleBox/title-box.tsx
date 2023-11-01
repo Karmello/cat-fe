@@ -56,7 +56,7 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
         <>
           <AppDivider border size="small" />
           <Details question={question} questionsData={questionsData} />
-          <AppDivider />
+          <AppDivider size="small" />
           <ActionBtns question={question} />
         </>
       ) : null}

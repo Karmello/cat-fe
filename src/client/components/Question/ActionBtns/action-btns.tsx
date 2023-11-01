@@ -89,7 +89,7 @@ const ActionBtns = ({ question }: Props) => {
     authUser && authUser.config?.confirmed && authUser._id !== question?.creatorId
 
   return (
-    <AppGroup>
+    <AppGroup gapSize="xsmall">
       {isFollowable && (
         <AppButton
           text={

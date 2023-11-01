@@ -89,7 +89,7 @@ const AnswersListItem = ({
         </div>
         {count?.percentage ? (
           <div>
-            <AppDivider size="small" />
+            <AppDivider size="xsmall" />
             <AppGroup gapSize="xsmall">
               <AppChip text={count.percentage + '%'} size="small" />
               <AppChip text={count.item} size="small" />
@@ -97,10 +97,10 @@ const AnswersListItem = ({
           </div>
         ) : null}
       </div>
-      <AppDivider size="small" />
+      <AppDivider size="xsmall" />
       {count && last ? (
         <>
-          <AppDivider />
+          <AppDivider size="small" />
           <div className={classNames(styles.table, styles.summary)}>
             <div className={styles.cellsContainer}>
               <div className={styles.contentCell}>

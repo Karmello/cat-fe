@@ -41,6 +41,10 @@
     position: relative;
     display: flex;
 
+    > div {
+      padding: 0 10px;
+    }
+
     .leftCell {
       width: 40px;
       text-align: center;
