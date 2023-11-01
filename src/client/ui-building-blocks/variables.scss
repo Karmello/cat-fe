@@ -7,13 +7,27 @@ $page-max-width-desktop: 1500px;
 
 $avatar-size: 300px;
 
+$gap-xsmall: 5px;
+$gap-small: 10px;
+$gap-medium: 25px;
+$gap-large: 60px;
+$gap-xlarge: 100px;
+
 :root {
-  // general
   --avatar-size: #{$avatar-size};
+
+  // gaps
+  --gap-xsmall: #{$gap-xsmall};
+  --gap-small: #{$gap-small};
+  --gap-medium: #{$gap-medium};
+  --gap-large: #{$gap-large};
+  --gap-xlarge: #{$gap-xlarge};
+
   // mobile
   --page-max-width-mobile: #{$page-max-width-mobile};
-  --page-container-padding-mobile: 0 25px;
+  --page-container-padding-mobile: 0 #{$gap-medium};
+
   // desktop
   --page-max-width-desktop: #{$page-max-width-desktop};
-  --page-container-padding-desktop: 0 100px;
+  --page-container-padding-desktop: 0 #{$gap-xlarge};
 }

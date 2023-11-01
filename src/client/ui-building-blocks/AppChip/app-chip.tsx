@@ -29,9 +29,9 @@ const AppChip = (props: AppChipProps) => {
     <Label
       className={classNames(
         styles.appChip,
-        centered && classes.centeredItem,
         styles[variant],
-        styles[size]
+        styles[size],
+        centered && classes.centeredItem
       )}
       content={
         <div className={styles.content}>

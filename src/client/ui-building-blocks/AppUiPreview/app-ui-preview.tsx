@@ -14,6 +14,9 @@ import IconsPreview from './IconsPreview/icons-preview'
 import HeaderPreview from './HeaderPreview/header-preview'
 import ParagraphPreview from './ParagraphPreview/paragraph-preview'
 import FormPreview from './FormPreview/form-preview'
+import GroupPreview from './GroupPreview/group-preview'
+
+import styles from './app-ui-preview.module.scss'
 
 const AppUiPreview = () => {
   const [fluidMenuTabIndex, setFluidMenuTabIndex] = useState<number>(0)
@@ -24,9 +27,9 @@ const AppUiPreview = () => {
   }
 
   return (
-    <>
+    <div className={styles.appUiPreview}>
       <AppDivider size="large" />
-      <AppSegment size="large" centered>
+      <AppSegment width="large" centered>
         <>
           <AppHeader
             text="UI Building Blocks"
@@ -47,6 +50,7 @@ const AppUiPreview = () => {
               { label: 'Header', onClick: onFluidMenuTabClick },
               { label: 'Paragraph', onClick: onFluidMenuTabClick },
               { label: 'Form', onClick: onFluidMenuTabClick },
+              { label: 'Group', onClick: onFluidMenuTabClick },
             ]}
             defaultItemIndex={fluidMenuTabIndex}
           >
@@ -68,10 +72,13 @@ const AppUiPreview = () => {
             <div>
               <FormPreview />
             </div>
+            <div>
+              <GroupPreview />
+            </div>
           </AppFluidMenu>
         </>
       </AppSegment>
-    </>
+    </div>
   )
 }
 

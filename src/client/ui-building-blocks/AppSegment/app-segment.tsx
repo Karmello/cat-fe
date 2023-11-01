@@ -11,22 +11,24 @@ import classes from '../classes.module.scss'
 
 type AppSegmentProps = {
   children: ReactNode
-  size?: Size
+  width?: Size
   centered?: boolean
   headerText?: string
   headerSize?: Size
   headerIconName?: IconName
+  headerMarginBottom?: Size
   headerRightSlot?: ReactNode
 }
 
 const AppSegment = (props: AppSegmentProps) => {
   const {
     children,
-    size,
+    width,
     centered = false,
     headerText,
     headerSize = 'medium',
     headerIconName,
+    headerMarginBottom = 'medium',
     headerRightSlot,
   } = props
 
@@ -34,7 +36,7 @@ const AppSegment = (props: AppSegmentProps) => {
     <div
       className={classNames(
         styles.appSegment,
-        styles[size],
+        styles[width],
         centered && classes.centeredItem
       )}
     >
@@ -45,9 +47,9 @@ const AppSegment = (props: AppSegmentProps) => {
             size={headerSize}
             iconName={headerIconName}
             rightSlot={headerRightSlot}
+            dividing
+            marginBottom={headerMarginBottom}
           />
-          <AppDivider border size="small" />
-          <AppDivider />
         </>
       )}
       {children}

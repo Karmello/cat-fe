@@ -55,7 +55,7 @@ const RandomQuestionPage = () => {
     !isLoadingRandomIds && !isFetchingRandomIds && randomIdsData?.data?.length === 0
 
   return (
-    <AppSegment size="large" centered>
+    <AppSegment width="large" centered>
       {displayQuestion && <Question questionId={questionId} />}
       <AppLoader active={isLoadingRandomIds || isFetchingRandomIds}>
         {nothingToDisplay && (

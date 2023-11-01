@@ -12,7 +12,7 @@ import { Form } from 'client/semantic-imports'
 
 import {
   AppButton,
-  AppButtonGroup,
+  AppGroup,
   AppDivider,
   AppHeader,
   AppModalDialog,
@@ -130,7 +130,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
         </>
       }
       Actions={
-        <AppButtonGroup centered>
+        <AppGroup centered>
           <AppButton
             variant="warning"
             text={t('common.buttons.report')}
@@ -145,7 +145,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
             disabled={isCreatingReport}
             onClick={onClose}
           />
-        </AppButtonGroup>
+        </AppGroup>
       }
       onClose={onClose}
     />

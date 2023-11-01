@@ -6,7 +6,7 @@ import { useModalDialogContext } from 'client/hooks'
 
 import {
   AppButton,
-  AppButtonGroup,
+  AppGroup,
   AppHeader,
   AppModalDialog,
   AppParagraph,
@@ -57,7 +57,7 @@ const DeleteAccountModal = () => {
       }
       Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
       Actions={
-        <AppButtonGroup centered>
+        <AppGroup centered>
           <AppButton
             variant="warning"
             text={t('common.buttons.proceed')}
@@ -70,7 +70,7 @@ const DeleteAccountModal = () => {
             disabled={isFetching}
             onClick={onCancelClick}
           />
-        </AppButtonGroup>
+        </AppGroup>
       }
     />
   )

@@ -91,7 +91,7 @@ const AppHeader = (props: AppHeaderProps) => {
           </div>
         }
       />
-      {dividing && <AppDivider border size="small" />}
+      {dividing && <AppDivider border size="xsmall" />}
       {marginBottom && (
         <AppDivider size={marginBottom === true ? 'medium' : marginBottom} />
       )}

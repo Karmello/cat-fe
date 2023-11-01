@@ -1,23 +1,23 @@
-import { AppButtonGroup, AppChip, AppSegment } from 'client/ui-building-blocks'
+import { AppGroup, AppChip, AppSegment } from 'client/ui-building-blocks'
 
 const ChipPreview = () => {
   return (
     <>
       <AppSegment headerText="Variants">
-        <AppButtonGroup centered>
+        <AppGroup centered>
           <AppChip text="Filled" variant="filled" />
           <AppChip text="Outlined" variant="outlined" />
           <AppChip text="Blank" variant="blank" />
           <AppChip text="Warning" variant="warning" />
           <AppChip text="Dark" variant="dark" />
-        </AppButtonGroup>
+        </AppGroup>
       </AppSegment>
       <AppSegment headerText="Sizes">
-        <AppButtonGroup centered>
+        <AppGroup centered>
           <AppChip size="small" text="Small" />
           <AppChip size="medium" text="Medium" />
           <AppChip size="large" text="Large" />
-        </AppButtonGroup>
+        </AppGroup>
       </AppSegment>
     </>
   )

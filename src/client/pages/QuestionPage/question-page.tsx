@@ -10,7 +10,7 @@ const QuestionPage = () => {
   const { _id } = qs.parse(search.substring(1))
 
   return (
-    <AppSegment size="large" centered>
+    <AppSegment width="large" centered>
       <Question questionId={_id.toString()} />
     </AppSegment>
   )

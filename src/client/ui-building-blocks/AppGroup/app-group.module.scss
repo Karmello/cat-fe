@@ -1,9 +1,8 @@
 @import 'src/client/ui-building-blocks/variables.scss';
 
-.appButtonGroup {
+.appGroup {
   display: flex;
   align-items: center;
-  gap: 8px;
 
   &.centered {
     justify-content: center;
@@ -25,5 +24,27 @@
       flex: 1;
       width: 100%;
     }
+  }
+
+  // size
+
+  &.xsmall {
+    gap: var(--gap-xsmall);
+  }
+
+  &.small {
+    gap: var(--gap-small);
+  }
+
+  &.medium {
+    gap: var(--gap-medium);
+  }
+
+  &.large {
+    gap: var(--gap-large);
+  }
+
+  &.xlarge {
+    gap: var(--gap-xlarge);
   }
 }

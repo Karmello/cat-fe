@@ -1,21 +1,23 @@
 @import 'src/client/ui-building-blocks/variables.scss';
 
 .appSegment {
+  max-width: 100%;
+
   &.small {
-    width: 500px;
+    max-width: 500px;
   }
 
   &.medium {
-    width: 700px;
+    max-width: 700px;
   }
 
   &.large {
-    width: 1100px;
+    max-width: 1100px;
   }
 }
 
 @media only screen and (max-width: $breakpoint-2) {
   .appSegment {
-    max-width: 100% !important;
+    max-width: 100%;
   }
 }

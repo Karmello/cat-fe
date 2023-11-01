@@ -10,7 +10,7 @@ import { useAppContext } from 'client/hooks'
 
 import {
   AppButton,
-  AppButtonGroup,
+  AppGroup,
   AppDivider,
   AppFormAutoComplete,
   AppFormInput,
@@ -127,7 +127,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
           }}
         />
         <AppDivider size="large" />
-        <AppButtonGroup centered>
+        <AppGroup centered>
           <AppButton
             id="search-form-submit-btn"
             text={t('common.buttons.search')}
@@ -140,7 +140,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             onClick={onClearClick}
             disabled={!isDirty || isLoading}
           />
-        </AppButtonGroup>
+        </AppGroup>
       </Form>
     </>
   )

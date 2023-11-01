@@ -4,14 +4,7 @@ import { IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { useAppContext } from 'client/hooks'
-
-import {
-  AppDivider,
-  AppHeader,
-  AppImage,
-  AppParagraph,
-  AppPopup,
-} from 'client/ui-building-blocks'
+import { AppHeader, AppImage, AppParagraph, AppPopup } from 'client/ui-building-blocks'
 
 import {
   humanizeFromToNow,
@@ -67,7 +60,6 @@ const Badge = ({ data, isLoading }: Props) => {
         iconPopupText={t('profilePage.badge.fullAccount')}
         loading={isLoading}
       />
-      <AppDivider />
       <AppHeader
         text={data?.user.email}
         iconName={displayEmailConfirmedIcon ? 'checked' : null}
@@ -77,15 +69,15 @@ const Badge = ({ data, isLoading }: Props) => {
           window.location.href = 'mailto:' + data?.user.email
         }}
         loading={isLoading}
+        marginBottom
       />
-      <AppDivider size="small" />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
         size="small"
         color="secondary"
         loading={isLoading}
+        marginBottom
       />
-      <AppDivider size="small" />
       <AppPopup text={countryLabel} position="top left">
         <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
       </AppPopup>

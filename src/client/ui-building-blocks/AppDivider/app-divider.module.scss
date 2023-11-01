@@ -1,20 +1,29 @@
 .appDivider {
   margin: 0 !important;
-  border: 1px solid var(--border) !important;
+
+  &.border {
+    border: 1px solid var(--border) !important;
+  }
+
+  // size
+
+  &.xsmall {
+    margin: var(--gap-xsmall) 0 !important;
+  }
 
   &.small {
-    margin: 5px 0 !important;
+    margin: var(--gap-small) 0 !important;
   }
 
   &.medium {
-    margin: 15px 0 !important;
+    margin: var(--gap-medium) 0 !important;
   }
 
   &.large {
-    margin: 25px 0 !important;
+    margin: var(--gap-large) 0 !important;
   }
 
   &.xlarge {
-    margin: 50px 0 !important;
+    margin: var(--gap-xlarge) 0 !important;
   }
 }

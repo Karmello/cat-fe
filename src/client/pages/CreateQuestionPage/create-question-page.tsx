@@ -117,7 +117,8 @@ const CreateQuestionPage = () => {
       <AppSegment
         headerText={t('createQuestionPage.header')}
         headerIconName="write"
-        size="large"
+        headerMarginBottom="large"
+        width="large"
         centered
       >
         {!displayPreview && (

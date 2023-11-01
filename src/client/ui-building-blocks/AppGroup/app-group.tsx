@@ -1,18 +1,22 @@
 import { ReactNode } from 'react'
 import classNames from 'classnames'
 
-import styles from './app-button-group.module.scss'
+import { Size } from '../types'
 
-type AppButtonGroupProps = {
+import styles from './app-group.module.scss'
+
+type AppGroupProps = {
   children: ReactNode[]
+  gapSize?: Size
   centered?: boolean
   rightAligned?: boolean
   verticalOnMobile?: boolean
 }
 
-const AppButtonGroup = (props: AppButtonGroupProps) => {
+const AppGroup = (props: AppGroupProps) => {
   const {
     children,
+    gapSize = 'small',
     centered = false,
     rightAligned = false,
     verticalOnMobile = false,
@@ -21,7 +25,8 @@ const AppButtonGroup = (props: AppButtonGroupProps) => {
   return (
     <div
       className={classNames(
-        styles.appButtonGroup,
+        styles.appGroup,
+        styles[gapSize],
         centered && styles.centered,
         rightAligned && styles.rightAligned,
         verticalOnMobile && styles.verticalOnMobile
@@ -32,4 +37,4 @@ const AppButtonGroup = (props: AppButtonGroupProps) => {
   )
 }
 
-export default AppButtonGroup
+export default AppGroup

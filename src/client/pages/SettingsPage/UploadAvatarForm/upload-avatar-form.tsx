@@ -125,7 +125,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <AppSegment size="large" centered>
+    <AppSegment width="large" centered>
       <input
         id={IMAGE_INPUT_ID}
         type="file"

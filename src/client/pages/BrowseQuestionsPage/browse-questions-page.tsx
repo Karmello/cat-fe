@@ -179,7 +179,7 @@ const BrowseQuestionsPage = () => {
           }))}
           defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
-          <AppSegment centered size="medium">
+          <AppSegment centered width="medium">
             <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />
             <AppDivider size="large" />
           </AppSegment>

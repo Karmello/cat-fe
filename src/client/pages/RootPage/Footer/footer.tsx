@@ -11,7 +11,7 @@ import {
   AppHeader,
   AppSectionLayout,
   AppImage,
-  AppDivider,
+  AppSegment,
 } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
@@ -35,12 +35,11 @@ const Footer = () => {
     <>
       <div data-testid="footer" className={styles.footer}>
         <AppSectionLayout border inverted={currentTheme === Theme.light}>
-          <div>
+          <AppSegment>
             <AppHeader
               text={t('rootPage.footer.section1.header')}
               centered
               color="light"
-              size="small"
               decoration="underlined"
               marginBottom="small"
             />
@@ -57,15 +56,13 @@ const Footer = () => {
               size="small"
               onClick={onAboutMoreClick}
             />
-            <AppDivider />
-          </div>
-          <div>
+          </AppSegment>
+          <AppSegment>
             <AppHeader
               text={t('rootPage.footer.section2.header')}
               centered
               decoration="underlined"
               color="light"
-              size="small"
               marginBottom="small"
             />
             <AppParagraph
@@ -80,15 +77,13 @@ const Footer = () => {
               size="small"
               href={'mailto:' + APP_EMAIL}
             />
-            <AppDivider />
-          </div>
-          <div>
+          </AppSegment>
+          <AppSegment>
             <AppHeader
               text={t('rootPage.footer.section3.header')}
               centered
               decoration="underlined"
               color="light"
-              size="small"
               marginBottom="small"
             />
             <AppParagraph
@@ -105,8 +100,7 @@ const Footer = () => {
               onClick={onDonationMoreClick}
               centered
             />
-            <AppDivider />
-          </div>
+          </AppSegment>
         </AppSectionLayout>
       </div>
     </>

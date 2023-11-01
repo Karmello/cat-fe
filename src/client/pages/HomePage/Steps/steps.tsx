@@ -7,8 +7,8 @@ import { useAppContext, usePage } from 'client/hooks'
 import {
   AppButton,
   AppParagraph,
-  AppHeader,
   AppSectionLayout,
+  AppSegment,
 } from 'client/ui-building-blocks'
 
 const Steps = () => {
@@ -34,58 +34,46 @@ const Steps = () => {
   return (
     <div data-testid="home-steps">
       <AppSectionLayout>
-        <div>
-          <AppHeader
-            text={t('homePage.steps.browse.title')}
-            iconName="search"
-            size="large"
-            dividing
-            marginBottom="small"
-          />
+        <AppSegment
+          headerText={t('homePage.steps.browse.title')}
+          headerIconName="search"
+          headerSize="large"
+        >
           <AppParagraph text={t('homePage.steps.browse.description')} marginBottom />
           <AppButton
             text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
             centered
           />
-        </div>
-        <div>
-          <AppHeader
-            text={t('homePage.steps.create.title')}
-            iconName="write"
-            size="large"
-            dividing
-            marginBottom="small"
-          />
+        </AppSegment>
+        <AppSegment
+          headerText={t('homePage.steps.create.title')}
+          headerIconName="write"
+          headerSize="large"
+        >
           <AppParagraph text={t('homePage.steps.create.description')} marginBottom />
           <AppButton
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
             centered
           />
-        </div>
+        </AppSegment>
       </AppSectionLayout>
       <AppSectionLayout>
-        <div>
-          <AppHeader
-            text={t('homePage.steps.answer.title')}
-            iconName="checked"
-            size="large"
-            dividing
-            marginBottom="small"
-          />
+        <AppSegment
+          headerText={t('homePage.steps.answer.title')}
+          headerIconName="checked"
+          headerSize="large"
+        >
           <AppParagraph text={t('homePage.steps.answer.description')} />
-        </div>
-        <div>
-          <AppHeader
-            text={t('homePage.steps.share.title')}
-            iconName="share"
-            size="large"
-            dividing
-            marginBottom="small"
-          />
+        </AppSegment>
+        <AppSegment
+          headerText={t('homePage.steps.share.title')}
+          headerIconName="share"
+          headerSize="large"
+        >
           <AppParagraph text={t('homePage.steps.share.description')} />
-        </div>
+        </AppSegment>
       </AppSectionLayout>
     </div>
   )

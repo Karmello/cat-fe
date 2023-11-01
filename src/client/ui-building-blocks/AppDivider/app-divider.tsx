@@ -1,7 +1,5 @@
 import classNames from 'classnames'
 
-import { Divider } from 'client/semantic-imports'
-
 import { Size } from '..'
 
 import styles from './app-divider.module.scss'
@@ -14,10 +12,10 @@ type AppDividerProps = {
 const AppDivider = (props: AppDividerProps) => {
   const { size = 'medium', border = false } = props
 
-  const hidden = !border
-
   return (
-    <Divider className={classNames(styles.appDivider, styles[size])} hidden={hidden} />
+    <div
+      className={classNames(styles.appDivider, styles[size], border && styles.border)}
+    />
   )
 }
 

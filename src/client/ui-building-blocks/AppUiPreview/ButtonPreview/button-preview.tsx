@@ -1,40 +1,35 @@
-import {
-  AppDivider,
-  AppButton,
-  AppButtonGroup,
-  AppSegment,
-} from 'client/ui-building-blocks'
+import { AppDivider, AppButton, AppGroup, AppSegment } from 'client/ui-building-blocks'
 
 const ButtonPreview = () => {
   return (
     <>
       <AppSegment headerText="Variants">
-        <AppButtonGroup>
+        <AppGroup>
           <AppButton text="Filled" variant="filled" />
           <AppButton text="Outlined" variant="outlined" />
           <AppButton text="Blank" variant="blank" />
           <AppButton text="Warning" variant="warning" />
           <AppButton text="Dark" variant="dark" />
-        </AppButtonGroup>
+        </AppGroup>
       </AppSegment>
       <AppSegment headerText="Disabled">
-        <AppButtonGroup>
+        <AppGroup>
           <AppButton text="Filled" variant="filled" disabled />
           <AppButton text="Outlined" variant="outlined" disabled />
           <AppButton text="Blank" variant="blank" disabled />
           <AppButton text="Warning" variant="warning" disabled />
           <AppButton text="Dark" variant="dark" disabled />
-        </AppButtonGroup>
+        </AppGroup>
       </AppSegment>
       <AppSegment headerText="Loading">
         <AppButton text="Fetch" loading />
       </AppSegment>
       <AppSegment headerText="Sizes">
-        <AppButtonGroup>
+        <AppGroup>
           <AppButton text="Small" size="small" />
           <AppButton text="Medium" size="medium" />
           <AppButton text="Large" size="large" />
-        </AppButtonGroup>
+        </AppGroup>
         <AppDivider />
         <AppButton text="Full width" fullWidth />
       </AppSegment>
@@ -46,11 +41,11 @@ const ButtonPreview = () => {
         <AppButton text="Text left aligned" fullWidth textLeftAligned />
       </AppSegment>
       <AppSegment headerText="Icon">
-        <AppButtonGroup>
+        <AppGroup>
           <AppButton text="Approved" iconName="checked" />
           <AppButton text="Share" iconName="share" variant="outlined" />
           <AppButton iconName="forward" variant="blank" />
-        </AppButtonGroup>
+        </AppGroup>
       </AppSegment>
       <AppSegment headerText="Link">
         <AppButton

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
-import { AppButton, AppButtonGroup } from 'client/ui-building-blocks'
+import { AppButton, AppGroup } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 import { displaySnackBar } from 'client/services'
 import { copyToClipboard } from 'client/helpers'
@@ -89,7 +89,7 @@ const ActionBtns = ({ question }: Props) => {
     authUser && authUser.config?.confirmed && authUser._id !== question?.creatorId
 
   return (
-    <AppButtonGroup>
+    <AppGroup>
       {isFollowable && (
         <AppButton
           text={
@@ -113,7 +113,7 @@ const ActionBtns = ({ question }: Props) => {
         size="small"
         variant="outlined"
       />
-    </AppButtonGroup>
+    </AppGroup>
   )
 }
 

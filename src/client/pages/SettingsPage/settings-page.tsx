@@ -89,7 +89,11 @@ const SettingsPage = () => {
   if (!authUser) return null
 
   return (
-    <AppSegment headerText={t('settingsPage.header')} headerIconName="settings">
+    <AppSegment
+      headerText={t('settingsPage.header')}
+      headerIconName="settings"
+      headerMarginBottom="large"
+    >
       <AppFluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
         <AppSettingsForm />
         <UpdateUserDetailsForm />

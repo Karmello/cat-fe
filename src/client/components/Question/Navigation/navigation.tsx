@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
 import { Direction } from 'client/utils'
 import { useAppContext, usePage } from 'client/hooks'
-import { AppButton, AppButtonGroup } from 'client/ui-building-blocks'
+import { AppButton, AppGroup } from 'client/ui-building-blocks'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 type Props = {
@@ -92,7 +92,7 @@ const Navigation = ({
   }
 
   return (
-    <AppButtonGroup>
+    <AppGroup>
       <AppButton
         variant="blank"
         iconName="prev"
@@ -119,7 +119,7 @@ const Navigation = ({
         onClick={onNavNextClick}
         id="question-nav-next"
       />
-    </AppButtonGroup>
+    </AppGroup>
   )
 }
 
