@@ -179,7 +179,7 @@ const RootPage = () => {
             <Route path="/" element={null} />
           </Routes>
         </PageContainer>
-        <Footer />
+        {pathname !== '/about' && <Footer />}
       </>
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps

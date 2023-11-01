@@ -68,7 +68,7 @@ const Stats = ({ data }: Props) => {
         onClick={onUserQuestionsClick}
         centered
       />
-      <AppDivider size="xlarge" />
+      <AppDivider size="large" />
     </>
   )
 }

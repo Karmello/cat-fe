@@ -1,8 +1,13 @@
+import { useForm, Controller } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import isEmpty from 'lodash/isEmpty'
+
+import { USER_MIN_DATE_OF_BIRTH } from 'atw-shared/utils'
+
 import {
   AppFormInput,
   AppFormSelect,
   AppDatePicker,
-  AppFormAutoComplete,
   AppSegment,
   AppForm,
   AppGroup,
@@ -10,41 +15,117 @@ import {
 } from 'client/ui-building-blocks'
 
 const FormPreview = () => {
+  const { t } = useTranslation()
+
+  const {
+    control,
+    handleSubmit,
+    formState: { isDirty, errors },
+    reset,
+  } = useForm({
+    defaultValues: {
+      firstName: '',
+      lastName: '',
+      gender: '',
+      dateOfBirth: '',
+    },
+  })
+
+  const onSubmit = handleSubmit(data => {
+    alert(JSON.stringify(data, undefined, 4))
+  })
+
+  const onClear = () => {
+    reset()
+  }
+
   return (
-    <AppSegment headerText="Example" headerMarginBottom="small">
-      <AppForm onSubmit={() => null}>
-        <AppFormInput label="Input" value="value" onChange={() => null} />
-        <AppFormSelect
-          label="Select"
-          value="value"
-          options={[
-            { value: 'value1', text: 'Option1' },
-            { value: 'value2', text: 'Option2' },
-            { value: 'value3', text: 'Option3' },
-          ]}
-          onChange={() => null}
+    <AppSegment headerText="Registration" headerMarginBottom="small">
+      <AppForm onSubmit={onSubmit}>
+        <Controller
+          control={control}
+          name="firstName"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppFormInput
+                label="First name"
+                value={value}
+                onChange={onChange}
+                error={errors.firstName?.message}
+                errorTooltip
+              />
+            )
+          }}
         />
-        <AppDatePicker
-          label="Date picker"
-          value={new Date().toString()}
-          minDate={new Date()}
-          onChange={() => null}
+        <Controller
+          control={control}
+          name="lastName"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppFormInput
+                label="Last name"
+                value={value}
+                onChange={onChange}
+                error={errors.lastName?.message}
+                errorTooltip
+              />
+            )
+          }}
         />
-        <AppFormAutoComplete
-          label="Autocomplete"
-          placeholder="Choose ..."
-          value="value1"
-          options={[
-            { value: 'value1', text: 'Option1' },
-            { value: 'value2', text: 'Option2' },
-            { value: 'value3', text: 'Option3' },
-          ]}
-          onChange={() => null}
-          multiple
+        <Controller
+          control={control}
+          name="gender"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppFormSelect
+                label="Gender"
+                value={value}
+                options={[
+                  { value: 'female', text: 'Female' },
+                  { value: 'male', text: 'Male' },
+                ]}
+                onChange={onChange}
+                error={errors.gender?.message}
+                errorTooltip
+              />
+            )
+          }}
+        />
+        <Controller
+          control={control}
+          name="dateOfBirth"
+          rules={{
+            required: t('common.validation.required'),
+          }}
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppDatePicker
+                label="Date of birth"
+                value={value}
+                minDate={new Date(USER_MIN_DATE_OF_BIRTH)}
+                onChange={onChange}
+                error={errors.dateOfBirth?.message}
+              />
+            )
+          }}
         />
         <AppGroup centered>
           <AppButton text="Submit" />
-          <AppButton text="Clear" variant="blank" />
+          <AppButton
+            text="Clear"
+            variant="blank"
+            disabled={!isDirty && isEmpty(errors)}
+            onClick={onClear}
+          />
         </AppGroup>
       </AppForm>
     </AppSegment>

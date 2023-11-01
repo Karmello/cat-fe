@@ -10,10 +10,12 @@ type AppFormSelectProps = {
   value: string
   options: { value: string; text: string }[]
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
+  error?: string
+  errorTooltip?: boolean
 }
 
 const AppFormSelect = (props: AppFormSelectProps) => {
-  const { label, value, options, onChange } = props
+  const { label, value, options, onChange, error = '', errorTooltip = false } = props
 
   return (
     <div className="appFormSelect">
@@ -28,6 +30,13 @@ const AppFormSelect = (props: AppFormSelectProps) => {
           }
         }}
         selection
+        error={
+          errorTooltip
+            ? error
+              ? { content: error, pointing: 'below' }
+              : null
+            : Boolean(error)
+        }
       />
     </div>
   )

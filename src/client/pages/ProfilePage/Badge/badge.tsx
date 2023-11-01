@@ -54,11 +54,12 @@ const Badge = ({ data, isLoading }: Props) => {
     <>
       <AppHeader
         text={data?.user.username}
-        size="xlarge"
+        size="large"
         iconName={displayFullAccountIcon ? 'fullAccount' : null}
         iconColor="yellow"
         iconPopupText={t('profilePage.badge.fullAccount')}
         loading={isLoading}
+        marginBottom="xsmall"
       />
       <AppHeader
         text={data?.user.email}
@@ -69,14 +70,14 @@ const Badge = ({ data, isLoading }: Props) => {
           window.location.href = 'mailto:' + data?.user.email
         }}
         loading={isLoading}
-        marginBottom
+        marginBottom="small"
       />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
         size="small"
         color="secondary"
         loading={isLoading}
-        marginBottom
+        marginBottom="xsmall"
       />
       <AppPopup text={countryLabel} position="top left">
         <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />

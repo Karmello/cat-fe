@@ -20,7 +20,7 @@ const AppForm = (props: AppFormProps) => {
 
         return (
           <div key={i}>
-            {isLast ? <AppDivider size="small" /> : null}
+            {isLast ? <AppDivider size="medium" /> : null}
             {child}
             {!isLast ? <AppDivider size="small" /> : null}
           </div>
