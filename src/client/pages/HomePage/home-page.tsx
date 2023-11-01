@@ -56,7 +56,7 @@ const HomePage = () => {
         </div>
         <AppDivider size="large" />
         <Steps />
-        <AppDivider size="large" />
+        <AppDivider size="xlarge" />
         <UsersList />
         <AppDivider size="large" />
         <QuestionsList

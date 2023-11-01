@@ -2,7 +2,6 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { isEmpty } from 'lodash'
 
-import { Form } from 'client/semantic-imports'
 import { Filter } from 'atw-shared/utils'
 import { useAuthenticateUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
@@ -18,6 +17,7 @@ import {
 
 import UsernameInput from './fields/username-input'
 import PasswordInput from './fields/password-input'
+import AppForm from 'client/ui-building-blocks/AppForm/app-form'
 
 type Props = {
   setActiveForm: (name: FormName) => void
@@ -100,52 +100,52 @@ const LoginForm = ({ setActiveForm }: Props) => {
   })
 
   return (
-    <FormProvider {...form}>
-      <Form onSubmit={onSubmit}>
-        <UsernameInput isLoading={isAuthenticating} />
-        <AppDivider />
-        <PasswordInput isLoading={isAuthenticating} />
-        <AppDivider size="large" />
-        <AppGroup fullWidth alignment="vertical">
-          <AppButton
-            text={t('common.buttons.submit')}
-            type="submit"
-            loading={isAuthenticating}
-            disabled={!isDirty || !isEmpty(errors)}
-          />
-          <AppButton
-            variant="blank"
-            text={t('common.buttons.clear')}
-            disabled={isAuthenticating || !isDirty}
-            onClick={onClearClick}
-          />
-        </AppGroup>
-        <AppDivider size="large" border />
-        <AppButton
-          variant="outlined"
-          text={t('authPage.login.forgotPassword')}
-          disabled={isAuthenticating}
-          onClick={onForgotPasswordClick}
-          centered
-          size="small"
-        />
-        <AppDivider size="large" />
-        <AppParagraph
-          text={t('authPage.login.dontHaveAnAccount')}
-          centered
-          size="small"
-        />
-        <AppDivider size="small" />
-        <AppButton
-          variant="outlined"
-          text={t('authPage.login.register')}
-          disabled={isAuthenticating}
-          onClick={onRegisterClick}
-          centered
-          size="small"
-        />
-      </Form>
-    </FormProvider>
+    <>
+      <FormProvider {...form}>
+        <AppForm onSubmit={onSubmit}>
+          <UsernameInput isLoading={isAuthenticating} />
+          <PasswordInput isLoading={isAuthenticating} />
+          <AppGroup fullWidth alignment="vertical">
+            <AppButton
+              text={t('common.buttons.submit')}
+              type="submit"
+              loading={isAuthenticating}
+              disabled={!isDirty || !isEmpty(errors)}
+            />
+            <AppButton
+              variant="blank"
+              text={t('common.buttons.clear')}
+              disabled={isAuthenticating || !isDirty}
+              onClick={onClearClick}
+            />
+          </AppGroup>
+        </AppForm>
+      </FormProvider>
+      <AppDivider border />
+      <AppButton
+        variant="outlined"
+        text={t('authPage.login.forgotPassword')}
+        disabled={isAuthenticating}
+        onClick={onForgotPasswordClick}
+        centered
+        size="small"
+      />
+      <AppDivider size="small" />
+      <AppParagraph
+        text={t('authPage.login.dontHaveAnAccount')}
+        centered
+        size="small"
+        marginBottom="xsmall"
+      />
+      <AppButton
+        variant="outlined"
+        text={t('authPage.login.register')}
+        disabled={isAuthenticating}
+        onClick={onRegisterClick}
+        centered
+        size="small"
+      />
+    </>
   )
 }
 

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { MouseEvent, ReactNode } from 'react'
 import classNames from 'classnames'
 
 import { IconName, Size } from '../types'
@@ -18,6 +18,7 @@ type AppSegmentProps = {
   headerIconName?: IconName
   headerMarginBottom?: Size
   headerRightSlot?: ReactNode
+  marginBottom?: Size | boolean
 }
 
 const AppSegment = (props: AppSegmentProps) => {
@@ -30,7 +31,15 @@ const AppSegment = (props: AppSegmentProps) => {
     headerIconName,
     headerMarginBottom = 'medium',
     headerRightSlot,
+    marginBottom = 'large',
   } = props
+
+  const onClick = (e: MouseEvent<HTMLSpanElement>) => {
+    console.log(e.currentTarget)
+    e.currentTarget.scrollIntoView({
+      behavior: 'smooth',
+    })
+  }
 
   return (
     <div
@@ -49,11 +58,14 @@ const AppSegment = (props: AppSegmentProps) => {
             rightSlot={headerRightSlot}
             dividing
             marginBottom={headerMarginBottom}
+            onClick={onClick}
           />
         </>
       )}
       {children}
-      <AppDivider size="large" />
+      {marginBottom && (
+        <AppDivider size={marginBottom === true ? 'large' : marginBottom} />
+      )}
     </div>
   )
 }

@@ -98,7 +98,7 @@ const SubmitForm = ({
   return (
     <>
       <NumOfAnswersInfo question={question} />
-      <AppDivider />
+      <AppDivider size="large" />
       <Form
         onSubmit={handleSubmit(data => {
           setIsSubmitting(true)

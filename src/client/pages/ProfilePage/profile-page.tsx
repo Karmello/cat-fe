@@ -72,6 +72,7 @@ const ProfilePage = () => {
     <AppSegment
       headerText={t('profilePage.header')}
       headerIconName="user"
+      headerMarginBottom="large"
       headerRightSlot={
         isProfileUserAuthUser ? (
           <AppContextMenu items={contextMenuItems} pointing="top right" />
@@ -92,7 +93,7 @@ const ProfilePage = () => {
                 data={profilePageData?.data}
                 isLoading={isFetching || (!isSuccess && !isError)}
               />
-              <AppDivider border size="large" />
+              <AppDivider border />
               <Stats data={profilePageData?.data} />
             </div>
           </div>

@@ -146,7 +146,11 @@ const BrowseQuestionsPage = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment headerText={t('browseQuestionsPage.header')} headerIconName="search">
+      <AppSegment
+        headerText={t('browseQuestionsPage.header')}
+        headerIconName="search"
+        headerMarginBottom="large"
+      >
         <AppMessageBox
           paragraphs={t('browseQuestionsPage.messages', { returnObjects: true })}
           imgNode={

@@ -11,9 +11,8 @@ type Props = {
 const PageContainer = ({ children }: Props) => {
   return (
     <div data-testid="page-container" className={styles.pageContainer}>
-      <AppDivider />
       {children}
-      <AppDivider size="large" />
+      <AppDivider size="xlarge" />
     </div>
   )
 }

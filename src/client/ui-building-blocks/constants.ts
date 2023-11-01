@@ -1,5 +1,7 @@
 import { IconName, Size } from './types'
 
+export const DEBUG_MODE = false
+
 export const AVATAR_DISPLAY_SIZE = {
   small: { width: '65px', height: '65px' },
   medium: { width: '100px', height: '100px' },

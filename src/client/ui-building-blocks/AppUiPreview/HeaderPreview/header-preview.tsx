@@ -3,7 +3,7 @@ import { AppHeader, AppSegment } from 'client/ui-building-blocks'
 const HeaderPreview = () => {
   return (
     <>
-      <AppSegment headerText="Default">
+      <AppSegment headerText="Size" headerMarginBottom="small">
         <AppHeader text="Small header" size="small" marginBottom="small" centered />
         <AppHeader text="Medium header" size="medium" marginBottom="small" centered />
         <AppHeader text="Large header" size="large" marginBottom="small" centered />
@@ -14,7 +14,7 @@ const HeaderPreview = () => {
           centered
         />
       </AppSegment>
-      <AppSegment headerText="With icon">
+      <AppSegment headerText="With icon" headerMarginBottom="small">
         <AppHeader
           text="Small header with icon"
           size="small"

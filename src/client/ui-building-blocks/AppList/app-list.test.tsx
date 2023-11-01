@@ -4,9 +4,6 @@ import AppList from './app-list'
 
 const scrollToSpy = jest.spyOn(global, 'scrollTo')
 
-const mockScrollIntoView = jest.fn()
-global.HTMLElement.prototype.scrollIntoView = mockScrollIntoView
-
 describe('UI building blocks / AppList', () => {
   it('should render with default "data" prop', () => {
     render(<AppList renderItem={() => <div data-testid="item">item</div>} />)
@@ -42,7 +39,7 @@ describe('UI building blocks / AppList', () => {
     expect(screen.queryAllByTestId('item')).toHaveLength(2)
   })
 
-  it('should render a list with title and click on it', () => {
+  it('should render a list with title', () => {
     render(
       <AppList
         title="List title"
@@ -59,9 +56,6 @@ describe('UI building blocks / AppList', () => {
     expect(screen.queryByTestId('list')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(2)
     expect(screen.queryByText('List title')).toBeDefined()
-    fireEvent.click(screen.getByTestId('app-list-header'))
-    expect(mockScrollIntoView).toHaveBeenCalledTimes(1)
-    expect(mockScrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' })
   })
 
   it('should display appLoader', () => {

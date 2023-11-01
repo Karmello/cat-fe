@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 
-import { Size } from '..'
+import { Size, DEBUG_MODE } from '..'
 
 import styles from './app-divider.module.scss'
 
@@ -12,11 +12,22 @@ type AppDividerProps = {
 const AppDivider = (props: AppDividerProps) => {
   const { size = 'medium', border = false } = props
 
-  return (
+  const Base = () => (
     <div
       className={classNames(styles.appDivider, styles[size], border && styles.border)}
     />
   )
+
+  if (DEBUG_MODE) {
+    return (
+      <div className={styles.appDividerContainer}>
+        <div className={styles.size}>{size}</div>
+        <Base />
+      </div>
+    )
+  }
+
+  return <Base />
 }
 
 export default AppDivider

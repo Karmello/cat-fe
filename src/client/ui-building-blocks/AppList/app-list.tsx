@@ -1,4 +1,4 @@
-import { ReactNode, MouseEvent } from 'react'
+import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -9,7 +9,7 @@ import {
   AppParagraph,
   AppNavigation,
   GridLayoutVariant,
-  AppHeader,
+  AppSegment,
 } from '..'
 
 type Props = {
@@ -43,13 +43,6 @@ const AppList = ({
 }: Props) => {
   const { t } = useTranslation()
 
-  const onClick = (e: MouseEvent<HTMLSpanElement>) => {
-    e.currentTarget.parentNode.parentNode.parentNode.children[0].scrollIntoView({
-      behavior: 'smooth',
-    })
-  }
-
-  const displayHeader = Boolean(title)
   const displayNavigation = onPageChange && activePage !== undefined
   const displayNoItemsInfo = !isLoading && !isFetching && !data.data.length
   const displayScrollTopBtn = pageSize !== undefined && data?.data?.length >= pageSize / 2
@@ -57,52 +50,44 @@ const AppList = ({
 
   return (
     <div data-testid="app-list">
-      <AppDivider />
-      {displayHeader && (
-        <AppHeader
-          dataTestId="app-list-header"
-          text={title}
-          onClick={onClick}
-          dividing
-          marginBottom="large"
-        />
-      )}
-      {displayNavigation && (
-        <AppNavigation
-          data={data}
-          isDisabled={isLoading || isFetching}
-          pageSize={pageSize}
-          activePage={activePage}
-          onPageChange={onPageChange}
-          centered
-        />
-      )}
-      <AppLoader active={displayLoader}>
-        <AppGridLayout variant={gridLayoutVariant}>
-          {data.data?.map(renderItem)}
-        </AppGridLayout>
-        {displayNoItemsInfo && (
-          <AppParagraph
-            text={noItemsMsg || t('common.info.nothingToDisplay')}
+      <AppSegment headerText={title}>
+        {displayNavigation && (
+          <AppNavigation
+            data={data}
+            isDisabled={isLoading || isFetching}
+            pageSize={pageSize}
+            activePage={activePage}
+            onPageChange={onPageChange}
             centered
-            size="small"
           />
         )}
-        {displayScrollTopBtn && (
-          <>
-            <AppDivider size="large" />
-            <AppButton
-              variant="outlined"
-              iconName="scrollTop"
-              size="small"
+        <AppLoader active={displayLoader}>
+          <AppGridLayout variant={gridLayoutVariant}>
+            {data.data?.map(renderItem)}
+          </AppGridLayout>
+          {displayNoItemsInfo && (
+            <AppParagraph
+              text={noItemsMsg || t('common.info.nothingToDisplay')}
               centered
-              onClick={scrollToTop}
-              dataTestId="scroll-top-btn"
-              aria-label="Scroll top button"
+              size="small"
             />
-          </>
-        )}
-      </AppLoader>
+          )}
+          {displayScrollTopBtn && (
+            <>
+              <AppDivider size="large" />
+              <AppButton
+                variant="outlined"
+                iconName="scrollTop"
+                size="small"
+                centered
+                onClick={scrollToTop}
+                dataTestId="scroll-top-btn"
+                aria-label="Scroll top button"
+              />
+            </>
+          )}
+        </AppLoader>
+      </AppSegment>
     </div>
   )
 }

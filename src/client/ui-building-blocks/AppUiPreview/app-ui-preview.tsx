@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 import {
   AppDivider,
-  AppHeader,
   AppParagraph,
   AppSegment,
   AppFluidMenu,
@@ -28,55 +27,53 @@ const AppUiPreview = () => {
 
   return (
     <div className={styles.appUiPreview}>
-      <AppDivider size="large" />
-      <AppSegment width="large" centered>
-        <>
-          <AppHeader
-            text="UI Building Blocks"
-            size="large"
-            dividing
-            marginBottom
-            iconName="settings"
-          />
-          <AppParagraph
-            text="UI wrapper components around Semantic UI React to create a bridge between application components and external UI framework and thus keep all UI logic in a separated place."
-            marginBottom="large"
-          />
-          <AppFluidMenu
-            menuItems={[
-              { label: 'Button', onClick: onFluidMenuTabClick },
-              { label: 'Chip', onClick: onFluidMenuTabClick },
-              { label: 'Icons', onClick: onFluidMenuTabClick },
-              { label: 'Header', onClick: onFluidMenuTabClick },
-              { label: 'Paragraph', onClick: onFluidMenuTabClick },
-              { label: 'Group', onClick: onFluidMenuTabClick },
-              { label: 'Form', onClick: onFluidMenuTabClick },
-            ]}
-            defaultItemIndex={fluidMenuTabIndex}
-          >
-            <div>
-              <ButtonPreview />
-            </div>
-            <div>
-              <ChipPreview />
-            </div>
-            <div>
-              <IconsPreview />
-            </div>
-            <div>
-              <HeaderPreview />
-            </div>
-            <div>
-              <ParagraphPreview />
-            </div>
-            <div>
-              <GroupPreview />
-            </div>
-            <div>
-              <FormPreview />
-            </div>
-          </AppFluidMenu>
-        </>
+      <AppDivider />
+      <AppSegment
+        headerText="UI Building Blocks"
+        headerIconName="settings"
+        headerSize="large"
+        headerMarginBottom="small"
+        width="large"
+        centered
+      >
+        <AppParagraph
+          text="UI wrapper components around Semantic UI React to create a bridge between application components and external UI framework and thus keep all UI logic in a separated place."
+          marginBottom="medium"
+        />
+        <AppFluidMenu
+          menuItems={[
+            { label: 'Button', onClick: onFluidMenuTabClick },
+            { label: 'Chip', onClick: onFluidMenuTabClick },
+            { label: 'Icons', onClick: onFluidMenuTabClick },
+            { label: 'Header', onClick: onFluidMenuTabClick },
+            { label: 'Paragraph', onClick: onFluidMenuTabClick },
+            { label: 'Group', onClick: onFluidMenuTabClick },
+            { label: 'Form', onClick: onFluidMenuTabClick },
+          ]}
+          defaultItemIndex={fluidMenuTabIndex}
+        >
+          <div>
+            <ButtonPreview />
+          </div>
+          <div>
+            <ChipPreview />
+          </div>
+          <div>
+            <IconsPreview />
+          </div>
+          <div>
+            <HeaderPreview />
+          </div>
+          <div>
+            <ParagraphPreview />
+          </div>
+          <div>
+            <GroupPreview />
+          </div>
+          <div>
+            <FormPreview />
+          </div>
+        </AppFluidMenu>
       </AppSegment>
     </div>
   )

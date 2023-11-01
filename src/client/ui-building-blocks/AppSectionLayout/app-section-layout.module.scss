@@ -1,11 +1,9 @@
 @import 'src/client/ui-building-blocks/variables.scss';
 
-$gapSize: 25px;
-
 .appSectionLayout {
   display: flex;
   flex-direction: column;
-  column-gap: $gapSize;
+  column-gap: var(--gap-medium);
   margin: 0 auto;
 }
 
@@ -15,7 +13,7 @@ $gapSize: 25px;
 }
 
 .appSectionLayout.padded .childContainer {
-  padding: 5px $gapSize;
+  padding: 5px var(--gap-medium);
 }
 
 .childContainer {
@@ -37,7 +35,7 @@ $gapSize: 25px;
   }
 
   .childContainer {
-    padding-right: $gapSize;
+    padding-right: var(--gap-medium);
   }
 
   .border:not(:last-child),

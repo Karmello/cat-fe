@@ -12,7 +12,7 @@ import {
 const IconsPreview = () => {
   return (
     <>
-      <AppSegment headerText="All">
+      <AppSegment headerText="All" headerMarginBottom="small">
         <AppGroup gapSize="medium">
           {keys(APP_ICONS).map((iconName: IconName) => (
             <AppPopup key={iconName} text={iconName}>
@@ -21,7 +21,7 @@ const IconsPreview = () => {
           ))}
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Sizes">
+      <AppSegment headerText="Size" headerMarginBottom="small">
         <AppGroup gapSize="medium">
           <AppPopup text="small">
             <AppIcon name="cube" size="small" />

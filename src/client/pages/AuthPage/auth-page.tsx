@@ -10,8 +10,6 @@ import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
 import RecoverPasswordForm from './RecoverPasswordForm/recover-password-form'
 
-import styles from './auth-page.module.scss'
-
 const AuthPage = () => {
   const { t } = useTranslation()
 
@@ -35,33 +33,30 @@ const AuthPage = () => {
   }, [t])
 
   return (
-    <div className={styles.container}>
-      <AppSegment {...APP_SEGMENT_CONFIG[activeForm]}>
-        {activeForm !== FormName.RegistrationForm && (
-          <>
-            <AppImage
-              src={getAssetUrl('logo.png')}
-              width="231px"
-              height="250px"
-              alt="logo"
-              centered
-            />
-            <AppDivider size="large" />
-          </>
-        )}
-        <div className={styles.formContainer}>
-          {activeForm == FormName.AuthenticationForm && (
-            <LoginForm setActiveForm={setActiveForm} />
-          )}
-          {activeForm === FormName.RegistrationForm && (
-            <RegisterForm setActiveForm={setActiveForm} />
-          )}
-          {activeForm === FormName.RecoverPasswordForm && (
-            <RecoverPasswordForm setActiveForm={setActiveForm} />
-          )}
-        </div>
-      </AppSegment>
-    </div>
+    <AppSegment {...APP_SEGMENT_CONFIG[activeForm]} width="small" centered>
+      {activeForm !== FormName.RegistrationForm && (
+        <>
+          <AppImage
+            src={getAssetUrl('logo.png')}
+            width="231px"
+            height="250px"
+            alt="logo"
+            centered
+          />
+          <AppDivider />
+          <AppDivider />
+        </>
+      )}
+      {activeForm == FormName.AuthenticationForm && (
+        <LoginForm setActiveForm={setActiveForm} />
+      )}
+      {activeForm === FormName.RegistrationForm && (
+        <RegisterForm setActiveForm={setActiveForm} />
+      )}
+      {activeForm === FormName.RecoverPasswordForm && (
+        <RecoverPasswordForm setActiveForm={setActiveForm} />
+      )}
+    </AppSegment>
   )
 }
 

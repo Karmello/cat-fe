@@ -36,7 +36,7 @@ const AppFormRadio = (props: AppFormRadioProps) => {
   return (
     <div className="appFormRadio">
       <Form.Field
-        label={<AppParagraph text={label} size="small" marginBottom="small" />}
+        label={<AppParagraph text={label} size="small" marginBottom="xsmall" />}
         style={{ margin: 0 }}
         disabled={disabled}
         error={error ? { content: error, pointing: 'below' } : null}

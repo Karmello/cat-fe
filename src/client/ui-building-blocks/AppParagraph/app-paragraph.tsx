@@ -58,7 +58,7 @@ const AppParagraph = (props: AppParagraphProps) => {
         </p>
       </AppPlaceHolder>
       {marginBottom && (
-        <AppDivider size={marginBottom === true ? 'medium' : marginBottom} />
+        <AppDivider size={marginBottom === true ? 'small' : marginBottom} />
       )}
     </>
   )

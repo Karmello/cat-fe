@@ -64,7 +64,7 @@ const AppDatePicker = (props: AppDatePickerProps) => {
             keepOpenOnSelect
           />
         )}
-        label={<AppParagraph text={label} size="small" marginBottom="small" />}
+        label={<AppParagraph text={label} size="small" marginBottom="xsmall" />}
         disabled={disabled}
         error={error ? { content: error, pointing: 'below' } : null}
       />

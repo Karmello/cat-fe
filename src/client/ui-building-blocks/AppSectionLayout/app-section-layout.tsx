@@ -39,9 +39,9 @@ const AppSectionLayout = (props: AppSectionLayoutProps) => {
             inverted && styles.inverted
           )}
         >
-          <AppDivider />
+          <AppDivider size="small" />
           {child}
-          <AppDivider />
+          <AppDivider size="small" />
         </div>
       ))}
     </div>

@@ -3,7 +3,7 @@ import { AppDivider, AppButton, AppGroup, AppSegment } from 'client/ui-building-
 const ButtonPreview = () => {
   return (
     <>
-      <AppSegment headerText="Variants">
+      <AppSegment headerText="Variant" headerMarginBottom="small">
         <AppGroup>
           <AppButton text="Filled" variant="filled" />
           <AppButton text="Outlined" variant="outlined" />
@@ -12,7 +12,7 @@ const ButtonPreview = () => {
           <AppButton text="Dark" variant="dark" />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Disabled">
+      <AppSegment headerText="Disabled" headerMarginBottom="small">
         <AppGroup>
           <AppButton text="Filled" variant="filled" disabled />
           <AppButton text="Outlined" variant="outlined" disabled />
@@ -21,10 +21,10 @@ const ButtonPreview = () => {
           <AppButton text="Dark" variant="dark" disabled />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Loading">
+      <AppSegment headerText="Loading" headerMarginBottom="small">
         <AppButton text="Fetch" loading />
       </AppSegment>
-      <AppSegment headerText="Sizes">
+      <AppSegment headerText="Size" headerMarginBottom="small">
         <AppGroup>
           <AppButton text="Small" size="small" />
           <AppButton text="Medium" size="medium" />
@@ -33,21 +33,21 @@ const ButtonPreview = () => {
         <AppDivider />
         <AppButton text="Full width" fullWidth />
       </AppSegment>
-      <AppSegment headerText="Alignment">
+      <AppSegment headerText="Alignment" headerMarginBottom="small">
         <AppButton text="Left aligned" />
         <AppDivider />
         <AppButton text="Centered" centered />
         <AppDivider />
         <AppButton text="Text left aligned" fullWidth textLeftAligned />
       </AppSegment>
-      <AppSegment headerText="Icon">
+      <AppSegment headerText="Icon" headerMarginBottom="small">
         <AppGroup>
           <AppButton text="Approved" iconName="checked" />
           <AppButton text="Share" iconName="share" variant="outlined" />
           <AppButton iconName="forward" variant="blank" />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Link">
+      <AppSegment headerText="Link" headerMarginBottom="small">
         <AppButton
           text="Google"
           variant="outlined"

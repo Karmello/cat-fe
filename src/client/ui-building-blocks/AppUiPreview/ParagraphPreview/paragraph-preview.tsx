@@ -3,7 +3,7 @@ import { AppParagraph, AppSegment } from 'client/ui-building-blocks'
 const ParagraphPreview = () => {
   return (
     <>
-      <AppSegment headerText="Default">
+      <AppSegment headerText="Size" headerMarginBottom="small">
         <AppParagraph text="Small paragraph" size="small" marginBottom="small" centered />
         <AppParagraph
           text="Medium paragraph"

@@ -38,6 +38,8 @@ const Steps = () => {
           headerText={t('homePage.steps.browse.title')}
           headerIconName="search"
           headerSize="large"
+          headerMarginBottom="xsmall"
+          marginBottom={false}
         >
           <AppParagraph text={t('homePage.steps.browse.description')} marginBottom />
           <AppButton
@@ -50,6 +52,8 @@ const Steps = () => {
           headerText={t('homePage.steps.create.title')}
           headerIconName="write"
           headerSize="large"
+          headerMarginBottom="xsmall"
+          marginBottom={false}
         >
           <AppParagraph text={t('homePage.steps.create.description')} marginBottom />
           <AppButton
@@ -64,6 +68,8 @@ const Steps = () => {
           headerText={t('homePage.steps.answer.title')}
           headerIconName="checked"
           headerSize="large"
+          headerMarginBottom="xsmall"
+          marginBottom={false}
         >
           <AppParagraph text={t('homePage.steps.answer.description')} />
         </AppSegment>
@@ -71,6 +77,8 @@ const Steps = () => {
           headerText={t('homePage.steps.share.title')}
           headerIconName="share"
           headerSize="large"
+          headerMarginBottom="xsmall"
+          marginBottom={false}
         >
           <AppParagraph text={t('homePage.steps.share.description')} />
         </AppSegment>

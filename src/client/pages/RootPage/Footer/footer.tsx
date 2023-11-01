@@ -11,7 +11,6 @@ import {
   AppHeader,
   AppSectionLayout,
   AppImage,
-  AppSegment,
 } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
@@ -35,19 +34,20 @@ const Footer = () => {
     <>
       <div data-testid="footer" className={styles.footer}>
         <AppSectionLayout border inverted={currentTheme === Theme.light}>
-          <AppSegment>
+          <div>
             <AppHeader
               text={t('rootPage.footer.section1.header')}
               centered
               color="light"
+              size="small"
               decoration="underlined"
-              marginBottom="small"
+              marginBottom="xsmall"
             />
             <AppParagraph
               text={t('rootPage.footer.section1.content')}
               color="light"
               size="small"
-              marginBottom
+              marginBottom="small"
             />
             <AppButton
               variant="dark"
@@ -56,20 +56,21 @@ const Footer = () => {
               size="small"
               onClick={onAboutMoreClick}
             />
-          </AppSegment>
-          <AppSegment>
+          </div>
+          <div>
             <AppHeader
               text={t('rootPage.footer.section2.header')}
               centered
               decoration="underlined"
               color="light"
-              marginBottom="small"
+              size="small"
+              marginBottom="xsmall"
             />
             <AppParagraph
               text={t('rootPage.footer.section2.content')}
               color="light"
               size="small"
-              marginBottom
+              marginBottom="small"
             />
             <AppButton
               text={APP_EMAIL}
@@ -77,20 +78,21 @@ const Footer = () => {
               size="small"
               href={'mailto:' + APP_EMAIL}
             />
-          </AppSegment>
-          <AppSegment>
+          </div>
+          <div>
             <AppHeader
               text={t('rootPage.footer.section3.header')}
               centered
               decoration="underlined"
               color="light"
-              marginBottom="small"
+              size="small"
+              marginBottom="xsmall"
             />
             <AppParagraph
               text={t('rootPage.footer.section3.content')}
               color="light"
               size="small"
-              marginBottom
+              marginBottom="small"
             />
             <AppImage
               src={getAssetUrl('stripe-logo.png')}
@@ -100,7 +102,7 @@ const Footer = () => {
               onClick={onDonationMoreClick}
               centered
             />
-          </AppSegment>
+          </div>
         </AppSectionLayout>
       </div>
     </>
