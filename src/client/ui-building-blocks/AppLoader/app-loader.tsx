@@ -3,8 +3,6 @@ import classNames from 'classnames'
 
 import { Loader } from 'client/semantic-imports'
 
-import AppDivider from '../AppDivider/app-divider'
-
 import styles from './app-loader.module.scss'
 
 type AppLoaderProps = {
@@ -21,15 +19,12 @@ const AppLoader = (props: AppLoaderProps) => {
   }
 
   return (
-    <>
-      <AppDivider />
-      <Loader
-        data-testid="app-loader"
-        className={classNames(styles.appLoader, absolute && styles.absolute)}
-        size="small"
-        active
-      />
-    </>
+    <Loader
+      data-testid="app-loader"
+      className={classNames(styles.appLoader, absolute && styles.absolute)}
+      size="small"
+      active
+    />
   )
 }
 

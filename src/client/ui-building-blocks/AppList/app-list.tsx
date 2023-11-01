@@ -68,8 +68,8 @@ const AppList = ({
           {displayNoItemsInfo && (
             <AppParagraph
               text={noItemsMsg || t('common.info.nothingToDisplay')}
+              size="medium"
               centered
-              size="small"
             />
           )}
           {displayScrollTopBtn && (
