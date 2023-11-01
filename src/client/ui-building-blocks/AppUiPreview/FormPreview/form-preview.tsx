@@ -26,7 +26,7 @@ const FormPreview = () => {
     defaultValues: {
       firstName: '',
       lastName: '',
-      gender: '',
+      gender: 'female',
       dateOfBirth: '',
     },
   })
