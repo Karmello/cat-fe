@@ -14,6 +14,8 @@ import HeaderPreview from './HeaderPreview/header-preview'
 import ParagraphPreview from './ParagraphPreview/paragraph-preview'
 import GroupPreview from './GroupPreview/group-preview'
 import FormPreview from './FormPreview/form-preview'
+import LoaderPreview from './LoaderPreview/loader-preview'
+import MessageBoxPreview from './MessageBoxPreview/message-box-preview'
 
 import styles from './app-ui-preview.module.scss'
 
@@ -49,6 +51,8 @@ const AppUiPreview = () => {
             { label: 'Paragraph', onClick: onFluidMenuTabClick },
             { label: 'Group', onClick: onFluidMenuTabClick },
             { label: 'Form', onClick: onFluidMenuTabClick },
+            { label: 'Loader', onClick: onFluidMenuTabClick },
+            { label: 'MessageBox', onClick: onFluidMenuTabClick },
           ]}
           defaultItemIndex={fluidMenuTabIndex}
         >
@@ -72,6 +76,12 @@ const AppUiPreview = () => {
           </div>
           <div>
             <FormPreview />
+          </div>
+          <div>
+            <LoaderPreview />
+          </div>
+          <div>
+            <MessageBoxPreview />
           </div>
         </AppFluidMenu>
       </AppSegment>
