@@ -27,7 +27,7 @@ const MessageBoxPreview = () => {
           headerNode={<AppHeader text="Message box header" />}
           paragraphs={['- paragraph 1', '- paragraph 2', '- paragraph 3']}
           imgNode={
-            <AppImage src={getAssetUrl('logo.png')} width="250px" height="260px" />
+            <AppImage src={getAssetUrl('logo.png')} width="175px" height="185px" />
           }
         />
       </AppSegment>
