@@ -61,7 +61,7 @@ const AppNavigation = ({
   return (
     <div data-testid="app-navigation" className="appNavigation">
       <Pagination
-        className={classNames(styles.appNavigation, centered && classes.centeredItem)}
+        className={classNames(styles.appNavigation, centered && classes.center)}
         disabled={isDisabled}
         siblingRange={0}
         boundaryRange={0}

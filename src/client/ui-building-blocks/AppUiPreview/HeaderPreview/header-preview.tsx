@@ -1,6 +1,11 @@
 import { AppHeader, AppSegment } from 'client/ui-building-blocks'
+import { Theme } from 'client/utils'
 
-const HeaderPreview = () => {
+type Props = {
+  theme: Theme
+}
+
+const HeaderPreview = ({ theme }: Props) => {
   return (
     <>
       <AppSegment headerText="Size" headerMarginBottom="small">
@@ -39,10 +44,28 @@ const HeaderPreview = () => {
         />
       </AppSegment>
       <AppSegment headerText="Loading" headerMarginBottom="small">
-        <AppHeader text="Header text" loading size="small" marginBottom="xsmall" />
-        <AppHeader text="Header text" loading size="medium" marginBottom="xsmall" />
-        <AppHeader text="Header text" loading size="large" marginBottom="xsmall" />
-        <AppHeader text="Header text" loading size="xlarge" />
+        <AppHeader
+          text="Header text"
+          loading
+          size="small"
+          marginBottom="xsmall"
+          theme={theme}
+        />
+        <AppHeader
+          text="Header text"
+          loading
+          size="medium"
+          marginBottom="xsmall"
+          theme={theme}
+        />
+        <AppHeader
+          text="Header text"
+          loading
+          size="large"
+          marginBottom="xsmall"
+          theme={theme}
+        />
+        <AppHeader text="Header text" loading size="xlarge" theme={theme} />
       </AppSegment>
     </>
   )

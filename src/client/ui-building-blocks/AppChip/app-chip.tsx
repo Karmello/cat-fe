@@ -31,7 +31,7 @@ const AppChip = (props: AppChipProps) => {
         styles.appChip,
         styles[variant],
         styles[size],
-        centered && classes.centeredItem
+        centered && classes.center
       )}
       content={
         <div className={styles.content}>

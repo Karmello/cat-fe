@@ -32,7 +32,7 @@ const AppImage = (props: AppImageProps) => {
     <img
       className={classNames(
         styles.appImage,
-        centered && classes.centeredItem,
+        centered && classes.center,
         onClick && styles.pointer,
         shadow && styles.shadow,
         rounded && styles.rounded

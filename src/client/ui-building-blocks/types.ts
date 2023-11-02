@@ -37,6 +37,8 @@ export type Size = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'
 
 export type Alignment = 'horizontal' | 'vertical'
 
+export type Position = 'left' | 'center' | 'right'
+
 export type ButtonVariant = 'filled' | 'outlined' | 'blank' | 'warning' | 'dark'
 
 export type ButtonType = 'button' | 'submit' | 'reset'

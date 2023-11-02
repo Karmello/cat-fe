@@ -1,9 +1,13 @@
 import { ChangeEvent } from 'react'
 import { DropdownProps } from 'semantic-ui-react'
+import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
+import { AppParagraph } from 'client/ui-building-blocks'
 
-import AppParagraph from '../AppParagraph/app-paragraph'
+import { Position } from '../types'
+
+import classes from '../classes.module.scss'
 
 type AppFormSelectProps = {
   label: string
@@ -12,13 +16,22 @@ type AppFormSelectProps = {
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
   error?: string
   errorTooltip?: boolean
+  position?: Position
 }
 
 const AppFormSelect = (props: AppFormSelectProps) => {
-  const { label, value, options, onChange, error = '', errorTooltip = false } = props
+  const {
+    label,
+    value,
+    options,
+    onChange,
+    error = '',
+    errorTooltip = false,
+    position = 'left',
+  } = props
 
   return (
-    <div className="appFormSelect">
+    <div className={classNames('appFormSelect', classes[position])}>
       <Form.Dropdown
         label={<AppParagraph text={label} size="small" marginBottom="xsmall" />}
         value={value}

@@ -42,11 +42,7 @@ const AppSegment = (props: AppSegmentProps) => {
 
   return (
     <div
-      className={classNames(
-        styles.appSegment,
-        styles[width],
-        centered && classes.centeredItem
-      )}
+      className={classNames(styles.appSegment, styles[width], centered && classes.center)}
     >
       {headerText && (
         <>

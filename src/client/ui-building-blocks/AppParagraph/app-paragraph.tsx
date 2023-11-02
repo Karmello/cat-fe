@@ -1,5 +1,6 @@
 import classNames from 'classnames'
 
+import { Theme } from 'client/utils'
 import { AppDivider, AppPlaceHolder } from 'client/ui-building-blocks'
 
 import { TextColor, TextDecoration, Size } from '..'
@@ -17,6 +18,7 @@ type AppParagraphProps = {
   loading?: boolean
   disabled?: boolean
   highlightOnHover?: boolean
+  theme?: Theme
   dataTestId?: string
   onClick?: (e) => void
 }
@@ -32,19 +34,20 @@ const AppParagraph = (props: AppParagraphProps) => {
     loading = false,
     disabled = false,
     highlightOnHover = false,
+    theme,
     dataTestId,
     onClick,
   } = props
 
   return (
     <>
-      <AppPlaceHolder loading={loading}>
+      <AppPlaceHolder loading={loading} theme={theme}>
         <p
           className={classNames(
             styles.appParagraph,
             styles[size],
             styles[color],
-            centered && classes.centeredText,
+            centered && classes.textCenter,
             !disabled && highlightOnHover && styles.highlightOnHover,
             decoration && styles[decoration],
             !disabled && onClick && styles.pointer,

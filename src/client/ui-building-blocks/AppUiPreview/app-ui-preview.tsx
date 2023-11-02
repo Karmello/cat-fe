@@ -1,10 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import qs from 'qs'
+
+import { DEFAULT_THEME, Theme } from 'client/utils'
 
 import {
   AppDivider,
   AppParagraph,
   AppSegment,
   AppFluidMenu,
+  AppFormSelect,
 } from 'client/ui-building-blocks'
 
 import ButtonPreview from './ButtonPreview/button-preview'
@@ -19,13 +25,56 @@ import MessageBoxPreview from './MessageBoxPreview/message-box-preview'
 
 import styles from './app-ui-preview.module.scss'
 
-const AppUiPreview = () => {
-  const [fluidMenuTabIndex, setFluidMenuTabIndex] = useState<number>(0)
+const TABS = [
+  'button',
+  'chip',
+  'icons',
+  'header',
+  'paragraph',
+  'group',
+  'form',
+  'loader',
+  'messageBox',
+]
 
-  const onFluidMenuTabClick = (i: number): boolean => {
-    setFluidMenuTabIndex(i)
+const AppUiPreview = () => {
+  const { search } = useLocation()
+  const push = useNavigate()
+
+  const queryParams = qs.parse(search.slice(1))
+  let themeParam = queryParams.theme
+  let tabParam = queryParams.tab
+
+  if (![Theme.light, Theme.dark].includes(themeParam as Theme)) {
+    themeParam = DEFAULT_THEME
+  }
+
+  if (!TABS.includes(tabParam as string)) {
+    tabParam = TABS[0]
+  }
+
+  const [theme, setTheme] = useState<Theme>(themeParam as Theme)
+  const [tab, setTab] = useState<string>(tabParam as string)
+
+  const onTabChange = (i: number): boolean => {
+    setTab(TABS[i])
     return true
   }
+
+  const onThemeChange = ({ target: { value } }) => {
+    setTheme(value)
+  }
+
+  const menuItems = TABS.map(t => ({
+    label: t[0].toUpperCase() + t.slice(1),
+    onClick: onTabChange,
+  }))
+
+  useEffect(() => {
+    const html = document.querySelector('html')
+    html.dataset.theme = theme
+    push(`/ui?theme=${theme}&tab=${tab}`)
+  }, [push, theme, tab])
 
   return (
     <div className={styles.appUiPreview}>
@@ -40,22 +89,20 @@ const AppUiPreview = () => {
       >
         <AppParagraph
           text="UI wrapper components around Semantic UI React to create a bridge between application components and external UI framework and thus keep all UI logic in a separated place."
-          marginBottom="medium"
+          marginBottom="small"
         />
-        <AppFluidMenu
-          menuItems={[
-            { label: 'Button', onClick: onFluidMenuTabClick },
-            { label: 'Chip', onClick: onFluidMenuTabClick },
-            { label: 'Icons', onClick: onFluidMenuTabClick },
-            { label: 'Header', onClick: onFluidMenuTabClick },
-            { label: 'Paragraph', onClick: onFluidMenuTabClick },
-            { label: 'Group', onClick: onFluidMenuTabClick },
-            { label: 'Form', onClick: onFluidMenuTabClick },
-            { label: 'Loader', onClick: onFluidMenuTabClick },
-            { label: 'MessageBox', onClick: onFluidMenuTabClick },
+        <AppFormSelect
+          label="Theme"
+          value={theme}
+          options={[
+            { value: Theme.light, text: 'Light' },
+            { value: Theme.dark, text: 'Dark' },
           ]}
-          defaultItemIndex={fluidMenuTabIndex}
-        >
+          onChange={onThemeChange}
+          position="right"
+        />
+        <AppDivider />
+        <AppFluidMenu menuItems={menuItems} defaultItemIndex={TABS.indexOf(tab)}>
           <div>
             <ButtonPreview />
           </div>
@@ -66,10 +113,10 @@ const AppUiPreview = () => {
             <IconsPreview />
           </div>
           <div>
-            <HeaderPreview />
+            <HeaderPreview theme={theme} />
           </div>
           <div>
-            <ParagraphPreview />
+            <ParagraphPreview theme={theme} />
           </div>
           <div>
             <GroupPreview />

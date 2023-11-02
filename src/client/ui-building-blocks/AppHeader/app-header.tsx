@@ -13,6 +13,8 @@ import {
   AppDivider,
 } from '..'
 
+import { Theme } from 'client/utils'
+
 import styles from './app-header.module.scss'
 
 type AppHeaderProps = {
@@ -30,6 +32,7 @@ type AppHeaderProps = {
   disabled?: boolean
   highlightOnHover?: boolean
   rightSlot?: ReactNode
+  theme?: Theme
   dataTestId?: string
   onClick?: (e) => void
   onIconClick?: () => void
@@ -51,6 +54,7 @@ const AppHeader = (props: AppHeaderProps) => {
     disabled = false,
     highlightOnHover = false,
     rightSlot = null,
+    theme,
     dataTestId,
     onClick,
     onIconClick,
@@ -71,6 +75,7 @@ const AppHeader = (props: AppHeaderProps) => {
                 loading={loading}
                 disabled={disabled}
                 highlightOnHover={highlightOnHover}
+                theme={theme}
                 dataTestId={dataTestId}
                 onClick={onClick}
               />

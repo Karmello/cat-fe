@@ -43,7 +43,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
                   variant={isActive ? 'filled' : 'blank'}
                   data-testid="fluid-menu-btn"
                   fullWidth
-                  textLeftAligned
+                  textLeft
                   disabled={disabled}
                   text={label}
                   iconName={icon as IconName}

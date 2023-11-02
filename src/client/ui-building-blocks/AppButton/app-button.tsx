@@ -14,7 +14,7 @@ type AppButtonProps = {
   iconName?: IconName
   href?: string
   centered?: boolean
-  textLeftAligned?: boolean
+  textLeft?: boolean
   fullWidth?: boolean
   dataTestId?: string
   ariaLabel?: string
@@ -34,7 +34,7 @@ const AppButton = (props: AppButtonProps) => {
     iconName,
     href,
     centered = false,
-    textLeftAligned = false,
+    textLeft = false,
     fullWidth = false,
     dataTestId,
     ariaLabel,
@@ -47,8 +47,8 @@ const AppButton = (props: AppButtonProps) => {
         styles.appButton,
         styles[variant],
         styles[size],
-        centered && classes.centeredItem,
-        textLeftAligned && classes.textLeftAligned
+        centered && classes.center,
+        textLeft && classes.textLeft
       )}
       content={text}
       icon={iconName && { name: APP_ICONS[iconName] }}
