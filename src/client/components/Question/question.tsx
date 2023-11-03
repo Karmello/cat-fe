@@ -196,7 +196,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
               isFetchingQuestion={isFetchingQuestion}
               isLoadingQuestion={isLoadingQuestion}
             />
-            <AppDivider size="small" />
+            <AppDivider size="xsmall" />
           </>
         ) : (
           <Navigation

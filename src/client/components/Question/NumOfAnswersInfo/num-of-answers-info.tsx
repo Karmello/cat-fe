@@ -41,7 +41,11 @@ const NumOfAnswersInfo = ({ question }: Props) => {
     <AppMessageBox
       headerNode={<AppHeader text={content} decoration="underlined" size="small" />}
       imgNode={
-        <AppImage src={getAssetUrl(`survey-submit-${currentTheme}.png`)} height="45px" />
+        <AppImage
+          src={getAssetUrl(`survey-submit-${currentTheme}.png`)}
+          width="47px"
+          height="45px"
+        />
       }
     />
   )

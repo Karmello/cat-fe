@@ -26,6 +26,8 @@ export const APP_ICONS = {
   password: 'lock',
   payment: 'payment',
   prev: 'left chevron',
+  question: 'question circle',
+  random: 'random',
   recover: 'unlock',
   register: 'user plus',
   remove: 'remove',

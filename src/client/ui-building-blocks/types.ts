@@ -30,6 +30,8 @@ export type IconName =
   | 'security'
   | 'warning'
   | 'remove'
+  | 'random'
+  | 'question'
 
 export type IconColor = 'green' | 'yellow'
 

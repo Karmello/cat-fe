@@ -15,6 +15,7 @@ import browseQuestionsPageDict from 'client/pages/BrowseQuestionsPage/dict'
 import createQuestionPageDict from 'client/pages/CreateQuestionPage/dict'
 import profilePageDict from 'client/pages/ProfilePage/dict'
 import settingsPageDict from 'client/pages/SettingsPage/dict'
+import randomQuestionPageDict from 'client/pages/RandomQuestionPage/dict'
 import questionDict from 'client/components/Question/dict'
 
 const resources = {
@@ -32,6 +33,7 @@ const resources = {
       createQuestionPage: createQuestionPageDict[Lang.EN],
       profilePage: profilePageDict[Lang.EN],
       settingsPage: settingsPageDict[Lang.EN],
+      randomQuestionPage: randomQuestionPageDict[Lang.EN],
       question: questionDict[Lang.EN],
     },
   },
@@ -49,6 +51,7 @@ const resources = {
       createQuestionPage: createQuestionPageDict[Lang.PL],
       profilePage: profilePageDict[Lang.PL],
       settingsPage: settingsPageDict[Lang.PL],
+      randomQuestionPage: randomQuestionPageDict[Lang.PL],
       question: questionDict[Lang.PL],
     },
   },

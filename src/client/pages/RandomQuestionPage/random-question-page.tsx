@@ -3,9 +3,15 @@ import { useTranslation } from 'react-i18next'
 
 import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
-import { AppParagraph, AppSegment, AppButton, AppLoader } from 'client/ui-building-blocks'
 import { useGetRandomQuestionsIds } from 'client/api'
 import { useAppContext } from 'client/hooks'
+
+import {
+  AppParagraph,
+  AppSegment,
+  AppButton,
+  AppDivider,
+} from 'client/ui-building-blocks'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
@@ -48,14 +54,19 @@ const RandomQuestionPage = () => {
   const questionId =
     randomQuestionIndex !== null ? randomIdsData?.data[randomQuestionIndex] : null
 
-  const loading = isLoadingRandomIds || isFetchingRandomIds
-
-  const noIds = randomIdsData?.data.length === 0
+  const loadingIds = isLoadingRandomIds || isFetchingRandomIds
 
   return (
-    <AppLoader active={loading} absolute={loading || noIds}>
-      {noIds ? (
+    <AppSegment
+      width="large"
+      centered
+      headerText={t('randomQuestionPage.header')}
+      headerIconName="random"
+      headerMarginBottom="xsmall"
+    >
+      {!loadingIds && !questionId ? (
         <>
+          <AppDivider size="large" />
           <AppParagraph
             text={t('common.info.nothingToDisplay')}
             centered
@@ -68,11 +79,9 @@ const RandomQuestionPage = () => {
           />
         </>
       ) : (
-        <AppSegment width="large" centered>
-          <Question questionId={questionId} />
-        </AppSegment>
+        <Question questionId={questionId} />
       )}
-    </AppLoader>
+    </AppSegment>
   )
 }
 

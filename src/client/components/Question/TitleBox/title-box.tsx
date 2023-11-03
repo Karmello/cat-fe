@@ -50,7 +50,7 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
           />
         </div>
       </div>
-      <AppDivider />
+      <AppDivider size="small" />
       <Categories question={question} />
       {question && question._id ? (
         <>
