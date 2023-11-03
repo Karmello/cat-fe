@@ -14,6 +14,13 @@ input {
 
 button {
   white-space: nowrap;
+
+  i {
+    &.check {
+      position: relative;
+      top: 1px;
+    }
+  }
 }
 
 // controls

@@ -9,39 +9,36 @@ const HeaderPreview = ({ theme }: Props) => {
   return (
     <>
       <AppSegment headerText="Size" headerMarginBottom="small">
-        <AppHeader text="Small header" size="small" marginBottom="xsmall" centered />
-        <AppHeader text="Medium header" size="medium" marginBottom="xsmall" centered />
-        <AppHeader text="Large header" size="large" marginBottom="xsmall" centered />
-        <AppHeader text="Extra large header" size="xlarge" centered />
+        <AppHeader text="Small" size="small" marginBottom="xsmall" centered />
+        <AppHeader text="Medium" size="medium" marginBottom="xsmall" centered />
+        <AppHeader text="Large" size="large" marginBottom="xsmall" centered />
+        <AppHeader text="Extra large" size="xlarge" centered />
+        <AppHeader text="Double extra large" size="xxlarge" centered />
       </AppSegment>
       <AppSegment headerText="With icon" headerMarginBottom="small">
         <AppHeader
-          text="Small header with icon"
+          text="Small"
           size="small"
           iconName="checked"
           marginBottom="xsmall"
           centered
         />
         <AppHeader
-          text="Medium header with icon"
+          text="Medium"
           size="medium"
           iconName="checked"
           marginBottom="xsmall"
           centered
         />
         <AppHeader
-          text="Large header with icon"
+          text="Large"
           size="large"
           iconName="checked"
           marginBottom="xsmall"
           centered
         />
-        <AppHeader
-          text="Extra large header with icon"
-          size="xlarge"
-          iconName="checked"
-          centered
-        />
+        <AppHeader text="Extra large" size="xlarge" iconName="checked" centered />
+        <AppHeader text="Double extra large" size="xxlarge" iconName="checked" centered />
       </AppSegment>
       <AppSegment headerText="Loading" headerMarginBottom="small">
         <AppHeader
@@ -65,7 +62,14 @@ const HeaderPreview = ({ theme }: Props) => {
           marginBottom="xsmall"
           theme={theme}
         />
-        <AppHeader text="Header text" loading size="xlarge" theme={theme} />
+        <AppHeader
+          text="Header text"
+          loading
+          size="xlarge"
+          marginBottom="xsmall"
+          theme={theme}
+        />
+        <AppHeader text="Header text" loading size="xxlarge" theme={theme} />
       </AppSegment>
     </>
   )

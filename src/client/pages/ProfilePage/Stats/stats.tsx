@@ -47,14 +47,18 @@ const Stats = ({ data }: Props) => {
     <>
       <AppSectionLayout>
         <div>
-          <AppHeader text={formatNumber(data?.count?.questions)} size="xlarge" centered />
+          <AppHeader
+            text={formatNumber(data?.count?.questions)}
+            size="xxlarge"
+            centered
+          />
           <AppParagraph
             text={t('profilePage.stats.question', { count: data?.count.questions })}
             centered
           />
         </div>
         <div>
-          <AppHeader text={formatNumber(data?.count?.answers)} size="xlarge" centered />
+          <AppHeader text={formatNumber(data?.count?.answers)} size="xxlarge" centered />
           <AppParagraph
             text={t('profilePage.stats.answer', { count: data?.count.answers })}
             centered

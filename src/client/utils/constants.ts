@@ -17,7 +17,7 @@ export const MIN_REQ_TIME_MS = 200
 export const MODAL_DIALOG_ENTER_MS = 200
 
 export const AVATAR_SIZE = 300
-export const COUNTRY_FLAG_SIZE = 64
+export const COUNTRY_FLAG_SIZE = 48
 
 export const DEFAULT_THEME = 'light'
 export const DEFAULT_LANG = Lang.EN

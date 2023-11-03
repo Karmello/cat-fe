@@ -93,7 +93,7 @@ const ProfilePage = () => {
                 data={profilePageData?.data}
                 isLoading={isFetching || (!isSuccess && !isError)}
               />
-              <AppDivider border />
+              <AppDivider border size="small" />
               <Stats data={profilePageData?.data} />
             </div>
           </div>

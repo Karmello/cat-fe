@@ -15,7 +15,7 @@ describe('services / urlManager', () => {
 
     it('should return url when user passed', () => {
       expect(getCountryFlagUrl({ country: 'PL' } as IUser)).toBe(
-        'https://flagsapi.com/PL/shiny/64.png'
+        'https://flagsapi.com/PL/shiny/48.png'
       )
     })
   })

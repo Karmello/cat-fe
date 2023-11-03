@@ -9,25 +9,11 @@ const ParagraphPreview = ({ theme }: Props) => {
   return (
     <>
       <AppSegment headerText="Size" headerMarginBottom="small">
-        <AppParagraph
-          text="Small paragraph"
-          size="small"
-          marginBottom="xsmall"
-          centered
-        />
-        <AppParagraph
-          text="Medium paragraph"
-          size="medium"
-          marginBottom="xsmall"
-          centered
-        />
-        <AppParagraph
-          text="Large paragraph"
-          size="large"
-          marginBottom="xsmall"
-          centered
-        />
-        <AppParagraph text="Extra large paragraph" size="xlarge" centered />
+        <AppParagraph text="Small" size="small" marginBottom="xsmall" centered />
+        <AppParagraph text="Medium" size="medium" marginBottom="xsmall" centered />
+        <AppParagraph text="Large" size="large" marginBottom="xsmall" centered />
+        <AppParagraph text="Extra large" size="xlarge" centered />
+        <AppParagraph text="Double extra large" size="xxlarge" centered />
       </AppSegment>
       <AppSegment headerText="Loading" headerMarginBottom="small">
         <AppParagraph
@@ -58,6 +44,7 @@ const ParagraphPreview = ({ theme }: Props) => {
           marginBottom="xsmall"
           theme={theme}
         />
+        <AppParagraph text="Paragraph text" size="xxlarge" loading theme={theme} />
       </AppSegment>
     </>
   )
