@@ -60,7 +60,7 @@ const AppFormInput = (props: AppFormInputProps) => {
         autoComplete={autoComplete}
         spellCheck={spellCheck}
         disabled={disabled}
-        label={<AppParagraph text={label} size="small" marginBottom="xsmall" />}
+        label={<AppParagraph text={label} size="small" marginBottom="xxsmall" />}
         error={
           errorTooltip
             ? error

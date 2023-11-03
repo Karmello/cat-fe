@@ -23,6 +23,10 @@
 
   // size
 
+  &.xxsmall {
+    margin: var(--gap-xxsmall) 0 !important;
+  }
+
   &.xsmall {
     margin: var(--gap-xsmall) 0 !important;
   }

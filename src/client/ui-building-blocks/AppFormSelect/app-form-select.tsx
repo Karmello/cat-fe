@@ -33,7 +33,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
   return (
     <div className={classNames('appFormSelect', classes[position])}>
       <Form.Dropdown
-        label={<AppParagraph text={label} size="small" marginBottom="xsmall" />}
+        label={<AppParagraph text={label} size="small" marginBottom="xxsmall" />}
         value={value}
         options={options}
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {

@@ -37,7 +37,7 @@ const AppMessageBox = (props: AppMessageBoxProps) => {
             <AppParagraph
               text={p}
               size={size}
-              marginBottom={i < paragraphs.length - 1 ? 'xsmall' : false}
+              marginBottom={i < paragraphs.length - 1 ? 'xxsmall' : false}
             />
           </div>
         ))}
