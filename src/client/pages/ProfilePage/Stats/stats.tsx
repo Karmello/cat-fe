@@ -70,7 +70,7 @@ const Stats = ({ data }: Props) => {
         text={t('profilePage.buttons.goToQuestions')}
         disabled={!enableGoToQuestionsButton}
         onClick={onUserQuestionsClick}
-        centered
+        position="center"
       />
       <AppDivider size="xlarge" />
     </>

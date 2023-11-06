@@ -28,7 +28,7 @@ const AppFormInput = (props: AppFormInputProps) => {
   const [displayPassword, toggleDisplayPassword] = useState<boolean>(false)
 
   const {
-    id = '',
+    id,
     type = 'text',
     placeholder = '',
     maxLength,

@@ -20,6 +20,7 @@
   &.fullWidth {
     > * {
       flex: 1;
+      width: 100%;
     }
   }
 
@@ -43,5 +44,9 @@
 
   &.xlarge {
     gap: var(--gap-xlarge);
+  }
+
+  @media only screen and (max-width: $breakpoint-1) {
+    flex-flow: column nowrap !important;
   }
 }

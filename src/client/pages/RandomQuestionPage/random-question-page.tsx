@@ -75,7 +75,7 @@ const RandomQuestionPage = () => {
           <AppButton
             text={t('common.buttons.refresh')}
             onClick={fetchRandomIds}
-            centered
+            position="center"
           />
         </>
       ) : (

@@ -137,6 +137,8 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
         }
       }
 
+      setIsSubmitting(true)
+
       if (!isInReanswerMode) {
         return createAnswer({ questionId, formValues }).then(onSuccess).catch(onError)
       } else {
@@ -239,7 +241,6 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
               setIsInReanswerMode={setIsInReanswerMode}
               onSubmit={onSubmit}
               isSubmitting={isSubmitting}
-              setIsSubmitting={setIsSubmitting}
             />
           )}
         </>

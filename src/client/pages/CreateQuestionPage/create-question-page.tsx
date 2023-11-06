@@ -117,7 +117,7 @@ const CreateQuestionPage = () => {
       <AppSegment
         headerText={t('createQuestionPage.header')}
         headerIconName="write"
-        headerMarginBottom="large"
+        // headerMarginBottom="large"
         width="large"
         centered
       >
@@ -140,10 +140,11 @@ const CreateQuestionPage = () => {
               variant="outlined"
               text={t('common.buttons.example')}
               size="small"
+              position="right"
               onClick={onExampleClick}
               disabled={isCreatingQuestion}
             />
-            <AppDivider size="large" />
+            <AppDivider size="medium" />
           </>
         )}
         {displayPreview && (
@@ -154,7 +155,7 @@ const CreateQuestionPage = () => {
               variant="outlined"
               text={t('common.buttons.back')}
               onClick={onTogglePreview}
-              centered
+              position="center"
             />
           </>
         )}

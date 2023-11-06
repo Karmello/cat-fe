@@ -81,7 +81,7 @@ const AppList = ({
                 variant="outlined"
                 iconName="scrollTop"
                 size="small"
-                centered
+                position="center"
                 onClick={scrollToTop}
                 dataTestId="scroll-top-btn"
                 aria-label="Scroll top button"

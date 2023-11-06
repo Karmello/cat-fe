@@ -36,7 +36,9 @@ const ButtonPreview = () => {
       <AppSegment headerText="Alignment" headerMarginBottom="small">
         <AppButton text="Left aligned" />
         <AppDivider />
-        <AppButton text="Centered" centered />
+        <AppButton text="Centered" position="center" />
+        <AppDivider />
+        <AppButton text="Right aligned" position="right" />
         <AppDivider />
         <AppButton text="Text left aligned" fullWidth textLeft />
       </AppSegment>

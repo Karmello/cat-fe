@@ -15,7 +15,7 @@ export const APP_ICONS = {
   close: 'close',
   cube: 'cube',
   deactivation: 'user delete',
-  displayPassword: 'eye icon',
+  displayPassword: 'eye',
   follow: 'eye',
   forward: 'arrow right',
   fullAccount: 'star',

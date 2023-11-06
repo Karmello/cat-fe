@@ -2,7 +2,7 @@ import classNames from 'classnames'
 
 import { Button } from 'client/semantic-imports'
 
-import { IconName, APP_ICONS, Size, ButtonVariant, ButtonType } from '..'
+import { IconName, APP_ICONS, Size, ButtonVariant, ButtonType, Position } from '..'
 
 import styles from './app-button.module.scss'
 import classes from '../classes.module.scss'
@@ -13,7 +13,7 @@ type AppButtonProps = {
   size?: Size
   iconName?: IconName
   href?: string
-  centered?: boolean
+  position?: Position
   textLeft?: boolean
   fullWidth?: boolean
   dataTestId?: string
@@ -33,7 +33,7 @@ const AppButton = (props: AppButtonProps) => {
     size = 'medium',
     iconName,
     href,
-    centered = false,
+    position = 'left',
     textLeft = false,
     fullWidth = false,
     dataTestId,
@@ -42,21 +42,23 @@ const AppButton = (props: AppButtonProps) => {
   } = props
 
   const Btn = () => (
-    <Button
-      className={classNames(
-        styles.appButton,
-        styles[variant],
-        styles[size],
-        centered && classes.center,
-        textLeft && classes.textLeft
-      )}
-      content={text}
-      icon={iconName && { name: APP_ICONS[iconName] }}
-      fluid={fullWidth}
-      data-testid={dataTestId}
-      aria-label={ariaLabel}
-      {...rest}
-    />
+    <div className={classes[position]}>
+      <Button
+        className={classNames(
+          styles.appButton,
+          styles[variant],
+          styles[size],
+          classes[position],
+          textLeft && classes.textLeft
+        )}
+        content={text}
+        icon={iconName && { name: APP_ICONS[iconName] }}
+        fluid={fullWidth}
+        data-testid={dataTestId}
+        aria-label={ariaLabel}
+        {...rest}
+      />
+    </div>
   )
 
   if (href) {

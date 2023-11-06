@@ -62,7 +62,7 @@ const DeactivateAccounForm = () => {
             type="submit"
             text={t('common.buttons.deactivate')}
             disabled={!isDirty || Boolean(errors?.deactivate)}
-            centered
+            position="center"
           />
         </Form>
       </AppSegment>

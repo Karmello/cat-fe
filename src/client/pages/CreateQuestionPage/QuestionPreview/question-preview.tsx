@@ -54,7 +54,6 @@ const QuestionPreview = ({ formValues }: Props) => {
         setIsInReanswerMode={null}
         onSubmit={null}
         isSubmitting={false}
-        setIsSubmitting={null}
         previewMode
       />
     </>

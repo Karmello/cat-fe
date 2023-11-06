@@ -46,7 +46,7 @@ const AccountActivationMsg = () => {
             text={t('rootPage.activationBox.buttons.send')}
             loading={isFetching}
             onClick={onClick}
-            centered
+            position="center"
           />
         }
       />

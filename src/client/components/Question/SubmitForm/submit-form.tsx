@@ -23,7 +23,6 @@ type Props = {
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
   isSubmitting: boolean
-  setIsSubmitting: (isSubmitting: boolean) => void
   onSubmit: (
     formValues: QuestionSubmitFormValues,
     reset: UseFormReset<QuestionSubmitFormValues>
@@ -39,7 +38,6 @@ const SubmitForm = ({
   isInReanswerMode,
   setIsInReanswerMode,
   isSubmitting,
-  setIsSubmitting,
   onSubmit,
   previewMode,
 }: Props) => {
@@ -101,7 +99,6 @@ const SubmitForm = ({
       <AppDivider size="medium" />
       <Form
         onSubmit={handleSubmit(data => {
-          setIsSubmitting(true)
           return onSubmit(data, reset)
         })}
       >
@@ -164,7 +161,7 @@ const SubmitForm = ({
         {!previewMode && (
           <>
             <AppDivider size="large" />
-            <AppGroup fullWidth alignment="vertical">
+            <AppGroup fullWidth>
               <AppButton
                 text={t('common.buttons.vote')}
                 disabled={isSubmitBtnDisabled}
@@ -172,7 +169,7 @@ const SubmitForm = ({
                 type="submit"
               />
               <AppButton
-                variant="blank"
+                variant="outlined"
                 text={t('common.buttons.reset')}
                 disabled={isResetBtnDisabled}
                 onClick={onResetClick}
@@ -181,7 +178,7 @@ const SubmitForm = ({
               />
               {isInReanswerMode && (
                 <AppButton
-                  variant="blank"
+                  variant="outlined"
                   text={t('common.buttons.cancel')}
                   disabled={isAnswerListItemDisabled}
                   onClick={onCancelClick}

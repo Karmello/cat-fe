@@ -15,7 +15,7 @@ const AppLoader = (props: AppLoaderProps) => {
   const { children = null, active = true, absolute = false } = props
 
   return (
-    <span className={absolute && classes.absolute}>
+    <span className={absolute ? classes.absolute : undefined}>
       {active ? (
         <Loader
           data-testid="app-loader"

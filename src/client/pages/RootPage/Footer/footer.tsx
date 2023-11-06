@@ -52,7 +52,7 @@ const Footer = () => {
             <AppButton
               variant="dark"
               text={t('common.buttons.more')}
-              centered
+              position="center"
               size="small"
               onClick={onAboutMoreClick}
             />
@@ -74,7 +74,7 @@ const Footer = () => {
             />
             <AppButton
               text={APP_EMAIL}
-              centered
+              position="center"
               size="small"
               href={'mailto:' + APP_EMAIL}
             />

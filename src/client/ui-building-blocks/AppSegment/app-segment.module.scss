@@ -3,6 +3,10 @@
 .appSegment {
   max-width: 100%;
 
+  &.xsmall {
+    max-width: 350px;
+  }
+
   &.small {
     max-width: 500px;
   }

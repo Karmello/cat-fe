@@ -45,7 +45,7 @@ const Steps = () => {
           <AppButton
             text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
-            centered
+            position="center"
           />
         </AppSegment>
         <AppSegment
@@ -59,7 +59,7 @@ const Steps = () => {
           <AppButton
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
-            centered
+            position="center"
           />
         </AppSegment>
       </AppSectionLayout>

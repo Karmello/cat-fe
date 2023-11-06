@@ -40,7 +40,7 @@ const Payment = () => {
         onClick={
           authUser.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
         }
-        centered
+        position="center"
       />
     </AppSegment>
   )
