@@ -117,6 +117,13 @@ const RegisterForm = ({ setActiveForm }: Props) => {
     <>
       <FormProvider {...form}>
         <AppForm onSubmit={onSubmit}>
+          <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
+          <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
+          <PasswordInput isLoading={isRegistering} />
+          <DateOfBirthPicker isLoading={isRegistering} />
+          <CountryAutocomplete isLoading={isRegistering} />
+          <SexCheckbox isLoading={isRegistering} />
+          <AppDivider size="xsmall" />
           <div className={styles.recaptchaContainer}>
             <ReCAPTCHA
               sitekey={recaptchaSiteKey}
@@ -129,12 +136,6 @@ const RegisterForm = ({ setActiveForm }: Props) => {
               }}
             />
           </div>
-          <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
-          <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
-          <PasswordInput isLoading={isRegistering} />
-          <DateOfBirthPicker isLoading={isRegistering} />
-          <CountryAutocomplete isLoading={isRegistering} />
-          <SexCheckbox isLoading={isRegistering} />
           <AppGroup fullWidth alignment="vertical">
             <AppButton
               text={t('common.buttons.submit')}
