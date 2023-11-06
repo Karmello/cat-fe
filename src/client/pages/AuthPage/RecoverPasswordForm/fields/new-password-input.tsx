@@ -23,23 +23,31 @@ const NewPasswordInput = ({ isLoading, getRecoveryLinkSuccess }: Props) => {
 
   const isDisabled = isLoading || !recoverPassToken || !getRecoveryLinkSuccess
 
+  console.log(isDisabled)
+
   return (
     <Controller
       control={control}
       name="newPassword"
-      rules={{
-        required: t('common.validation.required'),
-        minLength: {
-          value: PASSWORD_MIN_LENGTH,
-          message: t('common.validation.minLength', { min: PASSWORD_MIN_LENGTH }),
-        },
-        maxLength: {
-          value: PASSWORD_MAX_LENGTH,
-          message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
-        },
-        validate: value =>
-          hasCredentialAllCharsValid(value, true) || t('common.validation.invalidChars'),
-      }}
+      disabled={isDisabled}
+      rules={
+        !isDisabled
+          ? {
+              required: t('common.validation.required'),
+              minLength: {
+                value: PASSWORD_MIN_LENGTH,
+                message: t('common.validation.minLength', { min: PASSWORD_MIN_LENGTH }),
+              },
+              maxLength: {
+                value: PASSWORD_MAX_LENGTH,
+                message: t('common.validation.maxLength', { max: PASSWORD_MAX_LENGTH }),
+              },
+              validate: value =>
+                hasCredentialAllCharsValid(value, true) ||
+                t('common.validation.invalidChars'),
+            }
+          : {}
+      }
       render={({ field: { value, onChange } }) => {
         return (
           <AppFormInput
