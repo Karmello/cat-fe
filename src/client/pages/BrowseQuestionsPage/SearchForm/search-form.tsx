@@ -124,14 +124,14 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             )
           }}
         />
-        <AppGroup centered>
+        <AppGroup fullWidth>
           <AppButton
             id="search-form-submit-btn"
             text={t('common.buttons.search')}
             loading={isSubmitting}
           />
           <AppButton
-            variant="blank"
+            variant="outlined"
             text={t('common.buttons.clear')}
             type="reset"
             onClick={onClearClick}

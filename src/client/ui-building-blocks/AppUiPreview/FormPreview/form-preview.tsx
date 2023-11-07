@@ -118,11 +118,11 @@ const FormPreview = () => {
             )
           }}
         />
-        <AppGroup centered>
+        <AppGroup fullWidth>
           <AppButton text="Submit" />
           <AppButton
             text="Clear"
-            variant="blank"
+            variant="outlined"
             disabled={!isDirty && isEmpty(errors)}
             onClick={onClear}
           />
