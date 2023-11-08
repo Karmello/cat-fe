@@ -6,12 +6,13 @@ export default {
       browse: {
         title: 'Browse and answer',
         description:
-          'Browse through current list of questions to see what other users have been getting information about so far.',
+          'Find questions which would be interesting for you using filters and text search or browse through them randomly. \
+          Try to give the correct answer. See how people responded.',
       },
       create: {
         title: 'Add questions',
         description:
-          'Think of an original question this service is missing. Add it and watch how users responde to it.',
+          'You can create your own questions for people to submit and watch the answers.',
       },
     },
     stats: {
