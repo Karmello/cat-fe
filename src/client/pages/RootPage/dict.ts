@@ -9,11 +9,11 @@ export default {
       browse: {
         label: 'Browse',
         items: {
-          all: 'All queries',
+          all: 'All questions',
           random: 'Randomly',
         },
       },
-      create: 'Create',
+      create: 'Add question',
       menu: {
         label: 'Account',
         items: {
@@ -29,8 +29,7 @@ export default {
     footer: {
       section1: {
         header: 'About',
-        content:
-          'This app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.',
+        content: 'This app was created to ...',
       },
       section2: {
         header: 'Contact',
@@ -39,7 +38,7 @@ export default {
       },
       section3: {
         header: 'Donation',
-        content: 'If you wish, you can donate some money to us using STRIPE PAYMENTS.',
+        content: 'If you wish, you can donate money using STRIPE PAYMENTS.',
       },
     },
     activationBox: {
@@ -57,11 +56,11 @@ export default {
       browse: {
         label: 'Przeglądaj',
         items: {
-          all: 'Wszystkie sondy',
+          all: 'Wszystkie pytania',
           random: 'Losowo',
         },
       },
-      create: 'Dodaj',
+      create: 'Dodaj pytanie',
       menu: {
         label: 'Konto',
         items: {
@@ -77,17 +76,15 @@ export default {
     footer: {
       section1: {
         header: 'Aplikacja',
-        content:
-          "Numbers Don't Lie ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.",
+        content: 'Ta aplikacja ...',
       },
       section2: {
         header: 'Kontakt',
-        content: 'Napisz do nas, jeśli masz jakieś pytania, uwagi lub sugestie.',
+        content: 'Wyślij email, jeżeli masz jakieś pytania, uwagi lub sugestie.',
       },
       section3: {
         header: 'Darowizna',
-        content:
-          'Jeśli masz ochotę, możesz nas wspomóc przesyłając darowiznę przy użyciu serwisu STRIPE PAYMENTS.',
+        content: 'Możesz przesłać darowiznę przy użyciu serwisu STRIPE PAYMENTS.',
       },
     },
     activationBox: {

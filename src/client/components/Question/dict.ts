@@ -2,7 +2,7 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Query',
+    header: 'Question',
     nav: {
       info: '{{ current }} of {{ total }}',
       info_page: '{{ current }} of {{ total }} (#{{pageNo}})',
@@ -39,7 +39,7 @@ export default {
     },
   },
   [Lang.PL]: {
-    header: 'Sonda',
+    header: 'Pytanie',
     nav: {
       info: '{{ current }} z {{ total }}',
       info_page: '{{ current }} z {{ total }} (#{{pageNo}})',

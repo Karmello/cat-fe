@@ -4,42 +4,32 @@ export default {
   [Lang.EN]: {
     steps: {
       browse: {
-        title: 'Browse',
+        title: 'Browse and answer',
         description:
-          'Browse through current list of queries to see what other users have been getting information about so far.',
-      },
-      answer: {
-        title: 'Vote',
-        description:
-          'Contribute by taking part in existing queries. Leave your vote to make our stats more reliable.',
+          'Browse through current list of questions to see what other users have been getting information about so far.',
       },
       create: {
-        title: 'Create',
+        title: 'Add questions',
         description:
-          'Think of an original query this service is missing. Create it and watch how users responde to it.',
-      },
-      share: {
-        title: 'Share',
-        description:
-          'You can share a direct link to any query with anyone, even with people who have not been registered here yet.',
+          'Think of an original question this service is missing. Add it and watch how users responde to it.',
       },
     },
     stats: {
       user_zero: 'registered users',
       user_one: 'registered user',
       user: 'registered users',
-      question_zero: 'queries created',
-      question_one: 'query created',
-      question: 'queries created',
-      answer_zero: 'query submissions',
-      answer_one: 'query submission',
-      answer: 'query submissions',
+      question_zero: 'questions created',
+      question_one: 'question created',
+      question: 'questions created',
+      answer_zero: 'answers',
+      answer_one: 'answer',
+      answer: 'answers',
     },
     latestSurveys: {
-      button: 'Latest queries',
+      button: 'Latest questions',
     },
     createNewQuestion: {
-      button: 'Create query',
+      button: 'Add',
     },
     goToAuthPage: {
       button: 'Log in / Register',
@@ -48,7 +38,7 @@ export default {
       header: 'Most active users',
     },
     topQuestions: {
-      header: 'Most popular queries',
+      header: 'Most popular questions',
     },
   },
   [Lang.PL]: {
@@ -58,35 +48,25 @@ export default {
         description:
           'Przeglądnij listę sond i zobacz jakie tematy do tej pory interesowały innych użytkowników.',
       },
-      answer: {
-        title: 'Głosuj',
-        description:
-          'Odpowiedz na którąś z utworzonych sond. Oddaj swój głos, aby statystyki były bardziej wiarygodne.',
-      },
       create: {
-        title: 'Dodawaj',
+        title: 'Dodawaj pytania',
         description:
           'Jeśli masz pomysł na ciekawą sondę dodaj ją, żeby poznać opinię innych użytkowników.',
-      },
-      share: {
-        title: 'Udostępniaj',
-        description:
-          'Link do sondy możesz udostepnić każdemu, nawet ludziom, którzy nie utworzyli jeszcze konta.',
       },
     },
     stats: {
       user_one: 'użytkownik',
       user: 'użytkowników',
-      question_one: 'sonda',
-      question: 'sond(y)',
-      answer_one: 'zagłosowanie',
-      answer: 'zagłosowan(ia)',
+      question_one: 'pytanie',
+      question: 'pytan(ia)',
+      answer_one: 'odpowiedź',
+      answer: 'odpowiedzi',
     },
     latestSurveys: {
-      button: 'Najnowsze sondy',
+      button: 'Najnowsze pytania',
     },
     createNewQuestion: {
-      button: 'Utwórz sondę',
+      button: 'Dodaj pytanie',
     },
     goToAuthPage: {
       button: 'Zaloguj / Zarejestruj',
@@ -95,7 +75,7 @@ export default {
       header: 'Najaktywniejsi użytkownicy',
     },
     topQuestions: {
-      header: 'Najpopularniejsze sondy',
+      header: 'Najpopularniejsze pytania',
     },
   },
 }

@@ -63,26 +63,6 @@ const Steps = () => {
           />
         </AppSegment>
       </AppSectionLayout>
-      <AppSectionLayout>
-        <AppSegment
-          headerText={t('homePage.steps.answer.title')}
-          headerIconName="checked"
-          headerSize="large"
-          headerMarginBottom="xsmall"
-          marginBottom={false}
-        >
-          <AppParagraph text={t('homePage.steps.answer.description')} />
-        </AppSegment>
-        <AppSegment
-          headerText={t('homePage.steps.share.title')}
-          headerIconName="share"
-          headerSize="large"
-          headerMarginBottom="xsmall"
-          marginBottom={false}
-        >
-          <AppParagraph text={t('homePage.steps.share.description')} />
-        </AppSegment>
-      </AppSectionLayout>
     </div>
   )
 }

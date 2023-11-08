@@ -2,22 +2,21 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'New query',
+    header: 'New question',
     fields: {
       type: {
         label: 'Type',
         options: {
           singleChoice: 'Single choice',
-          multiChoiceExact:
-            'Multiple choice (exact number of required options to be selected)',
-          multiChoiceRange: 'Multiple choice (range of required options to be selected)',
+          multiChoiceExact: 'Multiple choice (exact number of answers to be selected)',
+          multiChoiceRange: 'Multiple choice (range of answers to be selected)',
           rating: 'Rating (1-5, 1-10)',
         },
       },
-      yourQuestion: 'Description',
-      answerNumber: 'Option {{ n }}',
-      numOfOptions: 'Number of options to choose from',
-      numOfSelectableOptions: 'Number of required options to be selected',
+      yourQuestion: 'Question',
+      answerNumber: 'Answer {{ n }}',
+      numOfOptions: 'Number of answers',
+      numOfSelectableOptions: 'Number of answers to be selected',
       categories: {
         label: 'Categories',
         placeholder: 'choose (max 3) ...',
@@ -27,11 +26,11 @@ export default {
     messages: [
       '- please use English language',
       '- be careful when filling in this form, as you will not be able to edit this data later',
-      '- you can preview your new query before clicking create',
+      '- you can preview your new question before clicking create',
     ],
   },
   [Lang.PL]: {
-    header: 'Nowa sonda',
+    header: 'Nowe pytanie',
     fields: {
       type: {
         label: 'Rodzaj',
@@ -42,10 +41,10 @@ export default {
           rating: 'Ocena (1-5, 1-10)',
         },
       },
-      yourQuestion: 'Opis',
-      answerNumber: 'Opcja {{ n }}',
-      numOfOptions: 'Ilość opcji',
-      numOfSelectableOptions: 'Ilość wymaganych odpowiedzi',
+      yourQuestion: 'Treść pytania',
+      answerNumber: 'Odpowiedź {{ n }}',
+      numOfOptions: 'Ilość odpowiedzi',
+      numOfSelectableOptions: 'Ilość odpowiedzi do zaznaczenia',
       categories: {
         label: 'Kategorie',
         placeholder: 'wybierz (max 3) ...',
@@ -55,7 +54,7 @@ export default {
     messages: [
       '- używaj wyłącznie języka angielskiego',
       '- upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować',
-      '- możesz wyświetlić podgląd swojej sondy zanim ją dodasz',
+      '- możesz wyświetlić podgląd swojego pytania zanim je dodasz',
     ],
   },
 }

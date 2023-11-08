@@ -2,11 +2,11 @@ import { Lang, Filter } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Queries',
+    header: 'All questions',
     fields: {
       filter: {
-        [Filter.All]: 'All queries',
-        [Filter.Created]: 'My queries',
+        [Filter.All]: 'All questions',
+        [Filter.Created]: 'My questions',
         [Filter.Answered]: 'Submitted',
         [Filter.NotAnswered]: 'Waiting',
         [Filter.Followed]: 'My follows',
@@ -28,12 +28,12 @@ export default {
       createdBy: 'Created by {{ username }}',
     },
     messages: [
-      '- when filtering by categories, a query will need to be of at least one of selected categories to show up in the list',
-      '- when searching by text, content of both - query description as well as its options - will be checked',
+      '- when filtering by categories, a question will need to be of at least one of selected categories to show up in the list',
+      '- when searching by text, content of both - question title as well as its answers - will be checked',
     ],
   },
   [Lang.PL]: {
-    header: 'Sondy',
+    header: 'Wszystkie pytania',
     fields: {
       filter: {
         [Filter.All]: 'Wszystkie',

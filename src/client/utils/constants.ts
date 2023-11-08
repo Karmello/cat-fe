@@ -1,7 +1,7 @@
 import { Lang } from 'atw-shared/utils'
 
-export const APP_NAME = "Nums Don't Lie"
-export const APP_NAME_SHORT = 'NDL'
+export const APP_NAME = "Q 'n' A HUB"
+export const APP_NAME_SHORT = 'QNA'
 export const APP_EMAIL = 'numsdontlie@gmail.com'
 export const STRIPE_HOME_PAGE = 'https://stripe.com'
 

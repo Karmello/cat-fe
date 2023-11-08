@@ -6,20 +6,17 @@ export default {
       {
         icon: 'idea',
         header: 'About',
-        content: [
-          "The Numbers Don't Lie app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.",
-          'Please contribute.',
-        ],
+        content: ['The Question and Answer HUB was created to ...', 'Please contribute.'],
       },
       {
         icon: 'cube',
         header: 'Rules',
         content: [
-          '- use only English language when creating queries',
+          '- use only English language when creating questions',
           '- do not use offensive words',
-          '- do not duplicate data, check for similar queries before creating new one',
-          '- report any query that in your opinion does not follow the rules',
-          '- most active users are determined by a [queries created + queries submissions] count',
+          '- do not duplicate data, check for similar questions before creating new one',
+          '- report any question that in your opinion does not follow the rules',
+          '- most active users are determined by a [questions created + answers] count',
         ],
       },
       {
@@ -41,20 +38,17 @@ export default {
       {
         icon: 'idea',
         header: 'Aplikacja',
-        content: [
-          "Numbers Don't Lie ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.",
-          'Dorzuć swoje trzy grosze.',
-        ],
+        content: ['Question and Answer HUB ma ...', 'Dorzuć swoje trzy grosze.'],
       },
       {
         icon: 'cube',
         header: 'Zasady',
         content: [
-          '- dodawaj sondy tylko w języku angielskim',
+          '- dodawaj pytania tylko w języku angielskim',
           '- nie używaj wulgarnych słów',
-          '- nie duplikuj danych, poszukaj podobnych sond zanim dodasz własną',
-          '- zgłaszaj sondy, które według ciebie łamią te zasady',
-          '- najaktywniejsi użytkownicy są ustalani na podstawie liczby [dodanych sond + zagłosowań]',
+          '- nie duplikuj danych, poszukaj podobnych pytań zanim dodasz swoje',
+          '- zgłaszaj pytania, które według ciebie łamią te zasady',
+          '- najaktywniejsi użytkownicy są ustalani na podstawie liczby [dodanych pytań + odpowiedzi]',
         ],
       },
       {

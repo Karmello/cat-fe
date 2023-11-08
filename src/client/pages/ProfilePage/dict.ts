@@ -12,13 +12,13 @@ export default {
       fullAccount: 'Full account',
     },
     stats: {
-      question_one: 'query created',
-      question: 'queries created',
-      answer_one: 'query submission',
-      answer: 'query submissions',
+      question_one: 'question created',
+      question: 'questions created',
+      answer_one: 'answer',
+      answer: 'answers',
     },
     buttons: {
-      goToQuestions: 'Browse queries',
+      goToQuestions: 'Browse questions',
     },
     contextMenu: {
       changeAvatar: 'Change avatar',
@@ -43,15 +43,15 @@ export default {
       fullAccount: 'Pełne konto',
     },
     stats: {
-      question_zero: 'sond',
-      question_one: 'sonda',
-      question: 'sond(y)',
-      answer_zero: 'zagłosowań',
-      answer_one: 'zagłosowanie',
-      answer: 'zagłosowan(ia)',
+      question_zero: 'pytań',
+      question_one: 'pytanie',
+      question: 'pytan(ia)',
+      answer_zero: 'odpowiedzi',
+      answer_one: 'odpowiedź',
+      answer: 'odpowiedzi',
     },
     buttons: {
-      goToQuestions: 'Przeglądaj sondy',
+      goToQuestions: 'Przeglądaj pytania',
     },
     contextMenu: {
       changeAvatar: 'Zmień zdjęcie profilowe',
