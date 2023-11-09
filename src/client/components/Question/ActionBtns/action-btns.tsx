@@ -2,11 +2,10 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
-import { ApiUrlPath, AppMsgType, IQuestion } from 'atw-shared/utils'
-import { AppButton, AppGroup } from 'client/ui-building-blocks'
+import { ApiUrlPath, IQuestion } from 'atw-shared/utils'
+import { AppButton } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 import { displaySnackBar } from 'client/services'
-import { copyToClipboard } from 'client/helpers'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
 import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
 
@@ -76,20 +75,11 @@ const ActionBtns = ({ question }: Props) => {
     navigateTo({ path: pathname, preventScroll: true })
   }
 
-  const onShareBtnClick = () => {
-    const href = window.location.origin + '/question?_id=' + question._id
-    copyToClipboard(href)
-    displaySnackBar({
-      type: AppMsgType.Info,
-      text: t('question.contextMenu.msgs.linkCopied'),
-    })
-  }
-
   const isFollowable =
     authUser && authUser.config?.confirmed && authUser._id !== question?.creatorId
 
   return (
-    <AppGroup gapSize="xsmall">
+    <>
       {isFollowable && (
         <AppButton
           text={
@@ -103,17 +93,10 @@ const ActionBtns = ({ question }: Props) => {
           onClick={onFollowBtnClick}
           size="small"
           variant={question?.isRequestorFollowing ? 'filled' : 'outlined'}
+          position="right"
         />
       )}
-      <AppButton
-        text={t('common.buttons.share')}
-        disabled={!question}
-        iconName="share"
-        onClick={onShareBtnClick}
-        size="small"
-        variant="outlined"
-      />
-    </AppGroup>
+    </>
   )
 }
 

@@ -68,7 +68,7 @@ const AppSettingsForm = () => {
   }, [t])
 
   return (
-    <AppSegment width="small" centered>
+    <AppSegment width="xsmall" centered>
       <AppForm
         onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
           reset({
@@ -110,7 +110,7 @@ const AppSettingsForm = () => {
             )
           }}
         />
-        <AppGroup fullWidth>
+        <AppGroup fullWidth alignment="verticalMobile">
           <AppButton text={t('common.buttons.save')} type="submit" disabled={!isDirty} />
           <AppButton
             variant="blank"

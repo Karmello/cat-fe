@@ -2,7 +2,7 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Query',
+    header: 'Question',
     nav: {
       info: '{{ current }} of {{ total }}',
       info_page: '{{ current }} of {{ total }} (#{{pageNo}})',

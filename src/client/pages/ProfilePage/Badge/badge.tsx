@@ -76,6 +76,7 @@ const Badge = ({ data, isLoading }: Props) => {
           window.location.href = 'mailto:' + data?.user.email
         }}
         loading={isLoading}
+        marginBottom="xxsmall"
       />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}

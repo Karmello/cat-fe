@@ -105,7 +105,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
         <AppForm onSubmit={onSubmit}>
           <UsernameInput isLoading={isAuthenticating} />
           <PasswordInput isLoading={isAuthenticating} />
-          <AppGroup fullWidth>
+          <AppGroup fullWidth alignment="verticalMobile">
             <AppButton
               text={t('common.buttons.submit')}
               type="submit"

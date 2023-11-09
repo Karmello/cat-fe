@@ -2,7 +2,7 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'New query',
+    header: 'New question',
     fields: {
       type: {
         label: 'Type',
@@ -14,7 +14,7 @@ export default {
           rating: 'Rating (1-5, 1-10)',
         },
       },
-      yourQuestion: 'Description',
+      yourQuestion: 'Title',
       answerNumber: 'Option {{ n }}',
       numOfOptions: 'Number of options to choose from',
       numOfSelectableOptions: 'Number of required options to be selected',
@@ -27,7 +27,7 @@ export default {
     messages: [
       '- please use English language',
       '- be careful when filling in this form, as you will not be able to edit this data later',
-      '- you can preview your new query before clicking create',
+      '- you can preview your new question before adding it',
     ],
   },
   [Lang.PL]: {

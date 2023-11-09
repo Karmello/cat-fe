@@ -7,9 +7,10 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
+import { AppMsgType } from 'atw-shared/utils'
 import { MODAL_DIALOG_ENTER_MS, QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
-import { fixScrollPosition } from 'client/helpers'
+import { copyToClipboard, fixScrollPosition } from 'client/helpers'
 import { useGetQuestion, useCreateAnswer, useUpdateAnswer } from 'client/api'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -24,6 +25,7 @@ import {
 import {
   AppButton,
   AppDivider,
+  AppGroup,
   AppLoader,
   AppModalDialog,
 } from 'client/ui-building-blocks'
@@ -180,6 +182,20 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
     navigateTo({ path: pathname, preventScroll: true })
   }
 
+  const onCopyLinkBtnClick = () => {
+    const href = window.location.origin + '/question?_id=' + question._id
+    copyToClipboard(href)
+    displaySnackBar({
+      type: AppMsgType.Info,
+      text: t('question.contextMenu.msgs.linkCopied'),
+    })
+  }
+
+  const onOpenBtnClick = () => {
+    const href = window.location.origin + '/question?_id=' + question._id
+    window.open(href)
+  }
+
   const Header = (
     <div className={styles.topBar}>
       <div>
@@ -262,13 +278,30 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           Header={Header}
           Content={Content}
           Actions={
-            <AppButton
-              variant="outlined"
-              text={t('common.buttons.close')}
-              onClick={handleClose}
-              size="small"
-              fullWidth
-            />
+            <AppGroup fullWidth alignment="horizontal">
+              <AppButton
+                text={t('common.buttons.copyLink')}
+                disabled={!question}
+                iconName="copy"
+                onClick={onCopyLinkBtnClick}
+                size="small"
+                variant="outlined"
+              />
+              <AppButton
+                text={t('common.buttons.newTab')}
+                disabled={!question}
+                iconName="external"
+                onClick={onOpenBtnClick}
+                size="small"
+                variant="outlined"
+              />
+              <AppButton
+                variant="outlined"
+                text={t('common.buttons.close')}
+                onClick={handleClose}
+                size="small"
+              />
+            </AppGroup>
           }
         />
       ) : (

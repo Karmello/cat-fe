@@ -137,7 +137,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
             />
           </div>
           <AppDivider size="small" />
-          <AppGroup fullWidth>
+          <AppGroup fullWidth alignment="verticalMobile">
             <AppButton
               text={t('common.buttons.submit')}
               type="submit"

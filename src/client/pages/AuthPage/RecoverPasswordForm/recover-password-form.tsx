@@ -109,7 +109,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
             isLoading={isLoading}
             getRecoveryLinkSuccess={getRecoveryLinkSuccess}
           />
-          <AppGroup fullWidth>
+          <AppGroup fullWidth alignment="verticalMobile">
             <AppButton
               text={
                 recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')

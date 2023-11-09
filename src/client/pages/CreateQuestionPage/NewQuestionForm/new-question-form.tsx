@@ -82,12 +82,7 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
         </>
       )}
-      <AppGroup fullWidth>
-        <AppButton
-          type="submit"
-          loading={isCreatingQuestion}
-          text={t('common.buttons.create')}
-        />
+      <AppGroup fullWidth alignment="verticalMobile">
         <AppButton
           variant="outlined"
           text={t('common.buttons.preview')}
@@ -99,6 +94,11 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
           text={t('common.buttons.reset')}
           onClick={onResetBtnClick}
           disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
+        />
+        <AppButton
+          type="submit"
+          loading={isCreatingQuestion}
+          text={t('common.buttons.create')}
         />
       </AppGroup>
     </AppForm>

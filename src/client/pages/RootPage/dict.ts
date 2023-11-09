@@ -9,11 +9,11 @@ export default {
       browse: {
         label: 'Browse',
         items: {
-          all: 'All queries',
+          all: 'All questions',
           random: 'Randomly',
         },
       },
-      create: 'Create',
+      create: 'Add question',
       menu: {
         label: 'Account',
         items: {

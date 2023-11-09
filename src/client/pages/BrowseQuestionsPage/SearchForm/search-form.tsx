@@ -124,7 +124,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             )
           }}
         />
-        <AppGroup fullWidth>
+        <AppGroup fullWidth="mobile" alignment="verticalMobile" centered>
           <AppButton
             id="search-form-submit-btn"
             text={t('common.buttons.search')}

@@ -76,14 +76,14 @@ const UpdateUserDetailsForm = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment centered width="medium">
+      <AppSegment centered width="small">
         <AppForm onSubmit={onSubmit}>
           <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
           <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
           <DateOfBirthPicker isLoading={isUpdatingUser} />
           <CountryAutocomplete isLoading={isUpdatingUser} />
           <SexCheckbox isLoading={isUpdatingUser} />
-          <AppGroup fullWidth>
+          <AppGroup fullWidth alignment="verticalMobile">
             <AppButton
               text={t('common.buttons.save')}
               loading={isUpdatingUser}

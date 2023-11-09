@@ -32,6 +32,8 @@ export type IconName =
   | 'remove'
   | 'random'
   | 'question'
+  | 'copy'
+  | 'external'
 
 export type IconColor = 'green' | 'yellow'
 
@@ -44,7 +46,7 @@ export type Size =
   | 'xlarge'
   | 'xxlarge'
 
-export type Alignment = 'horizontal' | 'vertical'
+export type Alignment = 'horizontal' | 'vertical' | 'verticalMobile'
 
 export type Position = 'left' | 'center' | 'right'
 

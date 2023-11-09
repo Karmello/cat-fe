@@ -12,19 +12,30 @@
     flex-flow: column nowrap;
   }
 
+  &.verticalMobile {
+    @media only screen and (max-width: $breakpoint-1) {
+      flex-flow: column nowrap !important;
+    }
+  }
+
   &.centered {
     justify-content: center;
     align-items: center;
   }
 
   &.fullWidth {
-    @media only screen and (max-width: $breakpoint-1) {
-      flex-flow: column nowrap !important;
-    }
-
     > * {
       flex: 1;
       width: 100%;
+    }
+  }
+
+  &.fullWidthMobile {
+    @media only screen and (max-width: $breakpoint-1) {
+      > * {
+        flex: 1;
+        width: 100%;
+      }
     }
   }
 

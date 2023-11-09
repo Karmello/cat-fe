@@ -12,13 +12,13 @@ export default {
       fullAccount: 'Full account',
     },
     stats: {
-      question_one: 'query created',
-      question: 'queries created',
-      answer_one: 'query submission',
-      answer: 'query submissions',
+      question_one: 'question created',
+      question: 'questions created',
+      answer_one: 'question answered',
+      answer: 'questions answered',
     },
     buttons: {
-      goToQuestions: 'Browse queries',
+      goToQuestions: 'Browse',
     },
     contextMenu: {
       changeAvatar: 'Change avatar',

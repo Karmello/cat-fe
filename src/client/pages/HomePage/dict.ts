@@ -4,42 +4,42 @@ export default {
   [Lang.EN]: {
     steps: {
       browse: {
-        title: 'Browse',
+        title: '1. Find questions',
         description:
-          'Browse through current list of queries to see what other users have been getting information about so far.',
+          'Browse through all questions divided into status category and use search filters to filter out the ones you want to see.',
       },
       answer: {
-        title: 'Vote',
+        title: '2. Submit answers',
         description:
-          'Contribute by taking part in existing queries. Leave your vote to make our stats more reliable.',
+          'Answer some questions that you feel are related to you. By doing so, you make the statistics more reliable. Your contribution matters very much.',
       },
       create: {
-        title: 'Create',
+        title: '3. Add new question',
         description:
-          'Think of an original query this service is missing. Create it and watch how users responde to it.',
+          'Customize your question in terms of a type, category, number of answers it has and more. Add it to the database, so it is instantly visible to other users.',
       },
       share: {
-        title: 'Share',
+        title: '4. Share links',
         description:
-          'You can share a direct link to any query with anyone, even with people who have not been registered here yet.',
+          "Post question link on the internet, if you think it's worth checking out by wider audience.",
       },
     },
     stats: {
-      user_zero: 'registered users',
-      user_one: 'registered user',
-      user: 'registered users',
-      question_zero: 'queries created',
-      question_one: 'query created',
-      question: 'queries created',
-      answer_zero: 'query submissions',
-      answer_one: 'query submission',
-      answer: 'query submissions',
+      user_zero: 'users registered',
+      user_one: 'user registered',
+      user: 'users registered',
+      question_zero: 'questions created',
+      question_one: 'question created',
+      question: 'questions created',
+      answer_zero: 'answers submitted',
+      answer_one: 'answer submitted',
+      answer: 'answers submitted',
     },
     latestSurveys: {
-      button: 'Latest queries',
+      button: 'Latest questions',
     },
     createNewQuestion: {
-      button: 'Create query',
+      button: 'Add',
     },
     goToAuthPage: {
       button: 'Log in / Register',
@@ -48,7 +48,7 @@ export default {
       header: 'Most active users',
     },
     topQuestions: {
-      header: 'Most popular queries',
+      header: 'Most popular questions',
     },
   },
   [Lang.PL]: {

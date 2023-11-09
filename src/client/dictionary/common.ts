@@ -24,6 +24,8 @@ export default {
       edit: 'Edit',
       example: 'Example',
       refresh: 'Refresh',
+      copyLink: 'Copy link',
+      newTab: 'New tab',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',
@@ -105,6 +107,8 @@ export default {
       edit: 'Edytuj',
       example: 'Przykład',
       refresh: 'Odśwież',
+      copyLink: 'Skopiuj link',
+      newTab: 'Nowe okno',
     },
     errors: {
       somethingWentWrong: 'Coś poszło nie tak !',

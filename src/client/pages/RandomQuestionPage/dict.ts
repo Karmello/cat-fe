@@ -2,7 +2,7 @@ import { Lang } from 'atw-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Random query',
+    header: 'Random question',
   },
   [Lang.PL]: {
     header: 'Losowa sonda',

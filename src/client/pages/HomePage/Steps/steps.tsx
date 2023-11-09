@@ -49,6 +49,17 @@ const Steps = () => {
           />
         </AppSegment>
         <AppSegment
+          headerText={t('homePage.steps.answer.title')}
+          headerIconName="checked"
+          headerSize="large"
+          headerMarginBottom="xsmall"
+          marginBottom={false}
+        >
+          <AppParagraph text={t('homePage.steps.answer.description')} />
+        </AppSegment>
+      </AppSectionLayout>
+      <AppSectionLayout>
+        <AppSegment
           headerText={t('homePage.steps.create.title')}
           headerIconName="write"
           headerSize="large"
@@ -61,17 +72,6 @@ const Steps = () => {
             onClick={onCreateNewQuestionClick}
             position="center"
           />
-        </AppSegment>
-      </AppSectionLayout>
-      <AppSectionLayout>
-        <AppSegment
-          headerText={t('homePage.steps.answer.title')}
-          headerIconName="checked"
-          headerSize="large"
-          headerMarginBottom="xsmall"
-          marginBottom={false}
-        >
-          <AppParagraph text={t('homePage.steps.answer.description')} />
         </AppSegment>
         <AppSegment
           headerText={t('homePage.steps.share.title')}

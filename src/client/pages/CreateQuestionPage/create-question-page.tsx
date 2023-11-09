@@ -117,8 +117,7 @@ const CreateQuestionPage = () => {
       <AppSegment
         headerText={t('createQuestionPage.header')}
         headerIconName="write"
-        // headerMarginBottom="large"
-        width="large"
+        width="medium"
         centered
       >
         {!displayPreview && (
@@ -130,7 +129,7 @@ const CreateQuestionPage = () => {
                   src={getAssetUrl(`survey-create-${currentTheme}.png`)}
                   width="90px"
                   height="90px"
-                  alt="Create new query"
+                  alt="Create new question"
                 />
               }
               size="small"

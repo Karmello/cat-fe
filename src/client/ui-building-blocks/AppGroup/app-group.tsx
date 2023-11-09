@@ -8,7 +8,7 @@ import styles from './app-group.module.scss'
 type AppGroupProps = {
   children: ReactElement[]
   alignment?: Alignment
-  fullWidth?: boolean
+  fullWidth?: boolean | 'mobile'
   gapSize?: Size
   centered?: boolean
 }
@@ -28,7 +28,11 @@ const AppGroup = (props: AppGroupProps) => {
         styles.appGroup,
         styles[alignment],
         styles[gapSize],
-        fullWidth && styles.fullWidth,
+        fullWidth
+          ? fullWidth === 'mobile'
+            ? styles.fullWidthMobile
+            : styles.fullWidth
+          : undefined,
         centered && styles.centered
       )}
     >
