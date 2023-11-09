@@ -1,6 +1,5 @@
 import { Error } from 'mongoose'
 
-import { QuestionType } from 'atw-shared/utils'
 import { YES, NO } from 'client/utils'
 
 export type AuthType = 'TOKEN' | 'CREDENTIALS'
@@ -18,13 +17,8 @@ export type RecoverPasswordFormValues = {
 }
 
 export type CreateQuestionFormValues = {
-  type: QuestionType
   text: string
   categories: string[]
-  numOfOptions: number
-  numOfSelectableOptions: number
-  rangeOfSelectableOptions: Array<number>
-  canBeReanswered: boolean
   options: {
     '1': string
     '2': string
@@ -42,6 +36,7 @@ export type CreateQuestionFormValues = {
     '14': string
     '15': string
   }
+  correctOptions: number[]
 }
 
 export type QuestionSubmitFormValues = {

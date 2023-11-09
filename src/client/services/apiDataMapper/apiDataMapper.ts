@@ -1,7 +1,7 @@
 import keys from 'lodash/keys'
 import values from 'lodash/values'
 
-import { IUser, AccountStatus, QuestionType } from 'atw-shared/utils'
+import { IUser, AccountStatus } from 'atw-shared/utils'
 import { ApiErrors, CreateQuestionFormValues } from 'client/utils'
 
 export const getAccountStatus = (user: IUser): AccountStatus => {
@@ -32,27 +32,12 @@ export const parseApiErrors = (errors: ApiErrors): Record<string, string> => {
 }
 
 export const createQuestionFormValuesToBody = (formValues: CreateQuestionFormValues) => {
-  const {
-    type,
-    categories,
-    text,
-    options,
-    numOfSelectableOptions,
-    rangeOfSelectableOptions,
-    canBeReanswered,
-  } = formValues
-
-  const [min, max] = rangeOfSelectableOptions
+  const { categories, text, options } = formValues
 
   return {
-    type,
     categories,
     text,
     options: values(options).filter(o => o),
-    selectableOptions:
-      type === QuestionType.MultiChoiceRange
-        ? { range: { min, max } }
-        : { exact: numOfSelectableOptions },
-    canBeReanswered,
+    correctOptions: [],
   }
 }

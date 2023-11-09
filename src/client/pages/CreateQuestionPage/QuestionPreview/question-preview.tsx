@@ -1,6 +1,6 @@
 import values from 'lodash/values'
 
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { AppDivider } from 'client/ui-building-blocks'
 import { useAppContext } from 'client/hooks'
@@ -15,30 +15,14 @@ type Props = {
 const QuestionPreview = ({ formValues }: Props) => {
   const { authUser } = useAppContext()
 
-  const {
-    type,
-    categories,
-    text,
-    options,
-    numOfSelectableOptions,
-    rangeOfSelectableOptions,
-    canBeReanswered,
-  } = formValues
-
-  const [min, max] = rangeOfSelectableOptions
+  const { categories, text, options } = formValues
 
   const question = {
-    type,
     creatorId: authUser?._id,
     createdAt: Date.now(),
     categories,
     text,
     options: values(options).filter(o => o),
-    selectableOptions:
-      type === QuestionType.MultiChoiceRange
-        ? { range: { min, max } }
-        : { exact: numOfSelectableOptions },
-    canBeReanswered,
   } as IQuestion
 
   return (

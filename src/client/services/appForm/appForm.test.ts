@@ -1,12 +1,11 @@
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 
 import { getCreateQuestionInitialValues, getSubmitQuestionInitialValues } from './appForm'
 
 describe('services / appForm', () => {
   describe('getCreateQuestionInitialValues', () => {
     it('should return initial values', () => {
-      expect(getCreateQuestionInitialValues(QuestionType.SingleChoice)).toStrictEqual({
-        type: QuestionType.SingleChoice,
+      expect(getCreateQuestionInitialValues()).toStrictEqual({
         categories: [],
         text: '',
         options: {
@@ -26,10 +25,6 @@ describe('services / appForm', () => {
           14: '',
           15: '',
         },
-        numOfOptions: 2,
-        numOfSelectableOptions: 1,
-        rangeOfSelectableOptions: [-1, -1],
-        canBeReanswered: true,
       })
     })
   })

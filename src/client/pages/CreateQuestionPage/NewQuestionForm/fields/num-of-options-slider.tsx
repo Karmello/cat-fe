@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import times from 'lodash/times'
 
-import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
+import { MAX_NUM_OF_QUESTION_OPTIONS } from 'atw-shared/utils'
 import { AppFormSlider } from 'client/ui-building-blocks'
 
 type Props = {
@@ -15,24 +14,13 @@ type Props = {
 const NumOfOptionsSlider = ({ step, min, max }: Props) => {
   const { t } = useTranslation()
 
-  const { control, watch, setValue, resetField } = useFormContext()
+  const { control, watch, resetField } = useFormContext()
 
   useEffect(() => {
-    const subscription = watch(({ type, numOfOptions }, { name }) => {
+    const subscription = watch(({ numOfOptions }, { name }) => {
       if (name === 'numOfOptions') {
-        const fillWithNumbers = type === QuestionType.Rating
-
-        if (fillWithNumbers) {
-          times(MAX_NUM_OF_QUESTION_OPTIONS, (i: number) => {
-            setValue(
-              `options.${i + 1}` as never,
-              (i + 1 <= numOfOptions ? i + 1 : '') as never
-            )
-          })
-        } else {
-          for (let n = numOfOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
-            resetField(`options.${n}` as never)
-          }
+        for (let n = numOfOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
+          resetField(`options.${n}` as never)
         }
       }
     })

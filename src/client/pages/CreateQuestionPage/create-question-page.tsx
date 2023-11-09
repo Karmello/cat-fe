@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
 import { Question } from 'client/components'
 import { useCreateQuestion } from 'client/api'
@@ -48,7 +48,7 @@ const CreateQuestionPage = () => {
     isLoading: isCreatingQuestion,
   } = useCreateQuestion()
 
-  const defaultValues = getCreateQuestionInitialValues(QuestionType.SingleChoice)
+  const defaultValues = getCreateQuestionInitialValues()
 
   const form = useForm<CreateQuestionFormValues>({
     mode: 'onSubmit',
@@ -56,19 +56,7 @@ const CreateQuestionPage = () => {
     defaultValues,
   })
 
-  const { handleSubmit, reset, getValues, watch } = form
-
-  useEffect(() => {
-    const subscription = watch(({ type }, { name }) => {
-      if (name === 'type') {
-        reset(getCreateQuestionInitialValues(type), {
-          keepDefaultValues: true,
-        })
-      }
-    })
-    return () => subscription.unsubscribe()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  const { handleSubmit, reset, getValues } = form
 
   const handleCreateQuestion = async () => {
     if (isAccountFull(accountStatus)) {
@@ -105,9 +93,9 @@ const CreateQuestionPage = () => {
   }
 
   const onExampleClick = () => {
-    form.reset(NEW_QUESTION_EXAMPLES[form.getValues().type], {
-      keepDefaultValues: true,
-    })
+    // form.reset(NEW_QUESTION_EXAMPLES[], {
+    //   keepDefaultValues: true,
+    // })
   }
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
@@ -117,7 +105,6 @@ const CreateQuestionPage = () => {
       <AppSegment
         headerText={t('createQuestionPage.header')}
         headerIconName="write"
-        // headerMarginBottom="large"
         width="large"
         centered
       >

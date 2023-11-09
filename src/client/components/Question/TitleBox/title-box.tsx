@@ -24,8 +24,6 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
 
   const accountStatus = getAccountStatus(authUser)
 
-  const displayAsTerminated = authUser && question?.terminatedAt
-
   const onAvatarClick = () => {
     window.open('/profile?_id=' + question.creatorId, '_blank')
   }
@@ -35,13 +33,7 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
       {topSection}
       <div className={styles.flex}>
         <div className={styles.textContainer}>
-          {question && (
-            <AppHeader
-              text={question?.text}
-              decoration={displayAsTerminated ? 'lineThrough' : 'none'}
-              size="large"
-            />
-          )}
+          {question && <AppHeader text={question?.text} size="large" />}
         </div>
         <div className={styles.avatarContainer}>
           <UserAvatar

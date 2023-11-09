@@ -20,21 +20,16 @@ const QuestionListItem = (props: Props) => {
   const { t, i18n } = useTranslation()
 
   const [displayCreatedAtInfo, setDisplayCreatedAtInfo] = useState<boolean>(true)
-  const [displayTerminatedAtInfo, setDisplayTerminatedAtInfo] = useState<boolean>(false)
 
-  const { authUser, browseQuestionsPageState } = useAppContext()
+  const { browseQuestionsPageState } = useAppContext()
 
   const { tabKey } = browseQuestionsPageState
 
   const { item, onItemClick } = props
-  const isTerminated = Boolean(authUser && item.terminatedAt)
 
   useLayoutEffect(() => {
     if (!props.isFetching) {
       setDisplayCreatedAtInfo(!item.requestorAnsweredAt && tabKey !== Filter.Terminated)
-      setDisplayTerminatedAtInfo(
-        item.terminatedAt && [Filter.Created, Filter.Terminated].includes(tabKey)
-      )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.isFetching])
@@ -44,11 +39,7 @@ const QuestionListItem = (props: Props) => {
       <div>
         <div>
           <div>
-            <AppHeader
-              data-testid="title"
-              text={item.text}
-              decoration={isTerminated ? 'lineThrough' : 'none'}
-            />
+            <AppHeader data-testid="title" text={item.text} />
           </div>
           <div>
             <UserAvatar userId={item.creatorId.toString()} size="small" rounded />
@@ -77,15 +68,6 @@ const QuestionListItem = (props: Props) => {
             <AppParagraph
               text={t('question.info.submissionTimePassed', {
                 timePassed: humanizeFromToNow(item.requestorAnsweredAt, i18n.language),
-              })}
-              color="secondary"
-              size="small"
-            />
-          ) : null}
-          {displayTerminatedAtInfo ? (
-            <AppParagraph
-              text={t('question.info.terminationTimePassed', {
-                timePassed: humanizeFromToNow(item.terminatedAt, i18n.language),
               })}
               color="secondary"
               size="small"

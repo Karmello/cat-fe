@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useForm, Controller, UseFormReset } from 'react-hook-form'
 import values from 'lodash/values'
 
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { useModalDialogContext } from 'client/hooks'
@@ -73,17 +73,12 @@ const SubmitForm = ({
     reset()
   }
 
-  const {
-    options,
-    selectableOptions: { exact, range },
-  } = question
+  const { options, correctOptions } = question
 
   const votes = watch('votes')
   const selectedAnswersCount = values(votes).filter(selected => selected).length
 
-  const missingAnswersNo = exact
-    ? exact - selectedAnswersCount
-    : range.min - selectedAnswersCount
+  const missingAnswersNo = correctOptions.length - selectedAnswersCount
 
   const isAnswerListItemDisabled =
     isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
@@ -118,10 +113,7 @@ const SubmitForm = ({
                       const selectedCount = values(votes).filter(
                         selected => selected
                       ).length
-                      if (
-                        (exact && selectedCount === exact) ||
-                        (!exact && selectedCount === range.max)
-                      ) {
+                      if (selectedCount === correctOptions.length) {
                         const lastSelectedIndex = values(votes).lastIndexOf(true)
                         if (lastSelectedIndex !== -1) {
                           votes[lastSelectedIndex] = false
@@ -139,7 +131,6 @@ const SubmitForm = ({
                   return (
                     <AnswersListItem
                       key={question._id?.toString() + '_' + i}
-                      rating={question.type === QuestionType.Rating}
                       last={i === options.length - 1}
                       disabled={isAnswerListItemDisabled}
                       marked={Boolean(votes[i])}

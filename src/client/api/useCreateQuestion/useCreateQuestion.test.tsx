@@ -3,18 +3,16 @@ import { render } from '@testing-library/react'
 import { waitFor } from '@testing-library/dom'
 import fetchMock from 'jest-fetch-mock'
 
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion } from 'atw-shared/utils'
 import { WithQueryClientProvider } from 'client/helpers'
 
 import useCreateQuestion from './useCreateQuestion'
 
 const payload = {
-  type: QuestionType.SingleChoice,
   categories: ['sport'],
   text: 'Ronaldo or Messi ?',
   options: ['CR9', 'Leo'],
-  selectableOptions: { exact: 1 },
-  canBeReanswered: false,
+  correctOptions: [1],
 } as IQuestion
 
 const Component = () => {
