@@ -43,8 +43,7 @@ const CountryAutocomplete = ({ isLoading }: Props) => {
             placeholder={t('common.country.placeholder')}
             value={value}
             options={countries ? countries[i18n.language.toLowerCase()] : []}
-            isLoading={isLoadingCountries}
-            disabled={isLoading}
+            disabled={isLoadingCountries || isLoading}
             error={String(errors.country?.message || '')}
             onChange={onChange}
           />

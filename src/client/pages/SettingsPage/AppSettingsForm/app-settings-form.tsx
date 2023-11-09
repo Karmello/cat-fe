@@ -68,7 +68,7 @@ const AppSettingsForm = () => {
   }, [t])
 
   return (
-    <AppSegment width="xsmall" centered>
+    <AppSegment width="small" centered>
       <AppForm
         onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
           reset({

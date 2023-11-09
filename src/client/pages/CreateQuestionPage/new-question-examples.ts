@@ -14,6 +14,19 @@ const EXAMPLES = {
       2: 'Leo',
     },
   },
+  [QuestionType.SingleChoiceYesOrNo]: {
+    type: QuestionType.SingleChoiceYesOrNo,
+    categories: ['sociology'],
+    text: 'Are you married ?',
+    canBeReanswered: true,
+    numOfOptions: 2,
+    numOfSelectableOptions: 1,
+    rangeOfSelectableOptions: [1, 2],
+    options: {
+      1: 'YES',
+      2: 'NO',
+    },
+  },
   [QuestionType.MultiChoiceExact]: {
     type: QuestionType.MultiChoiceExact,
     categories: ['psychology', 'sociology'],

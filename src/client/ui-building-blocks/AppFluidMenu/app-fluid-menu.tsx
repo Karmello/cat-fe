@@ -24,37 +24,39 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
 
   return (
     <div data-testid="app-fluid-menu" className={styles.appFluidMenu}>
-      <div className={styles.menu}>
-        <AppGroup fullWidth alignment="vertical" gapSize="xsmall">
-          {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
-            if (hide) return null
+      {menuItems.length ? (
+        <div className={styles.menu}>
+          <AppGroup fullWidth alignment="vertical" gapSize="xsmall">
+            {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
+              if (hide) return null
 
-            const onItemClick = () => {
-              if (onClick(i)) {
-                setActiveItemIndex(i)
+              const onItemClick = () => {
+                if (onClick(i)) {
+                  setActiveItemIndex(i)
+                }
               }
-            }
 
-            const isActive = activeItemIndex !== -1 && i === activeItemIndex
+              const isActive = activeItemIndex !== -1 && i === activeItemIndex
 
-            return (
-              <div data-testid="menu-item" key={i}>
-                <AppButton
-                  variant={isActive ? 'filled' : 'blank'}
-                  data-testid="fluid-menu-btn"
-                  fullWidth
-                  textLeft
-                  disabled={disabled}
-                  text={label}
-                  iconName={icon as IconName}
-                  onClick={onItemClick}
-                />
-              </div>
-            )
-          })}
-        </AppGroup>
-        <AppDivider />
-      </div>
+              return (
+                <div data-testid="menu-item" key={i}>
+                  <AppButton
+                    variant={isActive ? 'filled' : 'blank'}
+                    data-testid="fluid-menu-btn"
+                    fullWidth
+                    textLeft
+                    disabled={disabled}
+                    text={label}
+                    iconName={icon as IconName}
+                    onClick={onItemClick}
+                  />
+                </div>
+              )
+            })}
+          </AppGroup>
+          <AppDivider />
+        </div>
+      ) : null}
       <div className={styles.content}>
         {isArray(children) ? (
           children.map(

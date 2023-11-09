@@ -10,7 +10,6 @@ type AppFormAutoCompleteProps = {
   placeholder: string
   value: string
   options: { value: string; text: string }[]
-  isLoading?: boolean
   disabled?: boolean
   multiple?: boolean
   error?: string
@@ -25,7 +24,6 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
     placeholder,
     value,
     options = [],
-    isLoading = false,
     disabled = false,
     multiple = false,
     error = '',
@@ -48,7 +46,6 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
         search
         selection
         multiple={multiple}
-        loading={isLoading}
         disabled={disabled}
         error={error ? { content: error, pointing: 'below' } : null}
         noResultsMessage={t('common.info.nothingToDisplay')}

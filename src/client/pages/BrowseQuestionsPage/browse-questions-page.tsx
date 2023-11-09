@@ -135,6 +135,8 @@ const BrowseQuestionsPage = () => {
     return getBrowseQuestionsFormConfig(t)
   }, [t])
 
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   const showMenu =
     isAccountFull(accountStatus) &&
     tabKey !== Filter.All &&
@@ -142,7 +144,28 @@ const BrowseQuestionsPage = () => {
 
   const visibleMenuItems = formConfig.filter(({ label }) => label)
 
-  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+  let menuItems = []
+
+  if (showMenu) {
+    menuItems = visibleMenuItems.map(({ label, icon }) => ({
+      label,
+      icon,
+      disabled: !showMenu,
+      // hide: !showMenu,
+      onClick: i => {
+        if (!isFetching) {
+          setBrowseQuestionsPageState(state => ({
+            ...state,
+            tabKey: visibleMenuItems[i].filter,
+            pageNo: 1,
+          }))
+          return true
+        } else {
+          return false
+        }
+      },
+    }))
+  }
 
   return (
     <FormProvider {...form}>
@@ -164,23 +187,7 @@ const BrowseQuestionsPage = () => {
         />
         <AppDivider size="large" />
         <AppFluidMenu
-          menuItems={visibleMenuItems.map(({ label, icon }) => ({
-            label,
-            icon,
-            disabled: !showMenu,
-            onClick: i => {
-              if (!isFetching) {
-                setBrowseQuestionsPageState(state => ({
-                  ...state,
-                  tabKey: visibleMenuItems[i].filter,
-                  pageNo: 1,
-                }))
-                return true
-              } else {
-                return false
-              }
-            },
-          }))}
+          menuItems={menuItems}
           defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
         >
           <AppSegment centered width="medium" marginBottom={false}>

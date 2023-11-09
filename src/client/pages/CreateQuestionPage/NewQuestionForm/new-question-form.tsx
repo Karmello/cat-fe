@@ -53,7 +53,7 @@ const NewQuestionForm = ({
     reset()
   }
 
-  const onProceedClick = () => {
+  const onNextClick = () => {
     handleSubmit(() => {
       setActiveScreen('FORM_2')
       fixScrollPosition(false)
@@ -87,8 +87,8 @@ const NewQuestionForm = ({
           <AppDivider size="medium" />
           <AppForm>
             <TypeSelect />
-            <TextInput isLoading={isCreatingQuestion} />
             <CategoriesAutocomplete isLoading={isCreatingQuestion} />
+            <TextInput isLoading={isCreatingQuestion} />
             <div>
               <AppDivider size="small" />
               <CanBeReansweredCheckbox />
@@ -96,9 +96,9 @@ const NewQuestionForm = ({
             </div>
             <AppGroup fullWidth alignment="verticalMobile">
               <AppButton
-                text={t('common.buttons.proceed')}
+                text={t('common.buttons.next')}
                 position="center"
-                onClick={onProceedClick}
+                onClick={onNextClick}
               />
               <AppButton
                 variant="outlined"

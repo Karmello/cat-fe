@@ -44,7 +44,6 @@ const CategoriesAutocomplete = ({ isLoading }: Props) => {
             options={categories ? categories[i18n.language.toLowerCase()] : []}
             label={t('createQuestionPage.fields.categories.label')}
             placeholder={t('createQuestionPage.fields.categories.placeholder')}
-            isLoading={isFetchingCategories}
             disabled={isLoading || isFetchingCategories}
             onChange={(e, data) => {
               if ((data.value as string[]).length > QUESTION_MAX_NUM_OF_CATEGORIES) {

@@ -9,13 +9,14 @@ export default {
         label: 'Type',
         options: {
           singleChoice: 'Single choice',
+          singleChoiceYesOrNo: 'Single choice (YES or NO)',
           multiChoiceExact:
             'Multiple choice (exact number of required options to be selected)',
           multiChoiceRange: 'Multiple choice (range of required options to be selected)',
-          rating: 'Rating (1-5, 1-10)',
+          rating: 'Rating (1-5 or 1-10)',
         },
       },
-      yourQuestion: 'Title',
+      yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
       numOfOptions: 'Number of options to choose from',
       numOfSelectableOptions: 'Number of required options to be selected',
@@ -39,9 +40,10 @@ export default {
         label: 'Rodzaj',
         options: {
           singleChoice: 'Pojedynczy wybór',
+          singleChoiceYesOrNo: 'Single choice (YES or NO)',
           multiChoiceExact: 'Wielokrotny wybór (dokładna liczba odpowiedzi)',
           multiChoiceRange: 'Wielokrotny wybór (liczba odpowiedzi z przedziału)',
-          rating: 'Ocena (1-5, 1-10)',
+          rating: 'Ocena (1-5 or 1-10)',
         },
       },
       yourQuestion: 'Opis',

@@ -64,82 +64,79 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
   }
 
   return (
-    <>
+    <AppForm
+      onSubmit={handleSubmit(data => {
+        return new Promise(resolve => {
+          if (!isLoading) {
+            onSubmitClick(data)
+          } else {
+            resolve(true)
+          }
+        })
+      })}
+    >
+      <Controller
+        control={control}
+        name="categories"
+        render={({ field: { value, onChange } }) => {
+          return (
+            <AppFormAutoComplete
+              label={t('browseQuestionsPage.fields.categories.label')}
+              placeholder={t('browseQuestionsPage.fields.categories.placeholder')}
+              value={value}
+              options={categories ? categories[i18n.language.toLowerCase()] : []}
+              disabled={isFetchingCategories}
+              onChange={(e, data) => {
+                onChange({ target: { value: data.value } })
+              }}
+              multiple
+            />
+          )
+        }}
+      />
+      <Controller
+        control={control}
+        name="search"
+        render={({ field: { value, onChange } }) => {
+          return (
+            <AppFormInput
+              value={value}
+              onChange={onChange}
+              label={t('browseQuestionsPage.fields.search.label')}
+              placeholder={t('browseQuestionsPage.fields.search.placeholder')}
+              maxLength={QUESTION_SEARCH_MAX_LENGTH}
+              onClearText={onSearchClearClick}
+            />
+          )
+        }}
+      />
       {user && user._id.toString() !== authUser._id.toString() && (
         <>
+          <AppDivider />
           <AppChip
             text={t('browseQuestionsPage.buttons.createdBy', {
               username: user.username,
             })}
             iconName="close"
             onIconClick={onUserFilterClear}
-            centered
           />
-          <AppDivider />
         </>
       )}
-      <AppForm
-        onSubmit={handleSubmit(data => {
-          return new Promise(resolve => {
-            if (!isLoading) {
-              onSubmitClick(data)
-            } else {
-              resolve(true)
-            }
-          })
-        })}
-      >
-        <Controller
-          control={control}
-          name="categories"
-          render={({ field: { value, onChange } }) => {
-            return (
-              <AppFormAutoComplete
-                label={t('browseQuestionsPage.fields.categories.label')}
-                placeholder={t('browseQuestionsPage.fields.categories.placeholder')}
-                value={value}
-                options={categories ? categories[i18n.language.toLowerCase()] : []}
-                isLoading={isFetchingCategories}
-                onChange={(e, data) => {
-                  onChange({ target: { value: data.value } })
-                }}
-                multiple
-              />
-            )
-          }}
+      <AppGroup fullWidth="mobile" alignment="verticalMobile" centered>
+        <AppButton
+          id="search-form-submit-btn"
+          text={t('common.buttons.search')}
+          loading={isSubmitting}
         />
-        <Controller
-          control={control}
-          name="search"
-          render={({ field: { value, onChange } }) => {
-            return (
-              <AppFormInput
-                value={value}
-                onChange={onChange}
-                label={t('browseQuestionsPage.fields.search.label')}
-                placeholder={t('browseQuestionsPage.fields.search.placeholder')}
-                maxLength={QUESTION_SEARCH_MAX_LENGTH}
-                onClearText={onSearchClearClick}
-              />
-            )
-          }}
+        <AppButton
+          variant="outlined"
+          text={t('common.buttons.clear')}
+          type="reset"
+          onClick={onClearClick}
+          disabled={!isDirty || isLoading}
         />
-        <AppGroup fullWidth="mobile" alignment="verticalMobile" centered>
-          <AppButton
-            id="search-form-submit-btn"
-            text={t('common.buttons.search')}
-            loading={isSubmitting}
-          />
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.clear')}
-            type="reset"
-            onClick={onClearClick}
-            disabled={!isDirty || isLoading}
-          />
-        </AppGroup>
-      </AppForm>
-    </>
+      </AppGroup>
+    </AppForm>
   )
 }
 

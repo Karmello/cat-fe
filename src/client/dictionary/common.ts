@@ -26,6 +26,7 @@ export default {
       refresh: 'Refresh',
       copyLink: 'Copy link',
       newTab: 'New tab',
+      next: 'Next',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',
@@ -89,7 +90,7 @@ export default {
       delete: 'Usuń',
       close: 'Wyjdź',
       report: 'Zgłoś',
-      proceed: 'Dalej',
+      proceed: 'Kontynuuj',
       vote: 'Głosuj',
       cancel: 'Anuluj',
       clear: 'Wyczyść',
@@ -109,6 +110,7 @@ export default {
       refresh: 'Odśwież',
       copyLink: 'Skopiuj link',
       newTab: 'Nowe okno',
+      next: 'Dalej',
     },
     errors: {
       somethingWentWrong: 'Coś poszło nie tak !',
