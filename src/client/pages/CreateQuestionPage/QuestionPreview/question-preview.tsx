@@ -1,19 +1,28 @@
+import { useTranslation } from 'react-i18next'
+import { useFormContext } from 'react-hook-form'
 import values from 'lodash/values'
 
 import { IQuestion, QuestionType } from 'atw-shared/utils'
-import { CreateQuestionFormValues } from 'client/utils'
-import { AppDivider } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { useAppContext } from 'client/hooks'
+import { fixScrollPosition } from 'client/helpers'
 
 import TitleBox from 'client/components/Question/TitleBox/title-box'
 import SubmitForm from 'client/components/Question/SubmitForm/submit-form'
 
+import { Screen } from '../create-question-page'
+
 type Props = {
-  formValues: CreateQuestionFormValues
+  isCreatingQuestion: boolean
+  setActiveScreen: (screen: Screen) => void
+  onSubmit: () => void
 }
 
-const QuestionPreview = ({ formValues }: Props) => {
+const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Props) => {
+  const { t } = useTranslation()
+
   const { authUser } = useAppContext()
+  const { getValues } = useFormContext()
 
   const {
     type,
@@ -23,7 +32,7 @@ const QuestionPreview = ({ formValues }: Props) => {
     numOfSelectableOptions,
     rangeOfSelectableOptions,
     canBeReanswered,
-  } = formValues
+  } = getValues()
 
   const [min, max] = rangeOfSelectableOptions
 
@@ -41,6 +50,15 @@ const QuestionPreview = ({ formValues }: Props) => {
     canBeReanswered,
   } as IQuestion
 
+  const onBackClick = () => {
+    setActiveScreen('FORM_2')
+    fixScrollPosition(false)
+  }
+
+  const onCreateClick = () => {
+    return onSubmit()
+  }
+
   return (
     <>
       <TitleBox question={question} questionsData={{ count: 1, data: [question] }} />
@@ -56,6 +74,20 @@ const QuestionPreview = ({ formValues }: Props) => {
         isSubmitting={false}
         previewMode
       />
+      <AppDivider size="large" />
+      <AppGroup fullWidth alignment="verticalMobile">
+        <AppButton
+          loading={isCreatingQuestion}
+          text={t('common.buttons.create')}
+          onClick={onCreateClick}
+        />
+        <AppButton
+          variant="outlined"
+          text={t('common.buttons.back')}
+          onClick={onBackClick}
+          position="center"
+        />
+      </AppGroup>
     </>
   )
 }

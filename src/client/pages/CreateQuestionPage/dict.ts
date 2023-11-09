@@ -3,6 +3,7 @@ import { Lang } from 'atw-shared/utils'
 export default {
   [Lang.EN]: {
     header: 'New question',
+    headerPreview: 'New question (PREVIEW)',
     fields: {
       type: {
         label: 'Type',
@@ -27,11 +28,12 @@ export default {
     messages: [
       '- please use English language',
       '- be careful when filling in this form, as you will not be able to edit this data later',
-      '- you can preview your new question before adding it',
+      '- you will see the preview of your new question before adding it',
     ],
   },
   [Lang.PL]: {
     header: 'Nowa sonda',
+    headerPreview: 'Nowa sonda (PODGLĄD)',
     fields: {
       type: {
         label: 'Rodzaj',

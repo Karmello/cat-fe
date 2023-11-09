@@ -6,7 +6,7 @@ export default {
       browse: {
         title: '1. Find questions',
         description:
-          'Browse through all questions divided into status category and use search filters to filter out the ones you want to see.',
+          'Browse through all questions grouped by status category and use search filters to filter out the ones you are not interested in and leave the ones you would like to see.',
       },
       answer: {
         title: '2. Submit answers',
@@ -14,9 +14,9 @@ export default {
           'Answer some questions that you feel are related to you. By doing so, you make the statistics more reliable. Your contribution matters very much.',
       },
       create: {
-        title: '3. Add new question',
+        title: '3. Add your own questions',
         description:
-          'Customize your question in terms of a type, category, number of answers it has and more. Add it to the database, so it is instantly visible to other users.',
+          'Customize your new question in terms of a type, category, number of answers it has and more. Add it to the database, so it is instantly visible to other users.',
       },
       share: {
         title: '4. Share links',

@@ -7,7 +7,6 @@ import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
 import { Question } from 'client/components'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
-import { fixScrollPosition } from 'client/helpers'
 
 import {
   displaySnackBar,
@@ -20,7 +19,6 @@ import {
 } from 'client/services'
 
 import {
-  AppButton,
   AppSegment,
   AppMessageBox,
   AppImage,
@@ -29,12 +27,14 @@ import {
 
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
-import NEW_QUESTION_EXAMPLES from './new-question-examples'
+import { fixScrollPosition } from 'client/helpers'
+
+export type Screen = 'FORM_1' | 'FORM_2' | 'PREVIEW'
 
 const CreateQuestionPage = () => {
   const { t } = useTranslation()
 
-  const [displayPreview, setDisplayPreview] = useState<boolean>(false)
+  const [activeScreen, setActiveScreen] = useState<Screen>('FORM_1')
 
   const { navigateTo } = usePage()
   const { showQuestionModal, toggleNoAccessModal } = useModalDialogContext()
@@ -56,7 +56,7 @@ const CreateQuestionPage = () => {
     defaultValues,
   })
 
-  const { handleSubmit, reset, getValues, watch } = form
+  const { reset, getValues, watch } = form
 
   useEffect(() => {
     const subscription = watch(({ type }, { name }) => {
@@ -81,33 +81,19 @@ const CreateQuestionPage = () => {
           if (data?.msg) {
             displaySnackBar(data.msg)
           }
+          setActiveScreen('FORM_1')
+          fixScrollPosition(false)
         })
         .catch(err => {
           if (err?.msg) {
             displaySnackBar(err.msg)
           }
+          setActiveScreen('FORM_1')
+          fixScrollPosition(false)
         })
     } else {
       toggleNoAccessModal(true)
     }
-  }
-
-  const onTogglePreview = () => {
-    const callback = () => {
-      setDisplayPreview(!displayPreview)
-      fixScrollPosition(false)
-    }
-    if (!displayPreview) {
-      handleSubmit(callback)()
-    } else {
-      callback()
-    }
-  }
-
-  const onExampleClick = () => {
-    form.reset(NEW_QUESTION_EXAMPLES[form.getValues().type], {
-      keepDefaultValues: true,
-    })
   }
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
@@ -115,12 +101,16 @@ const CreateQuestionPage = () => {
   return (
     <FormProvider {...form}>
       <AppSegment
-        headerText={t('createQuestionPage.header')}
+        headerText={
+          activeScreen === 'PREVIEW'
+            ? t('createQuestionPage.headerPreview')
+            : t('createQuestionPage.header')
+        }
         headerIconName="write"
         width="medium"
         centered
       >
-        {!displayPreview && (
+        {activeScreen !== 'PREVIEW' && (
           <>
             <AppMessageBox
               paragraphs={t('createQuestionPage.messages', { returnObjects: true })}
@@ -135,34 +125,19 @@ const CreateQuestionPage = () => {
               size="small"
             />
             <AppDivider size="large" />
-            <AppButton
-              variant="outlined"
-              text={t('common.buttons.example')}
-              size="small"
-              position="right"
-              onClick={onExampleClick}
-              disabled={isCreatingQuestion}
-            />
-            <AppDivider size="medium" />
           </>
         )}
-        {displayPreview && (
-          <>
-            <QuestionPreview formValues={getValues()} />
-            <AppDivider size="large" />
-            <AppButton
-              variant="outlined"
-              text={t('common.buttons.back')}
-              onClick={onTogglePreview}
-              position="center"
-            />
-          </>
-        )}
-        {!displayPreview && (
-          <NewQuestionForm
-            onSubmit={handleCreateQuestion}
-            onTogglePreview={onTogglePreview}
+        {activeScreen === 'PREVIEW' ? (
+          <QuestionPreview
             isCreatingQuestion={isCreatingQuestion}
+            setActiveScreen={setActiveScreen}
+            onSubmit={handleCreateQuestion}
+          />
+        ) : (
+          <NewQuestionForm
+            isCreatingQuestion={isCreatingQuestion}
+            activeScreen={activeScreen}
+            setActiveScreen={setActiveScreen}
           />
         )}
       </AppSegment>

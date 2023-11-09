@@ -5,6 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
+import { fixScrollPosition } from 'client/helpers'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
@@ -15,13 +16,21 @@ import NumOfSelectableOptionsSlider from './fields/num-of-selectable-options-sli
 import RangeOfSelectableOptionsSlider from './fields/range-of-selectable-options-slider'
 import OptionInputs from './fields/option-inputs'
 
+import NEW_QUESTION_EXAMPLES from '../new-question-examples'
+
+import type { Screen } from '../create-question-page'
+
 type Props = {
-  onSubmit: () => void
-  onTogglePreview: () => void
   isCreatingQuestion: boolean
+  activeScreen: Screen
+  setActiveScreen: (screen: Screen) => void
 }
 
-const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Props) => {
+const NewQuestionForm = ({
+  isCreatingQuestion,
+  activeScreen,
+  setActiveScreen,
+}: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -33,75 +42,124 @@ const NewQuestionForm = ({ onSubmit, isCreatingQuestion, onTogglePreview }: Prop
 
   const { type, numOfOptions } = getValues()
 
+  const onExampleClick = () => {
+    reset(NEW_QUESTION_EXAMPLES[getValues().type], {
+      keepDefaultValues: true,
+    })
+  }
+
   const onResetBtnClick = e => {
     e.preventDefault()
     reset()
   }
 
+  const onProceedClick = () => {
+    handleSubmit(() => {
+      setActiveScreen('FORM_2')
+      fixScrollPosition(false)
+    })()
+  }
+
+  const onPreviewClick = () => {
+    handleSubmit(() => {
+      setActiveScreen('PREVIEW')
+      fixScrollPosition(false)
+    })()
+  }
+
+  const onBackClick = () => {
+    setActiveScreen('FORM_1')
+    fixScrollPosition(false)
+  }
+
   return (
-    <AppForm
-      onSubmit={handleSubmit(() => {
-        return onSubmit()
-      })}
-    >
-      <TypeSelect />
-      <TextInput isLoading={isCreatingQuestion} />
-      <CategoriesAutocomplete isLoading={isCreatingQuestion} />
-      <div>
-        <AppDivider size="small" />
-        <CanBeReansweredCheckbox />
-        <AppDivider size="small" />
-      </div>
-      {type === QuestionType.SingleChoice && (
-        <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
-      )}
-      {type === QuestionType.MultiChoiceExact && (
-        <NumOfOptionsSlider step={1} min={3} max={MAX_NUM_OF_QUESTION_OPTIONS} />
-      )}
-      {type === QuestionType.MultiChoiceRange && (
-        <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
-      )}
-      {type === QuestionType.Rating && <NumOfOptionsSlider step={5} min={5} max={10} />}
-      {type === QuestionType.MultiChoiceExact && (
-        <NumOfSelectableOptionsSlider
-          min={2}
-          max={numOfOptions - 1}
-          disabled={numOfOptions === 3}
-        />
-      )}
-      {type === QuestionType.MultiChoiceRange && (
-        <RangeOfSelectableOptionsSlider
-          min={1}
-          max={numOfOptions}
-          disabled={numOfOptions === 2}
-        />
-      )}
-      {type !== QuestionType.Rating && (
+    <>
+      {activeScreen === 'FORM_1' && (
         <>
+          <AppButton
+            variant="outlined"
+            text={t('common.buttons.example')}
+            size="small"
+            position="right"
+            onClick={onExampleClick}
+            disabled={isCreatingQuestion}
+          />
           <AppDivider size="medium" />
-          <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
+          <AppForm>
+            <TypeSelect />
+            <TextInput isLoading={isCreatingQuestion} />
+            <CategoriesAutocomplete isLoading={isCreatingQuestion} />
+            <div>
+              <AppDivider size="small" />
+              <CanBeReansweredCheckbox />
+              <AppDivider size="small" />
+            </div>
+            <AppGroup fullWidth alignment="verticalMobile">
+              <AppButton
+                text={t('common.buttons.proceed')}
+                position="center"
+                onClick={onProceedClick}
+              />
+              <AppButton
+                variant="outlined"
+                text={t('common.buttons.reset')}
+                onClick={onResetBtnClick}
+                disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
+              />
+            </AppGroup>
+          </AppForm>
         </>
       )}
-      <AppGroup fullWidth alignment="verticalMobile">
-        <AppButton
-          variant="outlined"
-          text={t('common.buttons.preview')}
-          onClick={onTogglePreview}
-          disabled={isCreatingQuestion}
-        />
-        <AppButton
-          variant="outlined"
-          text={t('common.buttons.reset')}
-          onClick={onResetBtnClick}
-          disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
-        />
-        <AppButton
-          type="submit"
-          loading={isCreatingQuestion}
-          text={t('common.buttons.create')}
-        />
-      </AppGroup>
-    </AppForm>
+      {activeScreen === 'FORM_2' && (
+        <AppForm>
+          {type === QuestionType.SingleChoice && (
+            <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
+          )}
+          {type === QuestionType.MultiChoiceExact && (
+            <NumOfOptionsSlider step={1} min={3} max={MAX_NUM_OF_QUESTION_OPTIONS} />
+          )}
+          {type === QuestionType.MultiChoiceRange && (
+            <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
+          )}
+          {type === QuestionType.Rating && (
+            <NumOfOptionsSlider step={5} min={5} max={10} />
+          )}
+          {type === QuestionType.MultiChoiceExact && (
+            <NumOfSelectableOptionsSlider
+              min={2}
+              max={numOfOptions - 1}
+              disabled={numOfOptions === 3}
+            />
+          )}
+          {type === QuestionType.MultiChoiceRange && (
+            <RangeOfSelectableOptionsSlider
+              min={1}
+              max={numOfOptions}
+              disabled={numOfOptions === 2}
+            />
+          )}
+          {type !== QuestionType.Rating && (
+            <>
+              <AppDivider size="medium" />
+              <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
+            </>
+          )}
+          <AppGroup fullWidth alignment="verticalMobile">
+            <AppButton
+              text={t('common.buttons.preview')}
+              onClick={onPreviewClick}
+              disabled={isCreatingQuestion}
+            />
+            <AppButton
+              variant="outlined"
+              text={t('common.buttons.back')}
+              fullWidth
+              onClick={onBackClick}
+            />
+          </AppGroup>
+        </AppForm>
+      )}
+    </>
   )
 }
 

@@ -5,7 +5,7 @@ import { AppDivider } from 'client/ui-building-blocks'
 
 type AppFormProps = {
   children: ReactNode[]
-  onSubmit: () => void
+  onSubmit?: () => void
 }
 
 const AppForm = (props: AppFormProps) => {
