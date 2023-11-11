@@ -8,7 +8,6 @@ import { AppHeader, AppImage, AppParagraph, AppPopup } from 'client/ui-building-
 
 import {
   humanizeFromToNow,
-  isAccountFull,
   isAccountConfirmed,
   getCountryFlagUrl,
   getAccountStatus,
@@ -43,8 +42,6 @@ const Badge = ({ data, isLoading }: Props) => {
 
   const isProfileUserAuthUser = authUser._id.toString() === data?.user._id.toString()
 
-  const displayFullAccountIcon = isProfileUserAuthUser && isAccountFull(accountStatus)
-
   const displayEmailConfirmedIcon =
     isProfileUserAuthUser && isAccountConfirmed(accountStatus)
 
@@ -55,11 +52,10 @@ const Badge = ({ data, isLoading }: Props) => {
       <AppHeader
         text={data?.user.username}
         size="xlarge"
-        iconName={displayFullAccountIcon ? 'fullAccount' : null}
-        iconColor="yellow"
-        iconPopupText={t('profilePage.badge.fullAccount')}
+        iconName={displayEmailConfirmedIcon ? 'checked' : null}
+        iconColor="green"
+        iconPopupText={t('profilePage.badge.emailStatus.confirmed')}
         loading={isLoading}
-        dividing
         marginBottom="small"
         rightSlot={
           <AppPopup text={countryLabel} position="top right">
@@ -67,23 +63,11 @@ const Badge = ({ data, isLoading }: Props) => {
           </AppPopup>
         }
       />
-      <AppHeader
-        text={data?.user.email}
-        iconName={displayEmailConfirmedIcon ? 'checked' : null}
-        iconColor="green"
-        iconPopupText={t('profilePage.badge.emailStatus.confirmed')}
-        onClick={() => {
-          window.location.href = 'mailto:' + data?.user.email
-        }}
-        loading={isLoading}
-        marginBottom="xxsmall"
-      />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
         size="small"
         color="secondary"
         loading={isLoading}
-        marginBottom="xsmall"
       />
     </>
   )

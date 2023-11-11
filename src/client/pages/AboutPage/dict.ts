@@ -6,9 +6,34 @@ export default {
       {
         icon: 'idea',
         header: 'About',
+        content: ["Numbers Don't Lie App is supposed to ..."],
+      },
+      {
+        icon: 'search',
+        header: 'Find questions',
         content: [
-          "The Numbers Don't Lie app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.",
-          'Please contribute.',
+          'Browse through all questions grouped by status category and use search filters to filter out the ones you are not interested in and leave the ones you would like to see.',
+        ],
+      },
+      {
+        icon: 'checked',
+        header: 'Submit answers',
+        content: [
+          'Answer some questions that you feel are related to you. By doing so, you make the statistics more reliable. Your contribution matters very much.',
+        ],
+      },
+      {
+        icon: 'write',
+        header: 'Add your own questions',
+        content: [
+          'Customize your new question in terms of a type, category, number of answers it has and more. Add it to the database, so it is instantly visible to other users.',
+        ],
+      },
+      {
+        icon: 'share',
+        header: 'Share links',
+        content: [
+          "Post question link on the internet, if you think it's worth checking out by wider audience.",
         ],
       },
       {
@@ -44,6 +69,34 @@ export default {
         content: [
           "Numbers Don't Lie ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.",
           'Dorzuć swoje trzy grosze.',
+        ],
+      },
+      {
+        icon: 'search',
+        header: '1. Find questions',
+        content: [
+          'Browse through all questions grouped by status category and use search filters to filter out the ones you are not interested in and leave the ones you would like to see.',
+        ],
+      },
+      {
+        icon: 'checked',
+        header: '2. Submit answers',
+        content: [
+          'Answer some questions that you feel are related to you. By doing so, you make the statistics more reliable. Your contribution matters very much.',
+        ],
+      },
+      {
+        icon: 'write',
+        header: '3. Add your own questions',
+        content: [
+          'Customize your new question in terms of a type, category, number of answers it has and more. Add it to the database, so it is instantly visible to other users.',
+        ],
+      },
+      {
+        icon: 'share',
+        header: '4. Share links',
+        content: [
+          "Post question link on the internet, if you think it's worth checking out by wider audience.",
         ],
       },
       {

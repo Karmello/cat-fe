@@ -1,13 +1,7 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import {
-  AppMessageBox,
-  AppHeader,
-  IconName,
-  AppDivider,
-  AppSegment,
-} from 'client/ui-building-blocks'
+import { AppSegment, IconName, AppParagraph } from 'client/ui-building-blocks'
 
 type Section = { icon: IconName; header: string; content: string[] }
 
@@ -21,11 +15,16 @@ const AboutPage = () => {
           (section: Section, i: number) => {
             return (
               <div key={i}>
-                <AppMessageBox
-                  headerNode={<AppHeader iconName={section.icon} text={section.header} />}
-                  paragraphs={section.content}
-                />
-                <AppDivider />
+                <AppSegment
+                  headerIconName={section.icon}
+                  headerText={section.header}
+                  headerMarginBottom="xsmall"
+                  marginBottom="medium"
+                >
+                  {section.content.map((p, i) => (
+                    <AppParagraph key={i} text={p} />
+                  ))}
+                </AppSegment>
               </div>
             )
           }

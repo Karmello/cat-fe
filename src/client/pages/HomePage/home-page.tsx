@@ -3,13 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
-import { AppDivider, AppImage } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup, AppImage } from 'client/ui-building-blocks'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar, getAssetUrl } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
-import { useModalDialogContext } from 'client/hooks'
+import { useModalDialogContext, useAppContext, usePage } from 'client/hooks'
 
-import Steps from './Steps/steps'
 import Stats from './Stats/stats'
 import UsersList from './UsersList/users-list'
 
@@ -20,7 +19,10 @@ const API_PATH = process.env.API_PATH
 const HomePage = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
+
+  const { setBrowseQuestionsPageState, authUser } = useAppContext()
   const { showQuestionModal } = useModalDialogContext()
+  const { navigateTo } = usePage()
 
   const stats = useGetStats()
 
@@ -40,6 +42,20 @@ const HomePage = () => {
   }, [showQuestionModal, queryClient])
 
   return useMemo(() => {
+    const onLatestSurveysClick = () => {
+      setBrowseQuestionsPageState(state => ({
+        ...state,
+        tabKey: authUser ? Filter.NotAnswered : Filter.All,
+        user: authUser || null,
+        pageNo: 1,
+      }))
+      navigateTo({ path: '/browse' })
+    }
+
+    const onCreateNewQuestionClick = () => {
+      navigateTo({ path: '/create' })
+    }
+
     return (
       <>
         <AppDivider />
@@ -54,11 +70,22 @@ const HomePage = () => {
             <Stats stats={stats.data} />
           </div>
         </div>
-        <AppDivider size="large" />
-        <Steps />
+        <AppDivider />
+        <AppGroup centered alignment="verticalMobile" fullWidth="mobile" gapSize="medium">
+          <AppButton
+            text={t('homePage.latestSurveys.button')}
+            onClick={onLatestSurveysClick}
+            position="center"
+          />
+          <AppButton
+            text={t('homePage.createNewQuestion.button')}
+            onClick={onCreateNewQuestionClick}
+            position="center"
+          />
+        </AppGroup>
         <AppDivider size="xlarge" />
         <UsersList />
-        <AppDivider size="large" />
+        <AppDivider />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}
@@ -68,7 +95,16 @@ const HomePage = () => {
         />
       </>
     )
-  }, [stats.data, topQuestions.data, topQuestions.isLoading, topQuestions.isFetching, t])
+  }, [
+    stats.data,
+    topQuestions.data,
+    topQuestions.isLoading,
+    topQuestions.isFetching,
+    t,
+    authUser,
+    navigateTo,
+    setBrowseQuestionsPageState,
+  ])
 }
 
 export default HomePage
