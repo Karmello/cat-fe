@@ -39,6 +39,8 @@ export const APP_ICONS = {
   settings: 'setting',
   share: 'share',
   terminated: 'stop circle outline',
+  thumbsUp: 'thumbs up',
+  thumbsDown: 'thumbs down',
   unfollow: 'eye slash',
   user: 'user',
   waiting: 'hourglass two',

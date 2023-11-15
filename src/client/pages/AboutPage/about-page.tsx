@@ -22,7 +22,7 @@ const AboutPage = () => {
                   marginBottom="medium"
                 >
                   {section.content.map((p, i) => (
-                    <AppParagraph key={i} text={p} />
+                    <AppParagraph key={i} text={p} marginBottom="xxsmall" />
                   ))}
                 </AppSegment>
               </div>

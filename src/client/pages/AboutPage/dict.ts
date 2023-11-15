@@ -4,36 +4,25 @@ export default {
   [Lang.EN]: {
     sections: [
       {
-        icon: 'idea',
-        header: 'About',
-        content: ["Numbers Don't Lie App is supposed to ..."],
+        icon: 'thumbsUp',
+        header: 'What is "Numbers Don\'t Lie" application ?',
+        content: ["- it's a question-answer app"],
       },
       {
-        icon: 'search',
-        header: 'Find questions',
+        icon: 'thumbsDown',
+        header: "What it's not ?",
         content: [
-          'Browse through all questions grouped by status category and use search filters to filter out the ones you are not interested in and leave the ones you would like to see.',
+          "- it's not a poll application for short-lived, private polls only visible to a closed group of users",
         ],
       },
       {
-        icon: 'checked',
-        header: 'Submit answers',
+        icon: 'user',
+        header: 'How to start using it ?',
         content: [
-          'Answer some questions that you feel are related to you. By doing so, you make the statistics more reliable. Your contribution matters very much.',
-        ],
-      },
-      {
-        icon: 'write',
-        header: 'Add your own questions',
-        content: [
-          'Customize your new question in terms of a type, category, number of answers it has and more. Add it to the database, so it is instantly visible to other users.',
-        ],
-      },
-      {
-        icon: 'share',
-        header: 'Share links',
-        content: [
-          "Post question link on the internet, if you think it's worth checking out by wider audience.",
+          '- first of all try to find some question by browsing through all questions grouped by status category and use search filters to filter out the ones you are not interested in and leave the ones you would like to see',
+          '- answer some questions that you feel are related to you. By doing so, you make the statistics more reliable. Your contribution matters very much.',
+          '- customize your new question in terms of a type, category, number of answers it has and more. Add it to the database, so it is instantly visible to other users.',
+          "- post question link on the internet, if you think it's worth checking out by wider audience.",
         ],
       },
       {

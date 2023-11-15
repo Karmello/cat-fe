@@ -34,6 +34,8 @@ export type IconName =
   | 'question'
   | 'copy'
   | 'external'
+  | 'thumbsUp'
+  | 'thumbsDown'
 
 export type IconColor = 'green' | 'yellow'
 
