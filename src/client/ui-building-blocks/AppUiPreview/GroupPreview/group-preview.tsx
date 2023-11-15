@@ -3,21 +3,23 @@ import { AppButton, AppDivider, AppGroup, AppSegment } from 'client/ui-building-
 const GroupPreview = () => {
   return (
     <>
-      <AppSegment headerText="Horizontal" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Horizontal', marginBottom: 'small' }}>
         <AppGroup>
           <AppButton text="Button 1" />
           <AppButton text="Button 2" />
           <AppButton text="Button 3" />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Vertical" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Vertical', marginBottom: 'small' }}>
         <AppGroup alignment="vertical">
           <AppButton text="Button 1" />
           <AppButton text="Button 2" />
           <AppButton text="Button 3" />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Horizontal and centered" headerMarginBottom="small">
+      <AppSegment
+        headerProps={{ text: 'Horizontal and centered', marginBottom: 'small' }}
+      >
         <AppGroup centered>
           <AppButton text="Button 1" />
           <AppButton text="Button 2" />
@@ -25,7 +27,7 @@ const GroupPreview = () => {
         </AppGroup>
         <AppDivider />
       </AppSegment>
-      <AppSegment headerText="Vertical and centered" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Vertical and centered', marginBottom: 'small' }}>
         <AppGroup alignment="vertical" centered>
           <AppButton text="Button 1" />
           <AppButton text="Button 2" />
@@ -33,14 +35,18 @@ const GroupPreview = () => {
         </AppGroup>
         <AppDivider />
       </AppSegment>
-      <AppSegment headerText="Horizontal and full width" headerMarginBottom="small">
+      <AppSegment
+        headerProps={{ text: 'Horizontal and full width', marginBottom: 'small' }}
+      >
         <AppGroup fullWidth>
           <AppButton text="Button 1" />
           <AppButton text="Button 2" />
           <AppButton text="Button 3" />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Vertical and full width" headerMarginBottom="small">
+      <AppSegment
+        headerProps={{ text: 'Vertical and full width', marginBottom: 'small' }}
+      >
         <AppGroup alignment="vertical" fullWidth>
           <AppButton text="Button 1" />
           <AppButton text="Button 2" />

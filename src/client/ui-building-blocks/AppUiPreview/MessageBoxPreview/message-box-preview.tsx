@@ -11,18 +11,18 @@ import { getAssetUrl } from 'client/services'
 const MessageBoxPreview = () => {
   return (
     <>
-      <AppSegment headerText="Basic" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Basic', marginBottom: 'small' }}>
         <AppMessageBox
           paragraphs={['This is a simple message box with a single paragraph.']}
         />
       </AppSegment>
-      <AppSegment headerText="Complex" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Complex', marginBottom: 'small' }}>
         <AppMessageBox
           headerNode={<AppHeader text="Message box header" />}
           paragraphs={['- paragraph 1', '- paragraph 2', '- paragraph 3']}
         />
       </AppSegment>
-      <AppSegment headerText="With an image" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'With an image', marginBottom: 'small' }}>
         <AppMessageBox
           headerNode={<AppHeader text="Message box header" />}
           paragraphs={['- paragraph 1', '- paragraph 2', '- paragraph 3']}
@@ -31,7 +31,7 @@ const MessageBoxPreview = () => {
           }
         />
       </AppSegment>
-      <AppSegment headerText="Size" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
         <AppMessageBox size="small" paragraphs={['This is a small message box.']} />
         <AppDivider size="small" />
         <AppMessageBox size="large" paragraphs={['This is a large message box.']} />

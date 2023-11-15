@@ -1,9 +1,9 @@
 import { MouseEvent, ReactNode } from 'react'
 import classNames from 'classnames'
 
-import { IconName, Size } from '../types'
+import { Size } from '../types'
 
-import AppHeader from '../AppHeader/app-header'
+import AppHeader, { AppHeaderProps } from '../AppHeader/app-header'
 import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-segment.module.scss'
@@ -13,26 +13,12 @@ type AppSegmentProps = {
   children: ReactNode
   width?: Size
   centered?: boolean
-  headerText?: string
-  headerSize?: Size
-  headerIconName?: IconName
-  headerMarginBottom?: Size
-  headerRightSlot?: ReactNode
   marginBottom?: Size | boolean
+  headerProps?: AppHeaderProps
 }
 
 const AppSegment = (props: AppSegmentProps) => {
-  const {
-    children,
-    width,
-    centered = false,
-    headerText,
-    headerSize = 'medium',
-    headerIconName,
-    headerMarginBottom = 'medium',
-    headerRightSlot,
-    marginBottom = 'large',
-  } = props
+  const { children, width, centered = false, marginBottom = 'large', headerProps } = props
 
   const onClick = (e: MouseEvent<HTMLSpanElement>) => {
     e.currentTarget.scrollIntoView({
@@ -44,18 +30,8 @@ const AppSegment = (props: AppSegmentProps) => {
     <div
       className={classNames(styles.appSegment, styles[width], centered && classes.center)}
     >
-      {headerText && (
-        <>
-          <AppHeader
-            text={headerText}
-            size={headerSize}
-            iconProps={{ name: headerIconName, position: 'left' }}
-            rightSlot={headerRightSlot}
-            dividing
-            marginBottom={headerMarginBottom}
-            onClick={onClick}
-          />
-        </>
+      {headerProps && (
+        <AppHeader marginBottom="medium" {...headerProps} dividing onClick={onClick} />
       )}
       {children}
       {marginBottom && (

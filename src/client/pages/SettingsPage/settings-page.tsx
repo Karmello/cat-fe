@@ -90,9 +90,13 @@ const SettingsPage = () => {
 
   return (
     <AppSegment
-      headerText={t('settingsPage.header')}
-      headerIconName="settings"
-      headerMarginBottom="large"
+      headerProps={{
+        text: t('settingsPage.header'),
+        iconProps: {
+          name: 'settings',
+        },
+        marginBottom: 'large',
+      }}
     >
       <AppFluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
         <AppSettingsForm />

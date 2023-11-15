@@ -151,7 +151,6 @@ const BrowseQuestionsPage = () => {
       label,
       icon,
       disabled: !showMenu,
-      // hide: !showMenu,
       onClick: i => {
         if (!isFetching) {
           setBrowseQuestionsPageState(state => ({
@@ -170,9 +169,13 @@ const BrowseQuestionsPage = () => {
   return (
     <FormProvider {...form}>
       <AppSegment
-        headerText={t('browseQuestionsPage.header')}
-        headerIconName="search"
-        headerMarginBottom="large"
+        headerProps={{
+          text: t('browseQuestionsPage.header'),
+          marginBottom: 'large',
+          iconProps: {
+            name: 'search',
+          },
+        }}
       >
         <AppMessageBox
           paragraphs={t('browseQuestionsPage.messages', { returnObjects: true })}

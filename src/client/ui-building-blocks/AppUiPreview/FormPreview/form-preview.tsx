@@ -40,7 +40,7 @@ const FormPreview = () => {
   }
 
   return (
-    <AppSegment headerText="Registration" headerMarginBottom="small">
+    <AppSegment headerProps={{ text: 'Registration', marginBottom: 'small' }}>
       <AppForm onSubmit={onSubmit}>
         <Controller
           control={control}

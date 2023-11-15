@@ -101,12 +101,15 @@ const CreateQuestionPage = () => {
   return (
     <FormProvider {...form}>
       <AppSegment
-        headerText={
-          activeScreen === 'PREVIEW'
-            ? t('createQuestionPage.headerPreview')
-            : t('createQuestionPage.header')
-        }
-        headerIconName="write"
+        headerProps={{
+          text:
+            activeScreen === 'PREVIEW'
+              ? t('createQuestionPage.headerPreview')
+              : t('createQuestionPage.header'),
+          iconProps: {
+            name: 'write',
+          },
+        }}
         width="medium"
         centered
       >

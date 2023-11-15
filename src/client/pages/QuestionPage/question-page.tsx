@@ -15,9 +15,13 @@ const QuestionPage = () => {
     <AppSegment
       width="large"
       centered
-      headerText={t('question.header')}
-      headerIconName="question"
-      headerMarginBottom="xsmall"
+      headerProps={{
+        text: t('question.header'),
+        iconProps: {
+          name: 'question',
+        },
+        marginBottom: 'xsmall',
+      }}
     >
       <Question questionId={_id.toString()} />
     </AppSegment>

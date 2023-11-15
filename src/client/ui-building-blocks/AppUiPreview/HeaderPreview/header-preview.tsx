@@ -8,14 +8,14 @@ type Props = {
 const HeaderPreview = ({ theme }: Props) => {
   return (
     <>
-      <AppSegment headerText="Size" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
         <AppHeader text="Small" size="small" marginBottom="xsmall" centered />
         <AppHeader text="Medium" size="medium" marginBottom="xsmall" centered />
         <AppHeader text="Large" size="large" marginBottom="xsmall" centered />
         <AppHeader text="Extra large" size="xlarge" centered />
         <AppHeader text="Double extra large" size="xxlarge" centered />
       </AppSegment>
-      <AppSegment headerText="With icon" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'With an icon', marginBottom: 'small' }}>
         <AppHeader
           text="Small"
           size="small"
@@ -50,7 +50,7 @@ const HeaderPreview = ({ theme }: Props) => {
           centered
         />
       </AppSegment>
-      <AppSegment headerText="Loading" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Loading', marginBottom: 'small' }}>
         <AppHeader
           text="Header text"
           loading

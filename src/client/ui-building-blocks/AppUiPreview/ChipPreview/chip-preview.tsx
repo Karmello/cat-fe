@@ -3,7 +3,7 @@ import { AppGroup, AppChip, AppSegment } from 'client/ui-building-blocks'
 const ChipPreview = () => {
   return (
     <>
-      <AppSegment headerText="Variant" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Variant', marginBottom: 'small' }}>
         <AppGroup centered>
           <AppChip text="Filled" variant="filled" />
           <AppChip text="Outlined" variant="outlined" />
@@ -12,7 +12,7 @@ const ChipPreview = () => {
           <AppChip text="Dark" variant="dark" />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Size" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
         <AppGroup centered>
           <AppChip size="small" text="Small" />
           <AppChip size="medium" text="Medium" />

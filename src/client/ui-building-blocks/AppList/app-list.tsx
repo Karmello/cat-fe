@@ -52,7 +52,7 @@ const AppList = ({
 
   return (
     <div data-testid="app-list" className={styles.appList}>
-      <AppSegment headerText={title}>
+      <AppSegment headerProps={{ text: title }}>
         {displayNavigation && (
           <AppNavigation
             data={data}

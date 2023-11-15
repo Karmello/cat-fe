@@ -8,14 +8,14 @@ type Props = {
 const ParagraphPreview = ({ theme }: Props) => {
   return (
     <>
-      <AppSegment headerText="Size" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
         <AppParagraph text="Small" size="small" marginBottom="xsmall" centered />
         <AppParagraph text="Medium" size="medium" marginBottom="xsmall" centered />
         <AppParagraph text="Large" size="large" marginBottom="xsmall" centered />
         <AppParagraph text="Extra large" size="xlarge" centered />
         <AppParagraph text="Double extra large" size="xxlarge" centered />
       </AppSegment>
-      <AppSegment headerText="Loading" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Loading', marginBottom: 'small' }}>
         <AppParagraph
           text="Paragraph text"
           size="small"

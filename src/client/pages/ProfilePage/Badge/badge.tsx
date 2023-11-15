@@ -60,7 +60,6 @@ const Badge = ({ data, isLoading }: Props) => {
                 popupText: t('profilePage.badge.emailStatus.confirmed'),
                 position: 'right',
                 size: 'large',
-                inverted: true,
               }
             : null
         }

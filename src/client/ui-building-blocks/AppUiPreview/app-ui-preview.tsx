@@ -80,10 +80,14 @@ const AppUiPreview = () => {
     <div className={styles.appUiPreview}>
       <AppDivider />
       <AppSegment
-        headerText="UI Building Blocks"
-        headerIconName="settings"
-        headerSize="large"
-        headerMarginBottom="small"
+        headerProps={{
+          text: 'UI Building Blocks',
+          iconProps: {
+            name: 'settings',
+          },
+          size: 'large',
+          marginBottom: 'small',
+        }}
         width="large"
         centered
       >

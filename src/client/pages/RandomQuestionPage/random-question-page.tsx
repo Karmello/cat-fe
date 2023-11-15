@@ -60,9 +60,13 @@ const RandomQuestionPage = () => {
     <AppSegment
       width="large"
       centered
-      headerText={t('randomQuestionPage.header')}
-      headerIconName="random"
-      headerMarginBottom="xsmall"
+      headerProps={{
+        text: t('randomQuestionPage.header'),
+        iconProps: {
+          name: 'random',
+        },
+        marginBottom: 'xsmall',
+      }}
     >
       {!loadingIds && !questionId ? (
         <>

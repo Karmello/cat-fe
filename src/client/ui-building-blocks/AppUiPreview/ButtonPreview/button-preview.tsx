@@ -3,7 +3,7 @@ import { AppDivider, AppButton, AppGroup, AppSegment } from 'client/ui-building-
 const ButtonPreview = () => {
   return (
     <>
-      <AppSegment headerText="Variant" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Variant', marginBottom: 'small' }}>
         <AppGroup>
           <AppButton text="Filled" variant="filled" />
           <AppButton text="Outlined" variant="outlined" />
@@ -12,7 +12,7 @@ const ButtonPreview = () => {
           <AppButton text="Dark" variant="dark" />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Disabled" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Disabled', marginBottom: 'small' }}>
         <AppGroup>
           <AppButton text="Filled" variant="filled" disabled />
           <AppButton text="Outlined" variant="outlined" disabled />
@@ -21,10 +21,10 @@ const ButtonPreview = () => {
           <AppButton text="Dark" variant="dark" disabled />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Loading" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Loading', marginBottom: 'small' }}>
         <AppButton text="Fetch" loading />
       </AppSegment>
-      <AppSegment headerText="Size" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
         <AppGroup>
           <AppButton text="Small" size="small" />
           <AppButton text="Medium" size="medium" />
@@ -33,7 +33,7 @@ const ButtonPreview = () => {
         <AppDivider />
         <AppButton text="Full width" fullWidth />
       </AppSegment>
-      <AppSegment headerText="Alignment" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Alignment', marginBottom: 'small' }}>
         <AppButton text="Left aligned" />
         <AppDivider />
         <AppButton text="Centered" position="center" />
@@ -42,14 +42,14 @@ const ButtonPreview = () => {
         <AppDivider />
         <AppButton text="Text left aligned" fullWidth textLeft />
       </AppSegment>
-      <AppSegment headerText="Icon" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Icon', marginBottom: 'small' }}>
         <AppGroup>
           <AppButton text="Approved" iconName="checked" />
           <AppButton text="Share" iconName="share" variant="outlined" />
           <AppButton iconName="forward" variant="blank" />
         </AppGroup>
       </AppSegment>
-      <AppSegment headerText="Link" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Link', marginBottom: 'small' }}>
         <AppButton
           text="Google"
           variant="outlined"

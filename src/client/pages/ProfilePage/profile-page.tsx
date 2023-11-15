@@ -70,14 +70,16 @@ const ProfilePage = () => {
 
   return (
     <AppSegment
-      headerText={t('profilePage.header')}
-      headerIconName="user"
-      headerMarginBottom="large"
-      headerRightSlot={
-        isProfileUserAuthUser ? (
+      headerProps={{
+        text: t('profilePage.header'),
+        iconProps: {
+          name: 'user',
+        },
+        marginBottom: 'large',
+        rightSlot: isProfileUserAuthUser ? (
           <AppContextMenu items={contextMenuItems} pointing="top right" />
-        ) : null
-      }
+        ) : null,
+      }}
     >
       <>
         {!isError && (

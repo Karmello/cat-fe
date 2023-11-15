@@ -5,10 +5,10 @@ import styles from './loader-preview.module.scss'
 const LoaderPreview = () => {
   return (
     <>
-      <AppSegment headerText="Default" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Default', marginBottom: 'small' }}>
         <AppLoader />
       </AppSegment>
-      <AppSegment headerText="Absolutely centered" headerMarginBottom="small">
+      <AppSegment headerProps={{ text: 'Absolutely centered', marginBottom: 'small' }}>
         <div className={styles.loaderContainer}>
           <AppLoader absolute />
         </div>

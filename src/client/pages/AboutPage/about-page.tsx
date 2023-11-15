@@ -16,9 +16,13 @@ const AboutPage = () => {
             return (
               <div key={i}>
                 <AppSegment
-                  headerIconName={section.icon}
-                  headerText={section.header}
-                  headerMarginBottom="xsmall"
+                  headerProps={{
+                    text: section.header,
+                    marginBottom: 'xsmall',
+                    iconProps: {
+                      name: section.icon,
+                    },
+                  }}
                   marginBottom="medium"
                 >
                   {section.content.map((p, i) => (
