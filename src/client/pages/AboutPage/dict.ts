@@ -5,7 +5,7 @@ export default {
     sections: [
       {
         icon: 'thumbsUp',
-        header: 'What is "Numbers Don\'t Lie" application ?',
+        header: 'What is "Numbers Don\'t Lie" ?',
         content: [
           "- it's a question-answer app",
           '- its main purpose is to give a user ability to ask the community anything and ...',
@@ -19,7 +19,7 @@ export default {
         ],
       },
       {
-        icon: 'user',
+        icon: 'pointer',
         header: 'How to start using it ?',
         content: [
           '- first of all try to find some question by browsing through all questions grouped by status category and use search filters to filter out the ones you are not interested in and leave the ones you would like to see',

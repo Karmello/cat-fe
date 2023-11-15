@@ -36,6 +36,8 @@ export type IconName =
   | 'external'
   | 'thumbsUp'
   | 'thumbsDown'
+  | 'keyboard'
+  | 'pointer'
 
 export type IconColor = 'green' | 'yellow'
 

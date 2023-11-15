@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { IconName, AppDivider, AppSegment } from 'client/ui-building-blocks'
+import { AppDivider, AppSegment } from 'client/ui-building-blocks'
 import { AppImage } from 'client/ui-building-blocks'
 
 import LoginForm from './LoginForm/login-form'
@@ -18,22 +18,22 @@ const AuthPage = () => {
   const APP_SEGMENT_CONFIG = useMemo(() => {
     return {
       [FormName.AuthenticationForm]: {
-        headerText: t('authPage.login.header'),
-        headerIconName: 'login',
+        text: t('authPage.login.header'),
+        iconProps: { name: 'login' },
       },
       [FormName.RegistrationForm]: {
-        headerText: t('authPage.register.header'),
-        headerIconName: 'register',
+        text: t('authPage.register.header'),
+        iconProps: { name: 'register' },
       },
       [FormName.RecoverPasswordForm]: {
-        headerText: t('authPage.recover.header'),
-        headerIconName: 'recover',
+        text: t('authPage.recover.header'),
+        iconProps: { name: 'recover' },
       },
-    } as Record<FormName, { headerText: string; headerIconName: IconName }>
+    }
   }, [t])
 
   return (
-    <AppSegment {...APP_SEGMENT_CONFIG[activeForm]} width="small" centered>
+    <AppSegment width="small" centered headerProps={APP_SEGMENT_CONFIG[activeForm]}>
       {activeForm !== FormName.RegistrationForm && (
         <>
           <AppImage
