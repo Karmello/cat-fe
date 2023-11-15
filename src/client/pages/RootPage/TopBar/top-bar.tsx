@@ -75,9 +75,6 @@ const TopBar = () => {
             <AppHeader text={t('rootPage.topBar.appNameShort')} color="highlighted" />
           </div>
         </Menu.Item>
-        <Menu.Item onClick={getOnClickHandler('/create')}>
-          <AppHeader text={t('rootPage.topBar.create')} color="light" size="small" />
-        </Menu.Item>
         <Menu.Menu>
           <Dropdown
             simple
@@ -112,6 +109,9 @@ const TopBar = () => {
             </Dropdown.Menu>
           </Dropdown>
         </Menu.Menu>
+        <Menu.Item onClick={getOnClickHandler('/create')}>
+          <AppHeader text={t('rootPage.topBar.create')} color="light" size="small" />
+        </Menu.Item>
         <Menu.Menu position="right">
           <Dropdown
             simple
