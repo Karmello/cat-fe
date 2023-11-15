@@ -7,7 +7,7 @@ export default {
         icon: 'thumbsUp',
         header: 'What is "Numbers Don\'t Lie" ?',
         content: [
-          "- it's a question-answer type of application",
+          "- it's a question-answer type of an application",
           "- it's a platform for storing long-lived questions asked and answered by the users",
         ],
       },
