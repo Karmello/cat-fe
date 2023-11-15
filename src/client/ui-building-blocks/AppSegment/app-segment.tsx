@@ -49,7 +49,7 @@ const AppSegment = (props: AppSegmentProps) => {
           <AppHeader
             text={headerText}
             size={headerSize}
-            iconName={headerIconName}
+            iconProps={{ name: headerIconName, position: 'left' }}
             rightSlot={headerRightSlot}
             dividing
             marginBottom={headerMarginBottom}

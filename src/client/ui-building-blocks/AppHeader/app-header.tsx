@@ -2,18 +2,11 @@ import { ReactNode } from 'react'
 import { Header } from 'client/semantic-imports'
 import classNames from 'classnames'
 
-import {
-  IconName,
-  AppParagraph,
-  AppIcon,
-  TextColor,
-  TextDecoration,
-  Size,
-  IconColor,
-  AppDivider,
-} from '..'
+import { AppParagraph, AppIcon, TextColor, TextDecoration, Size, AppDivider } from '..'
 
 import { Theme } from 'client/utils'
+
+import { AppIconProps } from '../AppIcon/app-icon'
 
 import styles from './app-header.module.scss'
 
@@ -23,9 +16,6 @@ type AppHeaderProps = {
   marginBottom?: boolean | Size
   color?: TextColor
   decoration?: TextDecoration
-  iconName?: IconName
-  iconColor?: IconColor
-  iconPopupText?: string
   dividing?: boolean
   centered?: boolean
   loading?: boolean
@@ -35,7 +25,7 @@ type AppHeaderProps = {
   theme?: Theme
   dataTestId?: string
   onClick?: (e) => void
-  onIconClick?: () => void
+  iconProps?: AppIconProps & { position?: 'left' | 'right' }
 }
 
 const AppHeader = (props: AppHeaderProps) => {
@@ -45,9 +35,6 @@ const AppHeader = (props: AppHeaderProps) => {
     marginBottom = false,
     color,
     decoration,
-    iconName,
-    iconColor,
-    iconPopupText,
     dividing = false,
     centered = false,
     loading = false,
@@ -57,15 +44,35 @@ const AppHeader = (props: AppHeaderProps) => {
     theme,
     dataTestId,
     onClick,
-    onIconClick,
+    iconProps,
   } = props
+
+  const Icon = () => {
+    if (!iconProps?.name) {
+      return null
+    }
+    return (
+      <div className={styles.iconContainer}>
+        <AppIcon
+          {...iconProps}
+          size={iconProps.size || size}
+          pointer={Boolean(iconProps.onClick)}
+        />
+      </div>
+    )
+  }
 
   return (
     <>
       <Header
-        className={classNames(styles.appHeader, centered && styles.centered)}
+        className={classNames(
+          styles.appHeader,
+          iconProps?.name && styles[iconProps.position],
+          centered && styles.centered
+        )}
         content={
           <div className={styles.headerContent}>
+            {iconProps?.position === 'left' ? <Icon /> : null}
             <div className={styles.paragraphContainer}>
               <AppParagraph
                 text={text}
@@ -80,18 +87,7 @@ const AppHeader = (props: AppHeaderProps) => {
                 onClick={onClick}
               />
             </div>
-            {iconName && (
-              <div>
-                <AppIcon
-                  name={iconName}
-                  color={iconColor}
-                  size={size}
-                  popupText={iconPopupText}
-                  onClick={onIconClick}
-                  pointer={Boolean(onIconClick)}
-                />
-              </div>
-            )}
+            {iconProps?.position === 'right' ? <Icon /> : null}
             {!loading && rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}
           </div>
         }

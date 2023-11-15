@@ -52,9 +52,18 @@ const Badge = ({ data, isLoading }: Props) => {
       <AppHeader
         text={data?.user.username}
         size="xlarge"
-        iconName={displayEmailConfirmedIcon ? 'checked' : null}
-        iconColor="green"
-        iconPopupText={t('profilePage.badge.emailStatus.confirmed')}
+        iconProps={
+          displayEmailConfirmedIcon
+            ? {
+                name: 'checked',
+                color: 'green',
+                popupText: t('profilePage.badge.emailStatus.confirmed'),
+                position: 'right',
+                size: 'large',
+                inverted: true,
+              }
+            : null
+        }
         loading={isLoading}
         marginBottom="small"
         rightSlot={

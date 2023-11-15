@@ -1,6 +1,7 @@
 .appIcon {
   &.defaultColor {
     color: var(--icon) !important;
+    margin: 0 !important;
   }
 
   &.disabled {
@@ -14,26 +15,26 @@
   // size
   &.small {
     font-size: 14px !important;
-    margin: 0 0 3px 6px !important;
+    margin-bottom: 3px !important;
   }
 
   &.medium {
     font-size: 17px !important;
-    margin: 0 0 3px 7px !important;
+    margin-bottom: 3px !important;
   }
 
   &.large {
     font-size: 21px !important;
-    margin: 0 0 2px 8px !important;
+    margin-bottom: 2px !important;
   }
 
   &.xlarge {
-    font-size: 26px !important;
-    margin: 0 0 4px 10px !important;
+    font-size: 25px !important;
+    margin-bottom: 4px !important;
   }
 
   &.xxlarge {
-    font-size: 26px !important;
-    margin: 0 0 4px 14px !important;
+    font-size: 30px !important;
+    margin-bottom: 4px !important;
   }
 }

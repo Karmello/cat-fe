@@ -19,26 +19,36 @@ const HeaderPreview = ({ theme }: Props) => {
         <AppHeader
           text="Small"
           size="small"
-          iconName="checked"
+          iconProps={{ name: 'checked' }}
           marginBottom="xsmall"
           centered
         />
         <AppHeader
           text="Medium"
           size="medium"
-          iconName="checked"
+          iconProps={{ name: 'checked' }}
           marginBottom="xsmall"
           centered
         />
         <AppHeader
           text="Large"
           size="large"
-          iconName="checked"
+          iconProps={{ name: 'checked' }}
           marginBottom="xsmall"
           centered
         />
-        <AppHeader text="Extra large" size="xlarge" iconName="checked" centered />
-        <AppHeader text="Double extra large" size="xxlarge" iconName="checked" centered />
+        <AppHeader
+          text="Extra large"
+          size="xlarge"
+          iconProps={{ name: 'checked' }}
+          centered
+        />
+        <AppHeader
+          text="Double extra large"
+          size="xxlarge"
+          iconProps={{ name: 'checked' }}
+          centered
+        />
       </AppSegment>
       <AppSegment headerText="Loading" headerMarginBottom="small">
         <AppHeader

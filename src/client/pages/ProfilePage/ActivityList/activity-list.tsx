@@ -46,7 +46,7 @@ const ActivityList = () => {
     return (
       <div key={i} className={styles.activityItem} onClick={onQuestionLinkClick}>
         <div className={styles.iconContainer}>
-          <AppIcon name={CONFIG[fieldName]} />
+          <AppIcon name={CONFIG[fieldName]} size="small" />
         </div>
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>

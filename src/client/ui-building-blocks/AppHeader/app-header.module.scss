@@ -1,6 +1,18 @@
 .appHeader {
   margin: 0 !important;
 
+  &.left {
+    .paragraphContainer {
+      margin-left: 10px;
+    }
+  }
+
+  &.right {
+    .paragraphContainer {
+      margin-right: 10px;
+    }
+  }
+
   .headerContent {
     display: flex;
     align-items: center !important;
