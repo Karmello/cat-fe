@@ -67,12 +67,14 @@ const AppHeader = (props: AppHeaderProps) => {
       <Header
         className={classNames(
           styles.appHeader,
-          iconProps?.name && styles[iconProps.position],
+          iconProps && styles[iconProps.position || 'left'],
           centered && styles.centered
         )}
         content={
           <div className={styles.headerContent}>
-            {iconProps?.position === 'left' ? <Icon /> : null}
+            {iconProps && [undefined, 'left'].includes(iconProps.position) ? (
+              <Icon />
+            ) : null}
             <div className={styles.paragraphContainer}>
               <AppParagraph
                 text={text}

@@ -6,7 +6,10 @@ export default {
       {
         icon: 'thumbsUp',
         header: 'What is "Numbers Don\'t Lie" application ?',
-        content: ["- it's a question-answer app"],
+        content: [
+          "- it's a question-answer app",
+          '- its main purpose is to give a user ability to ask the community anything and ...',
+        ],
       },
       {
         icon: 'thumbsDown',

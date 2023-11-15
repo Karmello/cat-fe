@@ -98,7 +98,6 @@ const ReportQuestionModal = ({ questionId }: Props) => {
         <AppHeader
           text={t('app.modals.reportQuestion.header')}
           iconProps={{ name: 'bug' }}
-          size="large"
           dividing
         />
       }

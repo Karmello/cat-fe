@@ -64,7 +64,6 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
         <AppHeader
           text={t('app.modals.terminateQuestion.header')}
           iconProps={{ name: 'terminated' }}
-          size="large"
           dividing
         />
       }
