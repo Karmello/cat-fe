@@ -54,6 +54,7 @@ const AppHeader = (props: AppHeaderProps) => {
           {...iconProps}
           size={iconProps.size || size}
           pointer={Boolean(iconProps.onClick)}
+          circular
         />
       </div>
     )

@@ -17,6 +17,7 @@ export const APP_ICONS = {
   cube: 'cube',
   deactivation: 'user delete',
   displayPassword: 'eye',
+  dropdown: 'dropdown',
   external: 'share square',
   follow: 'eye',
   forward: 'arrow right',

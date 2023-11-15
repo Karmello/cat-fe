@@ -38,6 +38,7 @@ export type IconName =
   | 'thumbsDown'
   | 'keyboard'
   | 'pointer'
+  | 'dropdown'
 
 export type IconColor = 'green' | 'yellow'
 

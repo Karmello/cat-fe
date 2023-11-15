@@ -7,13 +7,13 @@ export default {
         icon: 'thumbsUp',
         header: 'What is "Numbers Don\'t Lie" ?',
         content: [
-          "- it's a question-answer app",
-          '- its main purpose is to give a user ability to ask the community anything and ...',
+          "- it's a question-answer type of application",
+          "- it's a platform for storing long-lived questions asked and answered by the users",
         ],
       },
       {
         icon: 'thumbsDown',
-        header: "What it's not ?",
+        header: 'What is it not ?',
         content: [
           "- it's not a poll application for short-lived, private polls only visible to a closed group of users",
         ],
@@ -22,10 +22,10 @@ export default {
         icon: 'pointer',
         header: 'How to start using it ?',
         content: [
-          '- first of all try to find some question by browsing through all questions grouped by status category and use search filters to filter out the ones you are not interested in and leave the ones you would like to see',
-          '- answer some questions that you feel are related to you. By doing so, you make the statistics more reliable. Your contribution matters very much.',
-          '- customize your new question in terms of a type, category, number of answers it has and more. Add it to the database, so it is instantly visible to other users.',
-          "- post question link on the internet, if you think it's worth checking out by wider audience.",
+          '- browse through all questions and find something that interests you, the questions are grouped by status and there are search filters you can use to narrow results to more specific',
+          '- answer some questions that you feel are related to you, by doing so you make the statistics more reliable, your contribution matters very much',
+          '- create your own question, customize it in terms of a type, category, number of answers it has and more, add it to the database, so it is instantly visible to other users',
+          "- share question link on the internet if you think it's worth checking out by wider audience, by doing so you make it more possible for the community to grow",
         ],
       },
       {
@@ -42,14 +42,12 @@ export default {
       {
         icon: 'payment',
         header: 'Payment',
-        content: [
-          'The service is totally free at the moment. It may change in the future.',
-        ],
+        content: ['- the service is totally free at the moment'],
       },
       {
         icon: 'security',
         header: 'Security',
-        content: ['Authorization token expires after 4 weeks.'],
+        content: ['- authorization token expires after 4 weeks'],
       },
     ],
   },

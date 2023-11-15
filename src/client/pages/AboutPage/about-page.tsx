@@ -18,7 +18,8 @@ const AboutPage = () => {
                 <AppSegment
                   headerProps={{
                     text: section.header,
-                    marginBottom: 'xsmall',
+                    color: 'secondary',
+                    marginBottom: 'small',
                     iconProps: {
                       name: section.icon,
                     },
@@ -26,7 +27,7 @@ const AboutPage = () => {
                   marginBottom="medium"
                 >
                   {section.content.map((p, i) => (
-                    <AppParagraph key={i} text={p} marginBottom="xxsmall" />
+                    <AppParagraph key={i} text={p} marginBottom="xsmall" />
                   ))}
                 </AppSegment>
               </div>
