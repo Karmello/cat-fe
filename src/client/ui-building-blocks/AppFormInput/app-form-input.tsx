@@ -79,6 +79,7 @@ const AppFormInput = (props: AppFormInputProps) => {
             disabled={disabled}
             pointer
             size="small"
+            circular={false}
           />
         )}
         {!isPassword && isClearable && value && (
@@ -88,6 +89,7 @@ const AppFormInput = (props: AppFormInputProps) => {
             disabled={disabled}
             pointer
             size="small"
+            circular={false}
           />
         )}
       </div>

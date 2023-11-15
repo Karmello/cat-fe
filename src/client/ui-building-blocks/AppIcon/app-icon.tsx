@@ -25,7 +25,7 @@ const AppIcon = (props: AppIconProps) => {
     color,
     disabled = false,
     inverted = false,
-    circular = false,
+    circular = true,
     pointer = false,
     popupText = '',
     onClick = null,
