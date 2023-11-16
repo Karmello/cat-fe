@@ -78,6 +78,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
       {user && user._id.toString() !== authUser._id.toString() && (
         <>
           <AppChip
+            variant="outlined"
             text={t('browseQuestionsPage.buttons.createdBy', {
               username: user.username,
             })}

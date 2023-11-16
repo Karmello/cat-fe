@@ -278,7 +278,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           Header={Header}
           Content={Content}
           Actions={
-            <AppGroup fullWidth alignment="horizontal">
+            <AppGroup fullWidth alignment="horizontal" gapSize="small">
               <AppButton
                 text={t('common.buttons.copyLink')}
                 disabled={!question}

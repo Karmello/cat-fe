@@ -108,12 +108,14 @@ button {
 // icons
 .appFormSelect div[role='listbox'],
 .appFormAutoComplete div[role='combobox'] {
+  i {
+    color: var(--icon) !important;
+  }
   i.dropdown {
     position: absolute !important;
     top: 11px !important;
     right: 19px !important;
     line-height: 30px !important;
-    color: var(--icon) !important;
   }
 }
 
