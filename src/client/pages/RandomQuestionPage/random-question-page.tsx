@@ -68,9 +68,11 @@ const RandomQuestionPage = () => {
         marginBottom: 'xsmall',
       }}
     >
-      {!loadingIds && !questionId ? (
+      {loadingIds || questionId ? (
+        <Question questionId={questionId} />
+      ) : (
         <>
-          <AppDivider size="large" />
+          <AppDivider size="small" />
           <AppParagraph
             text={t('common.info.nothingToDisplay')}
             centered
@@ -80,10 +82,9 @@ const RandomQuestionPage = () => {
             text={t('common.buttons.refresh')}
             onClick={fetchRandomIds}
             position="center"
+            loading={loadingIds}
           />
         </>
-      ) : (
-        <Question questionId={questionId} />
       )}
     </AppSegment>
   )

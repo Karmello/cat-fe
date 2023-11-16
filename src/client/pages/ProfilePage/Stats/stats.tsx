@@ -4,6 +4,7 @@ import { Filter, IUser } from 'atw-shared/utils'
 import { formatNumber } from 'client/helpers'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
+
 import {
   AppButton,
   AppDivider,
@@ -30,8 +31,7 @@ const Stats = ({ data }: Props) => {
 
   const accountStatus = getAccountStatus(data?.user)
 
-  const enableGoToQuestionsButton =
-    isAccountFull(accountStatus) && data?.count.questions > 0
+  const enableGoToQuestionsButton = isAccountFull(accountStatus)
 
   const onUserQuestionsClick = () => {
     setBrowseQuestionsPageState(state => ({

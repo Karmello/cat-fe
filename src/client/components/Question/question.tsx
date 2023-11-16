@@ -47,6 +47,7 @@ type Props = {
   questionId: string
   questionsData?: TQuestionsData
   isInModal?: boolean
+  minReqTimeMs?: number
 }
 
 const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
