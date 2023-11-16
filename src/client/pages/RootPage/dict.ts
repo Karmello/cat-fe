@@ -30,7 +30,7 @@ export default {
       section1: {
         header: 'About',
         content:
-          'This app was created to collect opinions and show reliable statistics without manipulating them. It can be considered a tool for building an authentic source of truth for all of us.',
+          'Although the app has been officially released to production it is still being developed and new features are expected to be coming out constantly in the future.',
       },
       section2: {
         header: 'Contact',
@@ -39,7 +39,8 @@ export default {
       },
       section3: {
         header: 'Donation',
-        content: 'If you wish, you can donate some money to us using STRIPE PAYMENTS.',
+        content:
+          "You don't know what to do with you money ? Donate using STRIPE PAYMENTS.",
       },
     },
     activationBox: {

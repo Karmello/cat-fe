@@ -92,7 +92,7 @@ const ActionBtns = ({ question }: Props) => {
           disabled={!question}
           onClick={onFollowBtnClick}
           size="small"
-          variant={question?.isRequestorFollowing ? 'filled' : 'outlined'}
+          variant="outlined"
           position="right"
         />
       )}

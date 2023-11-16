@@ -6,6 +6,12 @@
   .content {
     display: flex;
     align-items: center;
+
+    i {
+      position: relative;
+      top: 2px;
+      left: 6px;
+    }
   }
 
   // variant

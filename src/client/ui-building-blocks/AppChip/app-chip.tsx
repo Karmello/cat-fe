@@ -37,14 +37,13 @@ const AppChip = (props: AppChipProps) => {
         <div className={styles.content}>
           {text ? <div>{text}</div> : null}
           {iconName && (
-            <div>
-              <AppIcon
-                name={iconName}
-                size={size}
-                onClick={onIconClick}
-                pointer={Boolean(onIconClick)}
-              />
-            </div>
+            <AppIcon
+              name={iconName}
+              size={size}
+              onClick={onIconClick}
+              pointer={Boolean(onIconClick)}
+              circular={false}
+            />
           )}
         </div>
       }

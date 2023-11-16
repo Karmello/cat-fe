@@ -7,7 +7,7 @@ export default {
         icon: 'thumbsUp',
         header: 'What is "Numbers Don\'t Lie" ?',
         content: [
-          "- it's a question-answer type of an application",
+          "- it's a question-answer type of application",
           "- it's a platform for storing long-lived transparent questions asked and answered by the users",
         ],
       },
@@ -29,25 +29,13 @@ export default {
         ],
       },
       {
-        icon: 'cube',
-        header: 'Rules',
+        icon: 'write',
+        header: 'When creating new question ...',
         content: [
-          '- use only English language when creating questions',
+          '- use only English language',
           '- do not use offensive words',
           '- do not duplicate data, check for similar questions before creating new one',
-          '- report any question that in your opinion does not follow the rules',
-          '- most active users are determined by a [created questions + answered questions] count',
         ],
-      },
-      {
-        icon: 'payment',
-        header: 'Payment',
-        content: ['- the service is totally free at the moment'],
-      },
-      {
-        icon: 'security',
-        header: 'Security',
-        content: ['- authorization token expires after 4 weeks'],
       },
     ],
   },

@@ -73,11 +73,13 @@ const HomePage = () => {
         <AppDivider />
         <AppGroup centered alignment="verticalMobile" fullWidth="mobile" gapSize="medium">
           <AppButton
+            variant="outlined"
             text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
             position="center"
           />
           <AppButton
+            variant="outlined"
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
             position="center"

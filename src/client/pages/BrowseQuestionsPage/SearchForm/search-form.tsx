@@ -75,6 +75,19 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
         })
       })}
     >
+      {user && user._id.toString() !== authUser._id.toString() && (
+        <>
+          <AppChip
+            text={t('browseQuestionsPage.buttons.createdBy', {
+              username: user.username,
+            })}
+            iconName="close"
+            onIconClick={onUserFilterClear}
+            centered
+          />
+          <AppDivider />
+        </>
+      )}
       <Controller
         control={control}
         name="categories"
@@ -110,18 +123,6 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
           )
         }}
       />
-      {user && user._id.toString() !== authUser._id.toString() && (
-        <>
-          <AppDivider />
-          <AppChip
-            text={t('browseQuestionsPage.buttons.createdBy', {
-              username: user.username,
-            })}
-            iconName="close"
-            onIconClick={onUserFilterClear}
-          />
-        </>
-      )}
       <AppGroup fullWidth="mobile" alignment="verticalMobile" centered>
         <AppButton
           id="search-form-submit-btn"

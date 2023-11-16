@@ -91,7 +91,7 @@ const UpdateUserDetailsForm = () => {
               type="submit"
             />
             <AppButton
-              variant="blank"
+              variant="outlined"
               text={t('common.buttons.reset')}
               disabled={isUpdatingUser || !isDirty}
               onClick={onResetClick}
