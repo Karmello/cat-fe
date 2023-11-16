@@ -1,0 +1,160 @@
+$formCtrlBorderRadius: 5px;
+$formCtrlFontSize: 18px;
+$formCtrlLineHeight: 23px;
+$formCtrlLetterSpacing: 0.25px;
+$formCtrlMinHeight: 55px;
+
+$listMaxHeight: 300px;
+
+.appFormInput {
+  input {
+    border-radius: $formCtrlBorderRadius !important;
+    border-color: var(--border) !important;
+    background-color: var(--container) !important;
+
+    font-size: $formCtrlFontSize !important;
+    font-weight: normal !important;
+    line-height: $formCtrlLineHeight !important;
+    letter-spacing: $formCtrlLetterSpacing;
+    color: var(--text) !important;
+
+    min-height: $formCtrlMinHeight !important;
+    padding-top: 14px !important;
+    padding-right: 55px !important;
+  }
+}
+
+.appFormSelect {
+  div[role='listbox'],
+  div[role='alert'],
+  div[role='option'] {
+    font-size: $formCtrlFontSize !important;
+    font-weight: normal !important;
+    line-height: $formCtrlLineHeight !important;
+    letter-spacing: $formCtrlLetterSpacing;
+    color: var(--text) !important;
+  }
+
+  div[role='listbox'],
+  div[role='alert'] {
+    border-radius: $formCtrlBorderRadius !important;
+    border-color: var(--border) !important;
+    background-color: var(--container) !important;
+  }
+
+  div[role='option'],
+  div[role='listbox'] .menu {
+    background-color: var(--container) !important;
+    border-color: var(--border) !important;
+  }
+
+  div[role='listbox'] .menu {
+    max-height: $listMaxHeight !important;
+  }
+
+  div[role='listbox'] {
+    min-height: $formCtrlMinHeight !important;
+    padding-top: 16px !important;
+  }
+}
+
+.appFormAutoComplete {
+  .ui.dropdown .menu {
+    background: var(--bg) !important;
+  }
+
+  div[role='combobox'],
+  div[role='option'] {
+    font-size: $formCtrlFontSize !important;
+    font-weight: normal !important;
+    line-height: $formCtrlLineHeight !important;
+    letter-spacing: $formCtrlLetterSpacing;
+    color: var(--text) !important;
+  }
+
+  div[role='combobox'] {
+    border-radius: $formCtrlBorderRadius !important;
+    border-color: var(--border) !important;
+    background-color: var(--container) !important;
+    min-height: $formCtrlMinHeight !important;
+    padding-top: 16px !important;
+  }
+
+  div[role='combobox'].multiple {
+    padding-top: 7px !important;
+  }
+
+  div[role='listbox'] {
+    // border: none !important;
+    border: 1px solid var(--border) !important;
+    max-height: $listMaxHeight !important;
+  }
+
+  div[role='option'] {
+    background-color: var(--container) !important;
+    border-color: var(--border) !important;
+  }
+
+  div[role='combobox'] a {
+    background-color: var(--btn) !important;
+    color: var(--btn-text) !important;
+    cursor: default !important;
+    font-weight: normal !important;
+    text-decoration: none !important;
+    padding: 9px 13px !important;
+    box-shadow: none !important;
+    margin-left: 3px !important;
+    margin-bottom: 3px !important;
+    border-radius: $formCtrlBorderRadius !important;
+  }
+}
+
+.appDatePicker {
+  input {
+    border-radius: $formCtrlBorderRadius !important;
+    border-color: var(--border) !important;
+    background-color: var(--container) !important;
+
+    font-size: $formCtrlFontSize !important;
+    font-weight: normal !important;
+    line-height: $formCtrlLineHeight !important;
+    letter-spacing: $formCtrlLetterSpacing;
+    color: var(--text) !important;
+
+    min-height: $formCtrlMinHeight !important;
+    padding-top: 16px !important;
+  }
+}
+
+.appFormSelect div[role='listbox'],
+.appFormAutoComplete div[role='combobox'] {
+  i {
+    color: var(--icon) !important;
+  }
+  i.dropdown {
+    position: absolute !important;
+    top: 10px !important;
+    right: 19px !important;
+    font-size: 18px !important;
+    line-height: 30px !important;
+  }
+}
+
+.appNavigation {
+  div[role='navigation'] {
+    font-size: 17px !important;
+  }
+
+  div[role='navigation'] > a {
+    min-width: 57px !important;
+  }
+
+  div[role='listbox'] {
+    min-width: 75px !important;
+    padding-top: 4px !important;
+  }
+}
+
+.appSnackBar .Toastify__toast {
+  font-size: 16px !important;
+}

@@ -57,7 +57,7 @@ const AppDatePicker = (props: AppDatePickerProps) => {
             autoComplete="off"
             locale={DATE_PICKER_LOCALES[i18n.language]}
             showToday={false}
-            inverted={currentTheme === 'dark'}
+            inverted={currentTheme === 'light'}
             clearIcon={null}
             icon={null}
             keepOpenOnClear

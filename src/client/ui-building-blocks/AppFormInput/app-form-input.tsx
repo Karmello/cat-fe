@@ -78,8 +78,7 @@ const AppFormInput = (props: AppFormInputProps) => {
             onClick={handlePasswordVisibilityToggle}
             disabled={disabled}
             pointer
-            size="small"
-            circular={false}
+            circular
           />
         )}
         {!isPassword && isClearable && value && (
@@ -88,8 +87,7 @@ const AppFormInput = (props: AppFormInputProps) => {
             onClick={onClearText}
             disabled={disabled}
             pointer
-            size="small"
-            circular={false}
+            circular
           />
         )}
       </div>
