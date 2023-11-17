@@ -8,10 +8,11 @@ import { AppParagraph } from 'client/ui-building-blocks'
 type AppFormAutoCompleteProps = {
   label: string
   placeholder: string
-  value: string
+  value: string[]
   options: { value: string; text: string }[]
   disabled?: boolean
   multiple?: boolean
+  required?: boolean
   error?: string
   onChange: (e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => void
 }
@@ -26,17 +27,26 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
     options = [],
     disabled = false,
     multiple = false,
+    required = false,
     error = '',
     onChange,
   } = props
+
+  const excludeAllOption = !multiple || required
 
   return (
     <div className="appFormAutoComplete">
       <Form.Dropdown
         label={<AppParagraph text={label} size="small" marginBottom="xxsmall" />}
         placeholder={placeholder}
-        value={value}
-        options={options}
+        value={
+          excludeAllOption
+            ? value
+            : value.length
+              ? value.filter(v => v !== 'all')
+              : ['all']
+        }
+        options={excludeAllOption ? options : [{ value: 'all', text: 'All' }, ...options]}
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
           if (e) {
             e.target.value = String(data.value)

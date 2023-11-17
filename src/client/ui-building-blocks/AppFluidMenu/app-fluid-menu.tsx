@@ -1,7 +1,7 @@
 import { ReactNode, useState } from 'react'
 import isArray from 'lodash/isArray'
 
-import { AppButton, AppDivider, AppGroup, IconName } from '..'
+import { AppButton, AppGroup, IconName } from '..'
 
 import styles from './app-fluid-menu.module.scss'
 
@@ -54,7 +54,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
               )
             })}
           </AppGroup>
-          <AppDivider />
+          {/* <AppDivider /> */}
         </div>
       ) : null}
       <div className={styles.content}>

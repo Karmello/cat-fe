@@ -95,7 +95,6 @@ const SettingsPage = () => {
         iconProps: {
           name: 'settings',
         },
-        marginBottom: 'large',
       }}
     >
       <AppFluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>

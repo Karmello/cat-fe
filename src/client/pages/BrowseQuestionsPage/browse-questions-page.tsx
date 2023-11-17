@@ -171,7 +171,6 @@ const BrowseQuestionsPage = () => {
       <AppSegment
         headerProps={{
           text: t('browseQuestionsPage.header'),
-          marginBottom: 'large',
           iconProps: {
             name: 'search',
           },
@@ -188,7 +187,7 @@ const BrowseQuestionsPage = () => {
           }
           size="small"
         />
-        <AppDivider size="large" />
+        <AppDivider />
         <AppFluidMenu
           menuItems={menuItems}
           defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}

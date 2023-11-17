@@ -64,6 +64,7 @@ $listMaxHeight: 300px;
     background: var(--bg) !important;
   }
 
+  input,
   div[role='combobox'],
   div[role='option'] {
     font-size: $formCtrlFontSize !important;
@@ -86,7 +87,6 @@ $listMaxHeight: 300px;
   }
 
   div[role='listbox'] {
-    // border: none !important;
     border: 1px solid var(--border) !important;
     max-height: $listMaxHeight !important;
   }
@@ -107,6 +107,12 @@ $listMaxHeight: 300px;
     margin-left: 3px !important;
     margin-bottom: 3px !important;
     border-radius: $formCtrlBorderRadius !important;
+  }
+
+  div[role='combobox'] a[value='all'] {
+    i {
+      display: none;
+    }
   }
 }
 
@@ -151,7 +157,7 @@ $listMaxHeight: 300px;
   }
 
   div[role='listbox'] {
-    padding-top: 4px !important;
+    padding-top: 3px !important;
   }
 }
 

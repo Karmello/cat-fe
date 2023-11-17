@@ -75,7 +75,6 @@ const ProfilePage = () => {
         iconProps: {
           name: 'user',
         },
-        marginBottom: 'large',
         rightSlot: isProfileUserAuthUser ? (
           <AppContextMenu items={contextMenuItems} pointing="top right" />
         ) : null,

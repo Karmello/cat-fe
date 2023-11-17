@@ -2,7 +2,7 @@ import classNames from 'classnames'
 
 import { Button } from 'client/semantic-imports'
 
-import { IconName, APP_ICONS, Size, ButtonVariant, ButtonType, Position } from '..'
+import { IconName, Size, ButtonVariant, ButtonType, Position, AppIcon } from '..'
 
 import styles from './app-button.module.scss'
 import classes from '../classes.module.scss'
@@ -52,7 +52,18 @@ const AppButton = (props: AppButtonProps) => {
           textLeft && classes.textLeft
         )}
         content={text}
-        icon={iconName && !rest.loading && { name: APP_ICONS[iconName] }}
+        icon={
+          iconName && (
+            <span
+              style={{
+                visibility: rest.loading ? 'hidden' : 'visible',
+                marginRight: '8px',
+              }}
+            >
+              <AppIcon name={iconName} circular={false} />
+            </span>
+          )
+        }
         fluid={fullWidth}
         data-testid={dataTestId}
         aria-label={ariaLabel}

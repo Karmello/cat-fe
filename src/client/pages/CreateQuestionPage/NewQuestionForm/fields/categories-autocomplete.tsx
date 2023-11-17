@@ -52,6 +52,7 @@ const CategoriesAutocomplete = ({ isLoading }: Props) => {
               onChange({ target: { value: data.value } })
             }}
             multiple
+            required
             error={String(errors.categories?.message || '')}
           />
         )
