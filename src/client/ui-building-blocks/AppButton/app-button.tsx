@@ -57,7 +57,7 @@ const AppButton = (props: AppButtonProps) => {
             <span
               style={{
                 visibility: rest.loading ? 'hidden' : 'visible',
-                marginRight: '8px',
+                marginRight: text ? '8px' : '0px',
               }}
             >
               <AppIcon name={iconName} circular={false} />

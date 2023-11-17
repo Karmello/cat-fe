@@ -54,7 +54,6 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
               )
             })}
           </AppGroup>
-          {/* <AppDivider /> */}
         </div>
       ) : null}
       <div className={styles.content}>

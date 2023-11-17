@@ -46,7 +46,11 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
               ? value.filter(v => v !== 'all')
               : ['all']
         }
-        options={excludeAllOption ? options : [{ value: 'all', text: 'All' }, ...options]}
+        options={
+          excludeAllOption || value.length
+            ? options
+            : [{ value: 'all', text: 'All' }, ...options]
+        }
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
           if (e) {
             e.target.value = String(data.value)
