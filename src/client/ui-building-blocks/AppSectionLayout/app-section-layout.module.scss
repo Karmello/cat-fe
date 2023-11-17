@@ -48,6 +48,6 @@
   }
 
   .border:not(:last-child).inverted {
-    border-right: 1px solid var(--border-inverted);
+    border-right: 1px solid var(--border-inverted) !important;
   }
 }

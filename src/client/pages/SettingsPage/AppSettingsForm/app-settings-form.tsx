@@ -67,21 +67,20 @@ const AppSettingsForm = () => {
     ]
   }, [t])
 
+  const onSubmit = handleSubmit(({ theme, lang }: FormValues) => {
+    reset({
+      theme,
+      lang,
+    })
+    const html = document.querySelector('html')
+    html.dataset.theme = theme
+    i18n.changeLanguage(lang)
+    setLocalUserConfig(authUser._id.toString(), lang, theme)
+  })
+
   return (
     <AppSegment width="small" centered>
-      <AppForm
-        onSubmit={handleSubmit(({ theme, lang }: FormValues) => {
-          reset({
-            theme,
-            lang,
-          })
-          setLocalUserConfig(authUser._id.toString(), lang)
-          i18n.changeLanguage(lang)
-          setLocalUserConfig(authUser._id.toString(), undefined, theme)
-          const html = document.querySelector('html')
-          html.dataset.theme = theme
-        })}
-      >
+      <AppForm onSubmit={onSubmit}>
         <Controller
           control={control}
           name="lang"

@@ -86,7 +86,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
             onClick={onDelete}
           />
           <AppButton
-            variant="blank"
+            variant="outlined"
             text={t('common.buttons.cancel')}
             disabled={isDeleting}
             onClick={onCloseClick}

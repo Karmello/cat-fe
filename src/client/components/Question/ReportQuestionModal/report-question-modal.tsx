@@ -139,7 +139,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
             type="submit"
           />
           <AppButton
-            variant="blank"
+            variant="outlined"
             text={t('common.buttons.cancel')}
             disabled={isCreatingReport}
             onClick={onClose}

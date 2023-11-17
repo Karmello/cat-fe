@@ -77,7 +77,7 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
             onClick={onTerminate}
           />
           <AppButton
-            variant="blank"
+            variant="outlined"
             disabled={isTerminating}
             text={t('common.buttons.cancel')}
             onClick={onCloseClick}

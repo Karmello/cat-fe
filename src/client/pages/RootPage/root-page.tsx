@@ -186,11 +186,7 @@ const RootPage = () => {
               </Routes>
             </PageContainer>
           </div>
-          {pathname !== '/about' && (
-            <div>
-              <Footer />
-            </div>
-          )}
+          {pathname !== '/about' && <Footer />}
         </div>
       </>
     )
