@@ -52,7 +52,7 @@ const AppButton = (props: AppButtonProps) => {
           textLeft && classes.textLeft
         )}
         content={text}
-        icon={iconName && { name: APP_ICONS[iconName] }}
+        icon={iconName && !rest.loading && { name: APP_ICONS[iconName] }}
         fluid={fullWidth}
         data-testid={dataTestId}
         aria-label={ariaLabel}

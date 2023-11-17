@@ -43,6 +43,7 @@ const AppNavigation = ({
         icon={null}
         selection
         compact
+        fluid
         placeholder={t('common.list.pagination.placeholder')}
         options={Array.from({ length: totalPages }).map((value, index) => ({
           key: index + 1,

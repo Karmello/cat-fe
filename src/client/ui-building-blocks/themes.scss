@@ -16,6 +16,8 @@ $fire-brick-red: #b22222;
 
 $light-bg: $snow-white;
 $dark-bg: $charleston-green;
+$light-form-bg: $ivory-white;
+$dark-form-bg: $eerie-black;
 $light-text: $ivory-white;
 $dark-text: $cool-black;
 $light-container: $ghost-white;
@@ -33,8 +35,6 @@ $dark-border: rgba(0, 0, 0, 0.1);
   --highlighted-text: #{$chartreuse-yellow};
   --gray-text: #{$gray};
   --icon: #{$rose-red};
-  --category-chip: #{$dark-text};
-  --category-chip-bg: #{$twinbed-blue};
   --btn: #{$twinbed-blue};
   --btn-text: #{$cool-black};
   --warning-btn: #{$rose-red};
@@ -50,6 +50,7 @@ $dark-border: rgba(0, 0, 0, 0.1);
 html[data-theme='light'] {
   --bg: #{$light-bg};
   --bg-inverted: #{$dark-bg};
+  --form-bg: #{$light-form-bg};
   --text: #{$dark-text};
   --text-inverted: #{$light-text};
   --container: #{$light-container};
@@ -64,6 +65,7 @@ html[data-theme='light'] {
 html[data-theme='dark'] {
   --bg: #{$dark-bg};
   --bg-inverted: #{$light-bg};
+  --form-bg: #{$dark-form-bg};
   --text: #{$light-text};
   --text-inverted: #{$dark-text};
   --container: #{$dark-container};

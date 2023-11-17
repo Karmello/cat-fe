@@ -1,5 +1,15 @@
+.appNavigation {
+  display: flex !important;
+  z-index: 9999999 !important;
+  max-width: 450px;
+}
+
 .appNavigation > * {
   padding: 0 !important;
+}
+
+.appNavigation a[type='pageItem'] {
+  flex: 1 !important;
 }
 
 .appNavigation i {
@@ -8,7 +18,7 @@
 
 .appNavigation,
 .pageSelect {
-  background-color: var(--container-element) !important;
+  background-color: var(--form-bg) !important;
 }
 
 .pageSelect {
@@ -24,7 +34,7 @@
 
 .pageSelect div {
   font-weight: bold !important;
-  background-color: var(--container-element) !important;
+  background-color: var(--form-bg) !important;
 }
 
 .pageSelect div,

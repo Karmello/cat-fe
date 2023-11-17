@@ -3,6 +3,7 @@ $formCtrlFontSize: 18px;
 $formCtrlLineHeight: 23px;
 $formCtrlLetterSpacing: 0.25px;
 $formCtrlMinHeight: 55px;
+$formCtrlBg: var(--form-bg);
 
 $listMaxHeight: 300px;
 
@@ -10,7 +11,7 @@ $listMaxHeight: 300px;
   input {
     border-radius: $formCtrlBorderRadius !important;
     border-color: var(--border) !important;
-    background-color: var(--container) !important;
+    background-color: $formCtrlBg !important;
 
     font-size: $formCtrlFontSize !important;
     font-weight: normal !important;
@@ -39,12 +40,12 @@ $listMaxHeight: 300px;
   div[role='alert'] {
     border-radius: $formCtrlBorderRadius !important;
     border-color: var(--border) !important;
-    background-color: var(--container) !important;
+    background-color: $formCtrlBg !important;
   }
 
   div[role='option'],
   div[role='listbox'] .menu {
-    background-color: var(--container) !important;
+    background-color: $formCtrlBg !important;
     border-color: var(--border) !important;
   }
 
@@ -75,7 +76,7 @@ $listMaxHeight: 300px;
   div[role='combobox'] {
     border-radius: $formCtrlBorderRadius !important;
     border-color: var(--border) !important;
-    background-color: var(--container) !important;
+    background-color: $formCtrlBg !important;
     min-height: $formCtrlMinHeight !important;
     padding-top: 16px !important;
   }
@@ -91,7 +92,7 @@ $listMaxHeight: 300px;
   }
 
   div[role='option'] {
-    background-color: var(--container) !important;
+    background-color: $formCtrlBg !important;
     border-color: var(--border) !important;
   }
 
@@ -113,7 +114,7 @@ $listMaxHeight: 300px;
   input {
     border-radius: $formCtrlBorderRadius !important;
     border-color: var(--border) !important;
-    background-color: var(--container) !important;
+    background-color: $formCtrlBg !important;
 
     font-size: $formCtrlFontSize !important;
     font-weight: normal !important;
@@ -145,12 +146,11 @@ $listMaxHeight: 300px;
     font-size: 17px !important;
   }
 
-  div[role='navigation'] > a {
+  div[role='navigation'] > a.icon {
     min-width: 57px !important;
   }
 
   div[role='listbox'] {
-    min-width: 75px !important;
     padding-top: 4px !important;
   }
 }
