@@ -60,7 +60,7 @@ const AppButton = (props: AppButtonProps) => {
                 marginRight: text ? '9px' : '0px',
               }}
             >
-              <AppIcon name={iconName} circular={false} />
+              <AppIcon name={iconName} circular={false} size={size} />
             </span>
           )
         }

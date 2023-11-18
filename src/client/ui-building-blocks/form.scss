@@ -67,6 +67,10 @@ $listMaxHeight: 300px;
 }
 
 .appFormAutoComplete {
+  .ui.dropdown .menu {
+    background: var(--bg) !important;
+  }
+
   input,
   div[role='combobox'],
   div[role='alert'],
@@ -172,6 +176,7 @@ $listMaxHeight: 300px;
 .appNavigation {
   div[role='navigation'] {
     font-size: 17px !important;
+    z-index: 1 !important;
   }
 
   div[role='navigation'] > a.icon {

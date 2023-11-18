@@ -51,7 +51,11 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
   } as IQuestion
 
   const onBackClick = () => {
-    setActiveScreen('FORM_2')
+    if (type !== QuestionType.SingleChoiceYesOrNo) {
+      setActiveScreen('FORM_2')
+    } else {
+      setActiveScreen('FORM_1')
+    }
     fixScrollPosition(false)
   }
 
