@@ -5,6 +5,8 @@ import { AccountStatus, Filter, IUser } from 'atw-shared/utils'
 type TAppContext = {
   isAppLoading: boolean
   setIsAppLoading: (isLoading: boolean) => void
+  showAppDimmer: boolean
+  setShowAppDimmer: (showAppDimmer: boolean) => void
   isInReanswerMode: boolean
   setIsInReanswerMode: (isInReanswerMode: boolean) => void
   listActiveQuestionId: string | null
@@ -47,6 +49,7 @@ type BrowseQuestionsPageState = {
 
 export const AppContextProvider = ({ children }: Props) => {
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
+  const [showAppDimmer, setShowAppDimmer] = useState<boolean>(false)
   const [isInReanswerMode, setIsInReanswerMode] = useState<boolean>(false)
   const [listActiveQuestionId, setListActiveQuestionId] = useState<string | null>(null)
   const [randomQuestionIndex, setRandomQuestionIndex] = useState<number>(null)
@@ -73,6 +76,8 @@ export const AppContextProvider = ({ children }: Props) => {
       value={{
         isAppLoading,
         setIsAppLoading,
+        showAppDimmer,
+        setShowAppDimmer,
         isInReanswerMode,
         setIsInReanswerMode,
         listActiveQuestionId,

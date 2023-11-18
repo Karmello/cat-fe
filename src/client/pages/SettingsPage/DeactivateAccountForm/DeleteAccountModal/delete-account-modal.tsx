@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
 import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
 import { useModalDialogContext } from 'client/hooks'
@@ -12,32 +11,29 @@ import {
   AppParagraph,
 } from 'client/ui-building-blocks'
 
-const DeleteAccountModal = () => {
-  const queryClient = useQueryClient()
+type Props = {
+  onClose: () => void
+}
+
+const DeleteAccountModal = ({ onClose }: Props) => {
   const { t } = useTranslation()
 
-  const { showDeleteAccountModal, toggleDeleteAccountModal } = useModalDialogContext()
+  const { showDeleteAccountModal } = useModalDialogContext()
 
   const { isFetching, refetch: getDeactivationLink } = useGetDeactivationLink({
     onSuccess: data => {
-      onCancelClick()
+      onClose()
       if (data?.msg) {
         displaySnackBar(data.msg)
       }
     },
     onError: err => {
-      onCancelClick()
+      onClose()
       if (err?.msg) {
         displaySnackBar(err.msg)
       }
     },
   })
-
-  const onCancelClick = () => {
-    if (!queryClient.isFetching() && !queryClient.isMutating()) {
-      toggleDeleteAccountModal(false)
-    }
-  }
 
   const onProceedClick = () => {
     getDeactivationLink()
@@ -46,7 +42,7 @@ const DeleteAccountModal = () => {
   return (
     <AppModalDialog
       open={showDeleteAccountModal}
-      onClose={onCancelClick}
+      onClose={onClose}
       Header={
         <AppHeader
           text={t('app.modals.deleteAccount.header')}
@@ -67,7 +63,7 @@ const DeleteAccountModal = () => {
             variant="outlined"
             text={t('common.buttons.cancel')}
             disabled={isFetching}
-            onClick={onCancelClick}
+            onClick={onClose}
           />
         </AppGroup>
       }

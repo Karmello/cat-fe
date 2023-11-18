@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
 
@@ -12,8 +13,12 @@ import {
 import { Form } from 'client/semantic-imports'
 import { useModalDialogContext } from 'client/hooks'
 
+import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
+
 const DeactivateAccounForm = () => {
   const { t } = useTranslation()
+
+  const queryClient = useQueryClient()
 
   const { toggleDeleteAccountModal } = useModalDialogContext()
 
@@ -30,43 +35,52 @@ const DeactivateAccounForm = () => {
   })
 
   const onSubmit = handleSubmit(() => {
-    reset()
     toggleDeleteAccountModal(true)
   })
 
+  const onClose = () => {
+    if (!queryClient.isFetching() && !queryClient.isMutating()) {
+      toggleDeleteAccountModal(false)
+      reset()
+    }
+  }
+
   return (
-    <AppSegment centered width="medium">
-      <AppMessageBox paragraphs={[t('settingsPage.deactivation.info')]} />
-      <AppDivider size="large" />
-      <AppSegment width="small" centered>
-        <Form onSubmit={onSubmit}>
-          <Controller
-            control={control}
-            name="deactivate"
-            rules={{
-              required: true,
-            }}
-            render={({ field: { value: deactivate, onChange } }) => {
-              return (
-                <AppFormCheckBox
-                  currentValues={deactivate}
-                  options={[{ value: 0, label: t('settingsPage.deactivation.label') }]}
-                  onChange={onChange}
-                />
-              )
-            }}
-          />
-          <AppDivider size="medium" />
-          <AppButton
-            variant="warning"
-            type="submit"
-            text={t('common.buttons.deactivate')}
-            disabled={!isDirty || Boolean(errors?.deactivate)}
-            position="center"
-          />
-        </Form>
+    <>
+      <DeleteAccountModal onClose={onClose} />
+      <AppSegment centered width="medium">
+        <AppMessageBox paragraphs={[t('settingsPage.deactivation.info')]} />
+        <AppDivider size="large" />
+        <AppSegment width="small" centered>
+          <Form onSubmit={onSubmit}>
+            <Controller
+              control={control}
+              name="deactivate"
+              rules={{
+                required: true,
+              }}
+              render={({ field: { value: deactivate, onChange } }) => {
+                return (
+                  <AppFormCheckBox
+                    currentValues={deactivate}
+                    options={[{ value: 0, label: t('settingsPage.deactivation.label') }]}
+                    onChange={onChange}
+                  />
+                )
+              }}
+            />
+            <AppDivider size="medium" />
+            <AppButton
+              variant="warning"
+              type="submit"
+              text={t('common.buttons.deactivate')}
+              disabled={!isDirty || Boolean(errors?.deactivate)}
+              position="center"
+            />
+          </Form>
+        </AppSegment>
       </AppSegment>
-    </AppSegment>
+    </>
   )
 }
 

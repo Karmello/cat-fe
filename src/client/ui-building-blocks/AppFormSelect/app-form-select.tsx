@@ -4,6 +4,7 @@ import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
 import { AppParagraph } from 'client/ui-building-blocks'
+import { useAppContext } from 'client/hooks'
 
 import { Position } from '../types'
 
@@ -20,6 +21,8 @@ type AppFormSelectProps = {
 }
 
 const AppFormSelect = (props: AppFormSelectProps) => {
+  const { setShowAppDimmer } = useAppContext()
+
   const {
     label,
     value,
@@ -29,6 +32,14 @@ const AppFormSelect = (props: AppFormSelectProps) => {
     errorTooltip = false,
     position = 'left',
   } = props
+
+  const onOpen = () => {
+    setShowAppDimmer(true)
+  }
+
+  const onClose = () => {
+    setShowAppDimmer(false)
+  }
 
   return (
     <div className={classNames('appFormSelect', classes[position])}>
@@ -42,6 +53,8 @@ const AppFormSelect = (props: AppFormSelectProps) => {
             onChange(e)
           }
         }}
+        onOpen={onOpen}
+        onClose={onClose}
         selection
         error={
           errorTooltip

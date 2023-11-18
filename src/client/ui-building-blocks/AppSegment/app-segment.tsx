@@ -28,7 +28,11 @@ const AppSegment = (props: AppSegmentProps) => {
 
   return (
     <div
-      className={classNames(styles.appSegment, styles[width], centered && classes.center)}
+      className={classNames(
+        styles.appSegment,
+        styles[width],
+        centered && classes.segmentCenter
+      )}
     >
       {headerProps && (
         <AppHeader marginBottom="medium" {...headerProps} dividing onClick={onClick} />

@@ -4,6 +4,7 @@ import { DropdownProps } from 'semantic-ui-react'
 
 import { Form } from 'client/semantic-imports'
 import { AppParagraph } from 'client/ui-building-blocks'
+import { useAppContext } from 'client/hooks'
 
 type AppFormAutoCompleteProps = {
   label: string
@@ -20,6 +21,8 @@ type AppFormAutoCompleteProps = {
 const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   const { t } = useTranslation()
 
+  const { setShowAppDimmer } = useAppContext()
+
   const {
     label,
     placeholder,
@@ -33,6 +36,14 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   } = props
 
   const excludeAllOption = !multiple || required
+
+  const onOpen = () => {
+    setShowAppDimmer(true)
+  }
+
+  const onClose = () => {
+    setShowAppDimmer(false)
+  }
 
   return (
     <div className="appFormAutoComplete">
@@ -57,6 +68,8 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
             onChange(e, data)
           }
         }}
+        onOpen={onOpen}
+        onClose={onClose}
         search
         selection
         multiple={multiple}
