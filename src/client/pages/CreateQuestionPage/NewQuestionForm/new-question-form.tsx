@@ -55,7 +55,11 @@ const NewQuestionForm = ({
 
   const onNextClick = () => {
     handleSubmit(() => {
-      setActiveScreen('FORM_2')
+      if (type !== QuestionType.SingleChoiceYesOrNo) {
+        setActiveScreen('FORM_2')
+      } else {
+        setActiveScreen('PREVIEW')
+      }
       fixScrollPosition(false)
     })()
   }
@@ -96,15 +100,15 @@ const NewQuestionForm = ({
             </div>
             <AppGroup fullWidth alignment="verticalMobile">
               <AppButton
-                text={t('common.buttons.next')}
-                position="center"
-                onClick={onNextClick}
-              />
-              <AppButton
                 variant="outlined"
                 text={t('common.buttons.reset')}
                 onClick={onResetBtnClick}
                 disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
+              />
+              <AppButton
+                text={t('common.buttons.next')}
+                position="center"
+                onClick={onNextClick}
               />
             </AppGroup>
           </AppForm>
@@ -146,15 +150,16 @@ const NewQuestionForm = ({
           )}
           <AppGroup fullWidth alignment="verticalMobile">
             <AppButton
+              variant="outlined"
+              text={t('common.buttons.back')}
+              iconName="prev"
+              fullWidth
+              onClick={onBackClick}
+            />
+            <AppButton
               text={t('common.buttons.preview')}
               onClick={onPreviewClick}
               disabled={isCreatingQuestion}
-            />
-            <AppButton
-              variant="outlined"
-              text={t('common.buttons.back')}
-              fullWidth
-              onClick={onBackClick}
             />
           </AppGroup>
         </AppForm>

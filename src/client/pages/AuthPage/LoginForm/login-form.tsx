@@ -74,13 +74,12 @@ const LoginForm = ({ setActiveForm }: Props) => {
 
   const {
     handleSubmit,
-    setValue,
+    reset,
     formState: { errors, isDirty },
   } = form
 
   const onClearClick = () => {
-    setValue('username', '', { shouldDirty: true, shouldValidate: true })
-    setValue('password', '', { shouldDirty: true, shouldValidate: true })
+    reset()
   }
 
   const onForgotPasswordClick = () => {

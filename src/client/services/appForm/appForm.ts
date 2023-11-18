@@ -16,6 +16,7 @@ export const getCreateQuestionInitialValues = (
 
   switch (type) {
     case QuestionType.SingleChoice:
+    case QuestionType.SingleChoiceYesOrNo:
       numOfOptions = 2
       numOfSelectableOptions = 1
       break
@@ -50,6 +51,11 @@ export const getCreateQuestionInitialValues = (
     values.options[i + 1] =
       fillWithNumbers && i < values.numOfOptions ? String(i + 1) : ''
   })
+
+  if (type === QuestionType.SingleChoiceYesOrNo) {
+    values.options[1] = 'YES'
+    values.options[2] = 'NO'
+  }
 
   return values
 }

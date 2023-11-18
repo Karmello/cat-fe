@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { DATE_PICKER_LOCALES, DEFAULT_THEME } from 'client/utils'
 import { getLocalLastUserConfig } from 'client/services'
 import { Form } from 'client/semantic-imports'
-
-import AppParagraph from '../AppParagraph/app-paragraph'
+import { AppFormFieldLabel } from 'client/ui-building-blocks'
 
 import './app-date-picker.scss'
 
@@ -65,9 +64,8 @@ const AppDatePicker = (props: AppDatePickerProps) => {
             keepOpenOnSelect
           />
         )}
-        label={<AppParagraph text={label} size="small" marginBottom="xxsmall" />}
+        label={<AppFormFieldLabel label={label} error={error} />}
         disabled={disabled}
-        error={error ? { content: error, pointing: 'below' } : null}
       />
     </div>
   )

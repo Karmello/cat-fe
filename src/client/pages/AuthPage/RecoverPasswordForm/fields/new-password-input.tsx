@@ -59,7 +59,6 @@ const NewPasswordInput = ({ isLoading, getRecoveryLinkSuccess }: Props) => {
             maxLength={PASSWORD_MAX_LENGTH}
             disabled={isDisabled}
             error={String(errors?.newPassword?.message || '')}
-            errorTooltip
           />
         )
       }}

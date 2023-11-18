@@ -16,11 +16,19 @@ $listMaxHeight: 300px;
     font-size: $formCtrlFontSize !important;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
-    letter-spacing: $formCtrlLetterSpacing;
+    letter-spacing: $formCtrlLetterSpacing !important;
     color: var(--text) !important;
 
     min-height: $formCtrlMinHeight !important;
     padding-top: 14px !important;
+  }
+
+  input::placeholder {
+    color: var(--placeholder-text) !important;
+  }
+
+  input:focus::placeholder {
+    color: var(--gray-text) !important;
   }
 }
 
@@ -31,7 +39,7 @@ $listMaxHeight: 300px;
     font-size: $formCtrlFontSize !important;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
-    letter-spacing: $formCtrlLetterSpacing;
+    letter-spacing: $formCtrlLetterSpacing !important;
     color: var(--text) !important;
   }
 
@@ -59,18 +67,25 @@ $listMaxHeight: 300px;
 }
 
 .appFormAutoComplete {
-  .ui.dropdown .menu {
-    background: var(--bg) !important;
-  }
-
   input,
   div[role='combobox'],
+  div[role='alert'],
   div[role='option'] {
     font-size: $formCtrlFontSize !important;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
-    letter-spacing: $formCtrlLetterSpacing;
+    letter-spacing: $formCtrlLetterSpacing !important;
     color: var(--text) !important;
+  }
+
+  div[role='alert'].default {
+    color: var(--placeholder-text) !important;
+  }
+
+  div[role='combobox'].active {
+    div[role='alert'].default {
+      color: var(--gray-text) !important;
+    }
   }
 
   div[role='combobox'] {
@@ -101,7 +116,7 @@ $listMaxHeight: 300px;
     cursor: default !important;
     font-weight: normal !important;
     text-decoration: none !important;
-    padding: 9px 13px !important;
+    padding: 8px 13px !important;
     box-shadow: none !important;
     margin-left: 2px !important;
     margin-bottom: 4px !important;
@@ -124,11 +139,19 @@ $listMaxHeight: 300px;
     font-size: $formCtrlFontSize !important;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
-    letter-spacing: $formCtrlLetterSpacing;
+    letter-spacing: $formCtrlLetterSpacing !important;
     color: var(--text) !important;
 
     min-height: $formCtrlMinHeight !important;
     padding-top: 16px !important;
+  }
+
+  input::placeholder {
+    color: var(--placeholder-text) !important;
+  }
+
+  input:focus::placeholder {
+    color: var(--gray-text) !important;
   }
 }
 

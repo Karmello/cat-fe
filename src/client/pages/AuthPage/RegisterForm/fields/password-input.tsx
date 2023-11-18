@@ -47,7 +47,6 @@ const PasswordInput = ({ isLoading }: Props) => {
             spellCheck={false}
             disabled={isLoading}
             error={String(errors?.password?.message || '')}
-            errorTooltip
           />
         )
       }}

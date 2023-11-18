@@ -43,7 +43,6 @@ const NewEmailInput = ({ isLoading, apiErrors }: Props) => {
             spellCheck={false}
             disabled={isLoading}
             error={String(error || '')}
-            errorTooltip
           />
         )
       }}

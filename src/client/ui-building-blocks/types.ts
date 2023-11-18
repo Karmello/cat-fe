@@ -66,6 +66,7 @@ export type TextColor =
   | 'dark'
   | 'highlighted'
   | 'inverted'
+  | 'error'
 
 export type TextDecoration = 'none' | 'underlined' | 'lineThrough'
 

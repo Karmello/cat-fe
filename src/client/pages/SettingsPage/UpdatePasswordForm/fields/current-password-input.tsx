@@ -35,7 +35,6 @@ const CurrentPasswordInput = ({ isLoading }: Props) => {
             spellCheck={false}
             disabled={isLoading}
             error={String(errors?.currentPassword?.message || '')}
-            errorTooltip
           />
         )
       }}

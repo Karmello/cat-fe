@@ -55,7 +55,6 @@ const FormPreview = () => {
                 value={value}
                 onChange={onChange}
                 error={errors.firstName?.message}
-                errorTooltip
               />
             )
           }}
@@ -73,7 +72,6 @@ const FormPreview = () => {
                 value={value}
                 onChange={onChange}
                 error={errors.lastName?.message}
-                errorTooltip
               />
             )
           }}
@@ -95,7 +93,6 @@ const FormPreview = () => {
                 ]}
                 onChange={onChange}
                 error={errors.gender?.message}
-                errorTooltip
               />
             )
           }}

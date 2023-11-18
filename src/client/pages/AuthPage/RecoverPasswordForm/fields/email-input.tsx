@@ -44,7 +44,6 @@ const EmailInput = ({ getRecoveryLinkSuccess, apiErrors, isLoading }: Props) => 
             maxLength={EMAIL_MAX_LENGTH}
             disabled={isDisabled}
             error={String(error || '')}
-            errorTooltip
           />
         )
       }}

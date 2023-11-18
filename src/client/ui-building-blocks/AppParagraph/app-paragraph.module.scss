@@ -27,6 +27,10 @@
     color: var(--dark-text);
   }
 
+  &.error {
+    color: var(--error);
+  }
+
   &.underlined {
     text-decoration: underline;
   }

@@ -24,3 +24,8 @@ button {
     }
   }
 }
+
+::selection {
+  color: var(--text-inverted) !important;
+  background: var(--bg-inverted) !important;
+}

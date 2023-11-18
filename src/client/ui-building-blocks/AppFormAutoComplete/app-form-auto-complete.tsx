@@ -1,9 +1,10 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DropdownProps } from 'semantic-ui-react'
+import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
-import { AppParagraph } from 'client/ui-building-blocks'
+import { AppFormFieldLabel } from 'client/ui-building-blocks'
 import { useAppContext } from 'client/hooks'
 
 type AppFormAutoCompleteProps = {
@@ -46,9 +47,9 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   }
 
   return (
-    <div className="appFormAutoComplete">
+    <div className={classNames('appFormAutoComplete', error && 'error')}>
       <Form.Dropdown
-        label={<AppParagraph text={label} size="small" marginBottom="xxsmall" />}
+        label={<AppFormFieldLabel label={label} error={error} />}
         placeholder={placeholder}
         value={
           excludeAllOption
@@ -74,7 +75,6 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
         selection
         multiple={multiple}
         disabled={disabled}
-        error={error ? { content: error, pointing: 'below' } : null}
         noResultsMessage={t('common.info.nothingToDisplay')}
       />
     </div>

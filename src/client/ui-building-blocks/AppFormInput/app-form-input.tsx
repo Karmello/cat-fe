@@ -1,12 +1,11 @@
 import { ChangeEvent, useState } from 'react'
+import { InputOnChangeData } from 'semantic-ui-react'
 import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
+import { AppIcon, AppFormFieldLabel } from 'client/ui-building-blocks'
 
-import AppIcon from '../AppIcon/app-icon'
 import styles from './app-form-input.module.scss'
-import AppParagraph from '../AppParagraph/app-paragraph'
-import { InputOnChangeData } from 'semantic-ui-react'
 
 type AppFormInputProps = {
   id?: string
@@ -18,7 +17,6 @@ type AppFormInputProps = {
   label: string
   disabled?: boolean
   error?: string
-  errorTooltip?: boolean
   value: string
   onChange: (e: ChangeEvent<HTMLInputElement>, data: InputOnChangeData) => void
   onClearText?: () => void
@@ -37,7 +35,6 @@ const AppFormInput = (props: AppFormInputProps) => {
     label = '',
     disabled = false,
     error = '',
-    errorTooltip = false,
     value,
     onChange,
     onClearText,
@@ -57,6 +54,7 @@ const AppFormInput = (props: AppFormInputProps) => {
       className={classNames(
         styles.appFormInput,
         hasIcon && styles.hasIcon,
+        error && 'error',
         'appFormInput'
       )}
     >
@@ -68,14 +66,7 @@ const AppFormInput = (props: AppFormInputProps) => {
         autoComplete={autoComplete}
         spellCheck={spellCheck}
         disabled={disabled}
-        label={<AppParagraph text={label} size="small" marginBottom="xxsmall" />}
-        error={
-          errorTooltip
-            ? error
-              ? { content: error, pointing: 'below' }
-              : null
-            : Boolean(error)
-        }
+        label={<AppFormFieldLabel label={label} error={error} />}
         value={value}
         onChange={onChange}
       />

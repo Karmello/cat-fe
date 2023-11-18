@@ -37,7 +37,6 @@ const OptionInputs = ({ isLoading }: Props) => {
                 value={value}
                 onChange={onChange}
                 label={t('createQuestionPage.fields.answerNumber', { n: i + 1 })}
-                placeholder={errors.options?.[i + 1]?.message}
                 maxLength={ANSWER_INPUT_MAX_LENGTH}
                 disabled={isLoading}
                 error={String(errors?.options?.[i + 1]?.message || '')}

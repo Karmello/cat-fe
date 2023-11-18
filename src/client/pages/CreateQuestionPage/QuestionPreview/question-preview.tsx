@@ -77,15 +77,16 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
       <AppDivider size="large" />
       <AppGroup fullWidth alignment="verticalMobile">
         <AppButton
+          variant="outlined"
+          text={t('common.buttons.back')}
+          iconName="prev"
+          onClick={onBackClick}
+          position="center"
+        />
+        <AppButton
           loading={isCreatingQuestion}
           text={t('common.buttons.create')}
           onClick={onCreateClick}
-        />
-        <AppButton
-          variant="outlined"
-          text={t('common.buttons.back')}
-          onClick={onBackClick}
-          position="center"
         />
       </AppGroup>
     </>

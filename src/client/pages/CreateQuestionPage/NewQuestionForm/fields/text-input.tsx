@@ -29,7 +29,6 @@ const TextInput = ({ isLoading }: Props) => {
             value={value}
             onChange={onChange}
             label={t('createQuestionPage.fields.yourQuestion')}
-            placeholder={errors.text?.message as string}
             disabled={isLoading}
             maxLength={QUESTION_INPUT_MAX_LENGTH}
             error={String(errors.text?.message || '')}

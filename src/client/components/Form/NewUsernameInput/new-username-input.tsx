@@ -50,7 +50,6 @@ const NewUsernameInput = ({ isLoading, apiErrors }: Props) => {
             maxLength={USERNAME_MAX_LENGTH}
             disabled={isLoading}
             error={String(error || '')}
-            errorTooltip
           />
         )
       }}
