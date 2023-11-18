@@ -7,8 +7,9 @@ import { DATE_PICKER_LOCALES, DEFAULT_THEME } from 'client/utils'
 import { getLocalLastUserConfig } from 'client/services'
 import { Form } from 'client/semantic-imports'
 
-import './app-date-picker.scss'
 import AppParagraph from '../AppParagraph/app-paragraph'
+
+import './app-date-picker.scss'
 
 type AppDatePickerProps = {
   label: string
@@ -42,18 +43,13 @@ const AppDatePicker = (props: AppDatePickerProps) => {
     }
   }
 
-  const handleFocus = () => {
-    document.getElementById('appDatePicker').scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
-    <div className="appDatePicker" id="appDatePicker">
+    <div className="appDatePicker">
       <Form.Field
         control={() => (
           <SemanticDatepicker
             value={value ? new Date(value) : null}
             onChange={handleChange}
-            onFocus={handleFocus}
             size="big"
             format={t('common.date.format')}
             placeholder={t('common.date.placeholder')}

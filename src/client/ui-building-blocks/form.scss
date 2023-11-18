@@ -21,7 +21,6 @@ $listMaxHeight: 300px;
 
     min-height: $formCtrlMinHeight !important;
     padding-top: 14px !important;
-    padding-right: 55px !important;
   }
 }
 
@@ -60,8 +59,6 @@ $listMaxHeight: 300px;
 }
 
 .appFormAutoComplete {
-  scroll-margin-top: var(--gap-small);
-
   .ui.dropdown .menu {
     background: var(--bg) !important;
   }
@@ -119,8 +116,6 @@ $listMaxHeight: 300px;
 }
 
 .appDatePicker {
-  scroll-margin-top: var(--gap-small);
-
   input {
     border-radius: $formCtrlBorderRadius !important;
     border-color: var(--border) !important;

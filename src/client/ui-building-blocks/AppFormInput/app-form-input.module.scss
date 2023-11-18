@@ -6,4 +6,10 @@
     bottom: 7px !important;
     right: 11px !important;
   }
+
+  &.hasIcon {
+    input {
+      padding-right: 55px !important;
+    }
+  }
 }

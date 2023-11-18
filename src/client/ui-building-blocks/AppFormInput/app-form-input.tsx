@@ -50,8 +50,16 @@ const AppFormInput = (props: AppFormInputProps) => {
     toggleDisplayPassword(!displayPassword)
   }
 
+  const hasIcon = isPassword || isClearable
+
   return (
-    <div className={classNames(styles.appFormInput, 'appFormInput')}>
+    <div
+      className={classNames(
+        styles.appFormInput,
+        hasIcon && styles.hasIcon,
+        'appFormInput'
+      )}
+    >
       <Form.Input
         id={id}
         type={type === 'password' && displayPassword ? 'text' : type}
