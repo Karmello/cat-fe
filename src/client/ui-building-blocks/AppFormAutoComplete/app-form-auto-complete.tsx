@@ -39,6 +39,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
 
   const onOpen = () => {
     setShowAppDimmer(true)
+    document.getElementById('appFormAutoComplete').scrollIntoView({ behavior: 'smooth' })
   }
 
   const onClose = () => {
@@ -46,7 +47,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   }
 
   return (
-    <div className="appFormAutoComplete">
+    <div className="appFormAutoComplete" id="appFormAutoComplete">
       <Form.Dropdown
         label={<AppParagraph text={label} size="small" marginBottom="xxsmall" />}
         placeholder={placeholder}

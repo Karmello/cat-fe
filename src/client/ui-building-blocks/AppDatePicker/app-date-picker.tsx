@@ -42,13 +42,18 @@ const AppDatePicker = (props: AppDatePickerProps) => {
     }
   }
 
+  const handleFocus = () => {
+    document.getElementById('appDatePicker').scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
-    <div className="appDatePicker">
+    <div className="appDatePicker" id="appDatePicker">
       <Form.Field
         control={() => (
           <SemanticDatepicker
             value={value ? new Date(value) : null}
             onChange={handleChange}
+            onFocus={handleFocus}
             size="big"
             format={t('common.date.format')}
             placeholder={t('common.date.placeholder')}
