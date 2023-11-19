@@ -8,6 +8,7 @@
 
     i {
       position: relative;
+      top: 1px;
     }
   }
 
@@ -51,10 +52,6 @@
     padding: 1px 17px 0 17px !important;
     height: 40px !important;
     border-radius: 6px !important;
-
-    i {
-      top: 1px;
-    }
   }
 
   &.medium {
