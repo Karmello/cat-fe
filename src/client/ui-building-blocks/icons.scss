@@ -1,4 +1,8 @@
 i {
+  &.circular {
+    box-shadow: 0 0 0 0.1em var(--border) inset !important;
+  }
+
   &::before {
     position: relative;
   }
@@ -62,5 +66,9 @@ i {
 
   &.setting::before {
     left: 0.5px;
+  }
+
+  &.warning::before {
+    top: -1.25px;
   }
 }
