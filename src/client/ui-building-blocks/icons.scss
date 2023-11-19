@@ -8,61 +8,54 @@ i {
   }
 
   &.left.chevron::before {
-    top: 1px;
-    left: -2px;
+    left: -0.075em;
   }
 
   &.right.chevron::before {
-    top: 0.5px;
-    left: 2px;
+    left: 0.075em;
   }
 
   &.check::before {
-    left: 0.5px;
+    top: 0.03em;
   }
 
-  &.bug::before {
-    top: -1px;
+  &.close::before {
+    top: 0.025em;
   }
 
-  &.share::before {
-    left: 1px;
+  &.share.square::before {
+    left: 0.05em;
   }
 
   &.star::before {
-    top: -1px;
+    top: -0.025em;
   }
 
   &.lock::before {
-    top: -1px;
+    top: -0.025em;
   }
 
   &.unlock::before {
-    top: -1px;
+    top: -0.025em;
   }
 
   &.protect::before {
-    top: -1px;
+    top: -0.025em;
   }
 
   &.thumbs.up::before {
-    top: -1px;
+    top: -0.05em;
   }
 
   &.thumbs.down::before {
-    top: 1px;
-  }
-
-  &.search::before {
-    top: -0.5px;
-    left: 0.5px;
-  }
-
-  &.setting::before {
-    left: 0.5px;
+    top: 0.05em;
   }
 
   &.warning::before {
-    top: -1.25px;
+    top: -0.05em;
+  }
+
+  &.cube::before {
+    top: 0.02em;
   }
 }

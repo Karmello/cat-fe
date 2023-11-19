@@ -1,5 +1,7 @@
 .appIcon {
   margin: 0 !important;
+  position: relative !important;
+  top: -0.1em !important;
 
   &.defaultColor {
     color: var(--icon) !important;
@@ -15,27 +17,22 @@
 
   // size
   &.small {
-    font-size: 14px !important;
-    margin-bottom: 3px !important;
+    font-size: 1rem !important;
   }
 
   &.medium {
-    font-size: 17px !important;
-    margin-bottom: 3px !important;
+    font-size: 1.25rem !important;
   }
 
   &.large {
-    font-size: 21px !important;
-    margin-bottom: 2px !important;
+    font-size: 1.5rem !important;
   }
 
   &.xlarge {
-    font-size: 25px !important;
-    margin-bottom: 4px !important;
+    font-size: 1.75rem !important;
   }
 
   &.xxlarge {
-    font-size: 30px !important;
-    margin-bottom: 4px !important;
+    font-size: 2rem !important;
   }
 }
