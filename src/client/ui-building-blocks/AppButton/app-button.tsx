@@ -72,7 +72,7 @@ const AppButton = (props: AppButtonProps) => {
       >
         <div className={styles.content}>
           {iconName && iconPosition === 'left' && <Icon />}
-          {text}
+          {text && <div>{text}</div>}
           {iconName && iconPosition === 'right' && <Icon />}
         </div>
       </Button>

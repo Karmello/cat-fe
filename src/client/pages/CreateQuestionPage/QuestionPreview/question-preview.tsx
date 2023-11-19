@@ -79,7 +79,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
         previewMode
       />
       <AppDivider size="large" />
-      <AppGroup fullWidth alignment="verticalMobile">
+      <AppGroup fullWidth>
         <AppButton
           variant="outlined"
           text={t('common.buttons.back')}

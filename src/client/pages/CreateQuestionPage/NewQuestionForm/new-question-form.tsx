@@ -97,7 +97,7 @@ const NewQuestionForm = ({
               <CanBeReansweredCheckbox />
               <AppDivider size="small" />
             </div>
-            <AppGroup fullWidth alignment="verticalMobile">
+            <AppGroup fullWidth>
               <AppButton
                 variant="outlined"
                 text={t('common.buttons.reset')}
@@ -151,7 +151,7 @@ const NewQuestionForm = ({
               <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
             </>
           )}
-          <AppGroup fullWidth alignment="verticalMobile">
+          <AppGroup fullWidth>
             <AppButton
               variant="outlined"
               text={t('common.buttons.back')}
