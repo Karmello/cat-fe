@@ -1,18 +1,36 @@
 .appButton {
   margin: 0 !important;
+  padding: 0 1.25em !important;
   border-radius: 0.375em !important;
-  letter-spacing: 0.025em !important;
-  padding: 0.8em 1.25em 0.7em 1.25em !important;
+  letter-spacing: 0.035em !important;
+  padding: 0.9em 1.25em !important;
 
   .content {
     display: flex;
     align-items: center;
-    gap: 0.5em;
+    gap: 0.6em;
 
     i {
       position: relative;
-      top: -0.075em;
+      top: 2px;
     }
+  }
+
+  // size
+
+  &.small {
+    font-size: 1.1rem !important;
+    line-height: 11px !important;
+  }
+
+  &.medium {
+    font-size: 1.3rem !important;
+    line-height: 13px !important;
+  }
+
+  &.large {
+    font-size: 1.6rem !important;
+    line-height: 15px !important;
   }
 
   // variant
@@ -45,28 +63,13 @@
     background-color: var(--dark-bg) !important;
     color: var(--light-text) !important;
     border: 2px solid var(--light-border) !important;
-    padding: 0.8em 1.25em 0.7em 1.25em !important;
-  }
-
-  // size
-
-  &.small {
-    font-size: 1.1rem !important;
-  }
-
-  &.medium {
-    font-size: 1.3rem !important;
-  }
-
-  &.large {
-    font-size: 1.6rem !important;
   }
 
   // text position
   &.textPosition_left {
     .content {
       justify-content: flex-start;
-      gap: 0.75em;
+      gap: 0.8em;
     }
   }
 

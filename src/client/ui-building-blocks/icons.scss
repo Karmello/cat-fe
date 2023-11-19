@@ -1,66 +1,9 @@
 i {
   &.circular {
     box-shadow: 0 0 0 0.1em var(--border) inset !important;
-
-    &.check::before {
-      top: 0.065em;
-      left: -0.01em;
-    }
   }
 
   &::before {
     position: relative;
-  }
-
-  &.left.chevron::before {
-    left: -0.075em;
-  }
-
-  &.right.chevron::before {
-    left: 0.075em;
-  }
-
-  &.close::before {
-    top: 0.025em;
-  }
-
-  &.share.square::before {
-    left: 0.05em;
-  }
-
-  &.star::before {
-    top: -0.025em;
-  }
-
-  &.lock::before {
-    top: -0.025em;
-  }
-
-  &.unlock::before {
-    top: -0.025em;
-  }
-
-  &.protect::before {
-    top: -0.025em;
-  }
-
-  &.thumbs.up::before {
-    top: -0.05em;
-  }
-
-  &.thumbs.down::before {
-    top: 0.05em;
-  }
-
-  &.warning::before {
-    top: -0.05em;
-  }
-
-  &.cube::before {
-    top: 0.02em;
-  }
-
-  &.hand.pointer::before {
-    left: -0.02em;
   }
 }

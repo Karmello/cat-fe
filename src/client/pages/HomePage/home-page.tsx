@@ -77,14 +77,12 @@ const HomePage = () => {
             onClick={onLatestSurveysClick}
             position="center"
             iconName="waiting"
-            iconPosition="right"
           />
           <AppButton
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
             position="center"
             iconName="write"
-            iconPosition="right"
           />
         </AppGroup>
         <AppDivider size="xlarge" />

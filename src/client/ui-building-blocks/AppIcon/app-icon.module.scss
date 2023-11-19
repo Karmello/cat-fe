@@ -15,15 +15,18 @@
 
   // size
   &.small {
-    font-size: 1rem !important;
+    font-size: 1.1rem !important;
+    line-height: 11px !important;
   }
 
   &.medium {
-    font-size: 1.25rem !important;
+    font-size: 1.3rem !important;
+    line-height: 13px !important;
   }
 
   &.large {
-    font-size: 1.5rem !important;
+    font-size: 1.6rem !important;
+    line-height: 15px !important;
   }
 
   &.xlarge {
