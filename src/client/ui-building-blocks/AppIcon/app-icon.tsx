@@ -36,7 +36,6 @@ const AppIcon = (props: AppIconProps) => {
       className={classNames(
         styles.appIcon,
         styles[size],
-        circular && styles.circular,
         disabled && styles.disabled,
         pointer && !disabled && styles.pointer,
         !color && styles.defaultColor

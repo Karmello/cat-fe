@@ -83,6 +83,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
         <AppButton
           variant="outlined"
           text={t('common.buttons.back')}
+          textPosition="left"
           iconName="prev"
           onClick={onBackClick}
           position="center"

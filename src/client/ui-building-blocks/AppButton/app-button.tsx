@@ -14,8 +14,8 @@ type AppButtonProps = {
   iconName?: IconName
   href?: string
   position?: Position
+  textPosition?: Position
   iconPosition?: 'left' | 'right'
-  textLeft?: boolean
   fullWidth?: boolean
   dataTestId?: string
   ariaLabel?: string
@@ -35,13 +35,25 @@ const AppButton = (props: AppButtonProps) => {
     iconName,
     href,
     position = 'left',
+    textPosition = 'center',
     iconPosition = 'left',
-    textLeft = false,
     fullWidth = false,
     dataTestId,
     ariaLabel,
     ...rest
   } = props
+
+  const Icon = () => {
+    return (
+      <div
+        style={{
+          visibility: rest.loading ? 'hidden' : 'visible',
+        }}
+      >
+        <AppIcon name={iconName} circular={false} size={size} />
+      </div>
+    )
+  }
 
   const Btn = () => (
     <div className={classes[position]}>
@@ -50,30 +62,20 @@ const AppButton = (props: AppButtonProps) => {
           styles.appButton,
           styles[variant],
           styles[size],
-          classes[position],
-          textLeft && classes.textLeft,
-          iconPosition === 'right' && styles.iconRight
+          styles[`textPosition_${textPosition}`],
+          classes[position]
         )}
-        content={text}
-        icon={
-          iconName && (
-            <span
-              style={{
-                visibility: rest.loading ? 'hidden' : 'visible',
-                [iconPosition === 'right' ? 'marginLeft' : 'marginRight']: text
-                  ? '10px'
-                  : '0px',
-              }}
-            >
-              <AppIcon name={iconName} circular={false} size={size} />
-            </span>
-          )
-        }
         fluid={fullWidth}
         data-testid={dataTestId}
         aria-label={ariaLabel}
         {...rest}
-      />
+      >
+        <div className={styles.content}>
+          {iconName && iconPosition === 'left' && <Icon />}
+          {text}
+          {iconName && iconPosition === 'right' && <Icon />}
+        </div>
+      </Button>
     </div>
   )
 

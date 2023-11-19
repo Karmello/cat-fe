@@ -109,6 +109,7 @@ const NewQuestionForm = ({
                 iconName="next"
                 iconPosition="right"
                 text={t('common.buttons.next')}
+                textPosition="right"
                 position="center"
                 onClick={onNextClick}
               />
@@ -154,6 +155,7 @@ const NewQuestionForm = ({
             <AppButton
               variant="outlined"
               text={t('common.buttons.back')}
+              textPosition="left"
               iconName="prev"
               fullWidth
               onClick={onBackClick}
@@ -161,6 +163,7 @@ const NewQuestionForm = ({
             <AppButton
               variant="outlined"
               text={t('common.buttons.preview')}
+              textPosition="right"
               onClick={onPreviewClick}
               iconName="next"
               iconPosition="right"

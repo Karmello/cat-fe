@@ -1,0 +1,17 @@
+i {
+  &::before {
+    position: relative;
+  }
+
+  &.left.chevron::before {
+    left: -2px;
+  }
+
+  &.right.chevron::before {
+    left: 2px;
+  }
+
+  &.check::before {
+    top: 1px;
+  }
+}

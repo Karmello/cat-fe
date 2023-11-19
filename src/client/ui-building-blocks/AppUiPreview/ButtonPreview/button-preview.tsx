@@ -40,7 +40,9 @@ const ButtonPreview = () => {
         <AppDivider />
         <AppButton text="Right aligned" position="right" />
         <AppDivider />
-        <AppButton text="Text left aligned" fullWidth textLeft />
+        <AppButton text="Text left aligned" fullWidth textPosition="left" />
+        <AppDivider />
+        <AppButton text="Text right aligned" fullWidth textPosition="right" />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Icon', marginBottom: 'small' }}>
         <AppGroup>

@@ -4,7 +4,7 @@ export default {
   [Lang.EN]: {
     header: 'New question',
     headerPreview: 'New question (PREVIEW)',
-    exampleBtn: 'Fill in with example',
+    exampleBtn: 'Example data',
     fields: {
       type: {
         label: 'Type',
@@ -36,7 +36,7 @@ export default {
   [Lang.PL]: {
     header: 'Nowa sonda',
     headerPreview: 'Nowa sonda (PODGLĄD)',
-    exampleBtn: 'Fill in with example',
+    exampleBtn: 'Example data',
     fields: {
       type: {
         label: 'Rodzaj',

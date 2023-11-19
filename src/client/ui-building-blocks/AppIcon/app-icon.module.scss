@@ -5,10 +5,6 @@
     color: var(--icon) !important;
   }
 
-  &.circular {
-    box-shadow: 5px 5px 10px 5px var(--border) inset !important;
-  }
-
   &.disabled {
     opacity: 0.5 !important;
   }

@@ -1,9 +1,15 @@
 .appButton {
   margin: 0 !important;
 
-  // icon
-  &.iconRight {
-    direction: rtl !important;
+  .content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    i {
+      position: relative;
+      top: 1px;
+    }
   }
 
   // variant
@@ -41,9 +47,9 @@
   // size
 
   &.small {
-    font-size: 15px !important;
+    font-size: 14px !important;
     letter-spacing: 0.5px !important;
-    padding: 3px 15px 0 15px !important;
+    padding: 0 17px !important;
     height: 40px !important;
     border-radius: 6px !important;
   }
@@ -51,8 +57,8 @@
   &.medium {
     font-size: 18px !important;
     letter-spacing: 0.5px !important;
-    padding: 3px 20px 0px 20px !important;
-    height: 50px !important;
+    padding: 0px 20px !important;
+    height: 47px !important;
     border-radius: 7px !important;
   }
 
@@ -62,5 +68,24 @@
     padding: 0 25px !important;
     height: 60px !important;
     border-radius: 8px !important;
+  }
+
+  // text position
+  &.textPosition_left {
+    .content {
+      justify-content: flex-start;
+    }
+  }
+
+  &.textPosition_center {
+    .content {
+      justify-content: center;
+    }
+  }
+
+  &.textPosition_right {
+    .content {
+      justify-content: flex-end;
+    }
   }
 }
