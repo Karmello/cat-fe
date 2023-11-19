@@ -51,6 +51,24 @@ const ButtonPreview = () => {
           <AppButton iconName="forward" variant="blank" />
         </AppGroup>
       </AppSegment>
+      <AppSegment headerProps={{ text: 'Size + icon', marginBottom: 'small' }}>
+        <AppGroup>
+          <AppButton text="Small" size="small" iconName="settings" />
+          <AppButton text="Medium" size="medium" iconName="settings" />
+          <AppButton text="Large" size="large" iconName="settings" />
+        </AppGroup>
+        <AppDivider />
+        <AppGroup>
+          <AppButton text="Small" size="small" iconName="settings" iconPosition="right" />
+          <AppButton
+            text="Medium"
+            size="medium"
+            iconName="settings"
+            iconPosition="right"
+          />
+          <AppButton text="Large" size="large" iconName="settings" iconPosition="right" />
+        </AppGroup>
+      </AppSegment>
       <AppSegment headerProps={{ text: 'Link', marginBottom: 'small' }}>
         <AppButton
           text="Google"

@@ -8,20 +8,17 @@ i {
   }
 
   &.left.chevron::before {
+    top: 1px;
     left: -2px;
   }
 
   &.right.chevron::before {
+    top: 0.5px;
     left: 2px;
   }
 
   &.check::before {
-    top: 1px;
     left: 0.5px;
-  }
-
-  &.write::before {
-    left: 1px;
   }
 
   &.bug::before {
@@ -29,7 +26,7 @@ i {
   }
 
   &.share::before {
-    left: 2px;
+    left: 1px;
   }
 
   &.star::before {
@@ -54,10 +51,6 @@ i {
 
   &.thumbs.down::before {
     top: 1px;
-  }
-
-  &.user::before {
-    top: -1px;
   }
 
   &.search::before {
