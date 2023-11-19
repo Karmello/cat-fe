@@ -14,6 +14,7 @@ type AppButtonProps = {
   iconName?: IconName
   href?: string
   position?: Position
+  iconPosition?: 'left' | 'right'
   textLeft?: boolean
   fullWidth?: boolean
   dataTestId?: string
@@ -34,6 +35,7 @@ const AppButton = (props: AppButtonProps) => {
     iconName,
     href,
     position = 'left',
+    iconPosition = 'left',
     textLeft = false,
     fullWidth = false,
     dataTestId,
@@ -49,7 +51,8 @@ const AppButton = (props: AppButtonProps) => {
           styles[variant],
           styles[size],
           classes[position],
-          textLeft && classes.textLeft
+          textLeft && classes.textLeft,
+          iconPosition === 'right' && styles.iconRight
         )}
         content={text}
         icon={
@@ -57,7 +60,9 @@ const AppButton = (props: AppButtonProps) => {
             <span
               style={{
                 visibility: rest.loading ? 'hidden' : 'visible',
-                marginRight: text ? '9px' : '0px',
+                [iconPosition === 'right' ? 'marginLeft' : 'marginRight']: text
+                  ? '10px'
+                  : '0px',
               }}
             >
               <AppIcon name={iconName} circular={false} size={size} />

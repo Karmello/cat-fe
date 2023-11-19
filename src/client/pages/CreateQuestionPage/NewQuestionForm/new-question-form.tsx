@@ -80,17 +80,16 @@ const NewQuestionForm = ({
     <>
       {activeScreen === 'FORM_1' && (
         <>
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.example')}
-            size="small"
-            position="right"
-            onClick={onExampleClick}
-            disabled={isCreatingQuestion}
-          />
-          <AppDivider size="medium" />
           <AppForm>
             <TypeSelect />
+            <AppButton
+              variant="outlined"
+              text={t('createQuestionPage.exampleBtn')}
+              size="small"
+              position="center"
+              onClick={onExampleClick}
+              disabled={isCreatingQuestion}
+            />
             <CategoriesAutocomplete isLoading={isCreatingQuestion} />
             <TextInput isLoading={isCreatingQuestion} />
             <div>
@@ -106,6 +105,9 @@ const NewQuestionForm = ({
                 disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
               />
               <AppButton
+                variant="outlined"
+                iconName="next"
+                iconPosition="right"
                 text={t('common.buttons.next')}
                 position="center"
                 onClick={onNextClick}
@@ -157,8 +159,11 @@ const NewQuestionForm = ({
               onClick={onBackClick}
             />
             <AppButton
+              variant="outlined"
               text={t('common.buttons.preview')}
               onClick={onPreviewClick}
+              iconName="next"
+              iconPosition="right"
               disabled={isCreatingQuestion}
             />
           </AppGroup>

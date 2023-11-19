@@ -138,6 +138,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
         onClick={onCloseClick}
         position="center"
         size="small"
+        iconName="prev"
       />
     </>
   )

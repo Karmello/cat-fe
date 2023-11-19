@@ -35,7 +35,6 @@ $dark-border: rgba(0, 0, 0, 0.1);
   --dark-text: #{$dark-text};
   --highlighted-text: #{$chartreuse-yellow};
   --gray-text: #{$gray};
-  --placeholder-text: #{$lightgray};
   --icon: #{$rose-red};
   --btn: #{$twinbed-blue};
   --btn-text: #{$cool-black};
@@ -55,6 +54,8 @@ html[data-theme='light'] {
   --form-bg: #{$light-form-bg};
   --text: #{$dark-text};
   --text-inverted: #{$light-text};
+  --placeholder-text: #{$lightgray};
+  --placeholder-focus-text: #{$gray};
   --container: #{$light-container};
   --container-hover: #{$light-container-hover};
   --container-element: #{$snow-white};
@@ -70,6 +71,8 @@ html[data-theme='dark'] {
   --form-bg: #{$dark-form-bg};
   --text: #{$light-text};
   --text-inverted: #{$dark-text};
+  --placeholder-text: #{$gray};
+  --placeholder-focus-text: #{$lightgray};
   --container: #{$dark-container};
   --container-hover: #{$dark-container-hover};
   --container-element: #{$eerie-black};
