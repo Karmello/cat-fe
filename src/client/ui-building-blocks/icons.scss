@@ -1,6 +1,11 @@
 i {
   &.circular {
     box-shadow: 0 0 0 0.1em var(--border) inset !important;
+
+    &.check::before {
+      top: 0.065em;
+      left: -0.01em;
+    }
   }
 
   &::before {
@@ -13,10 +18,6 @@ i {
 
   &.right.chevron::before {
     left: 0.075em;
-  }
-
-  &.check::before {
-    top: -0.03em;
   }
 
   &.close::before {
@@ -57,5 +58,9 @@ i {
 
   &.cube::before {
     top: 0.02em;
+  }
+
+  &.hand.pointer::before {
+    left: -0.02em;
   }
 }
