@@ -14,4 +14,53 @@ i {
   &.check::before {
     top: 1px;
   }
+
+  &.write::before {
+    left: 1px;
+  }
+
+  &.bug::before {
+    top: -1px;
+  }
+
+  &.share::before {
+    left: 2px;
+  }
+
+  &.star::before {
+    top: -1px;
+  }
+
+  &.lock::before {
+    top: -1px;
+  }
+
+  &.unlock::before {
+    top: -1px;
+  }
+
+  &.protect::before {
+    top: -1px;
+  }
+
+  &.thumbs.up::before {
+    top: -1px;
+  }
+
+  &.thumbs.down::before {
+    top: 1px;
+  }
+
+  &.user::before {
+    top: -1px;
+  }
+
+  &.search::before {
+    top: -0.5px;
+    left: 0.5px;
+  }
+
+  &.setting::before {
+    left: 0.5px;
+  }
 }
