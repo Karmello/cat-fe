@@ -3,37 +3,70 @@
   padding: 0 1.25em !important;
   border-radius: 0.375em !important;
   letter-spacing: 0.035em !important;
-  padding-top: 2px !important;
+  padding: 0 1.25em !important;
 
   .content {
+    // border: 1px solid;
     display: flex;
     align-items: center;
     gap: 0.6em;
 
-    i {
+    .text {
       position: relative;
-      top: 0.12em;
+      // border: 1px solid;
+    }
+
+    i {
+      // border: 1px solid;
+      position: relative;
     }
   }
 
   // size
 
   &.small {
-    font-size: 1.1rem !important;
-    line-height: 11px !important;
     height: 40px;
+    .content {
+      .text {
+        font-size: 14px !important;
+        line-height: 10px !important;
+        padding-top: 1px !important;
+      }
+
+      i {
+        padding-top: 2px;
+      }
+    }
   }
 
   &.medium {
-    font-size: 1.3rem !important;
-    line-height: 13px !important;
     height: 50px;
+    .content {
+      .text {
+        font-size: 18px !important;
+        line-height: 14px !important;
+        padding-top: 2px !important;
+      }
+
+      i {
+        padding-top: 2.5px;
+      }
+    }
   }
 
   &.large {
-    font-size: 1.6rem !important;
-    line-height: 15px !important;
     height: 60px;
+    .content {
+      .text {
+        font-size: 23px !important;
+        line-height: 18px !important;
+        padding-top: 2px !important;
+      }
+
+      i {
+        padding-top: 4px;
+      }
+    }
   }
 
   // variant

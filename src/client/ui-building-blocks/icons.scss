@@ -6,4 +6,32 @@ i {
   &::before {
     position: relative;
   }
+
+  &.check::before {
+    top: 1px;
+  }
+
+  &.share::before {
+    left: 1px;
+  }
+
+  &.right.chevron::before {
+    left: 1.5px;
+  }
+
+  &.left.chevron::before {
+    left: -1.5px;
+  }
+
+  &.thumbs.up::before {
+    top: -1px;
+  }
+
+  &.thumbs.down::before {
+    top: 1px;
+  }
+
+  &.warning::before {
+    top: -1px;
+  }
 }
