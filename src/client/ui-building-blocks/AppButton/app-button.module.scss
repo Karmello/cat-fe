@@ -3,7 +3,7 @@
   padding: 0 1.25em !important;
   border-radius: 0.375em !important;
   letter-spacing: 0.035em !important;
-  padding: 0.9em 1.25em !important;
+  padding-top: 2px !important;
 
   .content {
     display: flex;
@@ -12,7 +12,7 @@
 
     i {
       position: relative;
-      top: 2px;
+      top: 0.12em;
     }
   }
 
@@ -21,16 +21,19 @@
   &.small {
     font-size: 1.1rem !important;
     line-height: 11px !important;
+    height: 40px;
   }
 
   &.medium {
     font-size: 1.3rem !important;
     line-height: 13px !important;
+    height: 50px;
   }
 
   &.large {
     font-size: 1.6rem !important;
     line-height: 15px !important;
+    height: 60px;
   }
 
   // variant
