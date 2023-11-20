@@ -6,18 +6,15 @@
   padding: 0 1.25em !important;
 
   .content {
-    // border: 1px solid;
     display: flex;
     align-items: center;
     gap: 0.6em;
 
     .text {
       position: relative;
-      // border: 1px solid;
     }
 
     i {
-      // border: 1px solid;
       position: relative;
     }
   }
@@ -34,7 +31,7 @@
       }
 
       i {
-        padding-top: 2px;
+        padding-top: 2.5px;
       }
     }
   }
