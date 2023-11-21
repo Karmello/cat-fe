@@ -12,7 +12,6 @@ export type AppIconProps = {
   color?: IconColor
   disabled?: boolean
   inverted?: boolean
-  circular?: boolean
   pointer?: boolean
   popupText?: string
   onClick?: () => void
@@ -25,7 +24,6 @@ const AppIcon = (props: AppIconProps) => {
     color,
     disabled = false,
     inverted = false,
-    circular = true,
     pointer = false,
     popupText = '',
     onClick = null,
@@ -45,7 +43,6 @@ const AppIcon = (props: AppIconProps) => {
       color={color}
       inverted={inverted}
       size="large"
-      circular={circular}
     />
   )
 

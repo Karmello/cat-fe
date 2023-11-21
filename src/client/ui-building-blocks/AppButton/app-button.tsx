@@ -50,7 +50,7 @@ const AppButton = (props: AppButtonProps) => {
           visibility: rest.loading ? 'hidden' : 'visible',
         }}
       >
-        <AppIcon name={iconName} circular={false} size={size} />
+        <AppIcon name={iconName} size={size} />
       </div>
     )
   }

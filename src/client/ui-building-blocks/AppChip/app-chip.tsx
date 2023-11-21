@@ -42,7 +42,6 @@ const AppChip = (props: AppChipProps) => {
               size={size}
               onClick={onIconClick}
               pointer={Boolean(onIconClick)}
-              circular={false}
             />
           )}
         </div>

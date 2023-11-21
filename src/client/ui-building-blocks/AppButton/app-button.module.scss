@@ -1,82 +1,75 @@
 .appButton {
   margin: 0 !important;
-  padding: 0 1.25em !important;
+  padding: 0 !important;
   border-radius: 0.375em !important;
-  letter-spacing: 0.035em !important;
+  letter-spacing: 0.05em !important;
 
   .content {
     display: flex;
     align-items: center;
-
-    .text {
-      position: relative;
-    }
-
-    i {
-      position: relative;
-    }
-
-    > * {
-      // border: 1px solid;
-    }
   }
 
   // size
 
   &.small {
-    height: 42px;
-    padding: 1.4px 15px 0 15px !important;
+    height: 40px;
+    padding: 0 20px !important;
 
     .content {
       gap: 5px;
 
       .text {
-        font-size: 15px !important;
-        line-height: 9px !important;
-      }
-
-      i {
-        padding-top: 3px;
-        top: -1.4px;
+        font-size: 14px !important;
+        line-height: 38px !important;
       }
     }
   }
 
   &.medium {
     height: 50px;
-    padding: 2.5px 20px 0 20px !important;
+    padding: 0 30px !important;
 
     .content {
-      gap: 8px;
+      gap: 6px;
 
       .text {
         font-size: 18px !important;
-        line-height: 12px !important;
-      }
-
-      i {
-        padding-top: 3.5px;
-        top: -1.5px;
+        line-height: 48px !important;
       }
     }
   }
 
   &.large {
-    height: 60px;
-    padding: 3px 30px 0 30px !important;
+    height: 62px;
+    padding: 0 45px !important;
 
     .content {
-      gap: 10px;
+      gap: 7px;
 
       .text {
-        font-size: 22px !important;
-        line-height: 15px !important;
+        font-size: 23px !important;
+        line-height: 60px !important;
       }
+    }
+  }
 
-      i {
-        padding-top: 5px;
-        top: -2.5px;
-      }
+  // text position
+  &.textPosition_left {
+    .content {
+      justify-content: flex-start;
+      gap: 1.15em;
+    }
+  }
+
+  &.textPosition_center {
+    .content {
+      justify-content: center;
+    }
+  }
+
+  &.textPosition_right {
+    .content {
+      justify-content: flex-end;
     }
   }
 
@@ -110,25 +103,5 @@
     background-color: var(--dark-bg) !important;
     color: var(--light-text) !important;
     border: 2px solid var(--light-border) !important;
-  }
-
-  // text position
-  &.textPosition_left {
-    .content {
-      justify-content: flex-start;
-      gap: 0.8em;
-    }
-  }
-
-  &.textPosition_center {
-    .content {
-      justify-content: center;
-    }
-  }
-
-  &.textPosition_right {
-    .content {
-      justify-content: flex-end;
-    }
   }
 }
