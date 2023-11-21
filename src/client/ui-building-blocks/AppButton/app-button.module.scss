@@ -7,6 +7,15 @@
   .content {
     display: flex;
     align-items: center;
+    // border: 1px solid;
+
+    i {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      // border: 1px solid;
+    }
   }
 
   // size
@@ -16,11 +25,11 @@
     padding: 0 20px !important;
 
     .content {
-      gap: 5px;
+      line-height: 39px !important;
+      gap: 8px;
 
       .text {
-        font-size: 14px !important;
-        line-height: 38px !important;
+        font-size: 1.15rem;
       }
     }
   }
@@ -30,11 +39,11 @@
     padding: 0 30px !important;
 
     .content {
-      gap: 6px;
+      line-height: 48px !important;
+      gap: 10px;
 
       .text {
-        font-size: 18px !important;
-        line-height: 48px !important;
+        font-size: 1.35rem;
       }
     }
   }
@@ -44,11 +53,11 @@
     padding: 0 45px !important;
 
     .content {
-      gap: 7px;
+      line-height: 60px !important;
+      gap: 12px;
 
       .text {
-        font-size: 23px !important;
-        line-height: 60px !important;
+        font-size: 1.75rem;
       }
     }
   }
@@ -57,7 +66,7 @@
   &.textPosition_left {
     .content {
       justify-content: flex-start;
-      gap: 1.15em;
+      gap: 15px;
     }
   }
 
