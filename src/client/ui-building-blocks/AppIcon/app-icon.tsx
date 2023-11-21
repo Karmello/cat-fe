@@ -42,7 +42,6 @@ const AppIcon = (props: AppIconProps) => {
       onClick={!disabled ? onClick : null}
       color={color}
       inverted={inverted}
-      size="large"
     />
   )
 

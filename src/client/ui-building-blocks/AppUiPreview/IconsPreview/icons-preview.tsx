@@ -16,7 +16,7 @@ const IconsPreview = () => {
         <AppGroup gapSize="medium">
           {keys(APP_ICONS).map((iconName: IconName) => (
             <AppPopup key={iconName} text={iconName}>
-              <AppIcon name={iconName} size="xlarge" />
+              <AppIcon name={iconName} size="large" />
             </AppPopup>
           ))}
         </AppGroup>

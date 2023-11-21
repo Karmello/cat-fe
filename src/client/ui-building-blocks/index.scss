@@ -9,10 +9,10 @@ body {
   overflow-y: scroll;
 }
 
+body,
 button,
-p,
-input {
-  letter-spacing: 0.25px;
+p {
+  font-family: 'Red Hat Display', sans-serif;
 }
 
 button {

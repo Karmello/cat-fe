@@ -4,68 +4,50 @@
   border-radius: 0.375em !important;
   letter-spacing: 0.05em !important;
 
+  display: flex;
+  align-items: center;
+
   .content {
     display: flex;
-
-    i {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+    align-items: center;
   }
 
   // size
 
   &.small {
-    height: 40px;
-    padding: 0 20px !important;
+    padding: 7px 15px !important;
 
     .content {
       gap: 8px;
 
       .text {
-        line-height: 38px !important;
-        font-size: 15px !important;
-      }
-
-      i {
-        height: 36px !important;
+        font-size: 16px !important;
       }
     }
   }
 
   &.medium {
-    height: 50px;
-    padding: 0 30px !important;
+    padding: 13px 20px !important;
 
     .content {
-      gap: 10px;
+      gap: 8px;
 
       .text {
-        line-height: 50px !important;
-        font-size: 18px;
-      }
-
-      i {
-        height: 47px !important;
+        font-size: 19px !important;
+        line-height: 19px !important;
       }
     }
   }
 
   &.large {
-    height: 62px;
-    padding: 0 45px !important;
+    padding: 17px 35px !important;
 
     .content {
       gap: 12px;
 
       .text {
-        line-height: 60px !important;
-        font-size: 27px !important;
-      }
-
-      i {
-        height: 58px !important;
+        font-size: 23px !important;
+        line-height: 23px !important;
       }
     }
   }

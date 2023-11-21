@@ -70,11 +70,11 @@ const AppButton = (props: AppButtonProps) => {
         aria-label={ariaLabel}
         {...rest}
       >
-        <div className={styles.content}>
+        <span className={styles.content}>
           {iconName && iconPosition === 'left' && <Icon />}
-          {text && <div className={styles.text}>{text}</div>}
+          {text && <p className={styles.text}>{text}</p>}
           {iconName && iconPosition === 'right' && <Icon />}
-        </div>
+        </span>
       </Button>
     </div>
   )
