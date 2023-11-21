@@ -3,12 +3,10 @@
   padding: 0 1.25em !important;
   border-radius: 0.375em !important;
   letter-spacing: 0.035em !important;
-  padding: 0 1.25em !important;
 
   .content {
     display: flex;
     align-items: center;
-    gap: 0.6em;
 
     .text {
       position: relative;
@@ -17,51 +15,67 @@
     i {
       position: relative;
     }
+
+    > * {
+      // border: 1px solid;
+    }
   }
 
   // size
 
   &.small {
-    height: 40px;
+    height: 42px;
+    padding: 1.4px 15px 0 15px !important;
+
     .content {
+      gap: 5px;
+
       .text {
-        font-size: 14px !important;
-        line-height: 10px !important;
-        padding-top: 1px !important;
+        font-size: 15px !important;
+        line-height: 9px !important;
       }
 
       i {
-        padding-top: 2.5px;
+        padding-top: 3px;
+        top: -1.4px;
       }
     }
   }
 
   &.medium {
     height: 50px;
+    padding: 2.5px 20px 0 20px !important;
+
     .content {
+      gap: 8px;
+
       .text {
         font-size: 18px !important;
-        line-height: 14px !important;
-        padding-top: 2px !important;
+        line-height: 12px !important;
       }
 
       i {
-        padding-top: 2.5px;
+        padding-top: 3.5px;
+        top: -1.5px;
       }
     }
   }
 
   &.large {
     height: 60px;
+    padding: 3px 30px 0 30px !important;
+
     .content {
+      gap: 10px;
+
       .text {
-        font-size: 23px !important;
-        line-height: 18px !important;
-        padding-top: 2px !important;
+        font-size: 22px !important;
+        line-height: 15px !important;
       }
 
       i {
-        padding-top: 4px;
+        padding-top: 5px;
+        top: -2.5px;
       }
     }
   }
