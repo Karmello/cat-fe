@@ -6,8 +6,12 @@
 
   .content {
     display: flex;
-    align-items: center;
+    // align-items: center;
     // border: 1px solid;
+
+    > * {
+      // border: 1px solid;
+    }
 
     i {
       display: flex;
@@ -25,11 +29,15 @@
     padding: 0 20px !important;
 
     .content {
-      line-height: 39px !important;
       gap: 8px;
 
       .text {
-        font-size: 1.15rem;
+        line-height: 38px !important;
+        font-size: 15px !important;
+      }
+
+      i {
+        height: 36px !important;
       }
     }
   }
@@ -39,11 +47,15 @@
     padding: 0 30px !important;
 
     .content {
-      line-height: 48px !important;
       gap: 10px;
 
       .text {
-        font-size: 1.35rem;
+        line-height: 50px !important;
+        font-size: 18px;
+      }
+
+      i {
+        height: 48px !important;
       }
     }
   }
@@ -53,11 +65,15 @@
     padding: 0 45px !important;
 
     .content {
-      line-height: 60px !important;
       gap: 12px;
 
       .text {
-        font-size: 1.75rem;
+        line-height: 60px !important;
+        font-size: 27px !important;
+      }
+
+      i {
+        height: 58px !important;
       }
     }
   }
