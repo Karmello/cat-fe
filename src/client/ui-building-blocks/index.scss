@@ -10,8 +10,9 @@ body {
 
 body,
 button,
-p {
-  font-family: 'Red Hat Display', sans-serif;
+p,
+input {
+  font-family: 'Red Hat Display', sans-serif !important;
 }
 
 button {

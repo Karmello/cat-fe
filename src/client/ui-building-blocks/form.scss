@@ -20,7 +20,7 @@ $listMaxHeight: 300px;
     color: var(--text) !important;
 
     min-height: $formCtrlMinHeight !important;
-    padding-top: 14px !important;
+    padding-top: 12px !important;
   }
 
   input::placeholder {
@@ -62,7 +62,7 @@ $listMaxHeight: 300px;
 
   div[role='listbox'] {
     min-height: $formCtrlMinHeight !important;
-    padding-top: 16px !important;
+    padding-top: 15px !important;
   }
 }
 
@@ -97,7 +97,7 @@ $listMaxHeight: 300px;
     border-color: var(--border) !important;
     background-color: $formCtrlBg !important;
     min-height: $formCtrlMinHeight !important;
-    padding-top: 16px !important;
+    padding-top: 14px !important;
   }
 
   div[role='combobox'].multiple {
@@ -147,7 +147,7 @@ $listMaxHeight: 300px;
     color: var(--text) !important;
 
     min-height: $formCtrlMinHeight !important;
-    padding-top: 16px !important;
+    padding-top: 14px !important;
   }
 
   input::placeholder {

@@ -2,7 +2,6 @@
   margin: 0 !important;
   padding: 0 !important;
   border-radius: 0.5em !important;
-  // letter-spacing: 0.05em !important;
 
   display: flex;
   align-items: center;
@@ -19,15 +18,14 @@
   // size
 
   &.small {
-    padding: 11px 15px 10px 15px !important;
-    height: 42px !important;
+    padding: 10px 15px !important;
 
     .content {
       gap: 9px;
 
       .text {
         font-size: 15px !important;
-        line-height: 15px !important;
+        line-height: 17px !important;
       }
     }
   }

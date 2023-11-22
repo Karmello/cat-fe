@@ -68,9 +68,8 @@ const RandomQuestionPage = () => {
         marginBottom: 'xsmall',
       }}
     >
-      {loadingIds || questionId ? (
-        <Question questionId={questionId} />
-      ) : (
+      {(loadingIds || questionId) && <Question questionId={questionId} />}
+      {randomIdsData && randomIdsData.data.length === 0 && !loadingIds && (
         <>
           <AppDivider size="small" />
           <AppParagraph

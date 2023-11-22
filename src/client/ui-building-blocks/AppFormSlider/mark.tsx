@@ -15,7 +15,7 @@ const Mark = ({ n, value, values }: Props) => {
     <div
       style={{
         position: 'relative',
-        left: singleDigit ? '-2.5px' : '-7.5px',
+        left: singleDigit ? '-2.5px' : '-4.5px',
         fontSize: '19px',
         fontWeight: isSelected ? 'bold' : 'normal',
       }}
