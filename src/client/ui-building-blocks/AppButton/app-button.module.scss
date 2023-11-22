@@ -22,11 +22,15 @@
     padding: 10px 15px !important;
 
     .content {
-      gap: 8px;
+      gap: 9px;
 
       .text {
         font-size: 15px !important;
         line-height: 15px !important;
+      }
+
+      i {
+        top: 0.75px;
       }
     }
   }
