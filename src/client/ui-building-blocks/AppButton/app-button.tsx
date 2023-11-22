@@ -38,7 +38,7 @@ const AppButton = (props: AppButtonProps) => {
     textPosition = 'center',
     iconPosition = 'left',
     fullWidth = false,
-    dataTestId,
+    dataTestId = 'app-button',
     ariaLabel,
     ...rest
   } = props
@@ -46,6 +46,7 @@ const AppButton = (props: AppButtonProps) => {
   const Icon = () => {
     return (
       <div
+        data-testid="app-button-icon"
         style={{
           visibility: rest.loading ? 'hidden' : 'visible',
         }}

@@ -23,6 +23,7 @@ const RandomNavigation = ({
 
   return (
     <AppButton
+      data-testid="question-nav-next"
       id="question-nav-next"
       variant="outlined"
       size="small"
