@@ -8,6 +8,11 @@
     .iconContainer {
       padding-right: 10px;
 
+      i {
+        position: relative;
+        top: 1px;
+      }
+
       &.right {
         padding-left: 10px;
       }

@@ -1,7 +1,7 @@
 .appButton {
   margin: 0 !important;
   padding: 0 !important;
-  border-radius: 0.375em !important;
+  border-radius: 0.5em !important;
   letter-spacing: 0.05em !important;
 
   display: flex;
@@ -10,6 +10,10 @@
   .content {
     display: flex;
     align-items: center;
+
+    i {
+      position: relative;
+    }
   }
 
   // size
@@ -27,20 +31,24 @@
   }
 
   &.medium {
-    padding: 13px 20px !important;
+    padding: 13px 23px !important;
 
     .content {
-      gap: 8px;
+      gap: 10px;
 
       .text {
         font-size: 19px !important;
         line-height: 19px !important;
       }
+
+      i {
+        top: 2px;
+      }
     }
   }
 
   &.large {
-    padding: 17px 35px !important;
+    padding: 17px 34px !important;
 
     .content {
       gap: 12px;
