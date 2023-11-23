@@ -18,14 +18,18 @@
   // size
 
   &.small {
-    padding: 10px 15px !important;
+    padding: 11px 15px 10px 15px !important;
 
     .content {
       gap: 9px;
 
       .text {
         font-size: 15px !important;
-        line-height: 17px !important;
+        line-height: 15px !important;
+      }
+
+      i {
+        top: 0.5px;
       }
     }
   }
