@@ -27,6 +27,7 @@ const AppChip = (props: AppChipProps) => {
 
   return (
     <Label
+      data-testid="app-chip"
       className={classNames(
         styles.appChip,
         styles[variant],

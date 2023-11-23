@@ -33,16 +33,17 @@ const AppFormSelect = (props: AppFormSelectProps) => {
   }
 
   return (
-    <div className={classNames('appFormSelect', classes[position])}>
+    <div
+      data-testid="app-form-select"
+      className={classNames('appFormSelect', classes[position])}
+    >
       <Form.Dropdown
         label={<AppFormFieldLabel label={label} error={error} />}
         value={value}
         options={options}
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
-          if (e) {
-            e.target.value = String(data.value)
-            onChange(e)
-          }
+          e.target.value = String(data.value)
+          onChange(e)
         }}
         onOpen={onOpen}
         onClose={onClose}

@@ -24,6 +24,7 @@ const AppPlaceHolder = (props: AppPlaceHolderProps) => {
 
   return (
     <Placeholder
+      data-testid="app-placeholder"
       className={styles.appPlaceHolder}
       style={{ width }}
       fluid

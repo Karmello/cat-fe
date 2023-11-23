@@ -14,13 +14,14 @@ const AppDivider = (props: AppDividerProps) => {
 
   const Base = () => (
     <div
+      data-testid="app-divider"
       className={classNames(styles.appDivider, styles[size], border && styles.border)}
     />
   )
 
   if (DEBUG_MODE) {
     return (
-      <div className={styles.appDividerContainer}>
+      <div className={styles.appDividerContainer} data-testid="app-divider-container">
         <div className={styles.size}>{size}</div>
         <Base />
       </div>

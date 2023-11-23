@@ -30,16 +30,14 @@ const AppDatePicker = (props: AppDatePickerProps) => {
     e: ChangeEvent<HTMLInputElement>,
     data: SemanticDatepickerProps
   ) => {
-    if (e) {
-      const date = data.value as Date
-      if (date) {
-        date.setHours(-new Date(date).getTimezoneOffset() / 60)
-        e.target.value = date.toString()
-      } else {
-        e.target.value = null
-      }
-      onChange(e)
+    const date = data.value as Date
+    if (date) {
+      date.setHours(-new Date(date).getTimezoneOffset() / 60)
+      e.target.value = date.toString()
+    } else {
+      e.target.value = null
     }
+    onChange(e)
   }
 
   return (
@@ -62,6 +60,7 @@ const AppDatePicker = (props: AppDatePickerProps) => {
             icon={null}
             keepOpenOnClear
             keepOpenOnSelect
+            disabled={disabled}
           />
         )}
         label={<AppFormFieldLabel label={label} error={error} />}

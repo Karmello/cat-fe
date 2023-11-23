@@ -31,6 +31,7 @@ const AppIcon = (props: AppIconProps) => {
 
   const IconComponent = () => (
     <Icon
+      data-testid="app-icon"
       className={classNames(
         styles.appIcon,
         styles[size],
