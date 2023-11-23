@@ -5,23 +5,29 @@
   // size
 
   &.small {
-    padding: 0.5em 0.7em !important;
+    padding: 0.65em 1em !important;
 
     .content {
       .text {
         font-size: var(--font-small) !important;
-        margin: 0 0.4em !important;
+      }
+
+      > * {
+        margin: 0 0.3em !important;
       }
     }
   }
 
   &.medium {
-    padding: 0.78em 0.9em !important;
+    padding: 0.85em 1em !important;
 
     .content {
       .text {
         font-size: var(--font-medium) !important;
-        margin: 0 0.5em !important;
+      }
+
+      > * {
+        margin: 0 0.4em !important;
       }
     }
   }
@@ -32,7 +38,10 @@
     .content {
       .text {
         font-size: var(--font-large) !important;
-        margin: 0 0.6em !important;
+      }
+
+      > * {
+        margin: 0 0.5em !important;
       }
     }
   }
@@ -40,12 +49,6 @@
   // text position
   &.textPosition_left {
     text-align: left !important;
-
-    .content {
-      .text {
-        margin: 0 0.7em !important;
-      }
-    }
   }
 
   &.textPosition_center {
