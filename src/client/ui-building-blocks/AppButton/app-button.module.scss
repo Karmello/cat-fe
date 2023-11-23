@@ -18,7 +18,7 @@
   // size
 
   &.small {
-    padding: 11px 17px !important;
+    padding: 12px 17px 11px 17px !important;
 
     .content {
       gap: 9px;
@@ -26,10 +26,6 @@
       .text {
         font-size: 15px !important;
         line-height: 15px !important;
-      }
-
-      i {
-        top: 0.5px;
       }
     }
   }
