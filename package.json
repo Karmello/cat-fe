@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "sideEffects": false,
-  "engines": {
-    "node": "20.10.0"
-  },
   "scripts": {
     "dev-server": "cross-env nodemon -L --exec ts-node -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
     "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
