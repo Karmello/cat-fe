@@ -13,7 +13,7 @@ export default {
           random: 'Randomly',
         },
       },
-      create: 'Add question',
+      create: 'Create',
       menu: {
         label: 'Account',
         items: {
