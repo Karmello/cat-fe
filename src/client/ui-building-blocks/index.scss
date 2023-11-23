@@ -16,7 +16,7 @@ body,
 button,
 p,
 input {
-  font-family: 'Red Hat Display', sans-serif !important;
+  font-family: var(--font-family), sans-serif !important;
   letter-spacing: 0.025rem;
 }
 

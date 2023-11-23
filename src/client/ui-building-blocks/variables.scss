@@ -8,6 +8,8 @@ $page-max-width-desktop: 1500px;
 $avatar-size: 300px;
 
 :root {
+  --font-family: 'Red Hat Display', sans-serif;
+
   --avatar-size: #{$avatar-size};
 
   // font

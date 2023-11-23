@@ -1,5 +1,7 @@
 .appSnackBar {
   .Toastify__toast {
+    font-family: var(--font-family) !important;
+    font-size: var(--font-medium);
     cursor: default !important;
   }
 
@@ -31,7 +33,6 @@
 
   .Toastify__toast-body {
     padding: 5px 10px 5px 20px !important;
-    line-height: 18px !important;
   }
 
   .Toastify__toast-body > *:first-child {

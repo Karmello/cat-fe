@@ -1,8 +1,7 @@
 .appNavigation {
+  font-family: var(--font-family), sans-serif !important;
   display: flex !important;
   max-width: 450px;
-
-  font-family: 'Red Hat Display', sans-serif !important;
 }
 
 .appNavigation > * {
