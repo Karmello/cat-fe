@@ -6,7 +6,7 @@ import styles from './app-popup.module.scss'
 type AppPopupProps = {
   children: ReactNode
   text: string
-  position?: 'top center' | 'top left' | 'top right'
+  position?: 'top center' | 'top left' | 'top right' | 'left center' | 'right center'
 }
 
 const AppPopup = (props: AppPopupProps) => {
