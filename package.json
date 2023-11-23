@@ -4,7 +4,7 @@
   "private": true,
   "sideEffects": false,
   "engines": {
-    "node": "20.10"
+    "node": "20.10.0"
   },
   "scripts": {
     "dev-server": "cross-env nodemon -L --exec ts-node -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
