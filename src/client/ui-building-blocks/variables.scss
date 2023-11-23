@@ -7,31 +7,47 @@ $page-max-width-desktop: 1500px;
 
 $avatar-size: 300px;
 
-$gap-xxsmall: 3px;
-$gap-xsmall: 6px;
-$gap-small: 14px;
-$gap-medium: 25px;
-$gap-large: 40px;
-$gap-xlarge: 75px;
-$gap-xxlarge: 125px;
-
 :root {
   --avatar-size: #{$avatar-size};
 
+  // font
+  --font-xsmall: 0.5rem;
+  --font-small: 0.85rem;
+  --font-medium: 1rem;
+  --font-large: 1.25rem;
+  --font-xlarge: 1.75rem;
+  --font-xxlarge: 3rem;
+
+  // line-height
+  --lh-xsmall: 0.5rem;
+  --lh-small: 1.1rem;
+  --lh-medium: 1.2rem;
+  --lh-large: 1.25rem;
+  --lh-xlarge: 1.5rem;
+  --lh-xxlarge: 4rem;
+
+  // icon
+  --icon-xsmall: 0.5rem;
+  --icon-small: 0.75rem;
+  --icon-medium: 0.9rem;
+  --icon-large: 1.1rem;
+  --icon-xlarge: 1.5rem;
+  --icon-xxlarge: 3rem;
+
   // gaps
-  --gap-xxsmall: #{$gap-xxsmall};
-  --gap-xsmall: #{$gap-xsmall};
-  --gap-small: #{$gap-small};
-  --gap-medium: #{$gap-medium};
-  --gap-large: #{$gap-large};
-  --gap-xlarge: #{$gap-xlarge};
-  --gap-xxlarge: #{$gap-xxlarge};
+  --gap-xxsmall: 3px;
+  --gap-xsmall: 6px;
+  --gap-small: 14px;
+  --gap-medium: 25px;
+  --gap-large: 40px;
+  --gap-xlarge: 75px;
+  --gap-xxlarge: 125px;
 
   // mobile
   --page-max-width-mobile: #{$page-max-width-mobile};
-  --page-container-padding-mobile: 0 #{$gap-medium};
+  --page-container-padding-mobile: 0 25px;
 
   // desktop
   --page-max-width-desktop: #{$page-max-width-desktop};
-  --page-container-padding-desktop: 0 #{$gap-xlarge};
+  --page-container-padding-desktop: 0 75px;
 }

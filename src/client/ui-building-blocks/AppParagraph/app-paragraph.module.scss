@@ -1,6 +1,5 @@
 .appParagraph {
   margin: 0 !important;
-  // letter-spacing: 0.04em !important;
   scroll-margin-top: var(--gap-medium);
 
   &.primary {
@@ -60,31 +59,32 @@
   // size
 
   &.xsmall {
-    font-size: 0.9rem;
-    line-height: 18px;
+    font-size: var(--font-xsmall);
+    line-height: var(--lh-xsmall);
   }
 
   &.small {
-    font-size: 1.15rem;
-    line-height: 1.5rem;
+    font-size: var(--font-small);
+    line-height: var(--lh-small);
   }
 
   &.medium {
-    font-size: 1.35rem;
-    line-height: 1.6rem;
+    font-size: var(--font-medium);
+    line-height: var(--lh-medium);
   }
 
   &.large {
-    font-size: 1.75rem;
-    line-height: 2rem;
+    font-size: var(--font-large);
+    line-height: var(--lh-large);
   }
 
   &.xlarge {
-    font-size: 2.7rem;
+    font-size: var(--font-xlarge);
+    line-height: var(--lh-xlarge);
   }
 
   &.xxlarge {
-    font-size: 3.9rem;
-    line-height: 5rem;
+    font-size: var(--font-xxlarge);
+    line-height: var(--lh-xxlarge);
   }
 }

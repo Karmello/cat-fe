@@ -1,87 +1,59 @@
 .appButton {
   margin: 0 !important;
-  padding: 0 !important;
   border-radius: 0.5em !important;
-
-  display: flex;
-  align-items: center;
-
-  .content {
-    display: flex;
-    align-items: center;
-
-    i {
-      position: relative;
-    }
-  }
 
   // size
 
   &.small {
-    padding: 12px 17px 11.5px 17px !important;
+    padding: 0.5em 0.7em !important;
 
     .content {
-      gap: 9px;
-
       .text {
-        font-size: 15px !important;
-        line-height: 15px !important;
-      }
-
-      i {
-        top: 0.5px;
+        font-size: var(--font-small) !important;
+        margin: 0 0.4em !important;
       }
     }
   }
 
   &.medium {
-    padding: 13.5px 23px 13px 23px !important;
+    padding: 0.78em 0.9em !important;
 
     .content {
-      gap: 10px;
-
       .text {
-        font-size: 19px !important;
-        line-height: 19px !important;
-      }
-
-      i {
-        top: 1.5px;
+        font-size: var(--font-medium) !important;
+        margin: 0 0.5em !important;
       }
     }
   }
 
   &.large {
-    padding: 17px 34px !important;
+    padding: 1em 1.2em !important;
 
     .content {
-      gap: 12px;
-
       .text {
-        font-size: 23px !important;
-        line-height: 23px !important;
+        font-size: var(--font-large) !important;
+        margin: 0 0.6em !important;
       }
     }
   }
 
   // text position
   &.textPosition_left {
+    text-align: left !important;
+
     .content {
-      justify-content: flex-start;
-      gap: 15px;
+      .text {
+        margin: 0 0.7em !important;
+      }
     }
   }
 
   &.textPosition_center {
-    .content {
-      justify-content: center;
-    }
+    text-align: center !important;
   }
 
   &.textPosition_right {
-    .content {
-      justify-content: flex-end;
-    }
+    text-align: right !important;
   }
 
   // variant

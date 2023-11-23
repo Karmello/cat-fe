@@ -25,7 +25,6 @@ const AppPopup = (props: AppPopupProps) => {
       mouseLeaveDelay={0}
       trigger={<div className={styles.trigger}>{children}</div>}
       inverted
-      size="large"
     />
   )
 }

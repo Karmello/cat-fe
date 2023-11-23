@@ -45,14 +45,14 @@ const AppButton = (props: AppButtonProps) => {
 
   const Icon = () => {
     return (
-      <div
+      <span
         data-testid="app-button-icon"
         style={{
           visibility: rest.loading ? 'hidden' : 'visible',
         }}
       >
         <AppIcon name={iconName} size={size} />
-      </div>
+      </span>
     )
   }
 
@@ -73,7 +73,7 @@ const AppButton = (props: AppButtonProps) => {
       >
         <span className={styles.content}>
           {iconName && iconPosition === 'left' && <Icon />}
-          {text && <p className={styles.text}>{text}</p>}
+          {text && <span className={styles.text}>{text}</span>}
           {iconName && iconPosition === 'right' && <Icon />}
         </span>
       </Button>

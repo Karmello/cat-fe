@@ -3,6 +3,10 @@
 
 @import './form.scss';
 
+html {
+  font-size: 18px !important;
+}
+
 body {
   background-color: var(--bg);
   overflow-y: scroll;

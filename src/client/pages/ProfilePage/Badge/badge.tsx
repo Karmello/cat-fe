@@ -4,7 +4,14 @@ import { IUser } from 'atw-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { useAppContext } from 'client/hooks'
-import { AppHeader, AppImage, AppParagraph, AppPopup } from 'client/ui-building-blocks'
+
+import {
+  AppDivider,
+  AppHeader,
+  AppImage,
+  AppParagraph,
+  AppPopup,
+} from 'client/ui-building-blocks'
 
 import {
   humanizeFromToNow,
@@ -64,13 +71,12 @@ const Badge = ({ data, isLoading }: Props) => {
             : null
         }
         loading={isLoading}
-        marginBottom="small"
-        rightSlot={
-          <AppPopup text={countryLabel} position="top right">
-            <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
-          </AppPopup>
-        }
+        marginBottom="xsmall"
       />
+      <AppPopup text={countryLabel} position="top right">
+        <AppImage src={src} height={COUNTRY_FLAG_SIZE + 'px'} />
+      </AppPopup>
+      <AppDivider size="xsmall" />
       <AppParagraph
         text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
         size="small"
