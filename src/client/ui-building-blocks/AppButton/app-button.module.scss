@@ -18,7 +18,7 @@
   // size
 
   &.small {
-    padding: 11px 17px 11px 17px !important;
+    padding: 11px 17px !important;
 
     .content {
       gap: 9px;
@@ -29,13 +29,13 @@
       }
 
       i {
-        top: 0.5px;
+        // top: 0.5px;
       }
     }
   }
 
   &.medium {
-    padding: 13px 23px !important;
+    padding: 13.5px 23px 13px 23px !important;
 
     .content {
       gap: 10px;
@@ -46,7 +46,7 @@
       }
 
       i {
-        top: 2px;
+        top: 1.5px;
       }
     }
   }
