@@ -11,7 +11,7 @@ import { Position } from '../types'
 import classes from '../classes.module.scss'
 
 type AppFormSelectProps = {
-  label: string
+  label?: string
   value: string
   options: { value: string; text: string }[]
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
@@ -22,7 +22,7 @@ type AppFormSelectProps = {
 const AppFormSelect = (props: AppFormSelectProps) => {
   const { setShowAppDimmer } = useAppContext()
 
-  const { label, value, options, onChange, error = '', position = 'left' } = props
+  const { label = '', value, options, onChange, error = '', position = 'left' } = props
 
   const onOpen = () => {
     setShowAppDimmer(true)
@@ -38,7 +38,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
       className={classNames('appFormSelect', classes[position])}
     >
       <Form.Dropdown
-        label={<AppFormFieldLabel label={label} error={error} />}
+        label={label && <AppFormFieldLabel label={label} error={error} />}
         value={value}
         options={options}
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {

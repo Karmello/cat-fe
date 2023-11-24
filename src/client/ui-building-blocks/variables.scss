@@ -18,7 +18,7 @@ $avatar-size: 300px;
   --font-medium: 1rem;
   --font-large: 1.25rem;
   --font-xlarge: 1.75rem;
-  --font-xxlarge: 3rem;
+  --font-xxlarge: 2.25rem;
 
   // line-height
   --lh-xsmall: 0.5rem;
@@ -26,7 +26,7 @@ $avatar-size: 300px;
   --lh-medium: 1.2rem;
   --lh-large: 1.25rem;
   --lh-xlarge: 1.5rem;
-  --lh-xxlarge: 4rem;
+  --lh-xxlarge: 2rem;
 
   // icon
   --icon-xsmall: 0.5rem;
@@ -34,7 +34,7 @@ $avatar-size: 300px;
   --icon-medium: 0.9rem;
   --icon-large: 1.1rem;
   --icon-xlarge: 1.5rem;
-  --icon-xxlarge: 3rem;
+  --icon-xxlarge: 1.75rem;
 
   // gaps
   --gap-xxsmall: 3px;
@@ -43,7 +43,7 @@ $avatar-size: 300px;
   --gap-medium: 25px;
   --gap-large: 40px;
   --gap-xlarge: 75px;
-  --gap-xxlarge: 125px;
+  --gap-xxlarge: 100px;
 
   // mobile
   --page-max-width-mobile: #{$page-max-width-mobile};

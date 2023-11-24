@@ -60,7 +60,6 @@ const AppList = ({
             pageSize={pageSize}
             activePage={activePage}
             onPageChange={onPageChange}
-            centered
           />
         )}
         <AppLoader active={displayLoader}>

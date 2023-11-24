@@ -1,5 +1,4 @@
 import { ReactNode } from 'react'
-import { Header } from 'client/semantic-imports'
 import classNames from 'classnames'
 
 import { AppParagraph, AppIcon, TextColor, TextDecoration, Size, AppDivider } from '..'
@@ -61,32 +60,30 @@ const AppHeader = (props: AppHeaderProps) => {
 
   return (
     <>
-      <Header
-        className={classNames(styles.appHeader, centered && styles.centered)}
-        content={
-          <div className={styles.headerContent}>
-            {iconProps && [undefined, 'left'].includes(iconProps.position) ? (
-              <Icon />
-            ) : null}
-            <div className={styles.paragraphContainer}>
-              <AppParagraph
-                text={text}
-                size={size}
-                color={color}
-                decoration={decoration}
-                loading={loading}
-                disabled={disabled}
-                highlightOnHover={highlightOnHover}
-                theme={theme}
-                dataTestId={dataTestId}
-                onClick={onClick}
-              />
-            </div>
-            {iconProps?.position === 'right' ? <Icon /> : null}
-            {!loading && rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}
+      <div className={classNames(styles.appHeader, centered && styles.centered)}>
+        <div className={styles.headerContent}>
+          {iconProps && [undefined, 'left'].includes(iconProps.position) ? (
+            <Icon />
+          ) : null}
+          <div className={styles.paragraphContainer}>
+            <AppParagraph
+              isHeader
+              text={text}
+              size={size}
+              color={color}
+              decoration={decoration}
+              loading={loading}
+              disabled={disabled}
+              highlightOnHover={highlightOnHover}
+              theme={theme}
+              dataTestId={dataTestId}
+              onClick={onClick}
+            />
           </div>
-        }
-      />
+          {iconProps?.position === 'right' ? <Icon /> : null}
+          {!loading && rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}
+        </div>
+      </div>
       {dividing && <AppDivider border size="xsmall" />}
       {marginBottom && (
         <AppDivider size={marginBottom === true ? 'medium' : marginBottom} />

@@ -39,6 +39,8 @@ export type IconName =
   | 'keyboard'
   | 'pointer'
   | 'dropdown'
+  | 'moveToFirst'
+  | 'moveToLast'
 
 export type IconColor = 'green' | 'yellow'
 

@@ -12,7 +12,25 @@ import {
 const IconsPreview = () => {
   return (
     <>
-      <AppSegment headerProps={{ text: 'All', marginBottom: 'small' }}>
+      <AppSegment headerProps={{ text: 'Small', marginBottom: 'small' }}>
+        <AppGroup gapSize="medium">
+          {keys(APP_ICONS).map((iconName: IconName) => (
+            <AppPopup key={iconName} text={iconName}>
+              <AppIcon name={iconName} size="small" />
+            </AppPopup>
+          ))}
+        </AppGroup>
+      </AppSegment>
+      <AppSegment headerProps={{ text: 'Medium', marginBottom: 'small' }}>
+        <AppGroup gapSize="medium">
+          {keys(APP_ICONS).map((iconName: IconName) => (
+            <AppPopup key={iconName} text={iconName}>
+              <AppIcon name={iconName} size="medium" />
+            </AppPopup>
+          ))}
+        </AppGroup>
+      </AppSegment>
+      <AppSegment headerProps={{ text: 'Large', marginBottom: 'small' }}>
         <AppGroup gapSize="medium">
           {keys(APP_ICONS).map((iconName: IconName) => (
             <AppPopup key={iconName} text={iconName}>
@@ -21,20 +39,22 @@ const IconsPreview = () => {
           ))}
         </AppGroup>
       </AppSegment>
-      <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
+      <AppSegment headerProps={{ text: 'Extra large', marginBottom: 'small' }}>
         <AppGroup gapSize="medium">
-          <AppPopup text="small">
-            <AppIcon name="cube" size="small" />
-          </AppPopup>
-          <AppPopup text="medium">
-            <AppIcon name="cube" size="medium" />
-          </AppPopup>
-          <AppPopup text="large">
-            <AppIcon name="cube" size="large" />
-          </AppPopup>
-          <AppPopup text="xlarge">
-            <AppIcon name="cube" size="xlarge" />
-          </AppPopup>
+          {keys(APP_ICONS).map((iconName: IconName) => (
+            <AppPopup key={iconName} text={iconName}>
+              <AppIcon name={iconName} size="xlarge" />
+            </AppPopup>
+          ))}
+        </AppGroup>
+      </AppSegment>
+      <AppSegment headerProps={{ text: 'Double extra large', marginBottom: 'small' }}>
+        <AppGroup gapSize="medium">
+          {keys(APP_ICONS).map((iconName: IconName) => (
+            <AppPopup key={iconName} text={iconName}>
+              <AppIcon name={iconName} size="xxlarge" />
+            </AppPopup>
+          ))}
         </AppGroup>
       </AppSegment>
     </>

@@ -26,6 +26,8 @@ export const APP_ICONS = {
   idea: 'idea',
   keyboard: 'keyboard outline',
   login: 'user circle',
+  moveToFirst: 'angle double left',
+  moveToLast: 'angle double right',
   next: 'right chevron',
   password: 'lock',
   payment: 'credit card outline',

@@ -173,21 +173,6 @@ $listMaxHeight: 300px;
   }
 }
 
-.appNavigation {
-  div[role='navigation'] {
-    font-size: 17px !important;
-    z-index: 1 !important;
-  }
-
-  div[role='navigation'] > a.icon {
-    min-width: 57px !important;
-  }
-
-  div[role='listbox'] {
-    padding-top: 3px !important;
-  }
-}
-
 .appSnackBar .Toastify__toast {
   font-size: 16px !important;
 }

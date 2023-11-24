@@ -41,6 +41,10 @@
 
   // size
 
+  &.xxsmall {
+    gap: var(--gap-xxsmall);
+  }
+
   &.xsmall {
     gap: var(--gap-xsmall);
   }

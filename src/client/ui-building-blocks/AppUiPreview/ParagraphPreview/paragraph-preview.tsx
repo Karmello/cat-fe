@@ -12,7 +12,7 @@ const ParagraphPreview = ({ theme }: Props) => {
         <AppParagraph text="Small" size="small" marginBottom="xsmall" centered />
         <AppParagraph text="Medium" size="medium" marginBottom="xsmall" centered />
         <AppParagraph text="Large" size="large" marginBottom="xsmall" centered />
-        <AppParagraph text="Extra large" size="xlarge" centered />
+        <AppParagraph text="Extra large" size="xlarge" marginBottom="xsmall" centered />
         <AppParagraph text="Double extra large" size="xxlarge" centered />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Loading', marginBottom: 'small' }}>

@@ -12,21 +12,21 @@ const HeaderPreview = ({ theme }: Props) => {
         <AppHeader text="Small" size="small" marginBottom="xsmall" centered />
         <AppHeader text="Medium" size="medium" marginBottom="xsmall" centered />
         <AppHeader text="Large" size="large" marginBottom="xsmall" centered />
-        <AppHeader text="Extra large" size="xlarge" centered />
+        <AppHeader text="Extra large" size="xlarge" marginBottom="xsmall" centered />
         <AppHeader text="Double extra large" size="xxlarge" centered />
       </AppSegment>
       <AppSegment headerProps={{ text: 'With an icon', marginBottom: 'small' }}>
         <AppHeader
           text="Small"
           size="small"
-          iconProps={{ name: 'checked' }}
+          iconProps={{ name: 'avatar' }}
           marginBottom="xsmall"
           centered
         />
         <AppHeader
           text="Medium"
           size="medium"
-          iconProps={{ name: 'checked' }}
+          iconProps={{ name: 'bug' }}
           marginBottom="xsmall"
           centered
         />
@@ -40,13 +40,14 @@ const HeaderPreview = ({ theme }: Props) => {
         <AppHeader
           text="Extra large"
           size="xlarge"
-          iconProps={{ name: 'checked' }}
+          iconProps={{ name: 'close' }}
+          marginBottom="xsmall"
           centered
         />
         <AppHeader
           text="Double extra large"
           size="xxlarge"
-          iconProps={{ name: 'checked' }}
+          iconProps={{ name: 'copy' }}
           centered
         />
       </AppSegment>
