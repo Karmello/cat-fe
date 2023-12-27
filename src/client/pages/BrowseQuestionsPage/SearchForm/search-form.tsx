@@ -35,7 +35,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
     formState: { isDirty, isSubmitting },
     setValue,
     setError,
-  } = useFormContext()
+  } = useFormContext<BrowseQuestionsFormValues>()
 
   const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
     {
