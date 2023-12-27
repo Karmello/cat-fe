@@ -70,15 +70,17 @@ const HomePage = () => {
             <Stats stats={stats.data} />
           </div>
         </div>
-        <AppDivider />
+        <AppDivider size="large" />
         <AppGroup centered alignment="verticalMobile" fullWidth="mobile" gapSize="medium">
           <AppButton
+            variant="outlined"
             text={t('homePage.latestSurveys.button')}
             onClick={onLatestSurveysClick}
             position="center"
             iconName="waiting"
           />
           <AppButton
+            variant="outlined"
             text={t('homePage.createNewQuestion.button')}
             onClick={onCreateNewQuestionClick}
             position="center"

@@ -67,6 +67,7 @@ const Stats = ({ data }: Props) => {
       </AppSectionLayout>
       <AppDivider size="small" />
       <AppButton
+        variant="outlined"
         text={t('profilePage.buttons.goToQuestions')}
         disabled={!enableGoToQuestionsButton}
         onClick={onUserQuestionsClick}
