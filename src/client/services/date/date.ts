@@ -1,13 +1,9 @@
-import formatDistanceToNow from 'date-fns/formatDistanceToNow'
-import formatDuration from 'date-fns/formatDuration'
-import intervalToDuration from 'date-fns/intervalToDuration'
-import format from 'date-fns/format'
-import pl from 'date-fns/locale/pl'
-import en from 'date-fns/locale/en-US'
+import { formatDistanceToNow, formatDuration, intervalToDuration, format } from 'date-fns'
+import { pl, enUS } from 'date-fns/locale'
 
 import { DATE_TIME_FORMAT } from 'client/utils'
 
-const locales = { pl, en }
+const locales = { pl, en: enUS }
 
 export const humanizeFromToNow = (timestamp: number, appLang: string): string => {
   if (!timestamp) {
