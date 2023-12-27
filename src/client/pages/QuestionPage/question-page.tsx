@@ -13,7 +13,7 @@ const QuestionPage = () => {
 
   return (
     <AppSegment
-      width="large"
+      maxWidth="large"
       centered
       headerProps={{
         text: t('question.header'),

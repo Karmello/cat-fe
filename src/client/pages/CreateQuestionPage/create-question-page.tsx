@@ -110,7 +110,7 @@ const CreateQuestionPage = () => {
             name: 'write',
           },
         }}
-        width="medium"
+        maxWidth="medium"
         centered
       >
         {activeScreen !== 'PREVIEW' && (

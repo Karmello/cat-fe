@@ -33,7 +33,7 @@ const AuthPage = () => {
   }, [t])
 
   return (
-    <AppSegment width="small" centered headerProps={APP_SEGMENT_CONFIG[activeForm]}>
+    <AppSegment maxWidth="small" centered headerProps={APP_SEGMENT_CONFIG[activeForm]}>
       {activeForm !== FormName.RegistrationForm && (
         <>
           <AppImage

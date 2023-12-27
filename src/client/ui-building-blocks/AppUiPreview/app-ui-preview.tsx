@@ -88,7 +88,7 @@ const AppUiPreview = () => {
           size: 'large',
           marginBottom: 'small',
         }}
-        width="large"
+        maxWidth="large"
         centered
       >
         <AppParagraph

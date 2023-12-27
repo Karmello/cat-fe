@@ -79,7 +79,7 @@ const AppSettingsForm = () => {
   })
 
   return (
-    <AppSegment width="small" centered>
+    <AppSegment maxWidth="small" centered>
       <AppForm onSubmit={onSubmit}>
         <Controller
           control={control}

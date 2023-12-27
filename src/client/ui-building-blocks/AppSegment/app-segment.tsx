@@ -7,18 +7,23 @@ import AppHeader, { AppHeaderProps } from '../AppHeader/app-header'
 import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-segment.module.scss'
-import classes from '../classes.module.scss'
 
 type AppSegmentProps = {
   children: ReactNode
-  width?: Size
+  maxWidth?: Size
   centered?: boolean
   marginBottom?: Size | boolean
   headerProps?: AppHeaderProps
 }
 
 const AppSegment = (props: AppSegmentProps) => {
-  const { children, width, centered = false, marginBottom = 'large', headerProps } = props
+  const {
+    children,
+    maxWidth,
+    centered = false,
+    marginBottom = 'large',
+    headerProps,
+  } = props
 
   const onClick = (e: MouseEvent<HTMLSpanElement>) => {
     e.currentTarget.scrollIntoView({
@@ -30,8 +35,8 @@ const AppSegment = (props: AppSegmentProps) => {
     <div
       className={classNames(
         styles.appSegment,
-        styles[width],
-        centered && classes.segmentCenter
+        maxWidth && styles[maxWidth],
+        centered && styles.centered
       )}
     >
       {headerProps && (

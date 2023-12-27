@@ -96,6 +96,7 @@ const SettingsPage = () => {
           name: 'settings',
         },
       }}
+      centered
     >
       <AppFluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
         <AppSettingsForm />

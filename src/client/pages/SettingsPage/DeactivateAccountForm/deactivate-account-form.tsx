@@ -48,10 +48,10 @@ const DeactivateAccounForm = () => {
   return (
     <>
       <DeleteAccountModal onClose={onClose} />
-      <AppSegment centered width="medium">
+      <AppSegment centered maxWidth="medium">
         <AppMessageBox paragraphs={[t('settingsPage.deactivation.info')]} />
         <AppDivider size="large" />
-        <AppSegment width="small" centered>
+        <AppSegment maxWidth="small" centered>
           <Form onSubmit={onSubmit}>
             <Controller
               control={control}

@@ -131,7 +131,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <AppSegment width="large" centered>
+    <AppSegment maxWidth="large" centered>
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -193,7 +193,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             />
           </div>
           <AppDivider size="large" />
-          <AppGroup fullWidth alignment="verticalMobile">
+          <AppGroup fullWidth>
             <AppButton
               text={t('settingsPage.buttons.upload')}
               onClick={onUploadClick}

@@ -10,7 +10,7 @@ const AboutPage = () => {
 
   return (
     <div data-testid="about-page">
-      <AppSegment width="large" centered>
+      <AppSegment maxWidth="large" centered>
         {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
           (section: Section, i: number) => {
             return (

@@ -76,7 +76,7 @@ const UpdateUserDetailsForm = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment centered width="small">
+      <AppSegment centered maxWidth="small">
         <AppForm onSubmit={onSubmit}>
           <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
           <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
