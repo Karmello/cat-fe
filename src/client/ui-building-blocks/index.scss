@@ -4,7 +4,7 @@
 @import './form.scss';
 
 html {
-  font-size: 16px !important;
+  font-size: var(--font-medium) !important;
 }
 
 body {
