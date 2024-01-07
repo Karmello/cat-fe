@@ -38,8 +38,8 @@ const AuthPage = () => {
         <>
           <AppImage
             src={getAssetUrl('logo.png')}
-            width="231px"
-            height="250px"
+            width="196px"
+            height="212px"
             alt="logo"
             centered
           />

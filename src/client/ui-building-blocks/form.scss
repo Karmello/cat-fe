@@ -4,7 +4,7 @@ $formCtrlBg: var(--form-bg);
 $formCtrlBorderRadius: 5px;
 $formCtrlLineHeight: 23px;
 $formCtrlLetterSpacing: 0px;
-$formCtrlMinHeight: 55px;
+$formCtrlMinHeight: 50px;
 
 $listMaxHeight: 300px;
 
@@ -20,8 +20,7 @@ $listMaxHeight: 300px;
     letter-spacing: $formCtrlLetterSpacing !important;
     color: var(--text) !important;
 
-    min-height: $formCtrlMinHeight !important;
-    padding-top: 12px !important;
+    height: $formCtrlMinHeight !important;
   }
 
   input::placeholder {
@@ -62,8 +61,7 @@ $listMaxHeight: 300px;
   }
 
   div[role='listbox'] {
-    min-height: $formCtrlMinHeight !important;
-    padding-top: 15px !important;
+    height: $formCtrlMinHeight !important;
   }
 }
 
@@ -97,8 +95,7 @@ $listMaxHeight: 300px;
     border-radius: $formCtrlBorderRadius !important;
     border-color: var(--border) !important;
     background-color: $formCtrlBg !important;
-    min-height: $formCtrlMinHeight !important;
-    padding-top: 14px !important;
+    height: $formCtrlMinHeight !important;
   }
 
   div[role='combobox'].multiple {
@@ -107,7 +104,7 @@ $listMaxHeight: 300px;
 
   div[role='listbox'] {
     border: 1px solid var(--border) !important;
-    max-height: $listMaxHeight !important;
+    height: $listMaxHeight !important;
   }
 
   div[role='option'] {
@@ -147,8 +144,7 @@ $listMaxHeight: 300px;
     letter-spacing: $formCtrlLetterSpacing !important;
     color: var(--text) !important;
 
-    min-height: $formCtrlMinHeight !important;
-    padding-top: 14px !important;
+    height: $formCtrlMinHeight !important;
   }
 
   input::placeholder {
@@ -167,8 +163,8 @@ $listMaxHeight: 300px;
   }
   i.dropdown {
     position: absolute !important;
-    top: 10px !important;
-    right: 19px !important;
+    top: 6px !important;
+    right: 18px !important;
     font-size: 18px !important;
     line-height: 30px !important;
   }
