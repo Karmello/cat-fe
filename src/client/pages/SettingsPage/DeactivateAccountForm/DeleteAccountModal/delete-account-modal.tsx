@@ -55,12 +55,14 @@ const DeleteAccountModal = ({ onClose }: Props) => {
         <AppGroup centered>
           <AppButton
             variant="warning"
+            size="small"
             text={t('common.buttons.proceed')}
             loading={isFetching}
             onClick={onProceedClick}
           />
           <AppButton
             variant="outlined"
+            size="small"
             text={t('common.buttons.cancel')}
             disabled={isFetching}
             onClick={onClose}

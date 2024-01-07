@@ -1,3 +1,5 @@
+import { AVATAR_SIZE } from 'client/utils'
+
 import { IconName, Size } from './types'
 
 export const DEBUG_MODE = false
@@ -5,7 +7,8 @@ export const DEBUG_MODE = false
 export const AVATAR_DISPLAY_SIZE = {
   small: { width: '55px', height: '55px' },
   medium: { width: '90px', height: '90px' },
-  large: { width: '260px', height: '260px' },
+  large: { width: '240px', height: '240px' },
+  xlarge: { width: AVATAR_SIZE + 'px', height: AVATAR_SIZE + 'px' },
 } as Record<Size, { width: string; height: string }>
 
 export const APP_ICONS = {

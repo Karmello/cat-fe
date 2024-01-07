@@ -6,7 +6,7 @@ $formCtrlLineHeight: 23px;
 $formCtrlLetterSpacing: 0px;
 $formCtrlMinHeight: 50px;
 
-$listMaxHeight: 300px;
+$listMaxHeight: 293px;
 
 .appFormInput {
   input {
@@ -20,7 +20,7 @@ $listMaxHeight: 300px;
     letter-spacing: $formCtrlLetterSpacing !important;
     color: var(--text) !important;
 
-    height: $formCtrlMinHeight !important;
+    min-height: $formCtrlMinHeight !important;
   }
 
   input::placeholder {
@@ -61,7 +61,7 @@ $listMaxHeight: 300px;
   }
 
   div[role='listbox'] {
-    height: $formCtrlMinHeight !important;
+    min-height: $formCtrlMinHeight !important;
   }
 }
 
@@ -95,7 +95,7 @@ $listMaxHeight: 300px;
     border-radius: $formCtrlBorderRadius !important;
     border-color: var(--border) !important;
     background-color: $formCtrlBg !important;
-    height: $formCtrlMinHeight !important;
+    min-height: $formCtrlMinHeight !important;
   }
 
   div[role='combobox'].multiple {
@@ -144,7 +144,7 @@ $listMaxHeight: 300px;
     letter-spacing: $formCtrlLetterSpacing !important;
     color: var(--text) !important;
 
-    height: $formCtrlMinHeight !important;
+    min-height: $formCtrlMinHeight !important;
   }
 
   input::placeholder {

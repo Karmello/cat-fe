@@ -72,12 +72,14 @@ const TerminateQuestionModal = ({ questionId, refetchQuestion }: Props) => {
         <AppGroup centered>
           <AppButton
             variant="warning"
+            size="small"
             loading={isTerminating}
             text={t('common.buttons.terminate')}
             onClick={onTerminate}
           />
           <AppButton
             variant="outlined"
+            size="small"
             disabled={isTerminating}
             text={t('common.buttons.cancel')}
             onClick={onCloseClick}

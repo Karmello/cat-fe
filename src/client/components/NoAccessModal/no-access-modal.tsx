@@ -53,6 +53,7 @@ const NoAccessModal = () => {
       Actions={
         <AppButton
           variant="outlined"
+          size="small"
           text={t('common.buttons.close')}
           onClick={onClose}
           position="center"
