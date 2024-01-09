@@ -36,13 +36,7 @@ const AuthPage = () => {
     <AppSegment maxWidth="small" centered headerProps={APP_SEGMENT_CONFIG[activeForm]}>
       {activeForm !== FormName.RegistrationForm && (
         <>
-          <AppImage
-            src={getAssetUrl('logo.png')}
-            width="196px"
-            height="212px"
-            alt="logo"
-            centered
-          />
+          <AppImage src={getAssetUrl('logo.png')} width="175px" alt="logo" centered />
           <AppDivider />
           <AppDivider />
         </>

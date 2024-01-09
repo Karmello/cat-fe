@@ -99,12 +99,12 @@ $listMaxHeight: 293px;
   }
 
   div[role='combobox'].multiple {
-    padding-top: 7px !important;
+    padding-top: 6px !important;
   }
 
   div[role='listbox'] {
     border: 1px solid var(--border) !important;
-    height: $listMaxHeight !important;
+    max-height: $listMaxHeight !important;
   }
 
   div[role='option'] {

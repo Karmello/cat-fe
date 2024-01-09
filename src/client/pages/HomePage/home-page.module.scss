@@ -1,7 +1,21 @@
-.logoStatsContainer {
+@import 'src/client/ui-building-blocks/variables.scss';
+
+.topSection {
   display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  flex-flow: row wrap;
-  gap: 50px;
+  justify-content: center;
+  flex-flow: column nowrap;
+  gap: 20px;
+
+  @media only screen and (min-width: $breakpoint-2) {
+    flex-flow: row wrap;
+  }
+
+  > div {
+    text-align: center;
+    flex: 1;
+  }
+
+  > div:not(:first-child) {
+    flex: 3;
+  }
 }

@@ -58,33 +58,34 @@ const HomePage = () => {
 
     return (
       <>
-        <AppDivider />
-        <div className={styles.logoStatsContainer}>
-          <AppImage
-            src={getAssetUrl('logo.png')}
-            width="196px"
-            height="212px"
-            alt="logo"
-          />
-          <div className={styles.statsContainer}>
+        <div className={styles.topSection}>
+          <div>
+            <AppImage src={getAssetUrl('logo.png')} width="175px" alt="logo" />
+          </div>
+          <div>
             <Stats stats={stats.data} />
+            <AppDivider size="small" />
+            <AppGroup
+              centered
+              gapSize="small"
+              alignment="verticalMobile"
+              fullWidth="mobile"
+            >
+              <AppButton
+                text={t('homePage.latestSurveys.button')}
+                onClick={onLatestSurveysClick}
+                position="center"
+                iconName="waiting"
+              />
+              <AppButton
+                text={t('homePage.createNewQuestion.button')}
+                onClick={onCreateNewQuestionClick}
+                position="center"
+                iconName="write"
+              />
+            </AppGroup>
           </div>
         </div>
-        <AppDivider size="large" />
-        <AppGroup centered alignment="verticalMobile" fullWidth="mobile" gapSize="medium">
-          <AppButton
-            text={t('homePage.latestSurveys.button')}
-            onClick={onLatestSurveysClick}
-            position="center"
-            iconName="waiting"
-          />
-          <AppButton
-            text={t('homePage.createNewQuestion.button')}
-            onClick={onCreateNewQuestionClick}
-            position="center"
-            iconName="write"
-          />
-        </AppGroup>
         <AppDivider size="xlarge" />
         <UsersList />
         <AppDivider />
