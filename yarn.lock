@@ -7680,10 +7680,10 @@ rsuite-table@^5.18.2:
     lodash "^4.17.21"
     react-is "^17.0.2"
 
-rsuite@^5.49.0:
-  version "5.49.0"
-  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.49.0.tgz#fca2d49956bf4a6798f017559f12ee17b1916e7d"
-  integrity sha512-ge8Pa1XYfC+jBhK87NsW+BtwJb/RDZDKm3kzZ5wBRYUAz0nQjTohvQ0GiVoZLW8qKu12xrV72nWLt1xwnO0OMw==
+rsuite@^5.51.0:
+  version "5.51.0"
+  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.51.0.tgz#9dd75d0d1bb4efc9a553e6ca95e75025bc673b59"
+  integrity sha512-bYX7fgC2MXYzIN376+v3FA4MfUascncxR7iyI5J+TeKBVUt1ud9A9RbFWNQ8gMcVorE27P9xuyZqfGRgdCALgA==
   dependencies:
     "@babel/runtime" "^7.20.1"
     "@juggle/resize-observer" "^3.4.0"
