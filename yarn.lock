@@ -3796,10 +3796,10 @@ dom-accessibility-api@^0.6.3:
   resolved "https://registry.yarnpkg.com/dom-accessibility-api/-/dom-accessibility-api-0.6.3.tgz#993e925cc1d73f2c662e7d75dd5a5445259a8fd8"
   integrity sha512-7ZgogeTnjuHbo+ct10G9Ffp0mif17idi0IyWNVA/wcwcm7NPOD/WEHVP3n7n3MhXqxoIYm8d6MuZohYWIZ4T3w==
 
-dom-lib@^3.1.3:
-  version "3.1.6"
-  resolved "https://registry.npmjs.org/dom-lib/-/dom-lib-3.1.6.tgz"
-  integrity sha512-xXEhStHDoAyfhnz8mqDwZ9rnqdqz/9BcrKd1UEw6BlA/l17emFb2dK7q8IX8ArU31pScSU9otEnL6wzvpoT5aw==
+dom-lib@^3.1.3, dom-lib@^3.3.1:
+  version "3.3.1"
+  resolved "https://registry.yarnpkg.com/dom-lib/-/dom-lib-3.3.1.tgz#3a6f097d57a22b0a1c9cc08bbe5034bad5df6906"
+  integrity sha512-N2mpo8qQmB9wIMZJVjER+BSh4GJiZZ7S6EjnMtyETcXo90hpITUDXpUhqOcfXZ2ZefytuYYKTZMp3CGR2X+tDA==
   dependencies:
     "@babel/runtime" "^7.20.0"
 
@@ -7680,10 +7680,10 @@ rsuite-table@^5.18.2:
     lodash "^4.17.21"
     react-is "^17.0.2"
 
-rsuite@^5.49.0:
-  version "5.49.0"
-  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.49.0.tgz#fca2d49956bf4a6798f017559f12ee17b1916e7d"
-  integrity sha512-ge8Pa1XYfC+jBhK87NsW+BtwJb/RDZDKm3kzZ5wBRYUAz0nQjTohvQ0GiVoZLW8qKu12xrV72nWLt1xwnO0OMw==
+rsuite@^5.59.0:
+  version "5.59.0"
+  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.59.0.tgz#9be15d4284f8bf9ceecf0a4e9b705b4da52bd712"
+  integrity sha512-yc69AYmqLN2rvZER2kTr4dmo0QKWGyUj4NMdnMJ5diOZrPA8Tp/ofSdRqm9BbNvHIIfRHDbnwgx+xv8s1GVD1Q==
   dependencies:
     "@babel/runtime" "^7.20.1"
     "@juggle/resize-observer" "^3.4.0"
@@ -7694,7 +7694,7 @@ rsuite@^5.49.0:
     "@types/react-window" "^1.8.5"
     classnames "^2.3.1"
     date-fns "^2.29.3"
-    dom-lib "^3.1.3"
+    dom-lib "^3.3.1"
     lodash "^4.17.11"
     prop-types "^15.8.1"
     react-use-set "^1.0.0"
