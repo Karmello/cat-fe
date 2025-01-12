@@ -32,7 +32,6 @@ import {
 
 import ReportQuestionModal from './ReportQuestionModal/report-question-modal'
 import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
-import TerminateQuestionModal from './TerminateQuestionModal/terminate-question-modal'
 
 import ContextMenu from './ContextMenu/context-menu'
 import Navigation from './Navigation/navigation'
@@ -173,8 +172,8 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
   const displayVotingResults =
     authUser &&
     question &&
-    (question.terminatedAt ||
-      (!isInReanswerMode && question.answeredStats?.byRequestor.length > 0))
+    !isInReanswerMode &&
+    question.answeredStats?.byRequestor.length > 0
 
   const isDisabled =
     isLoadingQuestion || isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
@@ -269,7 +268,6 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
     <>
       <ReportQuestionModal questionId={questionId} />
       <DeleteQuestionModal questionId={questionId} />
-      <TerminateQuestionModal questionId={questionId} refetchQuestion={refetchQuestion} />
       {isInModal ? (
         <AppModalDialog
           open={showQuestionModal}

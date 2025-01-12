@@ -18,7 +18,6 @@ import styles from './activity-list.module.scss'
 const CONFIG = {
   createdAt: 'write',
   answeredAt: 'checked',
-  terminatedAt: 'terminated',
   reportedAt: 'bug',
 } as Record<string, IconName>
 
@@ -39,7 +38,7 @@ const ActivityList = () => {
       t('profilePage.activity', { returnObjects: true })[fieldName] +
       ' ' +
       humanizeFromToNow(
-        item.createdAt || item.answeredAt || item.terminatedAt || item.reportedAt,
+        item.createdAt || item.answeredAt || item.reportedAt,
         i18n.language
       )
 

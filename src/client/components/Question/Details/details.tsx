@@ -33,34 +33,6 @@ const Details = ({ question, questionsData }: Props) => {
         size="small"
         color="secondary"
       />
-      {question?.terminatedAt ? (
-        <>
-          <AppParagraph
-            text={
-              t('question.info.terminationTimePassed', {
-                timePassed: humanizeFromToNow(question?.terminatedAt, i18n.language),
-              }) +
-              ' ' +
-              t('question.info.terminationDateTime', {
-                dateTime: formatTimestamp(question?.terminatedAt, i18n.language),
-              })
-            }
-            size="small"
-            color="secondary"
-          />
-          <AppParagraph
-            text={t('question.info.liveFor', {
-              time: humanizeDuration(
-                question?.terminatedAt,
-                question?.createdAt,
-                i18n.language
-              ),
-            })}
-            size="small"
-            color="secondary"
-          />
-        </>
-      ) : null}
       {submittedTimes !== undefined ? (
         <AppParagraph
           text={t('question.info.submittedTimes', {

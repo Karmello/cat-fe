@@ -46,7 +46,6 @@ export const APP_ICONS = {
   security: 'protect',
   settings: 'setting',
   share: 'share',
-  terminated: 'stop circle outline',
   thumbsUp: 'thumbs up',
   thumbsDown: 'thumbs down',
   unfollow: 'eye slash',

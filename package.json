@@ -18,6 +18,7 @@
     "heroku-prebuild": "yarn clone-shared",
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
+    "prettify": "prettier --write src/**/*.{ts,tsx}",
     "lint": "eslint src/**/*.{ts,tsx}",
     "typecheck": "tsc --noEmit",
     "test": "cross-env NODE_ENV=test jest --watch",

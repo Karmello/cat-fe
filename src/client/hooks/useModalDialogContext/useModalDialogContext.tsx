@@ -5,8 +5,6 @@ type TModalDialogContext = {
   toggleNoAccessModal: (open: boolean) => void
   showDeleteQuestionModal: boolean
   toggleDeleteQuestionModal: (open: boolean) => void
-  showTerminateQuestionModal: boolean
-  toggleTerminateQuestionModal: (open: boolean) => void
   showReportQuestionModal: boolean
   toggleReportQuestionModal: (open: boolean) => void
   showDeleteAccountModal: boolean
@@ -30,8 +28,6 @@ export const ModalDialogContextProvider = ({ children, value }: Props) => {
     value?.showNoAccessModal || false
   )
   const [showDeleteQuestionModal, toggleDeleteQuestionModal] = useState<boolean>(false)
-  const [showTerminateQuestionModal, toggleTerminateQuestionModal] =
-    useState<boolean>(false)
   const [showReportQuestionModal, toggleReportQuestionModal] = useState<boolean>(false)
   const [showDeleteAccountModal, toggleDeleteAccountModal] = useState<boolean>(false)
   const [showQuestionModal, toggleQuestionModal] = useState<boolean>(false)
@@ -39,7 +35,6 @@ export const ModalDialogContextProvider = ({ children, value }: Props) => {
   const closeAllModals = () => {
     toggleNoAccessModal(false)
     toggleDeleteQuestionModal(false)
-    toggleTerminateQuestionModal(false)
     toggleReportQuestionModal(false)
     toggleDeleteAccountModal(false)
     toggleQuestionModal(false)
@@ -52,8 +47,6 @@ export const ModalDialogContextProvider = ({ children, value }: Props) => {
         toggleNoAccessModal,
         showDeleteAccountModal,
         toggleDeleteAccountModal,
-        showTerminateQuestionModal,
-        toggleTerminateQuestionModal,
         showReportQuestionModal,
         toggleReportQuestionModal,
         showDeleteQuestionModal,

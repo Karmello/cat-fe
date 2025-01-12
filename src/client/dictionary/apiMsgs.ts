@@ -38,8 +38,6 @@ export default {
     [AppMsgCode.QuestionAlreadyReported]: 'Question already reported',
     [AppMsgCode.QuestionFollowed]: 'Question followed',
     [AppMsgCode.QuestionUnfollowed]: 'Question unfollowed',
-    [AppMsgCode.QuestionTerminated]: 'Question terminated',
-    [AppMsgCode.QuestionGotTerminated]: 'Question already terminated',
     [AppMsgCode.AvatarUpdated]: 'Uploaded !',
   },
   [Lang.PL]: {
@@ -76,8 +74,6 @@ export default {
     [AppMsgCode.QuestionAlreadyReported]: 'Już zgłaszałeś tą sondę',
     [AppMsgCode.QuestionFollowed]: 'Sonda obserwowana',
     [AppMsgCode.QuestionUnfollowed]: 'Sonda nieobserwowana',
-    [AppMsgCode.QuestionTerminated]: 'Sonda zakończona',
-    [AppMsgCode.QuestionGotTerminated]: 'Sonda jest już zakończona',
     [AppMsgCode.AvatarUpdated]: 'Zaaktualizowano !',
   },
 }

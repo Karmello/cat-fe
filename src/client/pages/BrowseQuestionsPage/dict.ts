@@ -10,7 +10,6 @@ export default {
         [Filter.Answered]: 'Submitted',
         [Filter.NotAnswered]: 'Waiting',
         [Filter.Followed]: 'My follows',
-        [Filter.Terminated]: 'Terminated',
       },
       categories: {
         label: 'Categories',
@@ -41,7 +40,6 @@ export default {
         [Filter.Answered]: 'Zagłosowałem',
         [Filter.NotAnswered]: 'Oczekujące',
         [Filter.Followed]: 'Obserwowane',
-        [Filter.Terminated]: 'Zakończone',
       },
       categories: {
         label: 'Kategorie',

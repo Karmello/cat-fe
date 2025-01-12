@@ -59,13 +59,6 @@ export const getBrowseQuestionsFormConfig = (t: TFunction) =>
       icon: 'follow',
     },
     {
-      filter: Filter.Terminated,
-      label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-        Filter.Terminated
-      ],
-      icon: 'terminated',
-    },
-    {
       filter: Filter.All,
       label: '',
       icon: null,

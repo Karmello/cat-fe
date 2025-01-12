@@ -8,11 +8,6 @@ export default {
         description:
           'You are about to delete your question. Are you sure you want to do this ?',
       },
-      terminateQuestion: {
-        header: 'Terminating',
-        description:
-          'You are about to terminate your question. The question will stay visible, although no one will ever be able to answer it anymore. The action is irreversible. Are you sure you want to proceed ?',
-      },
       reportQuestion: {
         header: 'Question reporting',
         description: 'What is the reason you are reporting this query ?',
@@ -44,11 +39,6 @@ export default {
       deleteQuestion: {
         header: 'Uwaga',
         description: 'Twoja sonda zostanie usunięta. Czy na pewno chcesz kontynuować ?',
-      },
-      terminateQuestion: {
-        header: 'Uwaga',
-        description:
-          'Twoja sonda zostanie zamknięta. Pozostanie widoczna dla użytkowników, ale nie będzie już można udzielić na nią odpowiedzi. Ta zmiana jest nieodwracalna. Czy na pewno chcesz kontynuować ?',
       },
       reportQuestion: {
         header: 'Zgłaszanie problemu',

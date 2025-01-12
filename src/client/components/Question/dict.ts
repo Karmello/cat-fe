@@ -10,7 +10,6 @@ export default {
     contextMenu: {
       items: {
         report: 'Report',
-        terminate: 'Terminate',
         delete: 'Delete',
         reanswer: 'Reanswer',
       },
@@ -25,7 +24,6 @@ export default {
     },
     info: {
       creationTimePassed: 'Created {{ timePassed }}',
-      terminationTimePassed: 'Terminated {{ timePassed }}',
       submissionTimePassed: 'Answered {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
       terminationDateTime: '({{ dateTime }})',
@@ -47,7 +45,6 @@ export default {
     contextMenu: {
       items: {
         report: 'Zgłoś',
-        terminate: 'Zamknij',
         delete: 'Usuń',
         reanswer: 'Zmień odpowiedź',
       },

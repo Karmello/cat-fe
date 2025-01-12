@@ -17,7 +17,6 @@ export type IconName =
   | 'prev'
   | 'next'
   | 'waiting'
-  | 'terminated'
   | 'search'
   | 'write'
   | 'hidePassword'

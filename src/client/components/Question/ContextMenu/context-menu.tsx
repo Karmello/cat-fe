@@ -23,18 +23,12 @@ const ContextMenu = ({
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
-  const {
-    toggleReportQuestionModal,
-    toggleTerminateQuestionModal,
-    toggleDeleteQuestionModal,
-  } = useModalDialogContext()
+  const { toggleReportQuestionModal, toggleDeleteQuestionModal } = useModalDialogContext()
 
   const { authUser, browseQuestionsPageState } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
   let isDeletable = false
-  let isTerminatable = false
-  let enableTerminateBtn = false
   let isReportable = false
   let isReanswerable = false
 
@@ -44,22 +38,13 @@ const ContextMenu = ({
         authUser._id === question.creatorId &&
         pathname === '/browse' &&
         browseQuestionsPageState.tabKey === Filter.Created
-      isTerminatable =
-        authUser._id === question.creatorId &&
-        !question.terminatedAt &&
-        pathname === '/browse' &&
-        browseQuestionsPageState.tabKey === Filter.Created
       isReportable = authUser._id !== question.creatorId
     }
 
     isReanswerable =
       question.canBeReanswered &&
-      !question.terminatedAt &&
       question.answeredStats &&
       !isEmpty(question.answeredStats)
-
-    enableTerminateBtn =
-      !question.terminatedAt && question.answeredStats && !isEmpty(question.answeredStats)
   }
 
   const menuItems = [
@@ -80,16 +65,6 @@ const ContextMenu = ({
         }
       },
       hide: !isReportable,
-    },
-    {
-      label: t('question.contextMenu.items.terminate'),
-      onClick: () => {
-        if (isTerminatable) {
-          toggleTerminateQuestionModal(true)
-        }
-      },
-      hide: !isTerminatable,
-      disabled: !enableTerminateBtn,
     },
     {
       label: t('question.contextMenu.items.delete'),
