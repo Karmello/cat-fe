@@ -35,7 +35,7 @@ describe('services / urlManager', () => {
   describe('getAssetUrl', () => {
     it('should return url', () => {
       expect(getAssetUrl('filename.ext')).toBe(
-        'https://atw-fe-assets.s3.eu-central-1.amazonaws.com/filename.ext'
+        'https://cat-fe-assets.s3.eu-central-1.amazonaws.com/filename.ext'
       )
     })
   })

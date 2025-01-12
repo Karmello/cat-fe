@@ -16,7 +16,7 @@ export const getUserAvatarUrl = (bucketUrl: string, userId: string): string => {
 }
 
 export const getAssetUrl = (filename: string): string => {
-  return `https://atw-fe-assets.s3.eu-central-1.amazonaws.com/${filename}`
+  return `https://cat-fe-assets.s3.eu-central-1.amazonaws.com/${filename}`
 }
 
 export const imgResToBlobUrl = (res: AxiosResponse): string => {
