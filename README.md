@@ -1,6 +1,6 @@
 [![master](https://github.com/Karmello/cat-fe/actions/workflows/main.yml/badge.svg)](https://github.com/Karmello/cat-fe/actions/workflows/main.yml)
 
-# CAT App
+# CAT FE
 
 ## Tech stack
 
