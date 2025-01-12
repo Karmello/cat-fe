@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { ApiUrlPath, AppMsg, ICountry } from 'atw-shared/utils'
+import { ApiUrlPath, AppMsg, ICountry } from 'cat-shared/utils'
 import { fetch, getAbortController } from 'client/services'
 
 type TBody = { countries: ICountry[] }

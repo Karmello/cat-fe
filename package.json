@@ -1,8 +1,11 @@
 {
-  "name": "ask-the-world-fe",
-  "version": "0.1.0",
+  "name": "cat-app",
+  "version": "1.0.0",
   "private": true,
   "sideEffects": false,
+  "engines": {
+    "node": "22.13.0"
+  },
   "scripts": {
     "dev-server": "cross-env nodemon -L --exec ts-node -r tsconfig-paths/register -r ignore-styles src/server/index.ts",
     "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
@@ -20,7 +23,7 @@
     "test": "cross-env NODE_ENV=test jest --watch",
     "test-ci": "cross-env NODE_ENV=test API_PATH=/api jest --silent",
     "cov": "cross-env NODE_ENV=test jest --watchAll --coverage -u",
-    "clone-shared": "git clone https://$PAT@github.com/Karmello/ask-the-world-shared.git src/ext/ask-the-world-shared",
+    "clone-shared": "git clone https://$PAT@github.com/Karmello/cat-shared.git src/ext/cat-shared",
     "prepare": "husky install"
   },
   "dependencies": {

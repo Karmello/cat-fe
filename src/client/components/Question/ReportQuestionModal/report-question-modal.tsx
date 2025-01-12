@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import values from 'lodash/values'
 
-import { ReportReason } from 'atw-shared/utils'
+import { ReportReason } from 'cat-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
 import { useModalDialogContext } from 'client/hooks'

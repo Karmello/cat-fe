@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { Filter, IUser } from 'atw-shared/utils'
+import { Filter, IUser } from 'cat-shared/utils'
 import { formatNumber } from 'client/helpers'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'

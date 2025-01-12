@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
-import { READ_QUESTIONS_MAX } from 'atw-shared/utils'
+import { READ_QUESTIONS_MAX } from 'cat-shared/utils'
 import { Direction } from 'client/utils'
 import { useAppContext, usePage } from 'client/hooks'
 import { AppButton, AppGroup } from 'client/ui-building-blocks'

@@ -1,4 +1,4 @@
-import { QuestionType } from 'atw-shared/utils'
+import { QuestionType } from 'cat-shared/utils'
 
 const EXAMPLES = {
   [QuestionType.SingleChoice]: {

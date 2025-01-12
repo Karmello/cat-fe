@@ -1,4 +1,4 @@
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus } from 'cat-shared/utils'
 
 export const isAccountConfirmed = (accountStatus: AccountStatus) => {
   const allowed = [AccountStatus.CONFIRMED, AccountStatus.FREE, AccountStatus.PAID]

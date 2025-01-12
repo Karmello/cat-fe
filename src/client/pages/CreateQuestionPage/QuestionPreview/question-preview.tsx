@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useFormContext } from 'react-hook-form'
 import values from 'lodash/values'
 
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'cat-shared/utils'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { useAppContext } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'

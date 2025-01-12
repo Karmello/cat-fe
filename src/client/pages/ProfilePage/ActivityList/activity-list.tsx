@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import keys from 'lodash/keys'
 
-import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'atw-shared/utils'
+import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'cat-shared/utils'
 import { useGetUserActivity } from 'client/api'
 import { humanizeFromToNow, getQuestionUrl } from 'client/services'
 

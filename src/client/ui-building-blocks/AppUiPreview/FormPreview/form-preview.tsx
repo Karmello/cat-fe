@@ -2,7 +2,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
-import { USER_MIN_DATE_OF_BIRTH } from 'atw-shared/utils'
+import { USER_MIN_DATE_OF_BIRTH } from 'cat-shared/utils'
 
 import {
   AppFormInput,

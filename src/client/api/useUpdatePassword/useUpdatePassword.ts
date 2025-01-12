@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { Error } from 'mongoose'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { UpdatePasswordFormValues } from 'client/utils'
 

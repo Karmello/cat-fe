@@ -1,4 +1,4 @@
-import { Lang } from 'atw-shared/utils'
+import { Lang } from 'cat-shared/utils'
 import { APP_NAME, APP_NAME_SHORT } from 'client/utils'
 
 export default {

@@ -1,6 +1,6 @@
 import { toast } from 'react-toastify'
 
-import { AppMsg } from 'atw-shared/utils'
+import { AppMsg } from 'cat-shared/utils'
 import i18n from 'client/dictionary/i18n'
 
 const { t } = i18n

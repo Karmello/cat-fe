@@ -2,7 +2,7 @@ import { useMemo, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus } from 'cat-shared/utils'
 import { AppSegment, AppFluidMenu, IconName } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'

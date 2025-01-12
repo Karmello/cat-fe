@@ -1,7 +1,7 @@
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { QUESTION_MAX_NUM_OF_CATEGORIES } from 'atw-shared/utils'
+import { QUESTION_MAX_NUM_OF_CATEGORIES } from 'cat-shared/utils'
 import { AppFormAutoComplete } from 'client/ui-building-blocks'
 import { useGetQuestionCategories } from 'client/api'
 

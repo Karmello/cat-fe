@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { IUser } from 'atw-shared/utils'
+import { IUser } from 'cat-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { useAppContext } from 'client/hooks'

@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Lang } from 'atw-shared/utils'
+import { Lang } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'

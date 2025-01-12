@@ -7,7 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 import values from 'lodash/values'
 
-import { AppMsgType } from 'atw-shared/utils'
+import { AppMsgType } from 'cat-shared/utils'
 import { MODAL_DIALOG_ENTER_MS, QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { copyToClipboard, fixScrollPosition } from 'client/helpers'

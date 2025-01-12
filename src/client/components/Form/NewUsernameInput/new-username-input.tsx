@@ -1,8 +1,8 @@
 import { useFormContext, Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH } from 'atw-shared/utils'
-import { hasCredentialAllCharsValid } from 'atw-shared/validation'
+import { USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH } from 'cat-shared/utils'
+import { hasCredentialAllCharsValid } from 'cat-shared/validation'
 import { ApiErrors } from 'client/utils'
 import { AppFormInput } from 'client/ui-building-blocks'
 

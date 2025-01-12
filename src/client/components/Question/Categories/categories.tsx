@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { IQuestion } from 'atw-shared/utils'
+import { IQuestion } from 'cat-shared/utils'
 import { useGetQuestionCategories } from 'client/api'
 import { AppChip, AppGroup } from 'client/ui-building-blocks'
 

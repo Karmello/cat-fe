@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 
-import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'atw-shared/utils'
+import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
 import { AppButton, AppDivider, AppGroup, AppImage } from 'client/ui-building-blocks'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar, getAssetUrl } from 'client/services'

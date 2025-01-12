@@ -1,6 +1,6 @@
 import { Error } from 'mongoose'
 
-import { QuestionType } from 'atw-shared/utils'
+import { QuestionType } from 'cat-shared/utils'
 import { YES, NO } from 'client/utils'
 
 export type AuthType = 'TOKEN' | 'CREDENTIALS'

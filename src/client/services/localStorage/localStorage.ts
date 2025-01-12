@@ -2,7 +2,7 @@ import get from 'lodash/get'
 import set from 'lodash/set'
 import unset from 'lodash/unset'
 
-import { Lang } from 'atw-shared/utils'
+import { Lang } from 'cat-shared/utils'
 import { Theme } from 'react-toastify'
 
 const ROOT_KEY = 'nums-dont-lie-app'

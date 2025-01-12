@@ -1,4 +1,4 @@
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus } from 'cat-shared/utils'
 
 import { isAccountConfirmed, isAccountFull } from './account'
 

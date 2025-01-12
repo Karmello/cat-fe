@@ -1,4 +1,4 @@
-import { Lang } from 'atw-shared/utils'
+import { Lang } from 'cat-shared/utils'
 
 export const APP_NAME = "Nums Don't Lie"
 export const APP_NAME_SHORT = 'NDL'

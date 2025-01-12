@@ -1,6 +1,6 @@
 import { Error } from 'mongoose'
 
-import { AccountStatus, IUser } from 'atw-shared/utils'
+import { AccountStatus, IUser } from 'cat-shared/utils'
 import { getAccountStatus, parseApiErrors } from './apiDataMapper'
 
 describe('services / apiDataMapper', () => {

@@ -1,7 +1,7 @@
 import { io, Socket } from 'socket.io-client'
 import { QueryClient } from '@tanstack/react-query'
 
-import { ApiUrlPath, IQuestion, SocketEvent } from 'atw-shared/utils'
+import { ApiUrlPath, IQuestion, SocketEvent } from 'cat-shared/utils'
 import { removeLocalAuthUser } from 'client/services'
 
 let recoverEmailSocket: Socket

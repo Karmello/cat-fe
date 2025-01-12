@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'atw-shared/utils'
+import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 type TData = {

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { AppMsgCode } from 'atw-shared/utils'
+import { AppMsgCode } from 'cat-shared/utils'
 import { UpdateUserDetailsFormValues } from 'client/utils'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdateUser } from 'client/api'

@@ -3,7 +3,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
 
-import { Filter } from 'atw-shared/utils'
+import { Filter } from 'cat-shared/utils'
 import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
 import { getLocalLastUserConfig, parseApiErrors, startUserSocket } from 'client/services'
 import { useEnvContext, useAppContext, usePage } from 'client/hooks'

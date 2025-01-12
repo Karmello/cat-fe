@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { AppHeader, AppImage, AppMessageBox } from 'client/ui-building-blocks'
-import { IQuestion } from 'atw-shared/utils'
+import { IQuestion } from 'cat-shared/utils'
 import { DEFAULT_THEME } from 'client/utils'
 import { getAssetUrl, getLocalLastUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'

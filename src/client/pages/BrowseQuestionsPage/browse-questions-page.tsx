@@ -3,7 +3,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { TFunction } from 'i18next'
 
-import { Filter, READ_QUESTIONS_MAX } from 'atw-shared/utils'
+import { Filter, READ_QUESTIONS_MAX } from 'cat-shared/utils'
 import { QuestionsList } from 'client/components'
 import { useGetQuestions } from 'client/api'
 import { BrowseQuestionsFormValues, DEFAULT_THEME } from 'client/utils'

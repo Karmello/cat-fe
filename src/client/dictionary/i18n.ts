@@ -1,7 +1,7 @@
 import i18next from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
-import { Lang } from 'atw-shared/utils'
+import { Lang } from 'cat-shared/utils'
 
 import commonDict from 'client/dictionary/common'
 import apiMsgsDict from 'client/dictionary/apiMsgs'

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLocation } from 'react-router-dom'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser, Filter, AppMsg } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IUser, Filter, AppMsg } from 'cat-shared/utils'
 import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 

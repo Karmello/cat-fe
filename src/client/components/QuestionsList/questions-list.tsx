@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
-import { IQuestion } from 'atw-shared/utils'
+import { IQuestion } from 'cat-shared/utils'
 import { Question } from 'client/components'
 import { AppList } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'

@@ -1,7 +1,7 @@
 import keys from 'lodash/keys'
 import values from 'lodash/values'
 
-import { IUser, AccountStatus, QuestionType } from 'atw-shared/utils'
+import { IUser, AccountStatus, QuestionType } from 'cat-shared/utils'
 import { ApiErrors, CreateQuestionFormValues } from 'client/utils'
 
 export const getAccountStatus = (user: IUser): AccountStatus => {

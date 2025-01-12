@@ -1,4 +1,4 @@
-import { Lang, ValidationErrorCode } from 'atw-shared/utils'
+import { Lang, ValidationErrorCode } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {

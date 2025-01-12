@@ -2,7 +2,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { isEmpty } from 'lodash'
 
-import { Filter } from 'atw-shared/utils'
+import { Filter } from 'cat-shared/utils'
 import { useAuthenticateUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'

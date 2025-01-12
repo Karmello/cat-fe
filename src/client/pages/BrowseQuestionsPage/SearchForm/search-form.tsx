@@ -1,7 +1,7 @@
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { QUESTION_SEARCH_MAX_LENGTH } from 'atw-shared/utils'
+import { QUESTION_SEARCH_MAX_LENGTH } from 'cat-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
 import { useAppContext } from 'client/hooks'

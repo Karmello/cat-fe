@@ -1,4 +1,4 @@
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'cat-shared/utils'
 
 import AnswersListItem from '../AnswersListItem/answers-list-item'
 

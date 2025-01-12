@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 
-import { AccountStatus, IQuestion } from 'atw-shared/utils'
+import { AccountStatus, IQuestion } from 'cat-shared/utils'
 import { getAccountStatus } from 'client/services'
 import { useAppContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'

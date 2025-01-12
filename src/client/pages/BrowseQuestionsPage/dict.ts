@@ -1,4 +1,4 @@
-import { Lang, Filter } from 'atw-shared/utils'
+import { Lang, Filter } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {

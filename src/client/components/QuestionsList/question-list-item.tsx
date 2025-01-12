@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Filter, IQuestion } from 'atw-shared/utils'
+import { Filter, IQuestion } from 'cat-shared/utils'
 import { UserAvatar } from 'client/components'
 import { humanizeFromToNow } from 'client/services'
 import { useAppContext } from 'client/hooks'

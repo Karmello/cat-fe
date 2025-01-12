@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { AppFormInput } from 'client/ui-building-blocks'
 import { ApiErrors } from 'client/utils'
-import { EMAIL_MAX_LENGTH } from 'atw-shared/utils'
-import { isEmailValid } from 'atw-shared/validation'
+import { EMAIL_MAX_LENGTH } from 'cat-shared/utils'
+import { isEmailValid } from 'cat-shared/validation'
 
 type Props = {
   getRecoveryLinkSuccess: boolean

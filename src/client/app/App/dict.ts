@@ -1,4 +1,4 @@
-import { Lang, ReportReason } from 'atw-shared/utils'
+import { Lang, ReportReason } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {

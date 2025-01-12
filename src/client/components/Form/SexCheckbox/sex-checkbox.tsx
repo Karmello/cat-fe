@@ -1,7 +1,7 @@
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { Sex } from 'atw-shared/utils'
+import { Sex } from 'cat-shared/utils'
 import { AppFormRadio } from 'client/ui-building-blocks'
 
 type Props = {

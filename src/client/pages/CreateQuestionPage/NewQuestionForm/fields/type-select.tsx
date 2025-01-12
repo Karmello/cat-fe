@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { QuestionType } from 'atw-shared/utils'
+import { QuestionType } from 'cat-shared/utils'
 import { AppFormSelect } from 'client/ui-building-blocks'
 
 const TypeSelect = () => {

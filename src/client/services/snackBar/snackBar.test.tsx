@@ -1,4 +1,4 @@
-import { AppMsgCode, AppMsgType } from 'atw-shared/utils'
+import { AppMsgCode, AppMsgType } from 'cat-shared/utils'
 
 import {
   displaySnackBar,

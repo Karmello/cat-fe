@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useFormContext } from 'react-hook-form'
 import isEmpty from 'lodash/isEmpty'
 
-import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
+import { MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'cat-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
 import { fixScrollPosition } from 'client/helpers'

@@ -3,7 +3,7 @@ import { render } from '@testing-library/react'
 import { waitFor } from '@testing-library/dom'
 import fetchMock from 'jest-fetch-mock'
 
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'cat-shared/utils'
 import { WithQueryClientProvider } from 'client/helpers'
 
 import useCreateQuestion from './useCreateQuestion'

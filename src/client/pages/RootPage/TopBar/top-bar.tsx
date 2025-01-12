@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
 import { Menu, Dropdown } from 'client/semantic-imports'
-import { AccountStatus, Filter } from 'atw-shared/utils'
+import { AccountStatus, Filter } from 'cat-shared/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { AppHeader } from 'client/ui-building-blocks'
 

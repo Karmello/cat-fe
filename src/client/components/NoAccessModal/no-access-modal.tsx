@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AccountStatus } from 'atw-shared/utils'
+import { AccountStatus } from 'cat-shared/utils'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
 

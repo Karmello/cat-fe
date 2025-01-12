@@ -8,7 +8,7 @@ import {
   Filter,
   AppMsg,
   IUser,
-} from 'atw-shared/utils'
+} from 'cat-shared/utils'
 
 import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'

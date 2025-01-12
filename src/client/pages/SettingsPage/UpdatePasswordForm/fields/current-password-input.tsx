@@ -1,7 +1,7 @@
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
+import { PASSWORD_MAX_LENGTH } from 'cat-shared/utils'
 import { AppFormInput } from 'client/ui-building-blocks'
 
 type Props = {

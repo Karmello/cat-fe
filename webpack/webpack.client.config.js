@@ -40,7 +40,7 @@ module.exports = {
       import: 'src/client/api/index.ts',
       dependOn: ['services'],
     },
-    externals: 'src/ext/ask-the-world-shared/source/index.ts',
+    externals: 'src/ext/cat-shared/source/index.ts',
     pages: {
       import: 'src/client/pages/index.ts',
       dependOn: ['externals', 'dictionary', 'uiBuildingBlocks', 'components'],
@@ -85,7 +85,7 @@ module.exports = {
         historyApiFallback: true,
         proxy: {
           '/api': {
-            target: 'http://fe:' + SERVER_PORT,
+            target: 'http://cat-app:' + SERVER_PORT,
             secure: false,
           },
         },

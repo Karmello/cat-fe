@@ -2,7 +2,7 @@ import { useEffect, useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import Slider from 'rsuite/cjs/Slider/Slider'
 
-import { AppMsgType } from 'atw-shared/utils'
+import { AppMsgType } from 'cat-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'

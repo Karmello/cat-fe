@@ -1,6 +1,6 @@
 import times from 'lodash/times'
 
-import { IQuestion, MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'atw-shared/utils'
+import { IQuestion, MAX_NUM_OF_QUESTION_OPTIONS, QuestionType } from 'cat-shared/utils'
 
 import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils'
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { IQuestion, QuestionType } from 'atw-shared/utils'
+import { IQuestion, QuestionType } from 'cat-shared/utils'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
 import { Question } from 'client/components'
 import { useCreateQuestion } from 'client/api'

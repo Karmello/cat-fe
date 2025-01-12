@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, ReactNode } from 'react'
 
-import { AccountStatus, Filter, IUser } from 'atw-shared/utils'
+import { AccountStatus, Filter, IUser } from 'cat-shared/utils'
 
 type TAppContext = {
   isAppLoading: boolean

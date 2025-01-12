@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { IUser } from 'atw-shared/utils'
+import { IUser } from 'cat-shared/utils'
 import { useGetTopUsers } from 'client/api'
 import { UserAvatar } from 'client/components'
 import { AppList } from 'client/ui-building-blocks'

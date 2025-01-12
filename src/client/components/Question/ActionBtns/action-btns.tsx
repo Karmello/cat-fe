@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
-import { ApiUrlPath, IQuestion } from 'atw-shared/utils'
+import { ApiUrlPath, IQuestion } from 'cat-shared/utils'
 import { AppButton } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 import { displaySnackBar } from 'client/services'

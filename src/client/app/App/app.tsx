@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
-import { AppMsgCode, Filter } from 'atw-shared/utils'
+import { AppMsgCode, Filter } from 'cat-shared/utils'
 import { RootPage } from 'client/pages'
 import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'

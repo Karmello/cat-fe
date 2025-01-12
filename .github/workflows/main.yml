@@ -1,4 +1,4 @@
-name: master
+name: Main
 
 on:
   push:
@@ -10,7 +10,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.10.0]
+        node-version: [22.13.0]
 
     steps:
       - uses: actions/checkout@v3
@@ -24,6 +24,9 @@ jobs:
         run: yarn clone-shared
         env:
           PAT: ${{ secrets.PAT }}
+
+      - name: Install heroku client
+        run: yarn global add heroku --ignore-engines
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
@@ -44,5 +47,5 @@ jobs:
         uses: akhileshns/heroku-deploy@v3.12.14
         with:
           heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
-          heroku_app_name: 'atw-fe-br-main'
-          heroku_email: 'nogakamil@gmail.com'
+          heroku_app_name: cat-app-development
+          heroku_email: nogakamil@gmail.com

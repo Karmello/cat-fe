@@ -1,4 +1,4 @@
-import { IUser } from 'atw-shared/utils'
+import { IUser } from 'cat-shared/utils'
 
 import {
   getCountryFlagUrl,

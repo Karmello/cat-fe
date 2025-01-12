@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useFormContext, Controller } from 'react-hook-form'
 
 import { AppFormInput } from 'client/ui-building-blocks'
-import { PASSWORD_MAX_LENGTH } from 'atw-shared/utils'
+import { PASSWORD_MAX_LENGTH } from 'cat-shared/utils'
 
 type Props = {
   isLoading: boolean

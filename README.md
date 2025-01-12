@@ -1,6 +1,6 @@
-[![master](https://github.com/Karmello/ask-the-world-fe/actions/workflows/main.yml/badge.svg)](https://github.com/Karmello/ask-the-world-fe/actions/workflows/main.yml)
+[![master](https://github.com/Karmello/cat-app/actions/workflows/main.yml/badge.svg)](https://github.com/Karmello/cat-app/actions/workflows/main.yml)
 
-# Ask The World App
+# CAT App
 
 ## Tech stack
 
@@ -18,7 +18,7 @@
 - server - `Node.js`, `Express`
 
 ## Dependencies
-- `Ask The World Shared` repository
+- `CAT Shared` repository
 
 ## React components hierarchy
 

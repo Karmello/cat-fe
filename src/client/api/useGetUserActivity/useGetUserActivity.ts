@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 
-import { ApiUrlPath, X_AUTH_TOKEN, AppMsg, IActivity } from 'atw-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, AppMsg, IActivity } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 type TData = {

@@ -1,4 +1,4 @@
-import { AppMsgCode, Lang } from 'atw-shared/utils'
+import { AppMsgCode, Lang } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {

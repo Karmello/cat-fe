@@ -14,7 +14,7 @@
     "baseUrl": ".",
     "outDir": "dist",
     "paths": {
-      "atw-shared/*": ["src/ext/ask-the-world-shared/source/*"],
+      "cat-shared/*": ["src/ext/cat-shared/source/*"],
       "client/*": ["src/client/*"]
     }
   },

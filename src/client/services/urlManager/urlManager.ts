@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 
-import { IUser } from 'atw-shared/utils'
+import { IUser } from 'cat-shared/utils'
 import { COUNTRY_FLAG_SIZE } from 'client/utils'
 
 export const getCountryFlagUrl = (user: IUser) => {

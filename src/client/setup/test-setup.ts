@@ -2,7 +2,7 @@ import React from 'react'
 import '@testing-library/jest-dom'
 import { enableFetchMocks } from 'jest-fetch-mock'
 
-import { Lang } from 'atw-shared/utils'
+import { Lang } from 'cat-shared/utils'
 
 global.React = React
 global.scrollTo = jest.fn()

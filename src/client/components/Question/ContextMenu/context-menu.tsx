@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import isEmpty from 'lodash/isEmpty'
 
-import { Filter, IQuestion } from 'atw-shared/utils'
+import { Filter, IQuestion } from 'cat-shared/utils'
 import { AppContextMenu } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
