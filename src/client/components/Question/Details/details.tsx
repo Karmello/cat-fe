@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'cat-shared/utils'
 import { AppParagraph } from 'client/ui-building-blocks'
-import { humanizeFromToNow, humanizeDuration, formatTimestamp } from 'client/services'
+import { humanizeFromToNow, formatTimestamp } from 'client/services'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 type Props = {

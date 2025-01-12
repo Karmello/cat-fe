@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { IQuestion } from 'cat-shared/utils'
 import { UserAvatar } from 'client/components'
 import { humanizeFromToNow } from 'client/services'
-import { useAppContext } from 'client/hooks'
 
 import styles from './question-list-item.module.scss'
 import { AppHeader, AppParagraph } from 'client/ui-building-blocks'
@@ -20,10 +19,6 @@ const QuestionListItem = (props: Props) => {
   const { t, i18n } = useTranslation()
 
   const [displayCreatedAtInfo, setDisplayCreatedAtInfo] = useState<boolean>(true)
-
-  const { authUser, browseQuestionsPageState } = useAppContext()
-
-  const { tabKey } = browseQuestionsPageState
 
   const { item, onItemClick } = props
 
