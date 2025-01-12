@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import isEmpty from 'lodash/isEmpty'
 
 import { Filter, IQuestion } from 'cat-shared/utils'
 import { AppContextMenu } from 'client/ui-building-blocks'
@@ -9,17 +8,10 @@ import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 type Props = {
   question: IQuestion
-  isInReanswerMode: boolean
-  setIsInReanswerMode: (isInReanswerMode: boolean) => void
   isDisabled: boolean
 }
 
-const ContextMenu = ({
-  question,
-  isInReanswerMode,
-  setIsInReanswerMode,
-  isDisabled,
-}: Props) => {
+const ContextMenu = ({ question, isDisabled }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
@@ -30,7 +22,6 @@ const ContextMenu = ({
 
   let isDeletable = false
   let isReportable = false
-  let isReanswerable = false
 
   if (authUser && question) {
     if (isAccountFull(accountStatus)) {
@@ -40,23 +31,9 @@ const ContextMenu = ({
         browseQuestionsPageState.tabKey === Filter.Created
       isReportable = authUser._id !== question.creatorId
     }
-
-    isReanswerable =
-      question.canBeReanswered &&
-      question.answeredStats &&
-      !isEmpty(question.answeredStats)
   }
 
   const menuItems = [
-    {
-      label: t('question.contextMenu.items.reanswer'),
-      onClick: () => {
-        if (isReanswerable) {
-          setIsInReanswerMode(!isInReanswerMode)
-        }
-      },
-      hide: !isReanswerable || isInReanswerMode,
-    },
     {
       label: t('question.contextMenu.items.report'),
       onClick: () => {
@@ -77,7 +54,7 @@ const ContextMenu = ({
     },
   ]
 
-  return <AppContextMenu isDisabled={isDisabled || isInReanswerMode} items={menuItems} />
+  return <AppContextMenu isDisabled={isDisabled} items={menuItems} />
 }
 
 export default ContextMenu

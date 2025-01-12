@@ -11,7 +11,7 @@ import { AppMsgType } from 'cat-shared/utils'
 import { MODAL_DIALOG_ENTER_MS, QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { copyToClipboard, fixScrollPosition } from 'client/helpers'
-import { useGetQuestion, useCreateAnswer, useUpdateAnswer } from 'client/api'
+import { useGetQuestion, useCreateAnswer } from 'client/api'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import {
@@ -60,7 +60,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
   const { toggleNoAccessModal, toggleQuestionModal, showQuestionModal } =
     useModalDialogContext()
 
-  const { authUser, isInReanswerMode, setIsInReanswerMode } = useAppContext()
+  const { authUser } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
   const {
@@ -72,7 +72,6 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
 
   const refetchQuestion = () => {
     return fetchQuestion().then(res => {
-      setIsInReanswerMode(false)
       setIsSubmitting(false)
       if (res.isError && res.error?.msg) {
         toggleQuestionModal(false)
@@ -102,7 +101,6 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
   }, [questionId])
 
   const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
-  const { mutateAsync: updateAnswer, isLoading: isUpdatingAnswer } = useUpdateAnswer()
 
   // mobile swipe handlers
   const swipeHandlers = useSwipeable({
@@ -119,7 +117,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
     formValues: QuestionSubmitFormValues,
     reset: UseFormReset<QuestionSubmitFormValues>
   ): Promise<unknown> => {
-    if (isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer) return
+    if (isFetchingQuestion || isCreatingAnswer) return
 
     if (isAccountConfirmed(accountStatus)) {
       if (!values(formValues.votes).some(selected => selected)) return
@@ -132,7 +130,6 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
 
       const onError = err => {
         if (err?.msg) {
-          setIsInReanswerMode(false)
           setIsSubmitting(false)
           toggleQuestionModal(false)
           displaySnackBar(err.msg)
@@ -141,11 +138,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
 
       setIsSubmitting(true)
 
-      if (!isInReanswerMode) {
-        return createAnswer({ questionId, formValues }).then(onSuccess).catch(onError)
-      } else {
-        return updateAnswer({ questionId, formValues }).then(onSuccess).catch(onError)
-      }
+      return createAnswer({ questionId, formValues }).then(onSuccess).catch(onError)
     } else {
       setIsSubmitting(false)
       toggleNoAccessModal(true)
@@ -156,27 +149,19 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
 
   // managing sockets
   useEffect(() => {
-    if (
-      !isInReanswerMode &&
-      question?.answeredStats &&
-      !isEmpty(question?.answeredStats)
-    ) {
+    if (question?.answeredStats && !isEmpty(question?.answeredStats)) {
       startQuestionSocket(queryClient, question._id.toString())
     } else {
       stopQuestionSocket()
     }
-  }, [queryClient, question?._id, question?.answeredStats, isInReanswerMode])
+  }, [queryClient, question?._id, question?.answeredStats])
 
   const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
   const displayVotingResults =
-    authUser &&
-    question &&
-    !isInReanswerMode &&
-    question.answeredStats?.byRequestor.length > 0
+    authUser && question && question.answeredStats?.byRequestor.length > 0
 
-  const isDisabled =
-    isLoadingQuestion || isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
+  const isDisabled = isLoadingQuestion || isFetchingQuestion || isCreatingAnswer
 
   const handleClose = () => {
     navigateTo({ path: pathname, preventScroll: true })
@@ -199,12 +184,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
   const Header = (
     <div className={styles.topBar}>
       <div>
-        <ContextMenu
-          question={question}
-          isInReanswerMode={isInReanswerMode}
-          setIsInReanswerMode={setIsInReanswerMode}
-          isDisabled={isDisabled}
-        />
+        <ContextMenu question={question} isDisabled={isDisabled} />
       </div>
       <div>
         {pathname === '/random' ? (
@@ -220,7 +200,6 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           <Navigation
             questionId={question?._id.toString()}
             questionsData={questionsData}
-            isInReanswerMode={isInReanswerMode}
             isDisabled={isDisabled}
           />
         )}
@@ -252,9 +231,6 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
               question={question}
               isFetchingQuestion={isFetchingQuestion}
               isCreatingAnswer={isCreatingAnswer}
-              isUpdatingAnswer={isUpdatingAnswer}
-              isInReanswerMode={isInReanswerMode}
-              setIsInReanswerMode={setIsInReanswerMode}
               onSubmit={onSubmit}
               isSubmitting={isSubmitting}
             />

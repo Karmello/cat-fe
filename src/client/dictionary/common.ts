@@ -74,8 +74,6 @@ export default {
       selectExactly: 'Select exactly {{ count }} options',
       selectExactly_one: 'Select exactly {{ count }} option',
       selectBetween: 'Select between {{ min }} and {{ max }} options',
-      canBeReanswered: 'you may reanswer it later',
-      cannotBeReanswered: 'not allowed to reanswer',
     },
     list: {
       pagination: {
@@ -157,8 +155,6 @@ export default {
       selectExactly: 'Zaznacz dokładnie {{ count }} odpowiedzi',
       selectExactly_one: 'Zaznacz dokładnie {{ count }} odpowiedź',
       selectBetween: 'Zaznacz od {{ min }} do {{ max }} odpowiedzi',
-      canBeReanswered: 'możesz później zmienić swój wybór',
-      cannotBeReanswered: 'nie będziesz już mógł zmienić swojego wyboru',
     },
     list: {
       pagination: {

@@ -12,8 +12,7 @@ const RandomNavigation = ({
   isLoadingQuestion,
   isFetchingQuestion,
 }: Props) => {
-  const { isInReanswerMode, randomQuestionIndex, setRandomQuestionIndex } =
-    useAppContext()
+  const { randomQuestionIndex, setRandomQuestionIndex } = useAppContext()
 
   const onNextClick = () => {
     if (!isFetchingQuestion) {
@@ -28,7 +27,7 @@ const RandomNavigation = ({
       variant="outlined"
       size="small"
       iconName="forward"
-      disabled={isLoadingQuestion || isSubmitting || isInReanswerMode}
+      disabled={isLoadingQuestion || isSubmitting}
       onClick={onNextClick}
     />
   )

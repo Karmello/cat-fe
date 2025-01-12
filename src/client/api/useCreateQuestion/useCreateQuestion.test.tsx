@@ -14,7 +14,6 @@ const payload = {
   text: 'Ronaldo or Messi ?',
   options: ['CR9', 'Leo'],
   selectableOptions: { exact: 1 },
-  canBeReanswered: false,
 } as IQuestion
 
 const Component = () => {
@@ -33,7 +32,7 @@ const req = {
   body: JSON.stringify(payload),
   headers: {
     'Content-Type': 'application/json',
-    'atw-x-auth-token': '',
+    'cat-x-auth-token': '',
     language: 'EN',
   },
   method: 'POST',

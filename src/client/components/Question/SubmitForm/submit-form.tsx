@@ -7,8 +7,6 @@ import values from 'lodash/values'
 import { IQuestion, QuestionType } from 'cat-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
-import { useModalDialogContext } from 'client/hooks'
-import { fixScrollPosition } from 'client/helpers'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { Form } from 'client/semantic-imports'
 
@@ -19,9 +17,6 @@ type Props = {
   question: IQuestion
   isFetchingQuestion: boolean
   isCreatingAnswer: boolean
-  isUpdatingAnswer: boolean
-  isInReanswerMode: boolean
-  setIsInReanswerMode: (isInReanswerMode: boolean) => void
   isSubmitting: boolean
   onSubmit: (
     formValues: QuestionSubmitFormValues,
@@ -34,16 +29,11 @@ const SubmitForm = ({
   question,
   isFetchingQuestion,
   isCreatingAnswer,
-  isUpdatingAnswer,
-  isInReanswerMode,
-  setIsInReanswerMode,
   isSubmitting,
   onSubmit,
   previewMode,
 }: Props) => {
   const { t } = useTranslation()
-
-  const { showQuestionModal } = useModalDialogContext()
 
   const {
     control,
@@ -64,11 +54,6 @@ const SubmitForm = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question._id])
 
-  const onCancelClick = () => {
-    setIsInReanswerMode(false)
-    fixScrollPosition(showQuestionModal)
-  }
-
   const onResetClick = () => {
     reset()
   }
@@ -85,8 +70,7 @@ const SubmitForm = ({
     ? exact - selectedAnswersCount
     : range.min - selectedAnswersCount
 
-  const isAnswerListItemDisabled =
-    isFetchingQuestion || isCreatingAnswer || isUpdatingAnswer
+  const isAnswerListItemDisabled = isFetchingQuestion || isCreatingAnswer
 
   const isSubmitBtnDisabled =
     !isSubmitting && (!isValid || !isDirty || missingAnswersNo > 0)
@@ -176,14 +160,6 @@ const SubmitForm = ({
                 type="reset"
                 id="submit-form-reset-btn"
               />
-              {isInReanswerMode && (
-                <AppButton
-                  variant="outlined"
-                  text={t('common.buttons.cancel')}
-                  disabled={isAnswerListItemDisabled}
-                  onClick={onCancelClick}
-                />
-              )}
             </AppGroup>
             <AppDivider size="large" />
           </>

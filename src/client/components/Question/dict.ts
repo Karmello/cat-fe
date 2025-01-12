@@ -11,7 +11,6 @@ export default {
       items: {
         report: 'Report',
         delete: 'Delete',
-        reanswer: 'Reanswer',
       },
       msgs: {
         linkCopied: 'Link copied to clipboard',
@@ -46,7 +45,6 @@ export default {
       items: {
         report: 'Zgłoś',
         delete: 'Usuń',
-        reanswer: 'Zmień odpowiedź',
       },
       msgs: {
         linkCopied: 'Link skopiowany',

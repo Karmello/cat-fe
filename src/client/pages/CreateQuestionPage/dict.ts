@@ -25,7 +25,6 @@ export default {
         label: 'Categories',
         placeholder: 'choose (max 3) ...',
       },
-      canBeReanswered: 'Allow to resubmit',
     },
     messages: [
       '- please use English language',
@@ -56,7 +55,6 @@ export default {
         label: 'Kategorie',
         placeholder: 'wybierz (max 3) ...',
       },
-      canBeReanswered: 'Możliwa zmiana odpowiedzi',
     },
     messages: [
       '- używaj wyłącznie języka angielskiego',

@@ -39,7 +39,6 @@ export const createQuestionFormValuesToBody = (formValues: CreateQuestionFormVal
     options,
     numOfSelectableOptions,
     rangeOfSelectableOptions,
-    canBeReanswered,
   } = formValues
 
   const [min, max] = rangeOfSelectableOptions
@@ -53,6 +52,5 @@ export const createQuestionFormValuesToBody = (formValues: CreateQuestionFormVal
       type === QuestionType.MultiChoiceRange
         ? { range: { min, max } }
         : { exact: numOfSelectableOptions },
-    canBeReanswered,
   }
 }

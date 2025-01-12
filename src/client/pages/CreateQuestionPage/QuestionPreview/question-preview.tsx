@@ -31,7 +31,6 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
     options,
     numOfSelectableOptions,
     rangeOfSelectableOptions,
-    canBeReanswered,
   } = getValues()
 
   const [min, max] = rangeOfSelectableOptions
@@ -47,7 +46,6 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
       type === QuestionType.MultiChoiceRange
         ? { range: { min, max } }
         : { exact: numOfSelectableOptions },
-    canBeReanswered,
   } as IQuestion
 
   const onBackClick = () => {
@@ -71,9 +69,6 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
         question={question}
         isFetchingQuestion={false}
         isCreatingAnswer={false}
-        isUpdatingAnswer={false}
-        isInReanswerMode={false}
-        setIsInReanswerMode={null}
         onSubmit={null}
         isSubmitting={false}
         previewMode

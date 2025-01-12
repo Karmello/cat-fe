@@ -28,7 +28,7 @@ const req = {
   body: '[0,2]',
   headers: {
     'Content-Type': 'application/json',
-    'atw-x-auth-token': '',
+    'cat-x-auth-token': '',
     language: 'EN',
   },
   method: 'POST',

@@ -11,16 +11,10 @@ import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuesti
 type Props = {
   questionId: string
   questionsData?: TQuestionsData
-  isInReanswerMode: boolean
   isDisabled: boolean
 }
 
-const Navigation = ({
-  questionId,
-  questionsData,
-  isInReanswerMode,
-  isDisabled,
-}: Props) => {
+const Navigation = ({ questionId, questionsData, isDisabled }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
@@ -97,7 +91,6 @@ const Navigation = ({
         variant="blank"
         iconName="prev"
         size="small"
-        disabled={isInReanswerMode}
         onClick={onNavPrevClick}
         id="question-nav-prev"
       />
@@ -109,13 +102,11 @@ const Navigation = ({
             ? t('question.nav.info_page', { pageNo, current, total })
             : t('question.nav.info', { current, total })
         }
-        disabled={isInReanswerMode}
       />
       <AppButton
         variant="blank"
         iconName="next"
         size="small"
-        disabled={isInReanswerMode}
         onClick={onNavNextClick}
         id="question-nav-next"
       />

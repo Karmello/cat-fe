@@ -29,7 +29,6 @@ describe('services / appForm', () => {
         numOfOptions: 2,
         numOfSelectableOptions: 1,
         rangeOfSelectableOptions: [-1, -1],
-        canBeReanswered: true,
       })
     })
   })
@@ -44,7 +43,7 @@ describe('services / appForm', () => {
     it('should return proper initial values when question provided', () => {
       expect(
         getSubmitQuestionInitialValues({
-          options: ['options 1', 'option 2', 'option 3'],
+          options: ['option 1', 'option 2', 'option 3'],
         } as IQuestion)
       ).toStrictEqual({
         votes: {
@@ -58,7 +57,7 @@ describe('services / appForm', () => {
     it('should return proper initial values when question and answered stats provided', () => {
       expect(
         getSubmitQuestionInitialValues({
-          options: ['options 1', 'option 2', 'option 3'],
+          options: ['option 1', 'option 2', 'option 3'],
           answeredStats: {
             byRequestor: [1],
           },

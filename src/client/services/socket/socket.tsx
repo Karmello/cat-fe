@@ -49,39 +49,6 @@ const resetQuestionEventListeners = (queryClient: QueryClient, questionId: strin
       }
     )
   })
-
-  questionSocket.on(
-    'reanswer',
-    ({
-      oldSelectedIndexes,
-      newSelectedIndexes,
-    }: {
-      oldSelectedIndexes: number[]
-      newSelectedIndexes: number[]
-    }) => {
-      queryClient.setQueryData(
-        [ApiUrlPath.GetQuestion, questionId],
-        (currentData: { count: number; data: IQuestion[] }) => {
-          const question = currentData.data[0]
-          let answersCount = question.submittedTimes
-          const all = { ...question.answeredStats.all }
-          question.options.forEach((answer: string, i: number) => {
-            if (oldSelectedIndexes.includes(i) && !newSelectedIndexes.includes(i)) {
-              all[i] -= 1
-              answersCount -= 1
-            } else if (
-              !oldSelectedIndexes.includes(i) &&
-              newSelectedIndexes.includes(i)
-            ) {
-              all[i] += 1
-              answersCount += 1
-            }
-          })
-          return getUpdatedQuestion(currentData, all, answersCount)
-        }
-      )
-    }
-  )
 }
 
 export const startRecoverEmailSocket = async (

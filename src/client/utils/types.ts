@@ -24,7 +24,6 @@ export type CreateQuestionFormValues = {
   numOfOptions: number
   numOfSelectableOptions: number
   rangeOfSelectableOptions: Array<number>
-  canBeReanswered: boolean
   options: {
     '1': string
     '2': string

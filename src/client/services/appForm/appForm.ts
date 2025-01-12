@@ -7,8 +7,7 @@ import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils
 export const getCreateQuestionInitialValues = (
   type = QuestionType.SingleChoice,
   categories = [],
-  text = '',
-  canBeReanswered = true
+  text = ''
 ): CreateQuestionFormValues => {
   let numOfOptions = -1
   let numOfSelectableOptions = -1
@@ -38,7 +37,6 @@ export const getCreateQuestionInitialValues = (
     type,
     categories,
     text,
-    canBeReanswered,
     numOfOptions,
     numOfSelectableOptions,
     rangeOfSelectableOptions,
@@ -71,7 +69,6 @@ export const getSubmitQuestionInitialValues = (
     values.votes[i] = false
   })
 
-  // when reanswering
   if (question?.answeredStats) {
     times(question.answeredStats.byRequestor.length, i => {
       values.votes[question.answeredStats.byRequestor[i]] = true

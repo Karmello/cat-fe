@@ -10,7 +10,6 @@ import { fixScrollPosition } from 'client/helpers'
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
 import CategoriesAutocomplete from './fields/categories-autocomplete'
-import CanBeReansweredCheckbox from './fields/can-be-reanswered-checkbox'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import NumOfSelectableOptionsSlider from './fields/num-of-selectable-options-slider'
 import RangeOfSelectableOptionsSlider from './fields/range-of-selectable-options-slider'
@@ -92,11 +91,6 @@ const NewQuestionForm = ({
             />
             <CategoriesAutocomplete isLoading={isCreatingQuestion} />
             <TextInput isLoading={isCreatingQuestion} />
-            <div>
-              <AppDivider size="small" />
-              <CanBeReansweredCheckbox />
-              <AppDivider size="small" />
-            </div>
             <AppGroup fullWidth>
               <AppButton
                 variant="outlined"

@@ -20,7 +20,6 @@ export { default as useGetUserActivity } from './useGetUserActivity/useGetUserAc
 export { default as useRecoverPassword } from './useRecoverPassword/useRecoverPassword'
 export { default as useRegisterUser } from './useRegisterUser/useRegisterUser'
 export { default as useUnfollowQuestion } from './useUnfollowQuestion/useUnfollowQuestion'
-export { default as useUpdateAnswer } from './useUpdateAnswer/useUpdateAnswer'
 export { default as useUpdatePassword } from './useUpdatePassword/useUpdatePassword'
 export { default as useUpdateUser } from './useUpdateUser/useUpdateUser'
 export { default as useUpdateUserAvatar } from './useUpdateUserAvatar/useUpdateUserAvatar'
