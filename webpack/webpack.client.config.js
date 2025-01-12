@@ -85,7 +85,7 @@ module.exports = {
         historyApiFallback: true,
         proxy: {
           '/api': {
-            target: 'http://cat-app:' + SERVER_PORT,
+            target: 'http://cat-fe:' + SERVER_PORT,
             secure: false,
           },
         },

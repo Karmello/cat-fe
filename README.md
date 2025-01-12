@@ -1,4 +1,4 @@
-[![master](https://github.com/Karmello/cat-app/actions/workflows/main.yml/badge.svg)](https://github.com/Karmello/cat-app/actions/workflows/main.yml)
+[![master](https://github.com/Karmello/cat-fe/actions/workflows/main.yml/badge.svg)](https://github.com/Karmello/cat-fe/actions/workflows/main.yml)
 
 # CAT App
 
