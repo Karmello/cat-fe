@@ -13,8 +13,6 @@ import CategoriesAutocomplete from './fields/categories-autocomplete'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import OptionInputs from './fields/option-inputs'
 
-import NEW_QUESTION_EXAMPLES from '../new-question-examples'
-
 import type { Screen } from '../create-question-page'
 
 type Props = {
@@ -32,16 +30,9 @@ const NewQuestionForm = ({
 
   const {
     handleSubmit,
-    getValues,
     reset,
     formState: { isDirty, errors },
   } = useFormContext<CreateQuestionFormValues>()
-
-  const onExampleClick = () => {
-    reset(NEW_QUESTION_EXAMPLES[getValues().type], {
-      keepDefaultValues: true,
-    })
-  }
 
   const onResetBtnClick = e => {
     e.preventDefault()
@@ -73,14 +64,6 @@ const NewQuestionForm = ({
         <>
           <AppForm>
             <TypeSelect />
-            <AppButton
-              variant="outlined"
-              text={t('createQuestionPage.exampleBtn')}
-              size="small"
-              position="center"
-              onClick={onExampleClick}
-              disabled={isCreatingQuestion}
-            />
             <CategoriesAutocomplete isLoading={isCreatingQuestion} />
             <TextInput isLoading={isCreatingQuestion} />
             <AppGroup fullWidth>
