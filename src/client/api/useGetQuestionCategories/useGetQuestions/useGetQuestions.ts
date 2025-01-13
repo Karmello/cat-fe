@@ -48,6 +48,7 @@ export default (args: Args) => {
 
   const getParams = (): ReqParams => {
     const { filter, user, categories, search, pageNo } = args.params
+
     const params = {} as ReqParams
     params.pageNo = String(pageNo)
     params.filter = filter

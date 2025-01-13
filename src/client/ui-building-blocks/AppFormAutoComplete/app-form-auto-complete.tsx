@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-extra-semi */
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DropdownProps } from 'semantic-ui-react'
@@ -65,7 +66,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
         }
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
           if (e) {
-            e.target.value = String(data.value)
+            ;(data.value as string[]) = (data.value as string[]).filter(v => v !== 'all')
             onChange(e, data)
           }
         }}

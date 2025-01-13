@@ -23,8 +23,6 @@ const NewPasswordInput = ({ isLoading, getRecoveryLinkSuccess }: Props) => {
 
   const isDisabled = isLoading || !recoverPassToken || !getRecoveryLinkSuccess
 
-  console.log(isDisabled)
-
   return (
     <Controller
       control={control}
