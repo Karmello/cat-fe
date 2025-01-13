@@ -1,7 +1,6 @@
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { QUESTION_MAX_NUM_OF_CATEGORIES } from 'cat-shared/utils'
 import { AppFormAutoComplete } from 'client/ui-building-blocks'
 import { useGetQuestionCategories } from 'client/api'
 
@@ -46,9 +45,6 @@ const CategoriesAutocomplete = ({ isLoading }: Props) => {
             placeholder={t('createQuestionPage.fields.categories.placeholder')}
             disabled={isLoading || isFetchingCategories}
             onChange={(e, data) => {
-              if ((data.value as string[]).length > QUESTION_MAX_NUM_OF_CATEGORIES) {
-                return
-              }
               onChange({ target: { value: data.value } })
             }}
             multiple

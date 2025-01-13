@@ -6,14 +6,14 @@ import { CreateQuestionFormValues, QuestionSubmitFormValues } from 'client/utils
 
 export const getCreateQuestionInitialValues = (
   type = QuestionType.SingleChoice,
-  categories = [],
+  category = '',
   text = ''
 ): CreateQuestionFormValues => {
   const numOfOptions = 5
 
   const values = {
     type,
-    categories,
+    category,
     text,
     numOfOptions,
     options: {},

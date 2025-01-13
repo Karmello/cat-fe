@@ -10,7 +10,7 @@ import useCreateQuestion from './useCreateQuestion'
 
 const payload = {
   type: QuestionType.SingleChoice,
-  categories: ['sport'],
+  category: 'sport',
   text: 'Ronaldo or Messi ?',
   options: ['CR9', 'Leo'],
 } as IQuestion

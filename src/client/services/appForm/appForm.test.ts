@@ -7,7 +7,7 @@ describe('services / appForm', () => {
     it('should return initial values', () => {
       expect(getCreateQuestionInitialValues(QuestionType.SingleChoice)).toStrictEqual({
         type: QuestionType.SingleChoice,
-        categories: [],
+        category: '',
         text: '',
         options: {
           1: '',

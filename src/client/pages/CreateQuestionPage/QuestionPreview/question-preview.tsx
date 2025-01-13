@@ -24,13 +24,13 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
   const { authUser } = useAppContext()
   const { getValues } = useFormContext()
 
-  const { type, categories, text, options } = getValues()
+  const { type, category, text, options } = getValues()
 
   const question = {
     type,
     creatorId: authUser?._id,
     createdAt: Date.now(),
-    categories,
+    category,
     text,
     options: values(options).filter(o => o),
   } as IQuestion

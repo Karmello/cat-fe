@@ -32,11 +32,11 @@ export const parseApiErrors = (errors: ApiErrors): Record<string, string> => {
 }
 
 export const createQuestionFormValuesToBody = (formValues: CreateQuestionFormValues) => {
-  const { type, categories, text, options } = formValues
+  const { type, category, text, options } = formValues
 
   return {
     type,
-    categories,
+    category,
     text,
     options: values(options).filter(o => o),
   }

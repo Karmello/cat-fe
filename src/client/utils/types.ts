@@ -20,7 +20,7 @@ export type RecoverPasswordFormValues = {
 export type CreateQuestionFormValues = {
   type: QuestionType
   text: string
-  categories: string[]
+  category: string
   numOfOptions: number
   options: {
     '1': string

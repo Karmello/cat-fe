@@ -2,7 +2,7 @@ import { Lang } from 'cat-shared/utils'
 
 export const APP_NAME = 'Can Answer That ?'
 export const APP_NAME_SHORT = 'CAT'
-export const APP_EMAIL = 'cat-app@gmail.com'
+export const APP_EMAIL = 'cat.web.app@gmail.com'
 export const STRIPE_HOME_PAGE = 'https://stripe.com'
 
 export const DATE_TIME_FORMAT = 'd MMMM yyyy, hh:mm:ss'

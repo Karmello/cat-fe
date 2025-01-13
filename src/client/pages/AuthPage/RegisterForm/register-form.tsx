@@ -62,11 +62,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
     },
   })
 
-  const {
-    handleSubmit,
-    formState: { isDirty },
-    reset,
-  } = form
+  const { handleSubmit, reset } = form
 
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
@@ -97,7 +93,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
   }
 
   const onRecaptchaChange = () => {
-    setRecaptchaSelected(true)
+    setRecaptchaSelected(!recaptchaSelected)
   }
 
   const onSubmit = handleSubmit(data => {
@@ -117,13 +113,6 @@ const RegisterForm = ({ setActiveForm }: Props) => {
     <>
       <FormProvider {...form}>
         <AppForm onSubmit={onSubmit}>
-          <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
-          <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
-          <PasswordInput isLoading={isRegistering} />
-          <DateOfBirthPicker isLoading={isRegistering} />
-          <CountryAutocomplete isLoading={isRegistering} />
-          <SexCheckbox isLoading={isRegistering} />
-          <AppDivider size="xxsmall" />
           <div className={styles.recaptchaContainer}>
             <ReCAPTCHA
               sitekey={recaptchaSiteKey}
@@ -136,20 +125,26 @@ const RegisterForm = ({ setActiveForm }: Props) => {
               }}
             />
           </div>
-          <AppDivider size="small" />
+          <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
+          <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
+          <PasswordInput isLoading={isRegistering} />
+          <DateOfBirthPicker isLoading={isRegistering} />
+          <CountryAutocomplete isLoading={isRegistering} />
+          <SexCheckbox isLoading={isRegistering} />
           <AppGroup fullWidth alignment="verticalMobile">
             <AppButton
               text={t('common.buttons.submit')}
-              type="submit"
+              // type="submit"
+              onClick={onSubmit}
               loading={isRegistering}
-              disabled={!recaptchaSelected || !isDirty}
+              disabled={!recaptchaSelected}
             />
             <AppButton
               variant="outlined"
               type="reset"
               text={t('common.buttons.clear')}
               onClick={onClearClick}
-              disabled={isRegistering || !isDirty}
+              disabled={isRegistering}
             />
           </AppGroup>
         </AppForm>
