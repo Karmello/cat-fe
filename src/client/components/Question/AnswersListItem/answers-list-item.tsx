@@ -13,7 +13,6 @@ import {
 import styles from './answers-list-item.module.scss'
 
 type Props = {
-  rating?: boolean
   last?: boolean
   disabled?: boolean
   marked?: boolean
@@ -28,13 +27,11 @@ type Props = {
     item: string
     percentage: number
     total: string
-    average?: string
   }
   onClick?: () => void
 }
 
 const AnswersListItem = ({
-  rating,
   last,
   disabled,
   marked,
@@ -111,18 +108,6 @@ const AnswersListItem = ({
               </div>
             </div>
           </div>
-          {rating && (
-            <div className={classNames(styles.table, styles.summary)}>
-              <div className={styles.cellsContainer}>
-                <div className={styles.contentCell}>
-                  <AppParagraph text={t('question.content.average')} size="small" />
-                </div>
-                <div className={styles.rightCell}>
-                  <AppParagraph text={count.average} size="small" />
-                </div>
-              </div>
-            </div>
-          )}
         </>
       ) : null}
     </>

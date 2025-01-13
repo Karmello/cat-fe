@@ -18,20 +18,8 @@ const TypeSelect = () => {
         text: t('createQuestionPage.fields.type.options.singleChoice'),
       },
       {
-        value: QuestionType.SingleChoiceYesOrNo,
-        text: t('createQuestionPage.fields.type.options.singleChoiceYesOrNo'),
-      },
-      {
-        value: QuestionType.MultiChoiceExact,
-        text: t('createQuestionPage.fields.type.options.multiChoiceExact'),
-      },
-      {
-        value: QuestionType.MultiChoiceRange,
-        text: t('createQuestionPage.fields.type.options.multiChoiceRange'),
-      },
-      {
-        value: QuestionType.Rating,
-        text: t('createQuestionPage.fields.type.options.rating'),
+        value: QuestionType.MultiChoice,
+        text: t('createQuestionPage.fields.type.options.multiChoice'),
       },
     ]
   }, [t])

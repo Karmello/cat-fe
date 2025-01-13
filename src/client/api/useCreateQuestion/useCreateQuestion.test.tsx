@@ -13,7 +13,6 @@ const payload = {
   categories: ['sport'],
   text: 'Ronaldo or Messi ?',
   options: ['CR9', 'Leo'],
-  selectableOptions: { exact: 1 },
 } as IQuestion
 
 const Component = () => {

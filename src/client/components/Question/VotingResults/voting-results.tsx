@@ -1,4 +1,4 @@
-import { IQuestion, QuestionType } from 'cat-shared/utils'
+import { IQuestion } from 'cat-shared/utils'
 
 import AnswersListItem from '../AnswersListItem/answers-list-item'
 
@@ -24,18 +24,6 @@ const VotingResults = ({ question }: Props) => {
     }
   })
 
-  const average =
-    question.type === QuestionType.Rating
-      ? (
-          statsData
-            .filter(item => item.votes > 0)
-            .reduce((acc, current) => (acc += current.no * current.votes), 0) /
-          totalVotesNum
-        )
-          .toFixed(1)
-          .toString()
-      : ''
-
   return (
     <>
       {statsData
@@ -46,7 +34,6 @@ const VotingResults = ({ question }: Props) => {
           return (
             <AnswersListItem
               key={i}
-              rating={question.type === QuestionType.Rating}
               last={i === statsData.length - 1}
               marked={i < statsData.length && item.didAuthUserVote}
               content={question.options[item.no - 1]}
@@ -54,7 +41,6 @@ const VotingResults = ({ question }: Props) => {
                 item: votesCount,
                 percentage: statsData[i].percentage,
                 total: (totalVotesNum || 0) + 'x',
-                average,
               }}
             />
           )

@@ -9,51 +9,19 @@ export const getCreateQuestionInitialValues = (
   categories = [],
   text = ''
 ): CreateQuestionFormValues => {
-  let numOfOptions = -1
-  let numOfSelectableOptions = -1
-  let rangeOfSelectableOptions = [-1, -1]
-
-  switch (type) {
-    case QuestionType.SingleChoice:
-    case QuestionType.SingleChoiceYesOrNo:
-      numOfOptions = 2
-      numOfSelectableOptions = 1
-      break
-    case QuestionType.MultiChoiceExact:
-      numOfOptions = 10
-      numOfSelectableOptions = 5
-      break
-    case QuestionType.MultiChoiceRange:
-      numOfOptions = 5
-      rangeOfSelectableOptions = [1, 5]
-      break
-    case QuestionType.Rating:
-      numOfOptions = 5
-      numOfSelectableOptions = 1
-      break
-  }
+  const numOfOptions = 5
 
   const values = {
     type,
     categories,
     text,
     numOfOptions,
-    numOfSelectableOptions,
-    rangeOfSelectableOptions,
     options: {},
   } as CreateQuestionFormValues
 
-  const fillWithNumbers = type === QuestionType.Rating
-
   times(MAX_NUM_OF_QUESTION_OPTIONS, i => {
-    values.options[i + 1] =
-      fillWithNumbers && i < values.numOfOptions ? String(i + 1) : ''
+    values.options[i + 1] = ''
   })
-
-  if (type === QuestionType.SingleChoiceYesOrNo) {
-    values.options[1] = 'YES'
-    values.options[2] = 'NO'
-  }
 
   return values
 }

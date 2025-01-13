@@ -4,13 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { useForm, Controller, UseFormReset } from 'react-hook-form'
 import values from 'lodash/values'
 
-import { IQuestion, QuestionType } from 'cat-shared/utils'
+import { IQuestion } from 'cat-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { Form } from 'client/semantic-imports'
 
-import NumOfAnswersInfo from '../NumOfAnswersInfo/num-of-answers-info'
 import AnswersListItem from '../AnswersListItem/answers-list-item'
 
 type Props = {
@@ -58,28 +57,20 @@ const SubmitForm = ({
     reset()
   }
 
-  const {
-    options,
-    selectableOptions: { exact, range },
-  } = question
+  const { options } = question
 
   const votes = watch('votes')
   const selectedAnswersCount = values(votes).filter(selected => selected).length
 
-  const missingAnswersNo = exact
-    ? exact - selectedAnswersCount
-    : range.min - selectedAnswersCount
-
   const isAnswerListItemDisabled = isFetchingQuestion || isCreatingAnswer
 
   const isSubmitBtnDisabled =
-    !isSubmitting && (!isValid || !isDirty || missingAnswersNo > 0)
+    !isSubmitting && (!isValid || !isDirty || selectedAnswersCount === 0)
 
   const isResetBtnDisabled = isAnswerListItemDisabled || !isValid || !isDirty
 
   return (
     <>
-      <NumOfAnswersInfo question={question} />
       <AppDivider size="medium" />
       <Form
         onSubmit={handleSubmit(data => {
@@ -99,18 +90,6 @@ const SubmitForm = ({
                   const onClick = () => {
                     // selecting not selected
                     if (!votes[i]) {
-                      const selectedCount = values(votes).filter(
-                        selected => selected
-                      ).length
-                      if (
-                        (exact && selectedCount === exact) ||
-                        (!exact && selectedCount === range.max)
-                      ) {
-                        const lastSelectedIndex = values(votes).lastIndexOf(true)
-                        if (lastSelectedIndex !== -1) {
-                          votes[lastSelectedIndex] = false
-                        }
-                      }
                       votes[i] = true
 
                       // deselecting
@@ -123,7 +102,6 @@ const SubmitForm = ({
                   return (
                     <AnswersListItem
                       key={question._id?.toString() + '_' + i}
-                      rating={question.type === QuestionType.Rating}
                       last={i === options.length - 1}
                       disabled={isAnswerListItemDisabled}
                       marked={Boolean(votes[i])}

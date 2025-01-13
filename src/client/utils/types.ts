@@ -22,8 +22,6 @@ export type CreateQuestionFormValues = {
   text: string
   categories: string[]
   numOfOptions: number
-  numOfSelectableOptions: number
-  rangeOfSelectableOptions: Array<number>
   options: {
     '1': string
     '2': string
