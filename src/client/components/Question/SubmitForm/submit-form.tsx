@@ -3,8 +3,9 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller, UseFormReset } from 'react-hook-form'
 import values from 'lodash/values'
+import times from 'lodash/times'
 
-import { IQuestion } from 'cat-shared/utils'
+import { IQuestion, QuestionType } from 'cat-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { getSubmitQuestionInitialValues } from 'client/services'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
@@ -57,7 +58,7 @@ const SubmitForm = ({
     reset()
   }
 
-  const { options } = question
+  const { type, options } = question
 
   const votes = watch('votes')
   const selectedAnswersCount = values(votes).filter(selected => selected).length
@@ -90,6 +91,11 @@ const SubmitForm = ({
                   const onClick = () => {
                     // selecting not selected
                     if (!votes[i]) {
+                      if (type === QuestionType.SingleChoice) {
+                        times(question.options.length, i => {
+                          votes[i] = false
+                        })
+                      }
                       votes[i] = true
 
                       // deselecting

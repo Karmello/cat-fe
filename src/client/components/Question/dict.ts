@@ -1,4 +1,4 @@
-import { Lang } from 'cat-shared/utils'
+import { Lang, QuestionType } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {
@@ -25,14 +25,16 @@ export default {
       creationTimePassed: 'Created {{ timePassed }}',
       submissionTimePassed: 'Answered {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
-      terminationDateTime: '({{ dateTime }})',
       submittedTimes_one: 'Answered by {{ count }} user',
       submittedTimes: 'Answered by {{ count }} users',
-      liveFor: 'Live for {{ time }}',
     },
     content: {
       total: 'Total',
       average: 'Average',
+    },
+    type: {
+      [QuestionType.SingleChoice]: 'Single choice',
+      [QuestionType.MultiChoice]: 'Multiple choice',
     },
   },
   [Lang.PL]: {
@@ -60,14 +62,16 @@ export default {
       terminationTimePassed: 'Zakończono {{ timePassed }}',
       submissionTimePassed: 'Odpowiedziano {{ timePassed }}',
       creationDateTime: '({{ dateTime }})',
-      terminationDateTime: '({{ dateTime }})',
       submittedTimes_one: 'Odpowiedział {{ count }} użytkownik',
       submittedTimes: 'Odpowiedziało {{ count }} użytkowników',
-      liveFor: 'Dostępna przez {{ time }}',
     },
     content: {
       total: 'Razem',
       average: 'Średnia',
+    },
+    type: {
+      [QuestionType.SingleChoice]: 'Pojedynczy wybór',
+      [QuestionType.MultiChoice]: 'Wielokrotny wybór',
     },
   },
 }

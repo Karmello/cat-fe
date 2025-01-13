@@ -24,6 +24,8 @@ const VotingResults = ({ question }: Props) => {
     }
   })
 
+  console.log(statsData)
+
   return (
     <>
       {statsData
@@ -36,6 +38,7 @@ const VotingResults = ({ question }: Props) => {
               key={i}
               last={i === statsData.length - 1}
               marked={i < statsData.length && item.didAuthUserVote}
+              correct={question.correctOptions.includes(item.no - 1)}
               content={question.options[item.no - 1]}
               count={{
                 item: votesCount,

@@ -7,7 +7,7 @@ import { UserAvatar } from 'client/components'
 import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 import { AppDivider, AppHeader } from 'client/ui-building-blocks'
 
-import Categories from '../Categories/categories'
+import TitleBoxChips from '../TitleBoxChips/title-box-chips'
 import Details from '../Details/details'
 import ActionBtns from '../ActionBtns/action-btns'
 
@@ -43,7 +43,7 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
         </div>
       </div>
       <AppDivider size="small" />
-      <Categories question={question} />
+      <TitleBoxChips question={question} />
       {question && question._id ? (
         <>
           <AppDivider border size="small" />

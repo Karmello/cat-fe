@@ -16,6 +16,7 @@ type Props = {
   last?: boolean
   disabled?: boolean
   marked?: boolean
+  correct?: boolean
   highlightOnHover?: boolean
   editMode?: boolean
   content: string
@@ -35,6 +36,7 @@ const AnswersListItem = ({
   last,
   disabled,
   marked,
+  correct,
   highlightOnHover,
   editMode,
   content,
@@ -45,9 +47,7 @@ const AnswersListItem = ({
   const { t } = useTranslation()
 
   const onItemClick = () => {
-    if (disabled) {
-      return
-    }
+    if (disabled) return
     onClick?.()
   }
   return (
@@ -84,12 +84,17 @@ const AnswersListItem = ({
             <AppHeader text={content} />
           </div>
         </div>
-        {count?.percentage ? (
+        {count?.percentage || correct ? (
           <div>
             <AppDivider size="xsmall" />
             <AppGroup gapSize="xsmall">
-              <AppChip text={count.percentage + '%'} size="small" />
-              <AppChip text={count.item} size="small" />
+              {correct ? <AppChip text="Correct answer" size="small" /> : null}
+              {count.percentage ? (
+                <>
+                  <AppChip text={count.percentage + '%'} size="small" />
+                  <AppChip text={count.item} size="small" />
+                </>
+              ) : null}
             </AppGroup>
           </div>
         ) : null}
