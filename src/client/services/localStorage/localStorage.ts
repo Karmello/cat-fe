@@ -5,7 +5,7 @@ import unset from 'lodash/unset'
 import { Lang } from 'cat-shared/utils'
 import { Theme } from 'react-toastify'
 
-const ROOT_KEY = 'nums-dont-lie-app'
+const ROOT_KEY = 'cat-app'
 
 const getRootConfig = (): string | null => {
   let value
