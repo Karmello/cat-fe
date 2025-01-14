@@ -21,7 +21,7 @@ const CategoryAutocomplete = ({ isLoading }: Props) => {
     {
       onError: err => {
         if (err?.msg) {
-          setError('categories', {
+          setError('category', {
             message: err.msg.text,
           })
         }

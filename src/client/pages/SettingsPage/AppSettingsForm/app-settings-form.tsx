@@ -91,6 +91,7 @@ const AppSettingsForm = () => {
                 value={value}
                 options={langOptions}
                 onChange={onChange}
+                disabled
               />
             )
           }}

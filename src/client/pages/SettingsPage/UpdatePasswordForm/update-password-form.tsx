@@ -19,8 +19,7 @@ const UpdatePasswordForm = () => {
     useUpdatePassword()
 
   const form = useForm({
-    mode: 'onSubmit',
-    reValidateMode: 'onSubmit',
+    mode: 'onChange',
     defaultValues: {
       currentPassword: '',
       newPassword: '',

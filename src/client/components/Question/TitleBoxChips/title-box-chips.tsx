@@ -17,7 +17,7 @@ const TitleBoxChips = ({ question }: Props) => {
 
   return (
     <div className={styles.titleBoxChipsContainer}>
-      <AppGroup gapSize="xsmall">
+      <AppGroup gapSize="xxsmall">
         <AppChip
           key={question.type}
           text={t('question.type', { returnObjects: true })[question.type]}

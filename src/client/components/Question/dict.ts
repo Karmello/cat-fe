@@ -31,6 +31,7 @@ export default {
     content: {
       total: 'Total',
       average: 'Average',
+      correctAnswer: 'Correct answer',
     },
     type: {
       [QuestionType.SingleChoice]: 'Single choice',
@@ -68,6 +69,7 @@ export default {
     content: {
       total: 'Razem',
       average: 'Średnia',
+      correctAnswer: 'Poprawna odpowiedź',
     },
     type: {
       [QuestionType.SingleChoice]: 'Pojedynczy wybór',

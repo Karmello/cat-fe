@@ -24,7 +24,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
   const { authUser } = useAppContext()
   const { getValues } = useFormContext()
 
-  const { type, category, text, options } = getValues()
+  const { type, category, text, options, correctOptions } = getValues()
 
   const question = {
     type,
@@ -33,6 +33,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
     category,
     text,
     options: values(options).filter(o => o),
+    correctOptions,
   } as IQuestion
 
   const onBackClick = () => {
@@ -73,6 +74,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
           position="center"
         />
         <AppButton
+          variant="success"
           loading={isCreatingQuestion}
           text={t('common.buttons.create')}
           onClick={onCreateClick}

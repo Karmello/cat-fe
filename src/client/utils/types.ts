@@ -39,6 +39,7 @@ export type CreateQuestionFormValues = {
     '14': string
     '15': string
   }
+  correctOptions: number[]
 }
 
 export type QuestionSubmitFormValues = {

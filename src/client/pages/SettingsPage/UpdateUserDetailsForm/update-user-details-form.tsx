@@ -26,8 +26,7 @@ const UpdateUserDetailsForm = () => {
   const [apiErrors, setApiErrors] = useState(null)
 
   const form = useForm<UpdateUserDetailsFormValues>({
-    mode: 'onSubmit',
-    reValidateMode: 'onSubmit',
+    mode: 'onChange',
     defaultValues: {
       email,
       username,

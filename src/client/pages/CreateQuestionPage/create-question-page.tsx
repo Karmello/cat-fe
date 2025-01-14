@@ -75,13 +75,13 @@ const CreateQuestionPage = () => {
       const payload = createQuestionFormValuesToBody(values)
       return createQuestion(payload as IQuestion)
         .then(data => {
-          reset()
           navigateTo({ path: '/create', query: { _id: data.question._id.toString() } })
           if (data?.msg) {
             displaySnackBar(data.msg)
           }
           setActiveScreen('FORM_1')
           fixScrollPosition(false)
+          reset()
         })
         .catch(err => {
           if (err?.msg) {
@@ -89,6 +89,7 @@ const CreateQuestionPage = () => {
           }
           setActiveScreen('FORM_1')
           fixScrollPosition(false)
+          reset()
         })
     } else {
       toggleNoAccessModal(true)

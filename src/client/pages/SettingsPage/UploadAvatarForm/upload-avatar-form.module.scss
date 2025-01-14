@@ -2,7 +2,7 @@
 
 .uploadAvatarForm {
   display: flex;
-  flex-flow: column nowrap;
+  flex-flow: column-reverse nowrap;
   justify-content: space-evenly;
   row-gap: 75px;
 }

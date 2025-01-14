@@ -19,6 +19,10 @@ export default {
         label: 'Category',
         placeholder: 'select ...',
       },
+      correctOptions: {
+        label: 'Correct options',
+        placeholder: 'select ...',
+      },
     },
     messages: [
       '- please use English language',
@@ -42,6 +46,10 @@ export default {
       numOfOptions: 'Ilość opcji',
       category: {
         label: 'Kategoria',
+        placeholder: 'wybierz ...',
+      },
+      correctOptions: {
+        label: 'Poprawne odpowiedzi',
         placeholder: 'wybierz ...',
       },
     },

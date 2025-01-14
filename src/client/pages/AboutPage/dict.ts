@@ -5,18 +5,8 @@ export default {
     sections: [
       {
         icon: 'thumbsUp',
-        header: 'What is "Numbers Don\'t Lie" ?',
-        content: [
-          "- it's a question-answer type of application",
-          "- it's a platform for storing long-lived transparent questions asked and answered by the users",
-        ],
-      },
-      {
-        icon: 'thumbsDown',
-        header: 'What is it not ?',
-        content: [
-          "- it's not a poll application for short-lived, private polls only visible to a closed group of users",
-        ],
+        header: 'What is "Can Answer That" app ?',
+        content: ['-', '-'],
       },
       {
         icon: 'pointer',

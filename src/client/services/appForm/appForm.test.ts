@@ -9,6 +9,7 @@ describe('services / appForm', () => {
         type: QuestionType.SingleChoice,
         category: '',
         text: '',
+        numOfOptions: 2,
         options: {
           1: '',
           2: '',
@@ -26,7 +27,7 @@ describe('services / appForm', () => {
           14: '',
           15: '',
         },
-        numOfOptions: 2,
+        correctOptions: [],
       })
     })
   })

@@ -87,13 +87,12 @@ const AnswersListItem = ({
         {count?.percentage || correct ? (
           <div>
             <AppDivider size="xsmall" />
-            <AppGroup gapSize="xsmall">
-              {correct ? <AppChip text="Correct answer" /> : null}
+            <AppGroup gapSize="xxsmall">
+              {correct ? (
+                <AppChip variant="success" text={t('question.content.correctAnswer')} />
+              ) : null}
               {count.percentage ? (
-                <>
-                  <AppChip text={count.percentage + '%'} />
-                  <AppChip text={count.item} />
-                </>
+                <AppChip text={`${count.item} (${count.percentage}%)`} />
               ) : null}
             </AppGroup>
           </div>
@@ -102,7 +101,7 @@ const AnswersListItem = ({
       <AppDivider size="xxsmall" />
       {count && last ? (
         <>
-          <AppDivider size="small" />
+          <AppDivider size="xxsmall" />
           <div className={classNames(styles.table, styles.summary)}>
             <div className={styles.cellsContainer}>
               <div className={styles.contentCell}>

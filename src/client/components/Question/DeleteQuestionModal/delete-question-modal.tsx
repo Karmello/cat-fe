@@ -80,7 +80,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
       Actions={
         <AppGroup position="center">
           <AppButton
-            variant="warning"
+            variant="error"
             size="small"
             text={t('common.buttons.delete')}
             loading={isDeleting}

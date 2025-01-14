@@ -129,6 +129,7 @@ const SubmitForm = ({
           <AppDivider size="small" />
           <AppGroup fullWidth="mobile" alignment="verticalMobile" position="center">
             <AppButton
+              variant="success"
               text={t('common.buttons.submit')}
               disabled={isSubmitBtnDisabled}
               loading={isSubmitting}

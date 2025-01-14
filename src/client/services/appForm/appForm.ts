@@ -17,6 +17,7 @@ export const getCreateQuestionInitialValues = (
     text,
     numOfOptions,
     options: {},
+    correctOptions: [],
   } as CreateQuestionFormValues
 
   times(MAX_NUM_OF_QUESTION_OPTIONS, i => {

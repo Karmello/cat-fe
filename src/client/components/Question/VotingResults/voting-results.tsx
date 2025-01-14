@@ -24,8 +24,6 @@ const VotingResults = ({ question }: Props) => {
     }
   })
 
-  console.log(statsData)
-
   return (
     <>
       {statsData

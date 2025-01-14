@@ -141,14 +141,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
       />
       <div className={styles.uploadAvatarForm}>
         <div>
-          <CropperSection
-            cropper={cropper}
-            setCropper={setCropper}
-            setCroppedAreaPixels={setCroppedAreaPixels}
-            userId={userId}
-          />
-        </div>
-        <div>
           <AppButton
             variant="outlined"
             text={t('settingsPage.buttons.open')}
@@ -216,6 +208,14 @@ const UploadAvatarForm = ({ userId }: Props) => {
               onClick={onCancelClick}
             />
           </AppGroup>
+        </div>
+        <div>
+          <CropperSection
+            cropper={cropper}
+            setCropper={setCropper}
+            setCroppedAreaPixels={setCroppedAreaPixels}
+            userId={userId}
+          />
         </div>
       </div>
     </AppSegment>

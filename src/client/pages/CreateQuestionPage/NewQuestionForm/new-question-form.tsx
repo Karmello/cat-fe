@@ -12,6 +12,7 @@ import TextInput from './fields/text-input'
 import CategoryAutocomplete from './fields/category-autocomplete'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import OptionInputs from './fields/option-inputs'
+import CorrectOptionsAutocomplete from './fields/correct-options-autocomplete'
 
 import type { Screen } from '../create-question-page'
 
@@ -96,6 +97,7 @@ const NewQuestionForm = ({
           <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
           <AppDivider size="medium" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
+          <CorrectOptionsAutocomplete isLoading={isCreatingQuestion} />
           <AppGroup
             size="small"
             position="right"

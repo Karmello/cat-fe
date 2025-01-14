@@ -17,12 +17,21 @@ type AppFormSelectProps = {
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
   error?: string
   position?: Position
+  disabled?: boolean
 }
 
 const AppFormSelect = (props: AppFormSelectProps) => {
   const { setShowAppDimmer } = useAppContext()
 
-  const { label = '', value, options, onChange, error = '', position = 'left' } = props
+  const {
+    label = '',
+    value,
+    options,
+    onChange,
+    error = '',
+    position = 'left',
+    disabled = false,
+  } = props
 
   const onOpen = () => {
     setShowAppDimmer(true)
@@ -48,6 +57,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
         onOpen={onOpen}
         onClose={onClose}
         selection
+        disabled={disabled}
       />
     </div>
   )
