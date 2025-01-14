@@ -9,7 +9,7 @@ import { fixScrollPosition } from 'client/helpers'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
-import CategoriesAutocomplete from './fields/categories-autocomplete'
+import CategoryAutocomplete from './fields/category-autocomplete'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import OptionInputs from './fields/option-inputs'
 
@@ -64,7 +64,7 @@ const NewQuestionForm = ({
         <>
           <AppForm>
             <TypeSelect />
-            <CategoriesAutocomplete isLoading={isCreatingQuestion} />
+            <CategoryAutocomplete isLoading={isCreatingQuestion} />
             <TextInput isLoading={isCreatingQuestion} />
             <AppGroup fullWidth>
               <AppButton

@@ -11,13 +11,13 @@ import { useAppContext } from 'client/hooks'
 type AppFormAutoCompleteProps = {
   label: string
   placeholder: string
-  value: string[]
+  value: string[] | string
   options: { value: string; text: string }[]
   disabled?: boolean
   multiple?: boolean
   required?: boolean
   error?: string
-  onChange: (e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => void
+  onChange: (...event: any[]) => void
 }
 
 const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
@@ -55,7 +55,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
         value={
           excludeAllOption
             ? value
-            : value.length
+            : typeof value === 'object' && value.length
               ? value.filter(v => v !== 'all')
               : ['all']
         }
@@ -65,10 +65,7 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
             : [{ value: 'all', text: 'All' }, ...options]
         }
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
-          if (e) {
-            ;(data.value as string[]) = (data.value as string[]).filter(v => v !== 'all')
-            onChange(e, data)
-          }
+          onChange({ target: { value: data.value } })
         }}
         onOpen={onOpen}
         onClose={onClose}

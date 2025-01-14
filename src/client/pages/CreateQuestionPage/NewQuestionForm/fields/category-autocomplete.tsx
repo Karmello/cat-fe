@@ -8,7 +8,7 @@ type Props = {
   isLoading: boolean
 }
 
-const CategoriesAutocomplete = ({ isLoading }: Props) => {
+const CategoryAutocomplete = ({ isLoading }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
@@ -32,7 +32,7 @@ const CategoriesAutocomplete = ({ isLoading }: Props) => {
   return (
     <Controller
       control={control}
-      name="categories"
+      name="category"
       rules={{
         required: t('common.validation.required'),
       }}
@@ -41,15 +41,12 @@ const CategoriesAutocomplete = ({ isLoading }: Props) => {
           <AppFormAutoComplete
             value={value}
             options={categories ? categories[i18n.language.toLowerCase()] : []}
-            label={t('createQuestionPage.fields.categories.label')}
-            placeholder={t('createQuestionPage.fields.categories.placeholder')}
+            label={t('createQuestionPage.fields.category.label')}
+            placeholder={t('createQuestionPage.fields.category.placeholder')}
             disabled={isLoading || isFetchingCategories}
-            onChange={(e, data) => {
-              onChange({ target: { value: data.value } })
-            }}
-            multiple
+            onChange={onChange}
             required
-            error={String(errors.categories?.message || '')}
+            error={String(errors.category?.message || '')}
           />
         )
       }}
@@ -57,4 +54,4 @@ const CategoriesAutocomplete = ({ isLoading }: Props) => {
   )
 }
 
-export default CategoriesAutocomplete
+export default CategoryAutocomplete

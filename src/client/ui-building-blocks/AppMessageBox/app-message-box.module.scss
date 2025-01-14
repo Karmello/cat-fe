@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   gap: 25px;
-  border: 2px solid var(--border);
+  border: var(--border-medium) solid var(--border);
   border-radius: 8px;
   padding: 20px 25px;
   background-color: var(--container);

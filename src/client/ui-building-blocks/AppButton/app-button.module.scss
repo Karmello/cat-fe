@@ -1,6 +1,6 @@
 .appButton {
   margin: 0 !important;
-  border-radius: 0.5em !important;
+  border-radius: 0.25em !important;
 
   // size
 
@@ -62,32 +62,32 @@
   // variant
 
   &.filled {
-    background-color: var(--btn) !important;
-    color: var(--btn-text) !important;
-    border: 2px solid var(--btn) !important;
+    background-color: var(--btn-color) !important;
+    color: var(--btn-text-color) !important;
+    border: var(--border-width) solid var(--btn-color) !important;
   }
 
   &.outlined {
     background-color: transparent !important;
     color: var(--text) !important;
-    border: 2px solid var(--border) !important;
+    border: var(--border-width) solid var(--border) !important;
   }
 
   &.blank {
     background-color: transparent !important;
     color: var(--text) !important;
-    border: 2px solid transparent !important;
+    border: var(--border-width) solid transparent !important;
   }
 
   &.warning {
-    background-color: var(--warning-btn) !important;
-    color: var(--warning-btn-text) !important;
-    border: 2px solid var(--warning-btn) !important;
+    background-color: var(--warning-btn-color) !important;
+    color: var(--warning-btn-text-color) !important;
+    border: var(--border-width) solid var(--warning-btn-color) !important;
   }
 
   &.dark {
-    background-color: var(--dark-bg) !important;
-    color: var(--light-text) !important;
-    border: 2px solid var(--light-border) !important;
+    background-color: var(--dark-bg-color) !important;
+    color: var(--light-text-color) !important;
+    border: var(--border-width) solid var(--dark-bg-color) !important;
   }
 }

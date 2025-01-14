@@ -11,7 +11,7 @@ $listMaxHeight: 293px;
 .appFormInput {
   input {
     border-radius: $formCtrlBorderRadius !important;
-    border-color: var(--border) !important;
+    border: var(--border-width) solid var(--border) !important;
     background-color: $formCtrlBg !important;
 
     font-size: $formCtrlFontSize !important;
@@ -48,6 +48,10 @@ $listMaxHeight: 293px;
     border-radius: $formCtrlBorderRadius !important;
     border-color: var(--border) !important;
     background-color: $formCtrlBg !important;
+  }
+
+  div[role='listbox'] {
+    border: var(--border-width) solid var(--border) !important;
   }
 
   div[role='option'],
@@ -93,7 +97,7 @@ $listMaxHeight: 293px;
 
   div[role='combobox'] {
     border-radius: $formCtrlBorderRadius !important;
-    border-color: var(--border) !important;
+    border: var(--border-width) solid var(--border) !important;
     background-color: $formCtrlBg !important;
     min-height: $formCtrlMinHeight !important;
   }
@@ -103,7 +107,7 @@ $listMaxHeight: 293px;
   }
 
   div[role='listbox'] {
-    border: 1px solid var(--border) !important;
+    border: var(--border-width) solid var(--border) !important;
     max-height: $listMaxHeight !important;
   }
 
@@ -113,8 +117,8 @@ $listMaxHeight: 293px;
   }
 
   div[role='combobox'] a {
-    background-color: var(--btn) !important;
-    color: var(--btn-text) !important;
+    background-color: var(--btn-color) !important;
+    color: var(--btn-text-color) !important;
     cursor: default !important;
     font-weight: normal !important;
     text-decoration: none !important;
@@ -135,7 +139,7 @@ $listMaxHeight: 293px;
 .appDatePicker {
   input {
     border-radius: $formCtrlBorderRadius !important;
-    border-color: var(--border) !important;
+    border: var(--border-width) solid var(--border) !important;
     background-color: $formCtrlBg !important;
 
     font-size: $formCtrlFontSize !important;
@@ -159,7 +163,7 @@ $listMaxHeight: 293px;
 .appFormSelect div[role='listbox'],
 .appFormAutoComplete div[role='combobox'] {
   i {
-    color: var(--icon) !important;
+    color: var(--icon-color) !important;
   }
   i.dropdown {
     position: absolute !important;

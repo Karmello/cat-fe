@@ -100,9 +100,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
               value={value}
               options={categories ? categories[i18n.language.toLowerCase()] : []}
               disabled={isFetchingCategories}
-              onChange={(e, data) => {
-                onChange({ target: { value: data.value } })
-              }}
+              onChange={onChange}
               multiple
             />
           )

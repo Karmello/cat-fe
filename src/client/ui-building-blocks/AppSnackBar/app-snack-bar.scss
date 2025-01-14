@@ -7,28 +7,28 @@
 
   .Toastify__toast--info,
   .Toastify__toast--warning {
-    color: var(--dark-text) !important;
+    color: var(--dark-text-color) !important;
   }
 
   .Toastify__toast--success,
   .Toastify__toast--error {
-    color: var(--light-text) !important;
+    color: var(--light-text-color) !important;
   }
 
   .Toastify__toast--success {
-    background-color: var(--success) !important;
+    background-color: var(--success-color) !important;
   }
 
   .Toastify__toast--info {
-    background-color: var(--info) !important;
+    background-color: var(--info-color) !important;
   }
 
   .Toastify__toast--warning {
-    background-color: var(--warning) !important;
+    background-color: var(--warning-color) !important;
   }
 
   .Toastify__toast--error {
-    background-color: var(--error) !important;
+    background-color: var(--error-color) !important;
   }
 
   .Toastify__toast-body {

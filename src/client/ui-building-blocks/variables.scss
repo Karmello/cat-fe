@@ -28,13 +28,16 @@ $avatar-size: 300px;
   --lh-xlarge: 1.5rem;
   --lh-xxlarge: 4rem;
 
+  // border
+  --border-width: 0.1rem;
+
   // icon
-  --icon-xsmall: 0.5rem;
-  --icon-small: 0.75rem;
-  --icon-medium: 0.9rem;
-  --icon-large: 1.1rem;
-  --icon-xlarge: 1.5rem;
-  --icon-xxlarge: 2.25rem;
+  --icon-color-xsmall: 0.5rem;
+  --icon-color-small: 0.75rem;
+  --icon-color-medium: 0.9rem;
+  --icon-color-large: 1.1rem;
+  --icon-color-xlarge: 1.5rem;
+  --icon-color-xxlarge: 2.25rem;
 
   // gaps
   --gap-xxsmall: 3px;

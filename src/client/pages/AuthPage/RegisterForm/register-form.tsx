@@ -134,7 +134,6 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           <AppGroup fullWidth alignment="verticalMobile">
             <AppButton
               text={t('common.buttons.submit')}
-              // type="submit"
               onClick={onSubmit}
               loading={isRegistering}
               disabled={!recaptchaSelected}

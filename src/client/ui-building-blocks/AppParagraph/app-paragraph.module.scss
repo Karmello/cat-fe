@@ -7,12 +7,12 @@
   }
 
   &.secondary {
-    color: var(--gray-text);
+    color: var(--gray-text-color);
   }
 
   &.highlighted {
-    color: var(--highlighted-text);
-    text-shadow: var(--highlighted-text) 0 0 2px;
+    color: var(--highlighted-text-color);
+    text-shadow: var(--highlighted-text-color) 0 0 2px;
   }
 
   &.inverted {
@@ -20,15 +20,15 @@
   }
 
   &.light {
-    color: var(--light-text);
+    color: var(--light-text-color);
   }
 
   &.dark {
-    color: var(--dark-text);
+    color: var(--dark-text-color);
   }
 
   &.error {
-    color: var(--error);
+    color: var(--error-color);
   }
 
   &.underlined {
@@ -40,8 +40,8 @@
   }
 
   &.highlightOnHover:hover {
-    color: var(--highlighted-text);
-    text-shadow: var(--highlighted-text) 0 0 2px;
+    color: var(--highlighted-text-color);
+    text-shadow: var(--highlighted-text-color) 0 0 2px;
   }
 
   &.pointer {

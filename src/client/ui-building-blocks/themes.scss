@@ -1,83 +1,53 @@
-$snow-white: #fffafa;
-$ghost-white: #f8f8ff;
-$ivory-white: #fffff0;
-$cool-black: #002e63;
-$charleston-green: #232b2b;
-$raisin-black: #242124;
-$eerie-black: #1b1b1b;
-$rose-red: #ab4e52;
-$crayola-red: #8c1127;
-$twinbed-blue: #bedbed;
-$chartreuse-yellow: #dfff00;
-$gray: #808080;
-$lightgray: lightgray;
-$pigment-green: #00a550;
-$mellow-yellow: #f8de7e;
-$fire-brick-red: #b22222;
-
-$light-bg: $snow-white;
-$dark-bg: $charleston-green;
-$light-form-bg: $ivory-white;
-$dark-form-bg: $eerie-black;
-$light-text: $ivory-white;
-$dark-text: $cool-black;
-$light-container: $ghost-white;
-$light-container-hover: $ivory-white;
-$dark-container: $raisin-black;
-$dark-container-hover: $eerie-black;
 $light-border: rgba(255, 255, 255, 0.1);
 $dark-border: rgba(0, 0, 0, 0.1);
 
 :root {
-  --light-bg: #{$light-bg};
-  --dark-bg: #{$dark-bg};
-  --light-text: #{$light-text};
-  --dark-text: #{$dark-text};
-  --highlighted-text: #{$chartreuse-yellow};
-  --gray-text: #{$gray};
-  --icon: #{$rose-red};
-  --btn: #{$twinbed-blue};
-  --btn-text: #{$cool-black};
-  --warning-btn: #{$rose-red};
-  --warning-btn-text: #{$snow-white};
-  --light-border: #{$light-border};
-  --dark-border: #{$dark-border};
-  --success: #{$pigment-green};
-  --info: #{$twinbed-blue};
-  --warning: #{$mellow-yellow};
-  --error: #{$fire-brick-red};
+  --dark-bg-color: black;
+  --light-text-color: white;
+  --dark-text-color: black;
+  --highlighted-text-color: yellow;
+  --gray-text-color: gray;
+  --icon-color: red;
+  --btn-color: blue;
+  --btn-text-color: white;
+  --warning-btn-color: red;
+  --warning-btn-text-color: white;
+  --success-color: green;
+  --info-color: blue;
+  --warning-color: yellow;
+  --error-color: red;
 }
 
 html[data-theme='light'] {
-  --bg: #{$light-bg};
-  --bg-inverted: #{$dark-bg};
-  --form-bg: #{$light-form-bg};
-  --text: #{$dark-text};
-  --text-inverted: #{$light-text};
-  --placeholder-text: #{$lightgray};
-  --placeholder-focus-text: #{$gray};
-  --container: #{$light-container};
-  --container-hover: #{$light-container-hover};
-  --container-element: #{$snow-white};
-  --border: #{$dark-border};
-  --border-inverted: #{$light-border};
-  --header-footer-bg: #{$charleston-green};
-  --highlighted-text-bg: rgba(190, 219, 237, 0.3);
+  --bg: white;
+  --bg-inverted: black;
+  --form-bg: white;
+  --text: black;
+  --text-inverted: white;
+  --placeholder-text: lightgray;
+  --placeholder-focus-text: gray;
+  --container: white;
+  --container-hover: white;
+  --container-element: white;
+  --border: black;
+  --border-inverted: white;
+  --header-footer-bg: black;
+  --highlighted-text-color-bg: rgba(190, 219, 237, 0.3);
 }
 
-html[data-theme='dark'] {
-  --bg: #{$dark-bg};
-  --bg-inverted: #{$light-bg};
-  --form-bg: #{$dark-form-bg};
-  --text: #{$light-text};
-  --text-inverted: #{$dark-text};
-  --placeholder-text: #{$gray};
-  --placeholder-focus-text: #{$lightgray};
-  --container: #{$dark-container};
-  --container-hover: #{$dark-container-hover};
-  --container-element: #{$eerie-black};
-  --border: #{$light-border};
-  --border-inverted: #{$dark-border};
-  --header-footer-bg: #{$raisin-black};
-  --highlighted-text-bg: rgba(190, 219, 237, 0.1);
-}
+// html[data-theme='dark'] {
+//   --bg: #{$dark-bg};
+//   --bg-inverted: #{$light-bg};
+//   --form-bg: #{$dark-form-bg};
+//   --text: #{$light-text};
+//   --text-inverted: #{$dark-text};
+//   --placeholder-text: #{$gray};
+//   --placeholder-focus-text: #{$lightgray};
+//   --container: #{$dark-container};
+//   --container-hover: #{$dark-container-hover};
+//   --container-element: #{$eerie-black};
+//   --border: #{$light-border};
+//   --border-inverted: #{$dark-border};
+//   --header-footer-bg: #{$raisin-black};
+//   --highlighted-text-color-bg: rgba(190, 219, 237, 0.1);
+// }

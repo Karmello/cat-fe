@@ -15,9 +15,9 @@ export default {
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
       numOfOptions: 'Number of options to choose from',
-      categories: {
-        label: 'Categories',
-        placeholder: 'choose (max 3) ...',
+      category: {
+        label: 'Category',
+        placeholder: 'select ...',
       },
     },
     messages: [
@@ -40,9 +40,9 @@ export default {
       yourQuestion: 'Opis',
       answerNumber: 'Opcja {{ n }}',
       numOfOptions: 'Ilość opcji',
-      categories: {
-        label: 'Kategorie',
-        placeholder: 'wybierz (max 3) ...',
+      category: {
+        label: 'Kategoria',
+        placeholder: 'wybierz ...',
       },
     },
     messages: [

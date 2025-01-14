@@ -2,7 +2,7 @@
   margin: 0 !important;
 
   &.defaultColor {
-    color: var(--icon) !important;
+    color: var(--icon-color) !important;
   }
 
   &.disabled {
@@ -15,23 +15,23 @@
 
   // size
   &.small {
-    font-size: var(--icon-small) !important;
+    font-size: var(--icon-color-small) !important;
   }
 
   &.medium {
-    font-size: var(--icon-medium) !important;
+    font-size: var(--icon-color-medium) !important;
   }
 
   &.large {
-    font-size: var(--icon-large) !important;
+    font-size: var(--icon-color-large) !important;
   }
 
   &.xlarge {
-    font-size: var(--icon-xlarge) !important;
+    font-size: var(--icon-color-xlarge) !important;
   }
 
   &.xxlarge {
-    font-size: var(--icon-xxlarge) !important;
+    font-size: var(--icon-color-xxlarge) !important;
   }
 
   &.small,

@@ -33,9 +33,9 @@
   // variant
 
   &.filled {
-    background-color: var(--btn) !important;
-    color: var(--btn-text) !important;
-    border: 2px solid var(--btn) !important;
+    background-color: var(--btn-color) !important;
+    color: var(--btn-text-color) !important;
+    border: 2px solid var(--btn-color) !important;
   }
 
   &.outlined {
@@ -51,14 +51,14 @@
   }
 
   &.warning {
-    background-color: var(--warning-btn) !important;
-    color: var(--warning-btn-text) !important;
-    border: 2px solid var(--warning-btn) !important;
+    background-color: var(--warning-btn-color) !important;
+    color: var(--warning-btn-text-color) !important;
+    border: 2px solid var(--warning-btn-color) !important;
   }
 
   &.dark {
-    background-color: var(--dark-bg) !important;
-    color: var(--light-text) !important;
-    border: 2px solid var(--light-border) !important;
+    background-color: var(--dark-bg-color) !important;
+    color: var(--light-text-color) !important;
+    border: 2px solid var(--dark-bg-color) !important;
   }
 }
