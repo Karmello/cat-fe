@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 
 import { Label } from 'client/semantic-imports'
-import { AppIcon, IconName, Size, ButtonVariant } from 'client/ui-building-blocks'
+import { AppIcon, IconName, ButtonVariant } from 'client/ui-building-blocks'
 
 import styles from './app-chip.module.scss'
 import classes from '../classes.module.scss'
