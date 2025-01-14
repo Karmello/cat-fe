@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
+import isEmpty from 'lodash/isEmpty'
 
 import { Filter } from 'cat-shared/utils'
 import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
@@ -62,7 +63,11 @@ const RegisterForm = ({ setActiveForm }: Props) => {
     },
   })
 
-  const { handleSubmit, reset } = form
+  const {
+    handleSubmit,
+    reset,
+    formState: { isDirty, errors },
+  } = form
 
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
@@ -119,10 +124,6 @@ const RegisterForm = ({ setActiveForm }: Props) => {
               theme={currentTheme}
               hl={i18n.language}
               onChange={onRecaptchaChange}
-              style={{
-                transform: 'scale(1.5) !important',
-                transformOrigin: '0 0 !important',
-              }}
             />
           </div>
           <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
@@ -131,19 +132,20 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           <DateOfBirthPicker isLoading={isRegistering} />
           <CountryAutocomplete isLoading={isRegistering} />
           <SexCheckbox isLoading={isRegistering} />
-          <AppGroup fullWidth alignment="verticalMobile">
-            <AppButton
-              text={t('common.buttons.submit')}
-              onClick={onSubmit}
-              loading={isRegistering}
-              disabled={!recaptchaSelected}
-            />
+          <AppGroup>
             <AppButton
               variant="outlined"
               type="reset"
               text={t('common.buttons.clear')}
               onClick={onClearClick}
-              disabled={isRegistering}
+              disabled={isRegistering || (!isDirty && isEmpty(errors))}
+            />
+            <AppButton
+              variant="success"
+              text={t('common.buttons.submit')}
+              onClick={onSubmit}
+              loading={isRegistering}
+              disabled={!recaptchaSelected}
             />
           </AppGroup>
         </AppForm>
@@ -156,7 +158,6 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         marginBottom="xsmall"
       />
       <AppButton
-        variant="outlined"
         text={t('authPage.register.login')}
         onClick={onLoginClick}
         position="center"

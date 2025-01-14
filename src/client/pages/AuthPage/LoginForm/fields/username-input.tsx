@@ -29,7 +29,6 @@ const UsernameInput = ({ isLoading }: Props) => {
             value={value}
             onChange={onChange}
             label={t('common.username.label')}
-            placeholder={errors.username?.message as string}
             maxLength={USERNAME_MAX_LENGTH}
             disabled={isLoading}
             error={String(errors?.username?.message || '')}

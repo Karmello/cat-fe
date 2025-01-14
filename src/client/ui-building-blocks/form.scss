@@ -1,34 +1,29 @@
-$formCtrlFontSize: var(--font-medium);
-$formCtrlBg: var(--form-bg);
-
-$formCtrlBorderRadius: 5px;
-$formCtrlLineHeight: 23px;
+$formCtrlBg: var(--form-bg-color);
+$formCtrlLineHeight: 18px;
 $formCtrlLetterSpacing: 0px;
-$formCtrlMinHeight: 50px;
-
 $listMaxHeight: 293px;
 
 .appFormInput {
   input {
-    border-radius: $formCtrlBorderRadius !important;
-    border: var(--border-width) solid var(--border) !important;
+    border-radius: var(--border-radius-small) !important;
+    border: var(--border-width-medium) solid var(--border-color) !important;
     background-color: $formCtrlBg !important;
 
-    font-size: $formCtrlFontSize !important;
+    font-size: var(--font-medium) !important;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
     letter-spacing: $formCtrlLetterSpacing !important;
-    color: var(--text) !important;
+    color: var(--text-color) !important;
 
-    min-height: $formCtrlMinHeight !important;
+    min-height: var(--ctrl-height-medium) !important;
   }
 
   input::placeholder {
-    color: var(--placeholder-text) !important;
+    color: var(--gray-text-color) !important;
   }
 
   input:focus::placeholder {
-    color: var(--placeholder-focus-text) !important;
+    color: var(--text-color) !important;
   }
 }
 
@@ -36,28 +31,28 @@ $listMaxHeight: 293px;
   div[role='listbox'],
   div[role='alert'],
   div[role='option'] {
-    font-size: $formCtrlFontSize !important;
+    font-size: var(--font-medium) !important;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
     letter-spacing: $formCtrlLetterSpacing !important;
-    color: var(--text) !important;
+    color: var(--text-color) !important;
   }
 
   div[role='listbox'],
   div[role='alert'] {
-    border-radius: $formCtrlBorderRadius !important;
-    border-color: var(--border) !important;
+    border-radius: var(--border-radius-small) !important;
+    border-color: var(--border-color) !important;
     background-color: $formCtrlBg !important;
   }
 
   div[role='listbox'] {
-    border: var(--border-width) solid var(--border) !important;
+    border: var(--border-width-medium) solid var(--border-color) !important;
   }
 
   div[role='option'],
   div[role='listbox'] .menu {
     background-color: $formCtrlBg !important;
-    border-color: var(--border) !important;
+    border-color: var(--border-color) !important;
   }
 
   div[role='listbox'] .menu {
@@ -65,41 +60,41 @@ $listMaxHeight: 293px;
   }
 
   div[role='listbox'] {
-    min-height: $formCtrlMinHeight !important;
+    min-height: var(--ctrl-height-medium) !important;
   }
 }
 
 .appFormAutoComplete {
   .ui.dropdown .menu {
-    background: var(--bg) !important;
+    background: var(--bg-color) !important;
   }
 
   input,
   div[role='combobox'],
   div[role='alert'],
   div[role='option'] {
-    font-size: $formCtrlFontSize !important;
+    font-size: var(--font-medium) !important;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
     letter-spacing: $formCtrlLetterSpacing !important;
-    color: var(--text) !important;
+    color: var(--text-color) !important;
   }
 
   div[role='alert'].default {
-    color: var(--placeholder-text) !important;
+    color: var(--gray-text-color) !important;
   }
 
   div[role='combobox'].active {
     div[role='alert'].default {
-      color: var(--placeholder-focus-text) !important;
+      color: var(--text-color) !important;
     }
   }
 
   div[role='combobox'] {
-    border-radius: $formCtrlBorderRadius !important;
-    border: var(--border-width) solid var(--border) !important;
+    border-radius: var(--border-radius-small) !important;
+    border: var(--border-width-medium) solid var(--border-color) !important;
     background-color: $formCtrlBg !important;
-    min-height: $formCtrlMinHeight !important;
+    min-height: var(--ctrl-height-medium) !important;
   }
 
   div[role='combobox'].multiple {
@@ -107,13 +102,13 @@ $listMaxHeight: 293px;
   }
 
   div[role='listbox'] {
-    border: var(--border-width) solid var(--border) !important;
+    border: var(--border-width-medium) solid var(--border-color) !important;
     max-height: $listMaxHeight !important;
   }
 
   div[role='option'] {
     background-color: $formCtrlBg !important;
-    border-color: var(--border) !important;
+    border-color: var(--border-color) !important;
   }
 
   div[role='combobox'] a {
@@ -126,7 +121,7 @@ $listMaxHeight: 293px;
     box-shadow: none !important;
     margin-left: 2px !important;
     margin-bottom: 4px !important;
-    border-radius: $formCtrlBorderRadius !important;
+    border-radius: var(--border-radius-small) !important;
   }
 
   div[role='combobox'] a[value='all'] {
@@ -138,25 +133,25 @@ $listMaxHeight: 293px;
 
 .appDatePicker {
   input {
-    border-radius: $formCtrlBorderRadius !important;
-    border: var(--border-width) solid var(--border) !important;
+    border-radius: var(--border-radius-small) !important;
+    border: var(--border-width-medium) solid var(--border-color) !important;
     background-color: $formCtrlBg !important;
 
-    font-size: $formCtrlFontSize !important;
+    font-size: var(--font-medium) !important;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
     letter-spacing: $formCtrlLetterSpacing !important;
-    color: var(--text) !important;
+    color: var(--text-color) !important;
 
-    min-height: $formCtrlMinHeight !important;
+    min-height: var(--ctrl-height-medium) !important;
   }
 
   input::placeholder {
-    color: var(--placeholder-text) !important;
+    color: var(--gray-text-color) !important;
   }
 
   input:focus::placeholder {
-    color: var(--placeholder-focus-text) !important;
+    color: var(--text-color) !important;
   }
 }
 

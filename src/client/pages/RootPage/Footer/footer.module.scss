@@ -1,8 +1,8 @@
 @import 'src/client/ui-building-blocks/variables.scss';
 
 .footer {
-  background-color: var(--header-footer-bg);
-  border-top: 1px solid var(--border);
+  background-color: var(--dark-bg-color);
+  border-top: var(--border-width-small) solid var(--border-color);
 }
 
 .footer > * {

@@ -10,7 +10,7 @@ import classes from '../classes.module.scss'
 type AppButtonProps = {
   variant?: ButtonVariant
   text?: string
-  size?: Size
+  size?: Extract<Size, 'small' | 'medium'>
   iconName?: IconName
   href?: string
   position?: Position
@@ -19,6 +19,7 @@ type AppButtonProps = {
   fullWidth?: boolean
   dataTestId?: string
   ariaLabel?: string
+  tabIndex?: number
   // native
   id?: string
   type?: ButtonType
@@ -40,6 +41,7 @@ const AppButton = (props: AppButtonProps) => {
     fullWidth = false,
     dataTestId = 'app-button',
     ariaLabel,
+    tabIndex,
     ...rest
   } = props
 
@@ -69,6 +71,7 @@ const AppButton = (props: AppButtonProps) => {
         fluid={fullWidth}
         data-testid={dataTestId}
         aria-label={ariaLabel}
+        tabIndex={tabIndex}
         {...rest}
       >
         <span className={styles.content}>

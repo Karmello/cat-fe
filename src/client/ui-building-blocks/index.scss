@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  background-color: var(--bg);
+  background-color: var(--bg-color);
   overflow-y: scroll;
 }
 
@@ -25,6 +25,6 @@ button {
 }
 
 ::selection {
-  color: var(--text-inverted) !important;
-  background: var(--bg-inverted) !important;
+  color: var(--text-inverted-color) !important;
+  background: var(--bg-inverted-color) !important;
 }

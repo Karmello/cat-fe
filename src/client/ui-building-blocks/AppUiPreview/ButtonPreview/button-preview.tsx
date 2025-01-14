@@ -8,6 +8,7 @@ const ButtonPreview = () => {
           <AppButton text="Filled" variant="filled" />
           <AppButton text="Outlined" variant="outlined" />
           <AppButton text="Blank" variant="blank" />
+          <AppButton text="Success" variant="success" />
           <AppButton text="Warning" variant="warning" />
           <AppButton text="Dark" variant="dark" />
         </AppGroup>
@@ -17,6 +18,7 @@ const ButtonPreview = () => {
           <AppButton text="Filled" variant="filled" disabled />
           <AppButton text="Outlined" variant="outlined" disabled />
           <AppButton text="Blank" variant="blank" disabled />
+          <AppButton text="Success" variant="success" disabled />
           <AppButton text="Warning" variant="warning" disabled />
           <AppButton text="Dark" variant="dark" disabled />
         </AppGroup>
@@ -28,7 +30,6 @@ const ButtonPreview = () => {
         <AppGroup>
           <AppButton text="Small" size="small" />
           <AppButton text="Medium" size="medium" />
-          <AppButton text="Large" size="large" />
         </AppGroup>
         <AppDivider />
         <AppButton text="Full width" fullWidth />
@@ -44,13 +45,11 @@ const ButtonPreview = () => {
         <AppGroup>
           <AppButton text="Small" size="small" iconName="checked" />
           <AppButton text="Medium" size="medium" iconName="settings" />
-          <AppButton text="Large" size="large" iconName="follow" />
         </AppGroup>
         <AppDivider />
         <AppGroup>
           <AppButton text="Small" size="small" iconName="close" iconPosition="right" />
           <AppButton text="Medium" size="medium" iconName="next" iconPosition="right" />
-          <AppButton text="Large" size="large" iconName="write" iconPosition="right" />
         </AppGroup>
       </AppSegment>
       <AppSegment headerProps={{ text: 'Link', marginBottom: 'small' }}>

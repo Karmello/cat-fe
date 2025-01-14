@@ -2,7 +2,7 @@
   margin: 0 !important;
   padding: 10px 0 10px 0 !important;
   overflow: hidden !important;
-  background-color: var(--bg) !important;
+  background-color: var(--bg-color) !important;
 
   &.large,
   &.large .container {
@@ -13,7 +13,7 @@
     display: flex;
     flex-flow: column wrap;
     align-items: center;
-    background-color: var(--bg);
+    background-color: var(--bg-color);
 
     > div {
       width: 100%;

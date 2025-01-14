@@ -26,12 +26,6 @@ describe('UI building blocks / AppButton', () => {
     expect(button).toHaveClass('outlined')
   })
 
-  it('should render button with specified size', () => {
-    render(<AppButton size="large" />)
-    const button = screen.getByTestId('app-button')
-    expect(button).toHaveClass('large')
-  })
-
   it('should render button with specified position', () => {
     render(<AppButton position="right" />)
     const button = screen.getByTestId('app-button')

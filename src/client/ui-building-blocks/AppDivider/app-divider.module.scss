@@ -15,10 +15,10 @@
 .appDivider {
   margin: 0 !important;
 
-  border: 1px solid transparent !important;
+  border: var(--border-width-small) solid transparent !important;
 
   &.border {
-    border: 1px solid var(--border) !important;
+    border: var(--border-width-small) solid var(--border-color) !important;
   }
 
   // size

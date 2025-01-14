@@ -16,7 +16,7 @@
   }
 
   &.marked {
-    border: 2px solid var(--text);
+    border: 2px solid var(--text-color);
   }
 
   &.pointer {
@@ -25,7 +25,7 @@
 
   &.tableHovered:hover {
     @media (hover: hover) {
-      border: 2px solid var(--text) !important;
+      border: 2px solid var(--text-color) !important;
     }
   }
 

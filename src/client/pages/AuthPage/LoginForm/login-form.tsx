@@ -104,25 +104,27 @@ const LoginForm = ({ setActiveForm }: Props) => {
         <AppForm onSubmit={onSubmit}>
           <UsernameInput isLoading={isAuthenticating} />
           <PasswordInput isLoading={isAuthenticating} />
-          <AppGroup fullWidth alignment="verticalMobile">
+          <AppGroup>
             <AppButton
+              variant="outlined"
+              text={t('common.buttons.clear')}
+              type="reset"
+              disabled={isAuthenticating || (!isDirty && isEmpty(errors))}
+              onClick={onClearClick}
+            />
+            <AppButton
+              variant="success"
               text={t('common.buttons.submit')}
               type="submit"
               loading={isAuthenticating}
               disabled={!isDirty || !isEmpty(errors)}
-            />
-            <AppButton
-              variant="outlined"
-              text={t('common.buttons.clear')}
-              disabled={isAuthenticating || !isDirty}
-              onClick={onClearClick}
             />
           </AppGroup>
         </AppForm>
       </FormProvider>
       <AppDivider border size="large" />
       <AppButton
-        variant="outlined"
+        variant="warning"
         text={t('authPage.login.forgotPassword')}
         disabled={isAuthenticating}
         onClick={onForgotPasswordClick}
@@ -137,7 +139,6 @@ const LoginForm = ({ setActiveForm }: Props) => {
         marginBottom="xsmall"
       />
       <AppButton
-        variant="outlined"
         text={t('authPage.login.register')}
         disabled={isAuthenticating}
         onClick={onRegisterClick}

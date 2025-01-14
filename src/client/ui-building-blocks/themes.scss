@@ -4,50 +4,29 @@ $dark-border: rgba(0, 0, 0, 0.1);
 :root {
   --dark-bg-color: black;
   --light-text-color: white;
-  --dark-text-color: black;
-  --highlighted-text-color: yellow;
   --gray-text-color: gray;
+  --dark-text-color: black;
+  --highlighted-text-color: #ff9900;
   --icon-color: red;
-  --btn-color: blue;
+  --btn-color: #0057b8;
   --btn-text-color: white;
-  --warning-btn-color: red;
-  --warning-btn-text-color: white;
-  --success-color: green;
-  --info-color: blue;
-  --warning-color: yellow;
-  --error-color: red;
+  --success-color: #04b34f;
+  --info-color: #0057b8;
+  --warning-color: #ff9900;
+  --error-color: #a6192e;
 }
 
 html[data-theme='light'] {
-  --bg: white;
-  --bg-inverted: black;
-  --form-bg: white;
-  --text: black;
-  --text-inverted: white;
-  --placeholder-text: lightgray;
-  --placeholder-focus-text: gray;
-  --container: white;
-  --container-hover: white;
-  --container-element: white;
-  --border: black;
+  --bg-color: white;
+  --bg-inverted-color: black;
+  --form-bg-color: #fffff0;
+  --text-color: black;
+  --text-inverted-color: white;
+  --container-color: white;
+  --container-hover-color: white;
+  --border-color: black;
   --border-inverted: white;
-  --header-footer-bg: black;
   --highlighted-text-color-bg: rgba(190, 219, 237, 0.3);
 }
 
-// html[data-theme='dark'] {
-//   --bg: #{$dark-bg};
-//   --bg-inverted: #{$light-bg};
-//   --form-bg: #{$dark-form-bg};
-//   --text: #{$light-text};
-//   --text-inverted: #{$dark-text};
-//   --placeholder-text: #{$gray};
-//   --placeholder-focus-text: #{$lightgray};
-//   --container: #{$dark-container};
-//   --container-hover: #{$dark-container-hover};
-//   --container-element: #{$eerie-black};
-//   --border: #{$light-border};
-//   --border-inverted: #{$dark-border};
-//   --header-footer-bg: #{$raisin-black};
-//   --highlighted-text-color-bg: rgba(190, 219, 237, 0.1);
-// }
+// html[data-theme='dark'] {}

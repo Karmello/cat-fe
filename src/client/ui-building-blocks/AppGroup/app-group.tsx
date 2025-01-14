@@ -18,7 +18,7 @@ const AppGroup = (props: AppGroupProps) => {
     children,
     alignment = 'horizontal',
     fullWidth = false,
-    gapSize = 'small',
+    gapSize = 'xsmall',
     centered = false,
   } = props
 

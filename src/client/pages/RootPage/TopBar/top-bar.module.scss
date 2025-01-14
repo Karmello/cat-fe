@@ -3,11 +3,11 @@
 .topBarContainer,
 .topBar {
   font-family: var(--font-family), sans-serif !important;
-  background-color: var(--header-footer-bg) !important;
+  background-color: var(--dark-bg-color) !important;
 }
 
 .topBarContainer {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .appName {

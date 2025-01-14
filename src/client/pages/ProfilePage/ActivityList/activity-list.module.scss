@@ -10,14 +10,14 @@
 }
 
 .activityItem:hover {
-  background-color: var(--container);
+  background-color: var(--container-color);
 }
 
 .textContent {
   width: 100%;
   display: flex;
   align-items: center;
-  color: var(--text);
+  color: var(--text-color);
 }
 
 .textContent > div {

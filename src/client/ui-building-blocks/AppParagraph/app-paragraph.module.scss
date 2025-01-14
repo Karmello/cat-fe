@@ -3,7 +3,7 @@
   scroll-margin-top: var(--gap-medium);
 
   &.primary {
-    color: var(--text);
+    color: var(--text-color);
   }
 
   &.secondary {
@@ -16,7 +16,7 @@
   }
 
   &.inverted {
-    color: var(--text-inverted);
+    color: var(--text-inverted-color);
   }
 
   &.light {

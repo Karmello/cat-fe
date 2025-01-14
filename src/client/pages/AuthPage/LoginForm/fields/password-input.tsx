@@ -31,7 +31,6 @@ const PasswordInput = ({ isLoading }: Props) => {
             label={t('common.password.password')}
             type="password"
             autoComplete="one-time-code"
-            placeholder={errors.password?.message as string}
             maxLength={PASSWORD_MAX_LENGTH}
             disabled={isLoading}
             error={String(errors.password?.message || '')}

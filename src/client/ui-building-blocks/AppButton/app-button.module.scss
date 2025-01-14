@@ -1,47 +1,26 @@
 .appButton {
   margin: 0 !important;
-  border-radius: 0.25em !important;
+  padding: 0 var(--btn-h-padding) !important;
+  border-radius: var(--border-radius-small) !important;
 
   // size
 
   &.small {
-    padding: 0.5em 0.7em !important;
+    height: var(--ctrl-height-small);
 
     .content {
       .text {
         font-size: var(--font-small) !important;
-      }
-
-      > * {
-        margin: 0 0.2em !important;
       }
     }
   }
 
   &.medium {
-    padding: 0.7em 1em !important;
+    height: var(--ctrl-height-medium);
 
     .content {
       .text {
-        font-size: var(--font-small) !important;
-      }
-
-      > * {
-        margin: 0 0.25em !important;
-      }
-    }
-  }
-
-  &.large {
-    padding: 1em 1.2em !important;
-
-    .content {
-      .text {
-        font-size: var(--font-small) !important;
-      }
-
-      > * {
-        margin: 0 0.3em !important;
+        font-size: var(--font-medium) !important;
       }
     }
   }
@@ -64,30 +43,36 @@
   &.filled {
     background-color: var(--btn-color) !important;
     color: var(--btn-text-color) !important;
-    border: var(--border-width) solid var(--btn-color) !important;
+    border: var(--border-width-medium) solid var(--btn-color) !important;
   }
 
   &.outlined {
     background-color: transparent !important;
-    color: var(--text) !important;
-    border: var(--border-width) solid var(--border) !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-medium) solid var(--border-color) !important;
   }
 
   &.blank {
     background-color: transparent !important;
-    color: var(--text) !important;
-    border: var(--border-width) solid transparent !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-medium) solid transparent !important;
+  }
+
+  &.success {
+    background-color: var(--success-color) !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-medium) solid var(--success-color) !important;
   }
 
   &.warning {
-    background-color: var(--warning-btn-color) !important;
-    color: var(--warning-btn-text-color) !important;
-    border: var(--border-width) solid var(--warning-btn-color) !important;
+    background-color: var(--warning-color) !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-medium) solid var(--warning-color) !important;
   }
 
   &.dark {
     background-color: var(--dark-bg-color) !important;
-    color: var(--light-text-color) !important;
-    border: var(--border-width) solid var(--dark-bg-color) !important;
+    color: var(--btn-text-color) !important;
+    border: var(--border-width-medium) solid var(--dark-bg-color) !important;
   }
 }

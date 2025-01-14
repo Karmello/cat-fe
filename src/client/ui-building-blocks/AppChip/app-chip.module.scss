@@ -35,30 +35,30 @@
   &.filled {
     background-color: var(--btn-color) !important;
     color: var(--btn-text-color) !important;
-    border: 2px solid var(--btn-color) !important;
+    border: var(--border-width-small) solid var(--btn-color) !important;
   }
 
   &.outlined {
     background-color: transparent !important;
-    color: var(--text) !important;
-    border: 2px solid var(--border) !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-small) solid var(--border-color) !important;
   }
 
   &.blank {
     background-color: transparent !important;
-    color: var(--text) !important;
-    border: 2px solid transparent !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-small) solid transparent !important;
   }
 
   &.warning {
-    background-color: var(--warning-btn-color) !important;
-    color: var(--warning-btn-text-color) !important;
-    border: 2px solid var(--warning-btn-color) !important;
+    background-color: var(--warning-color) !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-small) solid var(--warning-color) !important;
   }
 
   &.dark {
     background-color: var(--dark-bg-color) !important;
     color: var(--light-text-color) !important;
-    border: 2px solid var(--dark-bg-color) !important;
+    border: var(--border-width-small) solid var(--dark-bg-color) !important;
   }
 }

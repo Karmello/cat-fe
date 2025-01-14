@@ -2,7 +2,7 @@
 
 .item {
   cursor: pointer;
-  background-color: var(--container);
+  background-color: var(--container-color);
   border-radius: 15px;
   box-shadow: black 2px 2px 8px -8px;
 }
@@ -14,7 +14,7 @@
 }
 
 .item:hover {
-  background-color: var(--container-hover);
+  background-color: var(--container-hover-color);
 }
 
 .item > div {

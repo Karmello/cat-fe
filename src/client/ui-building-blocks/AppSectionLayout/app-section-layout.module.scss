@@ -22,11 +22,11 @@
 }
 
 .border:not(:last-child) {
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--border-width-small) solid var(--border-color);
 }
 
 .border:not(:last-child).inverted {
-  border-bottom: 1px solid var(--border-inverted) !important;
+  border-bottom: var(--border-width-small) solid var(--border-inverted) !important;
 }
 
 @media only screen and (min-width: $breakpoint-2) {
@@ -44,10 +44,10 @@
   }
 
   .border:not(:last-child) {
-    border-right: 1px solid var(--border);
+    border-right: var(--border-width-small) solid var(--border);
   }
 
   .border:not(:last-child).inverted {
-    border-right: 1px solid var(--border-inverted) !important;
+    border-right: var(--border-width-small) solid var(--border-inverted) !important;
   }
 }
