@@ -1,13 +1,13 @@
 .appLoader {
   position: relative !important;
-  color: var(--text-color) !important;
+  // color: var(--text-color) !important;
   margin-top: 38px !important;
 
   &::before {
-    border: 0.2em solid var(--border-color) !important;
+    border: 0.2em solid var(--warning-color) !important;
   }
 
   &::after {
-    border-color: var(--bg-inverted-color) transparent transparent !important;
+    border-color: var(--text-color) transparent transparent !important;
   }
 }

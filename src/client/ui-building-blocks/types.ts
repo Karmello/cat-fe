@@ -57,11 +57,12 @@ export type Alignment = 'horizontal' | 'vertical' | 'verticalMobile'
 export type Position = 'left' | 'center' | 'right'
 
 export type ButtonVariant =
-  | 'filled'
+  | 'success'
+  | 'info'
+  | 'warning'
+  | 'error'
   | 'outlined'
   | 'blank'
-  | 'success'
-  | 'warning'
   | 'dark'
 
 export type ButtonType = 'button' | 'submit' | 'reset'

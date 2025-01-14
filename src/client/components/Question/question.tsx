@@ -253,14 +253,12 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           Header={Header}
           Content={Content}
           Actions={
-            <AppGroup fullWidth alignment="horizontal" gapSize="small">
+            <AppGroup fullWidth="mobile" alignment="horizontal" gapSize="xsmall">
               <AppButton
-                text={t('common.buttons.copyLink')}
-                disabled={!question}
-                iconName="copy"
-                onClick={onCopyLinkBtnClick}
+                variant="dark"
+                text={t('common.buttons.close')}
+                onClick={handleClose}
                 size="small"
-                variant="outlined"
               />
               <AppButton
                 text={t('common.buttons.newTab')}
@@ -268,13 +266,15 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
                 iconName="external"
                 onClick={onOpenBtnClick}
                 size="small"
-                variant="outlined"
+                variant="blank"
               />
               <AppButton
-                variant="outlined"
-                text={t('common.buttons.close')}
-                onClick={handleClose}
+                text={t('common.buttons.copyLink')}
+                disabled={!question}
+                iconName="copy"
+                onClick={onCopyLinkBtnClick}
                 size="small"
+                variant="blank"
               />
             </AppGroup>
           }

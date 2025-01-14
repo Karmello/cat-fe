@@ -14,12 +14,6 @@ describe('UI building blocks / AppChip', () => {
     expect(chip).toHaveClass('outlined')
   })
 
-  it('should render chip with specified size', () => {
-    render(<AppChip size="large" />)
-    const chip = screen.getByTestId('app-chip')
-    expect(chip).toHaveClass('large')
-  })
-
   it('should render chip with specified icon', () => {
     render(<AppChip iconName="search" />)
     const icon = screen.getByTestId('app-icon')

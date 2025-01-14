@@ -1,9 +1,6 @@
 .appChip {
   position: relative;
-  font-weight: normal !important;
-
-  border-radius: 0.65em !important;
-  padding: 0.5em 1em !important;
+  border-radius: var(--border-radius-medium) !important;
 
   .content {
     display: flex;
@@ -16,49 +13,68 @@
     }
   }
 
-  // size
-
-  &.small {
-    font-size: var(--font-small) !important;
-  }
-
-  &.medium {
-    font-size: var(--font-medium) !important;
-  }
-
-  &.large {
-    font-size: var(--font-large) !important;
-  }
-
   // variant
 
-  &.filled {
-    background-color: var(--btn-color) !important;
+  &.success {
+    background-color: var(--success-color) !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-medium) solid var(--success-color) !important;
+    i {
+      color: var(--text-color) !important;
+    }
+  }
+
+  &.info {
+    background-color: var(--info-color) !important;
     color: var(--btn-text-color) !important;
-    border: var(--border-width-small) solid var(--btn-color) !important;
-  }
-
-  &.outlined {
-    background-color: transparent !important;
-    color: var(--text-color) !important;
-    border: var(--border-width-small) solid var(--border-color) !important;
-  }
-
-  &.blank {
-    background-color: transparent !important;
-    color: var(--text-color) !important;
-    border: var(--border-width-small) solid transparent !important;
+    border: var(--border-width-medium) solid var(--info-color) !important;
+    i {
+      color: var(--btn-text-color) !important;
+    }
   }
 
   &.warning {
     background-color: var(--warning-color) !important;
     color: var(--text-color) !important;
-    border: var(--border-width-small) solid var(--warning-color) !important;
+    border: var(--border-width-medium) solid var(--warning-color) !important;
+    i {
+      color: var(--text-color) !important;
+    }
+  }
+
+  &.error {
+    background-color: var(--error-color) !important;
+    color: var(--btn-text-color) !important;
+    border: var(--border-width-medium) solid var(--error-color) !important;
+    i {
+      color: var(--btn-text-color) !important;
+    }
+  }
+
+  &.outlined {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-medium) solid var(--border-color) !important;
+    i {
+      color: var(--text-color) !important;
+    }
+  }
+
+  &.blank {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+    border: var(--border-width-medium) solid transparent !important;
+    i {
+      color: var(--text-color) !important;
+    }
   }
 
   &.dark {
     background-color: var(--dark-bg-color) !important;
     color: var(--light-text-color) !important;
-    border: var(--border-width-small) solid var(--dark-bg-color) !important;
+    border: var(--border-width-medium) solid var(--dark-bg-color) !important;
+    i {
+      color: var(--light-text-color) !important;
+    }
   }
 }

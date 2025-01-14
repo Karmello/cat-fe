@@ -9,7 +9,6 @@ import classes from '../classes.module.scss'
 type AppChipProps = {
   text?: string
   variant?: ButtonVariant
-  size?: Size
   iconName?: IconName
   centered?: boolean
   onIconClick?: () => void
@@ -18,8 +17,7 @@ type AppChipProps = {
 const AppChip = (props: AppChipProps) => {
   const {
     text = '',
-    variant = 'filled',
-    size = 'medium',
+    variant = 'info',
     iconName,
     centered = false,
     onIconClick = null,
@@ -28,19 +26,14 @@ const AppChip = (props: AppChipProps) => {
   return (
     <Label
       data-testid="app-chip"
-      className={classNames(
-        styles.appChip,
-        styles[variant],
-        styles[size],
-        centered && classes.center
-      )}
+      className={classNames(styles.appChip, styles[variant], centered && classes.center)}
       content={
         <div className={styles.content}>
           {text ? <div>{text}</div> : null}
           {iconName && (
             <AppIcon
               name={iconName}
-              size={size}
+              size="small"
               onClick={onIconClick}
               pointer={Boolean(onIconClick)}
             />

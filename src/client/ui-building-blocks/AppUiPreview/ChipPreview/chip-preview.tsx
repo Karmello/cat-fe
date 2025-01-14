@@ -5,18 +5,13 @@ const ChipPreview = () => {
     <>
       <AppSegment headerProps={{ text: 'Variant', marginBottom: 'small' }}>
         <AppGroup position="center">
-          <AppChip text="Filled" variant="filled" />
+          <AppChip text="Success" variant="success" />
+          <AppChip text="Info" variant="info" />
+          <AppChip text="Warning" variant="warning" />
+          <AppChip text="Error" variant="error" />
           <AppChip text="Outlined" variant="outlined" />
           <AppChip text="Blank" variant="blank" />
-          <AppChip text="Warning" variant="warning" />
           <AppChip text="Dark" variant="dark" />
-        </AppGroup>
-      </AppSegment>
-      <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
-        <AppGroup position="center">
-          <AppChip size="small" text="Small" />
-          <AppChip size="medium" text="Medium" />
-          <AppChip size="large" text="Large" />
         </AppGroup>
       </AppSegment>
       <AppSegment headerProps={{ text: 'Alignment', marginBottom: 'small' }}>

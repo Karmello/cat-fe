@@ -21,7 +21,6 @@ const TitleBoxChips = ({ question }: Props) => {
         <AppChip
           key={question.type}
           text={t('question.type', { returnObjects: true })[question.type]}
-          size="small"
         />
         {questionCategories && (
           <AppChip
@@ -31,7 +30,6 @@ const TitleBoxChips = ({ question }: Props) => {
                 c => c.key === question.category
               ).text
             }
-            size="small"
           />
         )}
       </AppGroup>

@@ -53,7 +53,7 @@ const NoAccessModal = () => {
       Content={<AppParagraph text={MSG_TEXT[accountStatus]} />}
       Actions={
         <AppButton
-          variant="outlined"
+          variant="dark"
           size="small"
           text={t('common.buttons.close')}
           onClick={onClose}

@@ -38,11 +38,14 @@ const AppGroup = (props: AppGroupProps) => {
         styles[position]
       )}
     >
-      {children.map((child, i) =>
-        child ? (
-          <div key={i}>{cloneElement(child, { size, position, fullWidth })}</div>
-        ) : null
-      )}
+      {children.map((child, i) => {
+        const props = { position, fullWidth } as Pick<
+          AppGroupProps,
+          'position' | 'fullWidth' | 'size'
+        >
+        if (size) props.size = size
+        return child ? <div key={i}>{cloneElement(child, props)}</div> : null
+      })}
     </div>
   )
 }

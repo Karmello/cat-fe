@@ -5,21 +5,23 @@ const ButtonPreview = () => {
     <>
       <AppSegment headerProps={{ text: 'Variant', marginBottom: 'small' }}>
         <AppGroup>
-          <AppButton text="Filled" variant="filled" />
+          <AppButton text="Success" variant="success" />
+          <AppButton text="Info" variant="info" />
+          <AppButton text="Warning" variant="warning" />
+          <AppButton text="Error" variant="error" />
           <AppButton text="Outlined" variant="outlined" />
           <AppButton text="Blank" variant="blank" />
-          <AppButton text="Success" variant="success" />
-          <AppButton text="Warning" variant="warning" />
           <AppButton text="Dark" variant="dark" />
         </AppGroup>
       </AppSegment>
       <AppSegment headerProps={{ text: 'Disabled', marginBottom: 'small' }}>
         <AppGroup>
-          <AppButton text="Filled" variant="filled" disabled />
+          <AppButton text="Success" variant="success" disabled />
+          <AppButton text="Info" variant="info" disabled />
+          <AppButton text="Warning" variant="warning" disabled />
+          <AppButton text="Error" variant="error" disabled />
           <AppButton text="Outlined" variant="outlined" disabled />
           <AppButton text="Blank" variant="blank" disabled />
-          <AppButton text="Success" variant="success" disabled />
-          <AppButton text="Warning" variant="warning" disabled />
           <AppButton text="Dark" variant="dark" disabled />
         </AppGroup>
       </AppSegment>

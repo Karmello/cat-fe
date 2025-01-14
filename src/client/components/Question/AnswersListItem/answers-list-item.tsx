@@ -88,11 +88,11 @@ const AnswersListItem = ({
           <div>
             <AppDivider size="xsmall" />
             <AppGroup gapSize="xsmall">
-              {correct ? <AppChip text="Correct answer" size="small" /> : null}
+              {correct ? <AppChip text="Correct answer" /> : null}
               {count.percentage ? (
                 <>
-                  <AppChip text={count.percentage + '%'} size="small" />
-                  <AppChip text={count.item} size="small" />
+                  <AppChip text={count.percentage + '%'} />
+                  <AppChip text={count.item} />
                 </>
               ) : null}
             </AppGroup>
