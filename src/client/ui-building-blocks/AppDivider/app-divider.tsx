@@ -4,7 +4,7 @@ import { Size, DEBUG_MODE } from '..'
 
 import styles from './app-divider.module.scss'
 
-type AppDividerProps = {
+export type AppDividerProps = {
   size?: Size
   border?: boolean
 }

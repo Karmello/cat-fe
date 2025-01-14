@@ -63,22 +63,23 @@ const NewQuestionForm = ({
       {activeScreen === 'FORM_1' && (
         <>
           <AppForm>
+            <TextInput isLoading={isCreatingQuestion} />
             <TypeSelect />
             <CategoryAutocomplete isLoading={isCreatingQuestion} />
-            <TextInput isLoading={isCreatingQuestion} />
-            <AppGroup fullWidth>
+            <AppGroup>
               <AppButton
                 variant="outlined"
+                size="small"
+                type="reset"
                 text={t('common.buttons.reset')}
                 onClick={onResetBtnClick}
                 disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
               />
               <AppButton
-                variant="outlined"
+                size="small"
                 iconName="next"
                 iconPosition="right"
                 text={t('common.buttons.next')}
-                textPosition="right"
                 position="center"
                 onClick={onNextClick}
               />
@@ -91,9 +92,11 @@ const NewQuestionForm = ({
           <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
           <AppDivider size="medium" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
-          <AppGroup fullWidth>
+          <AppGroup>
             <AppButton
               variant="outlined"
+              size="small"
+              type="reset"
               text={t('common.buttons.back')}
               textPosition="left"
               iconName="prev"
@@ -101,7 +104,7 @@ const NewQuestionForm = ({
               onClick={onBackClick}
             />
             <AppButton
-              variant="outlined"
+              size="small"
               text={t('common.buttons.preview')}
               textPosition="right"
               onClick={onPreviewClick}

@@ -26,7 +26,7 @@ describe('services / appForm', () => {
           14: '',
           15: '',
         },
-        numOfOptions: 5,
+        numOfOptions: 2,
       })
     })
   })

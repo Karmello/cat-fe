@@ -30,6 +30,7 @@ const AppImage = (props: AppImageProps) => {
 
   return (
     <img
+      style={{ width, height }}
       className={classNames(
         styles.appImage,
         centered && classes.center,

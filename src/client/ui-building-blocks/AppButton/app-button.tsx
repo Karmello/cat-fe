@@ -53,7 +53,7 @@ const AppButton = (props: AppButtonProps) => {
           visibility: rest.loading ? 'hidden' : 'visible',
         }}
       >
-        <AppIcon name={iconName} />
+        <AppIcon name={iconName} size={size} />
       </span>
     )
   }
@@ -75,9 +75,17 @@ const AppButton = (props: AppButtonProps) => {
         {...rest}
       >
         <span className={styles.content}>
-          {iconName && iconPosition === 'left' && <Icon />}
+          {iconName && iconPosition === 'left' && (
+            <span className={styles.iconLeft}>
+              <Icon />
+            </span>
+          )}
           {text && <span className={styles.text}>{text}</span>}
-          {iconName && iconPosition === 'right' && <Icon />}
+          {iconName && iconPosition === 'right' && (
+            <span className={styles.iconRight}>
+              <Icon />
+            </span>
+          )}
         </span>
       </Button>
     </div>

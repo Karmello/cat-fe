@@ -39,6 +39,7 @@ const AuthPage = () => {
           <AppImage
             src={getAssetUrl('cat-bot-small.jpg')}
             width="250px"
+            height="250px"
             alt="logo"
             centered
             rounded

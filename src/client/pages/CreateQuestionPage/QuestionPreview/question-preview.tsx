@@ -57,9 +57,11 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
         previewMode
       />
       <AppDivider size="large" />
-      <AppGroup fullWidth>
+      <AppGroup>
         <AppButton
           variant="outlined"
+          size="small"
+          type="reset"
           text={t('common.buttons.back')}
           textPosition="left"
           iconName="prev"
@@ -67,6 +69,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
           position="center"
         />
         <AppButton
+          size="small"
           loading={isCreatingQuestion}
           text={t('common.buttons.create')}
           onClick={onCreateClick}

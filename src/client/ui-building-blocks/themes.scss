@@ -2,18 +2,22 @@ $light-border: rgba(255, 255, 255, 0.1);
 $dark-border: rgba(0, 0, 0, 0.1);
 
 :root {
-  --dark-bg-color: black;
-  --light-text-color: white;
-  --gray-text-color: gray;
-  --dark-text-color: black;
-  --highlighted-text-color: #ff9900;
-  --icon-color: red;
-  --btn-color: #0057b8;
-  --btn-text-color: white;
   --success-color: #04b34f;
   --info-color: #0057b8;
   --warning-color: #ff9900;
   --error-color: #a6192e;
+
+  --dark-bg-color: black;
+
+  --light-text-color: white;
+  --gray-text-color: gray;
+  --dark-text-color: black;
+  --highlighted-text-color: #ff9900;
+
+  --icon-color: #a6192e;
+
+  --btn-color: #0057b8;
+  --btn-text-color: white;
 }
 
 html[data-theme='light'] {

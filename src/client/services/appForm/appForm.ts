@@ -9,7 +9,7 @@ export const getCreateQuestionInitialValues = (
   category = '',
   text = ''
 ): CreateQuestionFormValues => {
-  const numOfOptions = 5
+  const numOfOptions = 2
 
   const values = {
     type,

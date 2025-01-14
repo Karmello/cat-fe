@@ -3,6 +3,19 @@
   padding: 0 var(--btn-h-padding) !important;
   border-radius: var(--border-radius-small) !important;
 
+  .content {
+    .iconLeft {
+      i {
+        padding: 0 20px 0 0 !important;
+      }
+    }
+    .iconRight {
+      i {
+        padding: 0 0 0 10px !important;
+      }
+    }
+  }
+
   // size
 
   &.small {
@@ -44,35 +57,64 @@
     background-color: var(--btn-color) !important;
     color: var(--btn-text-color) !important;
     border: var(--border-width-medium) solid var(--btn-color) !important;
+    i {
+      color: var(--btn-text-color) !important;
+    }
   }
 
   &.outlined {
     background-color: transparent !important;
     color: var(--text-color) !important;
     border: var(--border-width-medium) solid var(--border-color) !important;
+    i {
+      color: var(--text-color) !important;
+    }
   }
 
   &.blank {
     background-color: transparent !important;
     color: var(--text-color) !important;
     border: var(--border-width-medium) solid transparent !important;
+    i {
+      color: var(--text-color) !important;
+    }
   }
 
   &.success {
     background-color: var(--success-color) !important;
     color: var(--text-color) !important;
     border: var(--border-width-medium) solid var(--success-color) !important;
+    i {
+      color: var(--text-color) !important;
+    }
   }
 
   &.warning {
     background-color: var(--warning-color) !important;
     color: var(--text-color) !important;
     border: var(--border-width-medium) solid var(--warning-color) !important;
+    i {
+      color: var(--text-color) !important;
+    }
   }
 
   &.dark {
     background-color: var(--dark-bg-color) !important;
     color: var(--btn-text-color) !important;
     border: var(--border-width-medium) solid var(--dark-bg-color) !important;
+    i {
+      color: var(--btn-text-color) !important;
+    }
+  }
+
+  // on hover
+  &.filled:hover,
+  &.outlined:hover,
+  &.blank:hover,
+  &.success:hover,
+  &.warning:hover,
+  &.dark:hover {
+    filter: brightness(135%);
+    transition: all 0.4s;
   }
 }

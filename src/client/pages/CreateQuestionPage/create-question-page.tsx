@@ -51,8 +51,7 @@ const CreateQuestionPage = () => {
   const defaultValues = getCreateQuestionInitialValues(QuestionType.SingleChoice)
 
   const form = useForm<CreateQuestionFormValues>({
-    mode: 'onSubmit',
-    reValidateMode: 'onSubmit',
+    mode: 'onChange',
     defaultValues,
   })
 

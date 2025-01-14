@@ -1,10 +1,10 @@
 import { ReactNode } from 'react'
 import classNames from 'classnames'
 
-import { AppParagraph, AppIcon, TextColor, TextDecoration, Size, AppDivider } from '..'
-
 import { Theme } from 'client/utils'
 
+import { AppParagraph, AppIcon, TextColor, TextDecoration, Size, AppDivider } from '..'
+import { AppDividerProps } from '../AppDivider/app-divider'
 import { AppIconProps } from '../AppIcon/app-icon'
 
 import styles from './app-header.module.scss'
@@ -25,6 +25,7 @@ export type AppHeaderProps = {
   dataTestId?: string
   onClick?: (e) => void
   iconProps?: AppIconProps & { position?: 'left' | 'right' }
+  dividerProps?: AppDividerProps
 }
 
 const AppHeader = (props: AppHeaderProps) => {
@@ -44,6 +45,7 @@ const AppHeader = (props: AppHeaderProps) => {
     dataTestId,
     onClick,
     iconProps,
+    dividerProps,
   } = props
 
   const Icon = () => {
@@ -84,7 +86,7 @@ const AppHeader = (props: AppHeaderProps) => {
           {!loading && rightSlot && <div className={styles.rightSlot}>{rightSlot}</div>}
         </div>
       </div>
-      {dividing && <AppDivider border size="xsmall" />}
+      {dividing && <AppDivider border size="xxsmall" {...dividerProps} />}
       {marginBottom && (
         <AppDivider size={marginBottom === true ? 'medium' : marginBottom} />
       )}

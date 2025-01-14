@@ -26,19 +26,9 @@
     font-size: var(--icon-color-large) !important;
   }
 
-  &.xlarge {
-    font-size: var(--icon-color-xlarge) !important;
-  }
-
-  &.xxlarge {
-    font-size: var(--icon-color-xxlarge) !important;
-  }
-
   &.small,
   &.medium,
-  &.large,
-  &.xlarge,
-  &.xxlarge {
+  &.large {
     height: auto;
   }
 }

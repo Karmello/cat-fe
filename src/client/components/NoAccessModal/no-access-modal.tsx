@@ -47,6 +47,7 @@ const NoAccessModal = () => {
           text={t('app.modals.noAccess.header')}
           iconProps={{ name: 'password' }}
           dividing
+          dividerProps={{ size: 'xsmall' }}
         />
       }
       Content={<AppParagraph text={MSG_TEXT[accountStatus]} />}
