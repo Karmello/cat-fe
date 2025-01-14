@@ -48,7 +48,7 @@ const Footer = () => {
             marginBottom="small"
           />
           <AppButton
-            variant="dark"
+            variant="success"
             text={t('common.buttons.more')}
             position="center"
             size="small"

@@ -122,6 +122,10 @@ $listMaxHeight: 293px;
     margin-left: 2px !important;
     margin-bottom: 4px !important;
     border-radius: var(--border-radius-small) !important;
+
+    i {
+      color: var(--text-inverted-color) !important;
+    }
   }
 
   div[role='combobox'] a[value='all'] {

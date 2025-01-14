@@ -129,7 +129,7 @@ const SubmitForm = ({
         {!previewMode && (
           <>
             <AppDivider size="large" />
-            <AppGroup fullWidth="mobile" alignment="verticalMobile" centered>
+            <AppGroup fullWidth="mobile" alignment="verticalMobile" position="center">
               <AppButton
                 text={t('common.buttons.submit')}
                 disabled={isSubmitBtnDisabled}

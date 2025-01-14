@@ -119,8 +119,8 @@ const CreateQuestionPage = () => {
               imgNode={
                 <AppImage
                   src={getAssetUrl(`survey-create-${currentTheme}.png`)}
-                  width="90px"
-                  height="90px"
+                  width="75px"
+                  height="75px"
                   alt="Create new question"
                 />
               }

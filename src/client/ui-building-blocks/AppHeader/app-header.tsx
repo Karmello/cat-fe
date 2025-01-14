@@ -51,18 +51,21 @@ const AppHeader = (props: AppHeaderProps) => {
   const Icon = () => {
     return (
       <div className={classNames(styles.iconContainer, styles[iconProps.position])}>
-        <AppIcon
-          {...iconProps}
-          size={iconProps.size || size}
-          pointer={Boolean(iconProps.onClick)}
-        />
+        <AppIcon {...iconProps} size={iconProps.size || size} />
       </div>
     )
   }
 
   return (
     <>
-      <div className={classNames(styles.appHeader, centered && styles.centered)}>
+      <div
+        className={classNames(
+          styles.appHeader,
+          centered && styles.centered,
+          onClick && styles.pointer
+        )}
+        onClick={onClick}
+      >
         <div className={styles.headerContent}>
           {iconProps && [undefined, 'left'].includes(iconProps.position) ? (
             <Icon />
@@ -79,7 +82,6 @@ const AppHeader = (props: AppHeaderProps) => {
               highlightOnHover={highlightOnHover}
               theme={theme}
               dataTestId={dataTestId}
-              onClick={onClick}
             />
           </div>
           {iconProps?.position === 'right' ? <Icon /> : null}

@@ -129,7 +129,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
         </>
       }
       Actions={
-        <AppGroup centered>
+        <AppGroup position="center">
           <AppButton
             variant="warning"
             size="small"

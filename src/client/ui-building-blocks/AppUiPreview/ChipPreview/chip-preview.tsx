@@ -4,7 +4,7 @@ const ChipPreview = () => {
   return (
     <>
       <AppSegment headerProps={{ text: 'Variant', marginBottom: 'small' }}>
-        <AppGroup centered>
+        <AppGroup position="center">
           <AppChip text="Filled" variant="filled" />
           <AppChip text="Outlined" variant="outlined" />
           <AppChip text="Blank" variant="blank" />
@@ -13,7 +13,7 @@ const ChipPreview = () => {
         </AppGroup>
       </AppSegment>
       <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
-        <AppGroup centered>
+        <AppGroup position="center">
           <AppChip size="small" text="Small" />
           <AppChip size="medium" text="Medium" />
           <AppChip size="large" text="Large" />

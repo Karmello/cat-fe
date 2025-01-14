@@ -26,7 +26,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
     <div data-testid="app-fluid-menu" className={styles.appFluidMenu}>
       {menuItems.length ? (
         <div className={styles.menu}>
-          <AppGroup fullWidth alignment="vertical" gapSize="xsmall">
+          <AppGroup fullWidth alignment="vertical" gapSize="xxsmall">
             {menuItems.map(({ label, icon, disabled, hide, onClick }, i) => {
               if (hide) return null
 
@@ -42,6 +42,7 @@ const AppFluidMenu = ({ children, menuItems = [], defaultItemIndex = -1 }: Props
                 <div data-testid="menu-item" key={i}>
                   <AppButton
                     variant={isActive ? 'filled' : 'blank'}
+                    size="small"
                     data-testid="fluid-menu-btn"
                     fullWidth
                     textPosition="left"

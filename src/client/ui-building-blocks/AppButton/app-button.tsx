@@ -32,7 +32,7 @@ const AppButton = (props: AppButtonProps) => {
   const {
     variant = 'filled',
     text,
-    size = 'medium',
+    size = 'small',
     iconName,
     href,
     position = 'left',

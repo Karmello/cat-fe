@@ -20,7 +20,7 @@ const GroupPreview = () => {
       <AppSegment
         headerProps={{ text: 'Horizontal and centered', marginBottom: 'small' }}
       >
-        <AppGroup centered>
+        <AppGroup position="center">
           <AppButton text="Button 1" />
           <AppButton text="Button 2" />
           <AppButton text="Button 3" />
@@ -28,7 +28,27 @@ const GroupPreview = () => {
         <AppDivider />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Vertical and centered', marginBottom: 'small' }}>
-        <AppGroup alignment="vertical" centered>
+        <AppGroup alignment="vertical" position="center">
+          <AppButton text="Button 1" />
+          <AppButton text="Button 2" />
+          <AppButton text="Button 3" />
+        </AppGroup>
+        <AppDivider />
+      </AppSegment>
+      <AppSegment
+        headerProps={{ text: 'Horizontal and right aligned', marginBottom: 'small' }}
+      >
+        <AppGroup position="right">
+          <AppButton text="Button 1" />
+          <AppButton text="Button 2" />
+          <AppButton text="Button 3" />
+        </AppGroup>
+        <AppDivider />
+      </AppSegment>
+      <AppSegment
+        headerProps={{ text: 'Vertical and right aligned', marginBottom: 'small' }}
+      >
+        <AppGroup alignment="vertical" position="right">
           <AppButton text="Button 1" />
           <AppButton text="Button 2" />
           <AppButton text="Button 3" />

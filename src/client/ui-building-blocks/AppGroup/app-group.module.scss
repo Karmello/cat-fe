@@ -3,6 +3,8 @@
 .appGroup {
   display: flex;
 
+  // alignment
+
   &.horizontal {
     flex-flow: row wrap;
     align-items: center;
@@ -18,10 +20,21 @@
     }
   }
 
-  &.centered {
-    justify-content: center;
-    align-items: center;
+  // position
+
+  &.left {
+    justify-content: flex-start;
   }
+
+  &.center {
+    justify-content: center;
+  }
+
+  &.right {
+    justify-content: flex-end;
+  }
+
+  // full width
 
   &.fullWidth {
     > * {

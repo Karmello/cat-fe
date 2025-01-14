@@ -109,7 +109,15 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
             isLoading={isLoading}
             getRecoveryLinkSuccess={getRecoveryLinkSuccess}
           />
-          <AppGroup>
+          <AppGroup size="small" fullWidth="mobile">
+            <AppButton
+              text={
+                recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
+              }
+              loading={isLoading}
+              disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
+              type="submit"
+            />
             <AppButton
               variant="outlined"
               text={t('common.buttons.clear')}
@@ -119,20 +127,13 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
               }
               type="reset"
             />
-            <AppButton
-              text={
-                recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
-              }
-              loading={isLoading}
-              disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
-              type="submit"
-            />
           </AppGroup>
         </AppForm>
       </FormProvider>
       <AppDivider border size="large" />
       <AppButton
         variant="blank"
+        size="small"
         text={t('common.buttons.back')}
         disabled={isLoading}
         onClick={onCloseClick}

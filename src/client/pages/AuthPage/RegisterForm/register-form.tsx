@@ -132,20 +132,20 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           <DateOfBirthPicker isLoading={isRegistering} />
           <CountryAutocomplete isLoading={isRegistering} />
           <SexCheckbox isLoading={isRegistering} />
-          <AppGroup>
-            <AppButton
-              variant="outlined"
-              type="reset"
-              text={t('common.buttons.clear')}
-              onClick={onClearClick}
-              disabled={isRegistering || (!isDirty && isEmpty(errors))}
-            />
+          <AppGroup size="small" fullWidth="mobile">
             <AppButton
               variant="success"
               text={t('common.buttons.submit')}
               onClick={onSubmit}
               loading={isRegistering}
               disabled={!recaptchaSelected}
+            />
+            <AppButton
+              variant="outlined"
+              type="reset"
+              text={t('common.buttons.clear')}
+              onClick={onClearClick}
+              disabled={isRegistering || (!isDirty && isEmpty(errors))}
             />
           </AppGroup>
         </AppForm>

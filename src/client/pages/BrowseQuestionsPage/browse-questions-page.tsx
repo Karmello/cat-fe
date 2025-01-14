@@ -174,8 +174,8 @@ const BrowseQuestionsPage = () => {
           imgNode={
             <AppImage
               src={getAssetUrl(`survey-browse-${currentTheme}.png`)}
-              width="90px"
-              height="90px"
+              width="75px"
+              height="75px"
             />
           }
           size="small"

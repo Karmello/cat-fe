@@ -78,7 +78,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
       }
       Content={<AppParagraph text={t('app.modals.deleteQuestion.description')} />}
       Actions={
-        <AppGroup centered>
+        <AppGroup position="center">
           <AppButton
             variant="warning"
             size="small"

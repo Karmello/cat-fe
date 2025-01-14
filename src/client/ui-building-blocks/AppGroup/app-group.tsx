@@ -1,25 +1,27 @@
 import { ReactElement, cloneElement } from 'react'
 import classNames from 'classnames'
 
-import { Alignment, Size } from '../types'
+import { Alignment, Position, Size } from '../types'
 
 import styles from './app-group.module.scss'
 
 type AppGroupProps = {
   children: ReactElement[]
   alignment?: Alignment
+  position?: Position
   fullWidth?: boolean | 'mobile'
+  size?: Size
   gapSize?: Size
-  centered?: boolean
 }
 
 const AppGroup = (props: AppGroupProps) => {
   const {
     children,
     alignment = 'horizontal',
+    position = 'left',
     fullWidth = false,
+    size,
     gapSize = 'xsmall',
-    centered = false,
   } = props
 
   return (
@@ -33,11 +35,13 @@ const AppGroup = (props: AppGroupProps) => {
             ? styles.fullWidthMobile
             : styles.fullWidth
           : undefined,
-        centered && styles.centered
+        styles[position]
       )}
     >
       {children.map((child, i) =>
-        child ? <div key={i}>{cloneElement(child, { fullWidth })}</div> : null
+        child ? (
+          <div key={i}>{cloneElement(child, { size, position, fullWidth })}</div>
+        ) : null
       )}
     </div>
   )

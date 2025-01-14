@@ -60,13 +60,19 @@ const HomePage = () => {
       <>
         <div className={styles.topSection}>
           <div>
-            <AppImage src={getAssetUrl('logo.png')} width="175px" alt="logo" />
+            <AppImage
+              src={getAssetUrl('cat-bot-small.jpg')}
+              width="250px"
+              height="250px"
+              rounded
+              alt="logo"
+            />
           </div>
           <div>
             <Stats stats={stats.data} />
             <AppDivider size="small" />
             <AppGroup
-              centered
+              position="center"
               gapSize="small"
               alignment="verticalMobile"
               fullWidth="mobile"
@@ -74,13 +80,11 @@ const HomePage = () => {
               <AppButton
                 text={t('homePage.latestSurveys.button')}
                 onClick={onLatestSurveysClick}
-                position="center"
                 iconName="waiting"
               />
               <AppButton
                 text={t('homePage.createNewQuestion.button')}
                 onClick={onCreateNewQuestionClick}
-                position="center"
                 iconName="write"
               />
             </AppGroup>

@@ -104,20 +104,20 @@ const LoginForm = ({ setActiveForm }: Props) => {
         <AppForm onSubmit={onSubmit}>
           <UsernameInput isLoading={isAuthenticating} />
           <PasswordInput isLoading={isAuthenticating} />
-          <AppGroup>
-            <AppButton
-              variant="outlined"
-              text={t('common.buttons.clear')}
-              type="reset"
-              disabled={isAuthenticating || (!isDirty && isEmpty(errors))}
-              onClick={onClearClick}
-            />
+          <AppGroup size="small" fullWidth="mobile">
             <AppButton
               variant="success"
               text={t('common.buttons.submit')}
               type="submit"
               loading={isAuthenticating}
               disabled={!isDirty || !isEmpty(errors)}
+            />
+            <AppButton
+              variant="outlined"
+              text={t('common.buttons.clear')}
+              type="reset"
+              disabled={isAuthenticating || (!isDirty && isEmpty(errors))}
+              onClick={onClearClick}
             />
           </AppGroup>
         </AppForm>

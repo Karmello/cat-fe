@@ -52,7 +52,7 @@ const DeleteAccountModal = ({ onClose }: Props) => {
       }
       Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
       Actions={
-        <AppGroup centered>
+        <AppGroup position="center">
           <AppButton
             variant="warning"
             size="small"
