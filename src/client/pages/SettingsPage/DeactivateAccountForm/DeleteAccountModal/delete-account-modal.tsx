@@ -48,13 +48,14 @@ const DeleteAccountModal = ({ onClose }: Props) => {
           text={t('app.modals.deleteAccount.header')}
           iconProps={{ name: 'warning' }}
           dividing
+          dividerProps={{ size: 'xsmall' }}
         />
       }
       Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
       Actions={
         <AppGroup position="center">
           <AppButton
-            variant="warning"
+            variant="error"
             size="small"
             text={t('common.buttons.proceed')}
             loading={isFetching}

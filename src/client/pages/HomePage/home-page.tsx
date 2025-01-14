@@ -71,12 +71,7 @@ const HomePage = () => {
           <div>
             <Stats stats={stats.data} />
             <AppDivider size="small" />
-            <AppGroup
-              position="center"
-              gapSize="small"
-              alignment="verticalMobile"
-              fullWidth="mobile"
-            >
+            <AppGroup position="center" alignment="verticalMobile" fullWidth="mobile">
               <AppButton
                 text={t('homePage.latestSurveys.button')}
                 onClick={onLatestSurveysClick}

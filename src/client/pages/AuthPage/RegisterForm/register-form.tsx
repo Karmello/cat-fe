@@ -132,7 +132,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           <DateOfBirthPicker isLoading={isRegistering} />
           <CountryAutocomplete isLoading={isRegistering} />
           <SexCheckbox isLoading={isRegistering} />
-          <AppGroup size="small" fullWidth="mobile">
+          <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
             <AppButton
               variant="success"
               text={t('common.buttons.submit')}

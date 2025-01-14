@@ -99,7 +99,7 @@ const AnswersListItem = ({
           </div>
         ) : null}
       </div>
-      <AppDivider size="xsmall" />
+      <AppDivider size="xxsmall" />
       {count && last ? (
         <>
           <AppDivider size="small" />

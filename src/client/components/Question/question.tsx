@@ -221,7 +221,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
           ) : null
         }
       />
-      <AppDivider size="medium" />
+      <AppDivider size="small" />
       {question && (
         <>
           {displayVotingResults ? (

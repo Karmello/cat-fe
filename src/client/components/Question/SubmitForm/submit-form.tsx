@@ -71,85 +71,82 @@ const SubmitForm = ({
   const isResetBtnDisabled = isAnswerListItemDisabled || !isValid || !isDirty
 
   return (
-    <>
-      <AppDivider size="medium" />
-      <Form
-        onSubmit={handleSubmit(data => {
-          return onSubmit(data, reset)
-        })}
-      >
-        <Controller
-          control={control}
-          name="votes"
-          rules={{
-            required: t('common.validation.required'),
-          }}
-          render={({ field: { value: votes, onChange } }) => {
-            return (
-              <>
-                {options.map((answer, i) => {
-                  const onClick = () => {
-                    // selecting not selected
-                    if (!votes[i]) {
-                      if (type === QuestionType.SingleChoice) {
-                        times(question.options.length, i => {
-                          votes[i] = false
-                        })
-                      }
-                      votes[i] = true
-
-                      // deselecting
-                    } else {
-                      votes[i] = false
+    <Form
+      onSubmit={handleSubmit(data => {
+        return onSubmit(data, reset)
+      })}
+    >
+      <Controller
+        control={control}
+        name="votes"
+        rules={{
+          required: t('common.validation.required'),
+        }}
+        render={({ field: { value: votes, onChange } }) => {
+          return (
+            <>
+              {options.map((answer, i) => {
+                const onClick = () => {
+                  // selecting not selected
+                  if (!votes[i]) {
+                    if (type === QuestionType.SingleChoice) {
+                      times(question.options.length, i => {
+                        votes[i] = false
+                      })
                     }
-                    onChange({ target: { value: votes } })
-                  }
+                    votes[i] = true
 
-                  return (
-                    <AnswersListItem
-                      key={question._id?.toString() + '_' + i}
-                      last={i === options.length - 1}
-                      disabled={isAnswerListItemDisabled}
-                      marked={Boolean(votes[i])}
-                      editMode
-                      highlightOnHover
-                      content={answer}
-                      checkBox={{
-                        value: i,
-                        checked: Boolean(votes[i]),
-                      }}
-                      onClick={onClick}
-                    />
-                  )
-                })}
-              </>
-            )
-          }}
-        />
-        {!previewMode && (
-          <>
-            <AppDivider size="small" />
-            <AppGroup fullWidth="mobile" alignment="verticalMobile" position="center">
-              <AppButton
-                text={t('common.buttons.submit')}
-                disabled={isSubmitBtnDisabled}
-                loading={isSubmitting}
-                type="submit"
-              />
-              <AppButton
-                variant="outlined"
-                text={t('common.buttons.reset')}
-                disabled={isResetBtnDisabled}
-                onClick={onResetClick}
-                type="reset"
-                id="submit-form-reset-btn"
-              />
-            </AppGroup>
-            <AppDivider size="large" />
-          </>
-        )}
-      </Form>
-    </>
+                    // deselecting
+                  } else {
+                    votes[i] = false
+                  }
+                  onChange({ target: { value: votes } })
+                }
+
+                return (
+                  <AnswersListItem
+                    key={question._id?.toString() + '_' + i}
+                    last={i === options.length - 1}
+                    disabled={isAnswerListItemDisabled}
+                    marked={Boolean(votes[i])}
+                    editMode
+                    highlightOnHover
+                    content={answer}
+                    checkBox={{
+                      value: i,
+                      checked: Boolean(votes[i]),
+                    }}
+                    onClick={onClick}
+                  />
+                )
+              })}
+            </>
+          )
+        }}
+      />
+      {!previewMode && (
+        <>
+          <AppDivider size="small" />
+          <AppGroup fullWidth="mobile" alignment="verticalMobile" position="center">
+            <AppButton
+              text={t('common.buttons.submit')}
+              disabled={isSubmitBtnDisabled}
+              loading={isSubmitting}
+              type="submit"
+            />
+            <AppButton
+              variant="outlined"
+              text={t('common.buttons.reset')}
+              disabled={isResetBtnDisabled}
+              onClick={onResetClick}
+              type="reset"
+              id="submit-form-reset-btn"
+            />
+          </AppGroup>
+          <AppDivider size="large" />
+        </>
+      )}
+    </Form>
   )
 }
 

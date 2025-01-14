@@ -71,11 +71,10 @@ const DeactivateAccounForm = () => {
             />
             <AppDivider size="medium" />
             <AppButton
-              variant="warning"
+              variant="error"
               type="submit"
               text={t('common.buttons.deactivate')}
               disabled={!isDirty || Boolean(errors?.deactivate)}
-              position="center"
             />
           </Form>
         </AppSegment>

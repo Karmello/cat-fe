@@ -83,7 +83,7 @@ const UpdateUserDetailsForm = () => {
           <DateOfBirthPicker isLoading={isUpdatingUser} />
           <CountryAutocomplete isLoading={isUpdatingUser} />
           <SexCheckbox isLoading={isUpdatingUser} />
-          <AppGroup fullWidth alignment="verticalMobile">
+          <AppGroup fullWidth="mobile" alignment="verticalMobile">
             <AppButton
               text={t('common.buttons.save')}
               loading={isUpdatingUser}
