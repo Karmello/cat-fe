@@ -17,7 +17,7 @@ type AppFormAutoCompleteProps = {
   multiple?: boolean
   required?: boolean
   error?: string
-  onChange: (...event: any[]) => void
+  onChange: (...event: unknown[]) => void
 }
 
 const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
