@@ -26,7 +26,7 @@ const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
       value: String(k),
       text: t('createQuestionPage.fields.answerNumber', { n: k + 1 }),
     }))
-  }, [numOfOptions, setValue])
+  }, [numOfOptions, setValue, t])
 
   return (
     <Controller

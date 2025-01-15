@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { Menu, Dropdown } from 'client/semantic-imports'
+import { Menu } from 'client/semantic-imports'
 import { AccountStatus } from 'cat-shared/utils'
 import { AppHeader } from 'client/ui-building-blocks'
 
