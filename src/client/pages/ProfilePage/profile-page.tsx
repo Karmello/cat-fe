@@ -29,7 +29,7 @@ const ProfilePage = () => {
 
   const { setSettingsPageState, authUser } = useAppContext()
 
-  const { data: profilePageData, refetch, isFetching, isSuccess, isError } = useGetUser()
+  const { data: profilePageData, refetch, isSuccess, isError } = useGetUser()
 
   useEffect(() => {
     if (pathname === '/profile') {
@@ -98,10 +98,7 @@ const ProfilePage = () => {
             <div>
               <AppGridLayout variant="grid">
                 <div>
-                  <Badge
-                    data={profilePageData?.data}
-                    isLoading={isFetching || (!isSuccess && !isError)}
-                  />
+                  <Badge data={profilePageData?.data} />
                 </div>
                 <div>
                   <Stats data={profilePageData?.data} />

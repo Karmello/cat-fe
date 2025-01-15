@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IUser } from 'cat-shared/utils'
-import { COUNTRY_FLAG_SIZE } from 'client/utils'
 import { useGetCountries } from 'client/api'
 import { useAppContext, usePage } from 'client/hooks'
 
@@ -11,7 +10,6 @@ import {
   AppImage,
   AppParagraph,
   AppPopup,
-  AppGridLayout,
   AppButton,
 } from 'client/ui-building-blocks'
 
@@ -31,10 +29,9 @@ type Props = {
     }
     user: IUser
   }
-  isLoading: boolean
 }
 
-const Badge = ({ data, isLoading }: Props) => {
+const Badge = ({ data }: Props) => {
   const { t, i18n } = useTranslation()
   const { navigateTo } = usePage()
 
