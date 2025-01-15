@@ -1,0 +1,95 @@
+import { useTranslation } from 'react-i18next'
+
+import { AccountStatus, Filter } from 'cat-shared/utils'
+import { Menu, Dropdown } from 'client/semantic-imports'
+import { AppHeader } from 'client/ui-building-blocks'
+import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { removeLocalAuthUser, killUserSocket, killQuestionSocket } from 'client/services'
+
+import styles from './top-bar.module.scss'
+import './top-bar.scss'
+
+type Props = {
+  accountStatus: AccountStatus
+  getOnClickHandler: (path: string) => () => void
+}
+
+const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
+  const { t } = useTranslation()
+  const { navigateTo } = usePage()
+  const { closeAllModals } = useModalDialogContext()
+
+  const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
+    useAppContext()
+
+  const onLogoutClick = () => {
+    killUserSocket()
+    killQuestionSocket()
+    removeLocalAuthUser()
+    setSettingsPageState({ tabNo: 1 })
+    setBrowseQuestionsPageState(state => ({
+      ...state,
+      tabKey: Filter.All,
+      user: null,
+      categories: [],
+      search: '',
+      pageNo: 1,
+    }))
+    setAuthUser(null)
+    closeAllModals()
+    navigateTo({ path: '/auth' })
+  }
+
+  return (
+    <Menu.Menu position="right">
+      <Dropdown
+        simple
+        item
+        aria-label="account"
+        trigger={
+          <AppHeader text={t('rootPage.topBar.menu.label')} color="light" size="small" />
+        }
+      >
+        <Dropdown.Menu className={styles.menu}>
+          {accountStatus !== AccountStatus.UNKNOWN && (
+            <>
+              <Dropdown.Item onClick={getOnClickHandler('/profile')}>
+                <AppHeader
+                  text={t('rootPage.topBar.menu.items.profile')}
+                  color="light"
+                  size="small"
+                />
+              </Dropdown.Item>
+              <Dropdown.Item onClick={getOnClickHandler('/settings')}>
+                <AppHeader
+                  text={t('rootPage.topBar.menu.items.settings')}
+                  color="light"
+                  size="small"
+                />
+              </Dropdown.Item>
+            </>
+          )}
+          {accountStatus !== AccountStatus.UNKNOWN ? (
+            <Dropdown.Item onClick={onLogoutClick}>
+              <AppHeader
+                text={t('rootPage.topBar.menu.items.logout')}
+                color="light"
+                size="small"
+              />
+            </Dropdown.Item>
+          ) : (
+            <Dropdown.Item onClick={getOnClickHandler('/auth')}>
+              <AppHeader
+                text={t('rootPage.topBar.menu.items.login')}
+                color="light"
+                size="small"
+              />
+            </Dropdown.Item>
+          )}
+        </Dropdown.Menu>
+      </Dropdown>
+    </Menu.Menu>
+  )
+}
+
+export default TopBarAccountDropdown

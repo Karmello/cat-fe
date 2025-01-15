@@ -2,8 +2,16 @@ import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 
+import {
+  AppButton,
+  AppDivider,
+  AppGridLayout,
+  AppGroup,
+  AppImage,
+  AppParagraph,
+} from 'client/ui-building-blocks'
+
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
-import { AppButton, AppDivider, AppGroup, AppImage } from 'client/ui-building-blocks'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar, getAssetUrl } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
@@ -69,23 +77,26 @@ const HomePage = () => {
             />
           </div>
           <div>
-            <Stats stats={stats.data} />
+            <AppGridLayout justifyContent="space-around">
+              <AppParagraph text="Can Answer That ?" size="xxlarge" isHeader />
+              <AppGroup position="center" fullWidth="mobile">
+                <AppButton
+                  text={t('homePage.latestSurveys.button')}
+                  onClick={onLatestSurveysClick}
+                  iconName="waiting"
+                />
+                <AppButton
+                  text={t('homePage.createNewQuestion.button')}
+                  onClick={onCreateNewQuestionClick}
+                  iconName="write"
+                />
+              </AppGroup>
+            </AppGridLayout>
             <AppDivider size="small" />
-            <AppGroup position="center" alignment="verticalMobile" fullWidth="mobile">
-              <AppButton
-                text={t('homePage.latestSurveys.button')}
-                onClick={onLatestSurveysClick}
-                iconName="waiting"
-              />
-              <AppButton
-                text={t('homePage.createNewQuestion.button')}
-                onClick={onCreateNewQuestionClick}
-                iconName="write"
-              />
-            </AppGroup>
+            <Stats stats={stats.data} />
           </div>
         </div>
-        <AppDivider size="xlarge" />
+        <AppDivider size="large" />
         <UsersList />
         <AppDivider />
         <QuestionsList

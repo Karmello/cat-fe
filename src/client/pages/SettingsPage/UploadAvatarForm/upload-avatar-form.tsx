@@ -185,7 +185,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
             />
           </div>
           <AppDivider size="large" />
-          <AppGroup fullWidth gapSize="xsmall" alignment="verticalMobile">
+          <AppGroup fullWidth gapSize="xsmall">
             <AppButton
               size="small"
               text={t('settingsPage.buttons.upload')}

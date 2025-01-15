@@ -127,7 +127,7 @@ const SubmitForm = ({
       {!previewMode && (
         <>
           <AppDivider size="small" />
-          <AppGroup fullWidth="mobile" alignment="verticalMobile" position="center">
+          <AppGroup fullWidth="mobile" position="center">
             <AppButton
               variant="success"
               text={t('common.buttons.submit')}

@@ -67,12 +67,7 @@ const NewQuestionForm = ({
             <TextInput isLoading={isCreatingQuestion} />
             <TypeSelect />
             <CategoryAutocomplete isLoading={isCreatingQuestion} />
-            <AppGroup
-              size="small"
-              position="right"
-              fullWidth="mobile"
-              alignment="verticalMobile"
-            >
+            <AppGroup size="small" position="right" fullWidth="mobile">
               <AppButton
                 variant="outlined"
                 type="reset"
@@ -98,12 +93,7 @@ const NewQuestionForm = ({
           <AppDivider size="medium" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
           <CorrectOptionsAutocomplete isLoading={isCreatingQuestion} />
-          <AppGroup
-            size="small"
-            position="right"
-            fullWidth="mobile"
-            alignment="verticalMobile"
-          >
+          <AppGroup size="small" position="right" fullWidth="mobile">
             <AppButton
               variant="outlined"
               type="reset"

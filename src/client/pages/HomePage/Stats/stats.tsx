@@ -28,7 +28,7 @@ const Stats = ({ stats }: Props) => {
 
     return (
       <div data-testid="home-stats">
-        <AppSectionLayout autoWrap padded>
+        <AppSectionLayout autoWrap>
           <div>
             <AppHeader text={usersCount} size="xxlarge" centered />
             <AppParagraph text={usersLabel} centered />

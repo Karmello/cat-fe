@@ -110,7 +110,7 @@ const AppSettingsForm = () => {
             )
           }}
         />
-        <AppGroup fullWidth="mobile" alignment="verticalMobile">
+        <AppGroup fullWidth="mobile">
           <AppButton text={t('common.buttons.save')} type="submit" disabled={!isDirty} />
           <AppButton
             variant="outlined"

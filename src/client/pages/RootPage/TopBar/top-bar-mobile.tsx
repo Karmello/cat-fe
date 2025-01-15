@@ -1,0 +1,67 @@
+import { useTranslation } from 'react-i18next'
+
+import { Menu, Dropdown } from 'client/semantic-imports'
+import { AccountStatus } from 'cat-shared/utils'
+import { AppHeader } from 'client/ui-building-blocks'
+
+import TopBarAccountDropdown from './top-bar-account-dropdown'
+
+import styles from './top-bar.module.scss'
+import './top-bar.scss'
+
+type Props = {
+  accountStatus: AccountStatus
+  getOnClickHandler: (path: string) => () => void
+}
+
+const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
+  const { t } = useTranslation()
+
+  return (
+    <>
+      <Menu.Item link as="h4" onClick={getOnClickHandler('/home')}>
+        <AppHeader text={t('rootPage.topBar.appNameShort')} color="highlighted" />
+      </Menu.Item>
+      <Menu.Menu>
+        <Dropdown
+          simple
+          item
+          aria-label="browse"
+          trigger={
+            <AppHeader
+              text={t('rootPage.topBar.browse.label')}
+              color="light"
+              size="small"
+            />
+          }
+        >
+          <Dropdown.Menu className={styles.menu}>
+            <Dropdown.Item onClick={getOnClickHandler('/browse')}>
+              <AppHeader
+                text={t('rootPage.topBar.browse.items.all')}
+                color="light"
+                size="small"
+              />
+            </Dropdown.Item>
+            <Dropdown.Item className={styles.item} onClick={getOnClickHandler('/random')}>
+              <AppHeader
+                text={t('rootPage.topBar.browse.items.random')}
+                color="light"
+                size="small"
+              />
+            </Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
+      </Menu.Menu>
+      <Menu.Item onClick={getOnClickHandler('/create')}>
+        <AppHeader text={t('rootPage.topBar.create')} color="light" size="small" />
+      </Menu.Item>
+      <TopBarAccountDropdown
+        accountStatus={accountStatus}
+        getOnClickHandler={getOnClickHandler}
+      />
+    </>
+  )
+}
+
+export default TopBarMobile

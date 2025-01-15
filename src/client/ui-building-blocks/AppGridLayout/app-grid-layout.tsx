@@ -8,13 +8,19 @@ import styles from './app-grid-layout.module.scss'
 type AppGridLayoutProps = {
   children: ReactNode[]
   variant?: GridLayoutVariant
+  justifyContent?: 'center' | 'space-around'
 }
 
 const AppGridLayout = (props: AppGridLayoutProps) => {
-  const { children, variant = 'relaxed' } = props
+  const { children, variant = 'relaxed', justifyContent = 'center' } = props
 
   return (
-    <div className={classNames(styles.appGridLayout, styles[variant])}>{children}</div>
+    <div
+      className={classNames(styles.appGridLayout, styles[variant])}
+      style={{ justifyContent }}
+    >
+      {children}
+    </div>
   )
 }
 

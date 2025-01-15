@@ -72,7 +72,7 @@ const UpdatePasswordForm = () => {
         <AppForm onSubmit={onSubmit}>
           <CurrentPasswordInput isLoading={isUpdatingPassword} />
           <NewPasswordInput isLoading={isUpdatingPassword} />
-          <AppGroup fullWidth="mobile" alignment="verticalMobile">
+          <AppGroup fullWidth="mobile">
             <AppButton
               text={t('common.buttons.save')}
               type="submit"

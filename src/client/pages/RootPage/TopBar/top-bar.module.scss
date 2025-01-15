@@ -10,15 +10,15 @@
   border-bottom: 1px solid var(--border-color);
 }
 
-.appName {
+.desktop {
   display: none;
 }
 
 @media only screen and (min-width: $breakpoint-1) {
-  .appName {
+  .desktop {
     display: block;
   }
-  .appNameShort {
+  .mobile {
     display: none;
   }
 }

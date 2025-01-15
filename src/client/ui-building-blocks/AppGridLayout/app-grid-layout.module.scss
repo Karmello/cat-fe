@@ -5,7 +5,6 @@ $defaultGap: 20px;
 .appGridLayout {
   display: flex;
   flex-flow: row wrap;
-  justify-content: center;
   gap: $defaultGap;
 
   &.grid {
