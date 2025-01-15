@@ -30,16 +30,16 @@ const Stats = ({ stats }: Props) => {
       <div data-testid="home-stats">
         <AppSectionLayout autoWrap>
           <div>
-            <AppHeader text={usersCount} size="xxlarge" centered />
-            <AppParagraph text={usersLabel} centered />
+            <AppHeader text={answersCount} size="xxlarge" centered />
+            <AppParagraph text={answersLabel} centered />
           </div>
           <div>
             <AppHeader text={questionsCount} size="xxlarge" centered />
             <AppParagraph text={questionsLabel} centered />
           </div>
           <div>
-            <AppHeader text={answersCount} size="xxlarge" centered />
-            <AppParagraph text={answersLabel} centered />
+            <AppHeader text={usersCount} size="xxlarge" centered />
+            <AppParagraph text={usersLabel} centered />
           </div>
         </AppSectionLayout>
       </div>

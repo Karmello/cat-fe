@@ -26,7 +26,8 @@ const AppSegment = (props: AppSegmentProps) => {
   } = props
 
   const onClick = (e: MouseEvent<HTMLSpanElement>) => {
-    e.currentTarget.scrollIntoView({
+    window.scrollTo({
+      top: window.scrollY + e.currentTarget.getBoundingClientRect().top - 10,
       behavior: 'smooth',
     })
   }

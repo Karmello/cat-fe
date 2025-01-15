@@ -76,13 +76,13 @@ const AppButton = (props: AppButtonProps) => {
       >
         <span className={styles.content}>
           {iconName && iconPosition === 'left' && (
-            <span className={styles.iconLeft}>
+            <span className={classNames(text && styles.iconLeft)}>
               <Icon />
             </span>
           )}
           {text && <span className={styles.text}>{text}</span>}
           {iconName && iconPosition === 'right' && (
-            <span className={styles.iconRight}>
+            <span className={classNames(text && styles.iconRight)}>
               <Icon />
             </span>
           )}
