@@ -7,7 +7,7 @@ export const DEBUG_MODE = false
 export const AVATAR_DISPLAY_SIZE = {
   small: { width: '55px', height: '55px' },
   medium: { width: '90px', height: '90px' },
-  large: { width: '240px', height: '240px' },
+  large: { width: '250px', height: '250px' },
   xlarge: { width: AVATAR_SIZE + 'px', height: AVATAR_SIZE + 'px' },
 } as Record<Size, { width: string; height: string }>
 

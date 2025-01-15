@@ -3,8 +3,14 @@ import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
+import {
+  AppContextMenu,
+  AppDivider,
+  AppSegment,
+  AppGridLayout,
+} from 'client/ui-building-blocks'
+
 import { UserAvatar } from 'client/components'
-import { AppContextMenu, AppDivider, AppSegment } from 'client/ui-building-blocks'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext } from 'client/hooks'
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
@@ -90,15 +96,21 @@ const ProfilePage = () => {
               />
             </div>
             <div>
-              <Badge
-                data={profilePageData?.data}
-                isLoading={isFetching || (!isSuccess && !isError)}
-              />
-              <AppDivider border size="small" />
-              <Stats data={profilePageData?.data} />
+              <AppGridLayout variant="grid">
+                <div>
+                  <Badge
+                    data={profilePageData?.data}
+                    isLoading={isFetching || (!isSuccess && !isError)}
+                  />
+                </div>
+                <div>
+                  <Stats data={profilePageData?.data} />
+                </div>
+              </AppGridLayout>
             </div>
           </div>
         )}
+        <AppDivider size="large" />
         {isSuccess && <ActivityList />}
       </>
     </AppSegment>

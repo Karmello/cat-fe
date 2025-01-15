@@ -4,9 +4,9 @@
   display: flex;
   justify-content: center;
   flex-flow: column nowrap;
-  gap: 20px;
+  gap: 40px;
 
-  @media only screen and (min-width: $breakpoint-2) {
+  @media only screen and (min-width: $breakpoint-1) {
     flex-flow: row wrap;
   }
 

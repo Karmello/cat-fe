@@ -1,13 +1,23 @@
+@import 'src/client/ui-building-blocks/variables.scss';
+
 .grid {
   display: flex;
-  flex-flow: row-reverse wrap;
+  flex-flow: column nowrap;
   column-gap: 125px;
-  row-gap: 75px;
+  row-gap: 40px;
   justify-content: space-around;
+
+  @media only screen and (min-width: $breakpoint-1) {
+    flex-flow: row wrap;
+  }
 }
 
 .grid > div {
   flex: 1;
+}
+
+.grid > div:not(:first-child) {
+  flex: 3;
 }
 
 .avatarContainer {

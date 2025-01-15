@@ -36,16 +36,16 @@ const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
           }
         >
           <Dropdown.Menu className={styles.menu}>
-            <Dropdown.Item onClick={getOnClickHandler('/browse')}>
+            <Dropdown.Item className={styles.item} onClick={getOnClickHandler('/random')}>
               <AppHeader
-                text={t('rootPage.topBar.browse.items.all')}
+                text={t('rootPage.topBar.browse.items.random')}
                 color="light"
                 size="small"
               />
             </Dropdown.Item>
-            <Dropdown.Item className={styles.item} onClick={getOnClickHandler('/random')}>
+            <Dropdown.Item onClick={getOnClickHandler('/browse')}>
               <AppHeader
-                text={t('rootPage.topBar.browse.items.random')}
+                text={t('rootPage.topBar.browse.items.all')}
                 color="light"
                 size="small"
               />

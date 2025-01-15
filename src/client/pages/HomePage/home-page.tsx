@@ -77,7 +77,7 @@ const HomePage = () => {
             />
           </div>
           <div>
-            <AppGridLayout justifyContent="space-around">
+            <AppGridLayout justifyContent="space-around" alignItems="center">
               <AppParagraph text="Can Answer That ?" size="xxlarge" isHeader />
               <AppGroup position="center" fullWidth="mobile">
                 <AppButton
