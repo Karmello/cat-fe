@@ -1,6 +1,6 @@
 import 'regenerator-runtime/runtime.js'
 
-import ReactDOM from 'react-dom'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
 import App from 'client/app/App/app'
@@ -32,7 +32,7 @@ if (envElement) {
   env = JSON.parse(decodeURIComponent(envElement.innerHTML))
 }
 
-ReactDOM[process.env.NODE_ENV === 'production' ? 'hydrate' : 'render'](
+const Node = () => (
   <BrowserRouter>
     <EnvContextProvider
       awsBucketUrl={env.AWS_BUCKET_URL || process.env.AWS_BUCKET_URL}
@@ -48,6 +48,14 @@ ReactDOM[process.env.NODE_ENV === 'production' ? 'hydrate' : 'render'](
         </ModalDialogContextProvider>
       </AppContextProvider>
     </EnvContextProvider>
-  </BrowserRouter>,
-  document.getElementById('root')
+  </BrowserRouter>
 )
+
+const container = document.getElementById('root')
+
+if (process.env.NODE_ENV === 'production') {
+  hydrateRoot(container, <Node />)
+} else {
+  const root = createRoot(container)
+  root.render(<Node />)
+}
