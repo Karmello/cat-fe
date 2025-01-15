@@ -1,7 +1,7 @@
 @use './themes.scss';
 @use './variables.scss';
 
-@import './form.scss';
+@use './form.scss';
 
 html {
   font-size: var(--font-medium) !important;

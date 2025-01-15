@@ -1,4 +1,4 @@
-@import 'src/client/ui-building-blocks/variables.scss';
+@use 'src/client/ui-building-blocks/variables.scss' as *;
 
 $defaultGap: 20px;
 
