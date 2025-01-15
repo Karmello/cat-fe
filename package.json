@@ -103,7 +103,7 @@
     "rimraf": "^5.0.1",
     "sass": "^1.83.4",
     "sass-loader": "^16.0.4",
-    "style-loader": "^3.3.3",
+    "style-loader": "^4.0.0",
     "terser-webpack-plugin": "^5.3.9",
     "ts-loader": "^9.5.0",
     "ts-node": "^10.8.2",
