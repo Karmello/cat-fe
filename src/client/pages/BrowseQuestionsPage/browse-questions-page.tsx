@@ -35,28 +35,24 @@ export const getBrowseQuestionsFormConfig = (t: TFunction) =>
       label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
         Filter.NotAnswered
       ],
-      icon: 'waiting',
     },
     {
       filter: Filter.Answered,
       label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
         Filter.Answered
       ],
-      icon: 'checked',
     },
     {
       filter: Filter.Created,
       label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
         Filter.Created
       ],
-      icon: 'user',
     },
     {
       filter: Filter.Followed,
       label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
         Filter.Followed
       ],
-      icon: 'follow',
     },
     {
       filter: Filter.All,
@@ -140,9 +136,8 @@ const BrowseQuestionsPage = () => {
   let menuItems = []
 
   if (showMenu) {
-    menuItems = visibleMenuItems.map(({ label, icon }) => ({
+    menuItems = visibleMenuItems.map(({ label }) => ({
       label,
-      icon,
       disabled: !showMenu,
       onClick: i => {
         if (!isFetching) {
