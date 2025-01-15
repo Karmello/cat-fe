@@ -16,10 +16,6 @@ $defaultGap: 20px;
     flex-basis: 100%;
 
     @media only screen and (min-width: $breakpoint-2) {
-      flex-basis: calc(50% - $defaultGap);
-    }
-
-    @media only screen and (min-width: $breakpoint-3) {
       flex-basis: calc(33.3% - $defaultGap);
     }
   }

@@ -194,14 +194,14 @@ const UploadAvatarForm = ({ userId }: Props) => {
               loading={isLoading}
             />
             <AppButton
-              variant="outlined"
+              variant="blank"
               size="small"
               text={t('common.buttons.reset')}
               disabled={disabled}
               onClick={onResetClick}
             />
             <AppButton
-              variant="outlined"
+              variant="blank"
               size="small"
               text={t('common.buttons.cancel')}
               disabled={disabled}

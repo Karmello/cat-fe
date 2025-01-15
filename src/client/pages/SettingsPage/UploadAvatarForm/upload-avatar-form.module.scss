@@ -11,7 +11,7 @@
   flex: 1;
 }
 
-@media only screen and (min-width: $breakpoint-3) {
+@media only screen and (min-width: $breakpoint-2) {
   .uploadAvatarForm {
     flex-flow: row wrap;
   }

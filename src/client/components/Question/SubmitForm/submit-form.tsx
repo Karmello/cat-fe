@@ -129,14 +129,14 @@ const SubmitForm = ({
           <AppDivider size="small" />
           <AppGroup fullWidth="mobile" position="center">
             <AppButton
-              variant="success"
+              variant="info"
               text={t('common.buttons.submit')}
               disabled={isSubmitBtnDisabled}
               loading={isSubmitting}
               type="submit"
             />
             <AppButton
-              variant="outlined"
+              variant="blank"
               text={t('common.buttons.reset')}
               disabled={isResetBtnDisabled}
               onClick={onResetClick}

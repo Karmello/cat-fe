@@ -97,6 +97,7 @@ const Badge = ({ data }: Props) => {
       </div>
       <AppDivider size="small" />
       <AppButton
+        variant="success"
         text={t('profilePage.buttons.goToQuestions')}
         disabled={!enableGoToQuestionsButton}
         onClick={onUserQuestionsClick}

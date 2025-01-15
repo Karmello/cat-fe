@@ -106,14 +106,14 @@ const LoginForm = ({ setActiveForm }: Props) => {
           <PasswordInput isLoading={isAuthenticating} />
           <AppGroup size="small" fullWidth="mobile">
             <AppButton
-              variant="success"
+              variant="info"
               text={t('common.buttons.submit')}
               type="submit"
               loading={isAuthenticating}
               disabled={!isDirty || !isEmpty(errors)}
             />
             <AppButton
-              variant="outlined"
+              variant="blank"
               text={t('common.buttons.clear')}
               type="reset"
               disabled={isAuthenticating || (!isDirty && isEmpty(errors))}
@@ -139,6 +139,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
         marginBottom="xsmall"
       />
       <AppButton
+        variant="success"
         text={t('authPage.login.register')}
         disabled={isAuthenticating}
         onClick={onRegisterClick}

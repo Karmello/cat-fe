@@ -69,13 +69,14 @@ const NewQuestionForm = ({
             <CategoryAutocomplete isLoading={isCreatingQuestion} />
             <AppGroup size="small" position="right" fullWidth="mobile">
               <AppButton
-                variant="outlined"
+                variant="blank"
                 type="reset"
                 text={t('common.buttons.reset')}
                 onClick={onResetBtnClick}
                 disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
               />
               <AppButton
+                variant="outlined"
                 iconName="next"
                 iconPosition="right"
                 text={t('common.buttons.next')}
@@ -95,7 +96,7 @@ const NewQuestionForm = ({
           <CorrectOptionsAutocomplete isLoading={isCreatingQuestion} />
           <AppGroup size="small" position="right" fullWidth="mobile">
             <AppButton
-              variant="outlined"
+              variant="blank"
               type="reset"
               text={t('common.buttons.back')}
               textPosition="left"
@@ -104,6 +105,7 @@ const NewQuestionForm = ({
               onClick={onBackClick}
             />
             <AppButton
+              variant="outlined"
               text={t('common.buttons.preview')}
               textPosition="right"
               onClick={onPreviewClick}

@@ -18,7 +18,7 @@
   &.success {
     background-color: var(--success-color) !important;
     color: var(--text-color) !important;
-    border: var(--border-width-medium) solid var(--success-color) !important;
+    border: var(--border-width-medium) solid transparent !important;
     i {
       color: var(--text-color) !important;
     }
@@ -27,7 +27,7 @@
   &.info {
     background-color: var(--info-color) !important;
     color: var(--btn-text-color) !important;
-    border: var(--border-width-medium) solid var(--info-color) !important;
+    border: var(--border-width-medium) solid transparent !important;
     i {
       color: var(--btn-text-color) !important;
     }
@@ -36,7 +36,7 @@
   &.warning {
     background-color: var(--warning-color) !important;
     color: var(--text-color) !important;
-    border: var(--border-width-medium) solid var(--warning-color) !important;
+    border: var(--border-width-medium) solid transparent !important;
     i {
       color: var(--text-color) !important;
     }
@@ -45,7 +45,7 @@
   &.error {
     background-color: var(--error-color) !important;
     color: var(--btn-text-color) !important;
-    border: var(--border-width-medium) solid var(--error-color) !important;
+    border: var(--border-width-medium) solid transparent !important;
     i {
       color: var(--btn-text-color) !important;
     }

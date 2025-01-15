@@ -80,7 +80,7 @@ const UpdatePasswordForm = () => {
               loading={isUpdatingPassword}
             />
             <AppButton
-              variant="outlined"
+              variant="blank"
               text={t('common.buttons.clear')}
               disabled={!isDirty || isUpdatingPassword}
               onClick={e => {

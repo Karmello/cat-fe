@@ -81,11 +81,13 @@ const HomePage = () => {
               <AppParagraph text="Can Answer That ?" size="xxlarge" isHeader />
               <AppGroup position="center" fullWidth="mobile">
                 <AppButton
+                  variant="success"
                   text={t('homePage.latestSurveys.button')}
                   onClick={onLatestSurveysClick}
                   iconName="waiting"
                 />
                 <AppButton
+                  variant="success"
                   text={t('homePage.createNewQuestion.button')}
                   onClick={onCreateNewQuestionClick}
                   iconName="write"

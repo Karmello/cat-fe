@@ -119,7 +119,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
               type="submit"
             />
             <AppButton
-              variant="outlined"
+              variant="blank"
               text={t('common.buttons.clear')}
               onClick={onClearClick}
               disabled={

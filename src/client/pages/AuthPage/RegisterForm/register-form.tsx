@@ -134,14 +134,14 @@ const RegisterForm = ({ setActiveForm }: Props) => {
           <SexCheckbox isLoading={isRegistering} />
           <AppGroup size="small" fullWidth="mobile">
             <AppButton
-              variant="success"
+              variant="info"
               text={t('common.buttons.submit')}
               onClick={onSubmit}
               loading={isRegistering}
               disabled={!recaptchaSelected}
             />
             <AppButton
-              variant="outlined"
+              variant="blank"
               type="reset"
               text={t('common.buttons.clear')}
               onClick={onClearClick}
@@ -158,6 +158,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
         marginBottom="xsmall"
       />
       <AppButton
+        variant="success"
         text={t('authPage.register.login')}
         onClick={onLoginClick}
         position="center"
