@@ -58,9 +58,9 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
         previewMode
       />
       <AppDivider size="large" />
-      <AppGroup size="small" position="right" fullWidth="mobile">
+      <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
         <AppButton
-          variant="blank"
+          variant="success"
           type="reset"
           text={t('common.buttons.back')}
           textPosition="left"

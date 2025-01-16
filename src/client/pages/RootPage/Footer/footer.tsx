@@ -71,6 +71,7 @@ const Footer = () => {
             marginBottom="small"
           />
           <AppButton
+            variant="info"
             text={APP_EMAIL}
             position="center"
             size="small"

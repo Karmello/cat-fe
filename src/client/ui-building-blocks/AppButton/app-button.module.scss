@@ -54,21 +54,21 @@
 
   &.success {
     background-color: var(--success-color) !important;
-    color: var(--text-color) !important;
+    color: var(--light-text-color) !important;
     border: var(--border-width-medium) solid transparent !important;
     filter: brightness(115%);
     i {
-      color: var(--text-color) !important;
+      color: var(--light-text-color) !important;
     }
   }
 
   &.info {
     background-color: var(--info-color) !important;
-    color: var(--text-color) !important;
+    color: var(--light-text-color) !important;
     border: var(--border-width-medium) solid transparent !important;
     filter: brightness(225%);
     i {
-      color: var(--text-color) !important;
+      color: var(--light-text-color) !important;
     }
   }
 
@@ -84,11 +84,11 @@
 
   &.error {
     background-color: var(--error-color) !important;
-    color: var(--text-color) !important;
+    color: var(--light-text-color) !important;
     border: var(--border-width-medium) solid transparent !important;
-    filter: brightness(150%);
+    filter: brightness(140%);
     i {
-      color: var(--text-color) !important;
+      color: var(--light-text-color) !important;
     }
   }
 

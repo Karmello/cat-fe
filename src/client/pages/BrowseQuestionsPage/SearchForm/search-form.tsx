@@ -122,7 +122,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
           )
         }}
       />
-      <AppGroup size="small" fullWidth="mobile">
+      <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
         <AppButton
           variant="info"
           id="search-form-submit-btn"

@@ -67,22 +67,22 @@ const NewQuestionForm = ({
             <TextInput isLoading={isCreatingQuestion} />
             <TypeSelect />
             <CategoryAutocomplete isLoading={isCreatingQuestion} />
-            <AppGroup size="small" position="right" fullWidth="mobile">
+            <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
               <AppButton
-                variant="blank"
-                type="reset"
-                text={t('common.buttons.reset')}
-                onClick={onResetBtnClick}
-                disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
-              />
-              <AppButton
-                variant="outlined"
+                variant="success"
                 iconName="next"
                 iconPosition="right"
                 text={t('common.buttons.next')}
                 textPosition="right"
                 position="center"
                 onClick={onNextClick}
+              />
+              <AppButton
+                variant="blank"
+                type="reset"
+                text={t('common.buttons.reset')}
+                onClick={onResetBtnClick}
+                disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
               />
             </AppGroup>
           </AppForm>
@@ -94,9 +94,9 @@ const NewQuestionForm = ({
           <AppDivider size="medium" />
           <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
           <CorrectOptionsAutocomplete isLoading={isCreatingQuestion} />
-          <AppGroup size="small" position="right" fullWidth="mobile">
+          <AppGroup size="small" fullWidth="mobile">
             <AppButton
-              variant="blank"
+              variant="success"
               type="reset"
               text={t('common.buttons.back')}
               textPosition="left"
@@ -105,7 +105,7 @@ const NewQuestionForm = ({
               onClick={onBackClick}
             />
             <AppButton
-              variant="outlined"
+              variant="success"
               text={t('common.buttons.preview')}
               textPosition="right"
               onClick={onPreviewClick}

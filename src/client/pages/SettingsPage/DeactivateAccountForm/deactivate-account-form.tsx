@@ -51,7 +51,7 @@ const DeactivateAccounForm = () => {
       <AppSegment centered maxWidth="medium">
         <AppMessageBox paragraphs={[t('settingsPage.deactivation.info')]} />
         <AppDivider size="large" />
-        <AppSegment maxWidth="small" centered>
+        <AppSegment maxWidth="xxsmall" centered>
           <Form onSubmit={onSubmit}>
             <Controller
               control={control}
@@ -69,12 +69,13 @@ const DeactivateAccounForm = () => {
                 )
               }}
             />
-            <AppDivider size="medium" />
+            <AppDivider size="small" />
             <AppButton
               variant="error"
               type="submit"
               text={t('common.buttons.deactivate')}
               disabled={!isDirty || Boolean(errors?.deactivate)}
+              fullWidth
             />
           </Form>
         </AppSegment>

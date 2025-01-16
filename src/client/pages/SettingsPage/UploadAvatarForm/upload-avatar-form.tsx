@@ -142,7 +142,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
       <div className={styles.uploadAvatarForm}>
         <div>
           <AppButton
-            variant="outlined"
+            variant="success"
             text={t('settingsPage.buttons.open')}
             disabled={isLoading}
             onClick={onOpenClick}
@@ -185,8 +185,9 @@ const UploadAvatarForm = ({ userId }: Props) => {
             />
           </div>
           <AppDivider size="large" />
-          <AppGroup fullWidth gapSize="xsmall">
+          <AppGroup fullWidth gapSize="xsmall" alignment="verticalMobile">
             <AppButton
+              variant="info"
               size="small"
               text={t('settingsPage.buttons.upload')}
               onClick={onUploadClick}

@@ -30,7 +30,7 @@ type AppButtonProps = {
 
 const AppButton = (props: AppButtonProps) => {
   const {
-    variant = 'info',
+    variant = 'success',
     text,
     size = 'small',
     iconName,
