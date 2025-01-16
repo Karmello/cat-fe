@@ -36,7 +36,7 @@ const TopBarDesktop = ({ accountStatus, getOnClickHandler }: Props) => {
         />
       </Menu.Item>
       <Menu.Item onClick={getOnClickHandler('/create')}>
-        <AppHeader text={t('rootPage.topBar.create')} color="light" size="small" />
+        <AppHeader text={t('rootPage.topBar.creator')} color="light" size="small" />
       </Menu.Item>
       <TopBarAccountDropdown
         accountStatus={accountStatus}

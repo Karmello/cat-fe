@@ -87,14 +87,13 @@ const ActionBtns = ({ question }: Props) => {
               ? t('question.buttons.unfollow')
               : t('question.buttons.follow')
           }
-          iconName={question?.isRequestorFollowing ? 'CHECK' : 'EYE'}
+          iconName={question?.isRequestorFollowing ? 'CHECK' : undefined}
           iconPosition={question?.isRequestorFollowing ? 'right' : 'left'}
           loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
           disabled={!question}
           onClick={onFollowBtnClick}
           size="small"
-          variant="outlined"
-          position="right"
+          variant="info"
         />
       )}
     </>

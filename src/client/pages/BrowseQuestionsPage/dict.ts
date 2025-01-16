@@ -2,7 +2,7 @@ import { Lang, Filter } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'All questions',
+    header: 'Question browser',
     fields: {
       filter: {
         [Filter.All]: 'All questions',

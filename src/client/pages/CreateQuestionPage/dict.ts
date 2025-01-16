@@ -2,7 +2,7 @@ import { Lang } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'New question',
+    header: 'Question creator',
     headerPreview: 'New question (PREVIEW)',
     fields: {
       type: {

@@ -1,8 +1,14 @@
+import { useLayoutEffect } from 'react'
+
 import { AppDivider, AppParagraph, AppSegment } from 'client/ui-building-blocks'
 
 import styles from './data-manager.module.scss'
 
 export const DataManager = () => {
+  useLayoutEffect(() => {
+    document.title = 'CAT [Data Manager]'
+  }, [])
+
   return (
     <div className={styles.dataManager}>
       <AppDivider />

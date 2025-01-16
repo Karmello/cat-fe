@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import qs from 'qs'
 
 import { DEFAULT_THEME, Theme } from 'client/utils'
@@ -40,6 +39,10 @@ const TABS = [
 const AppUiPreview = () => {
   const { search } = useLocation()
   const push = useNavigate()
+
+  useLayoutEffect(() => {
+    document.title = 'CAT [UI Building Blocks]'
+  }, [])
 
   const queryParams = qs.parse(search.slice(1))
   let themeParam = queryParams.theme

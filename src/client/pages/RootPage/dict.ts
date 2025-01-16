@@ -7,13 +7,13 @@ export default {
       appName: APP_NAME,
       appNameShort: APP_NAME_SHORT,
       browse: {
-        label: 'Browse',
+        label: 'Actions',
         items: {
-          all: 'All questions',
-          random: 'Randomly',
+          all: 'Question browser',
+          random: 'Randomizer',
         },
       },
-      create: 'Create',
+      creator: 'Creator',
       menu: {
         label: 'Account',
         items: {

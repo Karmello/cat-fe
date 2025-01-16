@@ -50,12 +50,12 @@ const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
                 size="small"
               />
             </Dropdown.Item>
+            <Dropdown.Item onClick={getOnClickHandler('/create')}>
+              <AppHeader text={t('rootPage.topBar.creator')} color="light" size="small" />
+            </Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown>
       </Menu.Menu>
-      <Menu.Item onClick={getOnClickHandler('/create')}>
-        <AppHeader text={t('rootPage.topBar.create')} color="light" size="small" />
-      </Menu.Item>
       <TopBarAccountDropdown
         accountStatus={accountStatus}
         getOnClickHandler={getOnClickHandler}
