@@ -51,8 +51,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
   const { navigateTo } = usePage()
 
   const form = useForm<RegisterFormValues, undefined, RegisterFormValues>({
-    mode: 'onSubmit',
-    reValidateMode: 'onSubmit',
+    mode: 'onChange',
     defaultValues: {
       email: '',
       username: '',

@@ -20,6 +20,7 @@ const TitleBoxChips = ({ question }: Props) => {
       <AppGroup gapSize="xxsmall">
         <AppChip
           key={question.type}
+          variant="info"
           text={t('question.type', { returnObjects: true })[question.type]}
         />
         {questionCategories && (

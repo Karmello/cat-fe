@@ -22,6 +22,7 @@ const NumOfOptionsSlider = ({ step, min, max }: Props) => {
         for (let n = numOfOptions + 1; n <= MAX_NUM_OF_QUESTION_OPTIONS; n++) {
           resetField(`options.${n}` as never)
         }
+        resetField('correctOptions')
       }
     })
     return () => subscription.unsubscribe()

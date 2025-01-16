@@ -3,10 +3,10 @@ import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DropdownProps } from 'semantic-ui-react'
 import classNames from 'classnames'
+import isArray from 'lodash/isArray'
 
 import { Form } from 'client/semantic-imports'
 import { AppFormFieldLabel } from 'client/ui-building-blocks'
-import { useAppContext } from 'client/hooks'
 
 type AppFormAutoCompleteProps = {
   label: string
@@ -23,8 +23,6 @@ type AppFormAutoCompleteProps = {
 const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   const { t } = useTranslation()
 
-  const { setShowAppDimmer } = useAppContext()
-
   const {
     label,
     placeholder,
@@ -38,14 +36,6 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   } = props
 
   const excludeAllOption = !multiple || required
-
-  const onOpen = () => {
-    setShowAppDimmer(true)
-  }
-
-  const onClose = () => {
-    setShowAppDimmer(false)
-  }
 
   return (
     <div className={classNames('appFormAutoComplete', error && 'error')}>
@@ -65,10 +55,12 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
             : [{ value: 'all', text: 'All' }, ...options]
         }
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
-          onChange({ target: { value: data.value } })
+          if (isArray(data.value) && data.value.length > 1) {
+            onChange({ target: { value: data.value.filter(v => v !== 'all') } })
+          } else {
+            onChange({ target: { value: data.value } })
+          }
         }}
-        onOpen={onOpen}
-        onClose={onClose}
         search
         selection
         multiple={multiple}

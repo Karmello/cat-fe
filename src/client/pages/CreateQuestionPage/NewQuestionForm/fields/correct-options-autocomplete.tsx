@@ -21,7 +21,6 @@ const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
   const { numOfOptions } = getValues()
 
   const OPTIONS = useMemo(() => {
-    setValue('correctOptions', [])
     return Array.from({ length: numOfOptions }, (v: unknown, k: number) => ({
       value: String(k),
       text: t('createQuestionPage.fields.answerNumber', { n: k + 1 }),

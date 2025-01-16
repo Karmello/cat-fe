@@ -56,8 +56,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
   }
 
   const form = useForm<RecoverPasswordFormValues, undefined, RecoverPasswordFormValues>({
-    mode: 'onSubmit',
-    reValidateMode: 'onSubmit',
+    mode: 'onChange',
     defaultValues: {
       email: '',
       newPassword: '',
