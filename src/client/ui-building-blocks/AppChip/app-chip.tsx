@@ -17,7 +17,7 @@ type AppChipProps = {
 const AppChip = (props: AppChipProps) => {
   const {
     text = '',
-    variant = 'info',
+    variant = 'success',
     iconName,
     centered = false,
     onIconClick = null,

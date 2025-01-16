@@ -34,35 +34,41 @@ const ButtonPreview = () => {
           <AppButton text="Medium" size="medium" variant="info" />
         </AppGroup>
         <AppDivider />
-        <AppButton text="Full width" fullWidth />
+        <AppButton text="Full width" fullWidth variant="warning" />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Icon', marginBottom: 'small' }}>
         <AppGroup>
           <AppButton text="Approved" iconName="CHECK" />
-          <AppButton text="Share" iconName="SHARE" variant="outlined" />
-          <AppButton iconName="ARROW_RIGHT" variant="blank" />
+          <AppButton text="Share" iconName="SHARE" variant="info" />
         </AppGroup>
       </AppSegment>
       <AppSegment headerProps={{ text: 'Size + icon', marginBottom: 'small' }}>
         <AppGroup>
           <AppButton text="Small" size="small" iconName="CHECK" />
-          <AppButton text="Medium" size="medium" iconName="SETTING" />
+          <AppButton text="Medium" size="medium" iconName="CHECK" />
         </AppGroup>
         <AppDivider />
         <AppGroup>
-          <AppButton text="Small" size="small" iconName="CLOSE" iconPosition="right" />
           <AppButton
+            text="Small"
+            size="small"
+            iconName="CLOSE"
+            iconPosition="right"
+            variant="dark"
+          />
+          <AppButton
+            variant="dark"
             text="Medium"
             size="medium"
-            iconName="CHEVRON_RIGHT"
+            iconName="CLOSE"
             iconPosition="right"
           />
         </AppGroup>
       </AppSegment>
       <AppSegment headerProps={{ text: 'Link', marginBottom: 'small' }}>
         <AppButton
+          variant="info"
           text="Google"
-          variant="outlined"
           iconName="SEARCH"
           href="https://google.com"
         />
@@ -70,13 +76,18 @@ const ButtonPreview = () => {
       <AppSegment headerProps={{ text: 'Alignment', marginBottom: 'small' }}>
         <AppButton text="Left aligned" />
         <AppDivider />
-        <AppButton text="Centered" position="center" />
+        <AppButton text="Centered" position="center" variant="info" />
         <AppDivider />
-        <AppButton text="Right aligned" position="right" />
+        <AppButton text="Right aligned" position="right" variant="warning" />
         <AppDivider />
         <AppButton text="Text left aligned" fullWidth textPosition="left" />
         <AppDivider />
-        <AppButton text="Text right aligned" fullWidth textPosition="right" />
+        <AppButton
+          text="Text right aligned"
+          fullWidth
+          textPosition="right"
+          variant="info"
+        />
       </AppSegment>
     </>
   )

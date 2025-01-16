@@ -37,19 +37,6 @@ const HeaderPreview = ({ theme }: Props) => {
           marginBottom="xsmall"
           centered
         />
-        <AppHeader
-          text="Extra large"
-          size="xlarge"
-          iconProps={{ name: 'CLOSE' }}
-          marginBottom="xsmall"
-          centered
-        />
-        <AppHeader
-          text="Double extra large"
-          size="xxlarge"
-          iconProps={{ name: 'COPY_OUTLINE' }}
-          centered
-        />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Loading', marginBottom: 'small' }}>
         <AppHeader
@@ -73,14 +60,6 @@ const HeaderPreview = ({ theme }: Props) => {
           marginBottom="xsmall"
           theme={theme}
         />
-        <AppHeader
-          text="Header text"
-          loading
-          size="xlarge"
-          marginBottom="xsmall"
-          theme={theme}
-        />
-        <AppHeader text="Header text" loading size="xxlarge" theme={theme} />
       </AppSegment>
     </>
   )
