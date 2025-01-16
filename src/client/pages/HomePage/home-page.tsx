@@ -59,10 +59,6 @@ const HomePage = () => {
       navigateTo({ path: '/browse' })
     }
 
-    const onCreateNewQuestionClick = () => {
-      navigateTo({ path: '/create' })
-    }
-
     return (
       <>
         <div className={styles.topSection}>
