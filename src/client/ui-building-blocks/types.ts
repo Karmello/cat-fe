@@ -11,6 +11,7 @@ export type IconName =
   | 'COPY_OUTLINE'
   | 'CREDITCARD_OUTLINE'
   | 'CUBE'
+  | 'DATABASE'
   | 'DROPDOWN'
   | 'EYE'
   | 'EYE_SLASH'

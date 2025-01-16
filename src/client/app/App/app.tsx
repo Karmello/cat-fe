@@ -8,6 +8,7 @@ import { RootPage } from 'client/pages'
 import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { AppUiPreview, AppSnackBar } from 'client/ui-building-blocks'
+import { DataManager } from 'client/data-manager'
 
 const App = () => {
   const navigate = useNavigate()
@@ -59,8 +60,13 @@ const App = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  if (process.env.NODE_ENV === 'development' && pathname === '/ui') {
-    return <AppUiPreview />
+  if (process.env.NODE_ENV === 'development') {
+    if (pathname === '/ui') {
+      return <AppUiPreview />
+    }
+    if (pathname === '/data') {
+      return <DataManager />
+    }
   }
 
   return (

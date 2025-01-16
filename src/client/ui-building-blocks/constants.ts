@@ -24,6 +24,7 @@ export const APP_ICONS = {
   COPY_OUTLINE: 'copy outline',
   CREDITCARD_OUTLINE: 'credit card outline',
   CUBE: 'cube',
+  DATABASE: 'database',
   DROPDOWN: 'dropdown',
   EYE: 'eye',
   EYE_SLASH: 'eye slash',
