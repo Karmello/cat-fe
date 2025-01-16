@@ -27,6 +27,7 @@ export const useGetProposedQuestions = () => {
 
     if (res.ok) {
       const body = (await res.json()) as TData
+      body.data.sort((a, b) => a.createdAt - b.createdAt)
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError

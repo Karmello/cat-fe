@@ -17,6 +17,13 @@ export { default as Placeholder } from 'semantic-ui-react/dist/commonjs/elements
 export { default as Popup } from 'semantic-ui-react/dist/commonjs/modules/Popup/Popup'
 export { default as Segment } from 'semantic-ui-react/dist/commonjs/elements/Segment/Segment'
 export { default as Statistic } from 'semantic-ui-react/dist/commonjs/views/Statistic/Statistic'
+export { default as Table } from 'semantic-ui-react/dist/commonjs/collections/Table/Table'
+export { default as TableHeader } from 'semantic-ui-react/dist/commonjs/collections/Table/TableHeader'
+export { default as TableHeaderCell } from 'semantic-ui-react/dist/commonjs/collections/Table/TableHeaderCell'
+export { default as TableBody } from 'semantic-ui-react/dist/commonjs/collections/Table/TableBody'
+export { default as TableRow } from 'semantic-ui-react/dist/commonjs/collections/Table/TableRow'
+export { default as TableCell } from 'semantic-ui-react/dist/commonjs/collections/Table/TableCell'
+export { default as TableFooter } from 'semantic-ui-react/dist/commonjs/collections/Table/TableFooter'
 export { default as TransitionablePortal } from 'semantic-ui-react/dist/commonjs/addons/TransitionablePortal/TransitionablePortal'
 
 export { type SemanticCOLORS } from 'semantic-ui-react/dist/commonjs/generic'

@@ -30,6 +30,7 @@ export { default as AppPopup } from './AppPopup/app-popup'
 export { default as AppSectionLayout } from './AppSectionLayout/app-section-layout'
 export { default as AppSegment } from './AppSegment/app-segment'
 export { default as AppSnackBar } from './AppSnackBar/app-snack-bar'
+export { default as AppTable } from './AppTable/app-table'
 
 export * from './constants'
 export * from './types'
