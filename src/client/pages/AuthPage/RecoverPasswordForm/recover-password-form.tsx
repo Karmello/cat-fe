@@ -111,6 +111,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
           />
           <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
             <AppButton
+              variant="info"
               text={
                 recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
               }
@@ -132,12 +133,13 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
       </FormProvider>
       <AppDivider border size="large" />
       <AppButton
-        variant="blank"
+        variant="success"
         size="small"
         text={t('common.buttons.back')}
         disabled={isLoading}
         onClick={onCloseClick}
         iconName="prev"
+        position="center"
       />
     </>
   )
