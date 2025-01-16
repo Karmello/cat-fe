@@ -15,7 +15,6 @@ const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
     control,
     formState: { errors },
     getValues,
-    setValue,
   } = useFormContext()
 
   const { numOfOptions } = getValues()
@@ -25,7 +24,7 @@ const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
       value: String(k),
       text: t('createQuestionPage.fields.answerNumber', { n: k + 1 }),
     }))
-  }, [numOfOptions, setValue, t])
+  }, [numOfOptions, t])
 
   return (
     <Controller
