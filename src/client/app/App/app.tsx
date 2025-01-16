@@ -65,7 +65,11 @@ const App = () => {
       return <AppUiPreview />
     }
     if (pathname === '/data') {
-      return <DataManager />
+      return (
+        <QueryClientProvider client={queryClient}>
+          <DataManager />
+        </QueryClientProvider>
+      )
     }
   }
 
