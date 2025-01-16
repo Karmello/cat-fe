@@ -31,6 +31,16 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
   return (
     <div className={styles.titleBox}>
       {topSection}
+      <TitleBoxChips question={question} />
+      {question && question._id ? (
+        <>
+          <AppDivider size="xxsmall" />
+          <Details question={question} questionsData={questionsData} />
+          <AppDivider size="small" />
+          <ActionBtns question={question} />
+        </>
+      ) : null}
+      <AppDivider size="small" />
       <div className={styles.flex}>
         <div className={styles.textContainer}>
           {question && <AppHeader text={question?.text} size="large" />}
@@ -42,16 +52,6 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
           />
         </div>
       </div>
-      <AppDivider size="small" />
-      <TitleBoxChips question={question} />
-      {question && question._id ? (
-        <>
-          <AppDivider border size="small" />
-          <Details question={question} questionsData={questionsData} />
-          <AppDivider size="small" />
-          <ActionBtns question={question} />
-        </>
-      ) : null}
     </div>
   )
 }

@@ -43,6 +43,7 @@ const AccountActivationMsg = () => {
         paragraphs={[t('rootPage.activationBox.description')]}
         buttonNode={
           <AppButton
+            variant="info"
             text={t('rootPage.activationBox.buttons.send')}
             loading={isFetching}
             onClick={onClick}

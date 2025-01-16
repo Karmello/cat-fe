@@ -25,6 +25,7 @@ const TitleBoxChips = ({ question }: Props) => {
         {questionCategories && (
           <AppChip
             key={question.category}
+            variant="success"
             text={
               questionCategories[i18n.language.toLowerCase()].find(
                 c => c.key === question.category

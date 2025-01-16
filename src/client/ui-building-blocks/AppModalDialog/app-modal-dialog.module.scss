@@ -4,8 +4,8 @@
   overflow: hidden !important;
   background-color: var(--bg-color) !important;
 
-  &.large,
-  &.large .container {
+  &.small,
+  &.small .container {
     height: 100% !important;
   }
 
@@ -28,7 +28,7 @@
 
   &.enterAnimation {
     animation-name: app-modal-dialog-enter !important;
-    animation-duration: 200ms !important;
+    animation-duration: 150ms !important;
   }
 
   @keyframes app-modal-dialog-enter {

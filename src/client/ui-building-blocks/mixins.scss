@@ -1,0 +1,66 @@
+@mixin success {
+  background-color: var(--success-color) !important;
+  color: var(--light-text-color) !important;
+  border: var(--border-width-medium) solid transparent !important;
+  filter: brightness(115%);
+  i {
+    color: var(--light-text-color) !important;
+  }
+}
+
+@mixin info {
+  background-color: var(--info-color) !important;
+  color: var(--light-text-color) !important;
+  border: var(--border-width-medium) solid transparent !important;
+  filter: brightness(225%);
+  i {
+    color: var(--light-text-color) !important;
+  }
+}
+
+@mixin warning {
+  background-color: var(--warning-color) !important;
+  color: var(--text-color) !important;
+  border: var(--border-width-medium) solid transparent !important;
+  filter: brightness(115%);
+  i {
+    color: var(--text-color) !important;
+  }
+}
+
+@mixin error {
+  background-color: var(--error-color) !important;
+  color: var(--light-text-color) !important;
+  border: var(--border-width-medium) solid transparent !important;
+  filter: brightness(140%);
+  i {
+    color: var(--light-text-color) !important;
+  }
+}
+
+@mixin outlined {
+  background-color: transparent !important;
+  color: var(--text-color) !important;
+  border: var(--border-width-medium) solid var(--border-color) !important;
+  i {
+    color: var(--text-color) !important;
+  }
+}
+
+@mixin blank {
+  background-color: transparent !important;
+  color: var(--text-color) !important;
+  border: var(--border-width-medium) solid transparent !important;
+  i {
+    color: var(--text-color) !important;
+  }
+}
+
+@mixin dark {
+  background-color: var(--dark-bg-color) !important;
+  color: var(--btn-text-color) !important;
+  border: var(--border-width-medium) solid var(--dark-bg-color) !important;
+  i {
+    color: var(--btn-text-color) !important;
+  }
+}

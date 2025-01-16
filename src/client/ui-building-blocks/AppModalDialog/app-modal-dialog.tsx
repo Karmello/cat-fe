@@ -10,7 +10,7 @@ type Props = {
   id?: string
   open: boolean
   loading?: boolean
-  size?: 'tiny' | 'large'
+  size?: 'tiny' | 'small'
   onClose: () => void
   Header?: ReactNode
   Content: ReactNode
@@ -21,7 +21,7 @@ const AppModalDialog = ({
   id,
   open,
   loading = false,
-  size = 'tiny',
+  size = 'small',
   onClose,
   Header,
   Content,
@@ -32,7 +32,7 @@ const AppModalDialog = ({
       className={classNames(
         styles.appModalDialog,
         styles[size],
-        size === 'large' && styles.enterAnimation
+        size === 'small' && styles.enterAnimation
       )}
       data-testid="app-modal-dialog"
       id={id}

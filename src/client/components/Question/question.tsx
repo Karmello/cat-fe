@@ -248,7 +248,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
         <AppModalDialog
           open={showQuestionModal}
           loading={isLoadingQuestion}
-          size="large"
+          size="small"
           onClose={handleClose}
           Header={Header}
           Content={Content}

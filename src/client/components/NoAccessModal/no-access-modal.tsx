@@ -40,6 +40,7 @@ const NoAccessModal = () => {
 
   return (
     <AppModalDialog
+      size="tiny"
       open={showNoAccessModal}
       onClose={onClose}
       Header={
