@@ -138,7 +138,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
         text={t('common.buttons.back')}
         disabled={isLoading}
         onClick={onCloseClick}
-        iconName="prev"
+        iconName="CHEVRON_LEFT"
         position="center"
       />
     </>

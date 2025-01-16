@@ -262,7 +262,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
               <AppButton
                 text={t('common.buttons.copyLink')}
                 disabled={!question}
-                iconName="copy"
+                iconName="COPY_OUTLINE"
                 onClick={onCopyLinkBtnClick}
                 size="small"
                 variant="blank"
@@ -270,7 +270,7 @@ const Question = ({ questionId, questionsData, isInModal = false }: Props) => {
               <AppButton
                 text={t('common.buttons.newTab')}
                 disabled={!question}
-                iconName="external"
+                iconName="SHARE_SQUARE"
                 onClick={onOpenBtnClick}
                 size="small"
                 variant="blank"

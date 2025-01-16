@@ -79,7 +79,7 @@ const ProfilePage = () => {
       headerProps={{
         text: t('profilePage.header'),
         iconProps: {
-          name: 'user',
+          name: 'USER',
         },
         rightSlot: isProfileUserAuthUser ? (
           <AppContextMenu items={contextMenuItems} pointing="top right" />

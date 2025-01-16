@@ -82,7 +82,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
             text={t('browseQuestionsPage.buttons.createdBy', {
               username: user.username,
             })}
-            iconName="close"
+            iconName="CLOSE"
             onIconClick={onUserFilterClear}
             centered
           />

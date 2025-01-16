@@ -72,7 +72,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
       Header={
         <AppHeader
           text={t('app.modals.deleteQuestion.header')}
-          iconProps={{ name: 'remove' }}
+          iconProps={{ name: 'CLOSE' }}
           dividing
         />
       }

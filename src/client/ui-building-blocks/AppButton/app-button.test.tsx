@@ -9,13 +9,13 @@ describe('UI building blocks / AppButton', () => {
   })
 
   it('should render button with icon', () => {
-    render(<AppButton iconName="search" />)
+    render(<AppButton iconName="SEARCH" />)
     const icon = screen.getByTestId('app-button-icon')
     expect(icon).toBeInTheDocument()
   })
 
   it('should render button with icon on the right', () => {
-    render(<AppButton iconName="search" iconPosition="right" />)
+    render(<AppButton iconName="SEARCH" iconPosition="right" />)
     const icon = screen.getByTestId('app-button-icon')
     expect(icon).toBeInTheDocument()
   })
@@ -65,7 +65,7 @@ describe('UI building blocks / AppButton', () => {
   })
 
   it('should render loading button', () => {
-    render(<AppButton iconName="search" loading />)
+    render(<AppButton iconName="SEARCH" loading />)
     const icon = screen.getByTestId('app-button-icon')
     expect(icon).not.toBeVisible()
   })

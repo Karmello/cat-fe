@@ -6,17 +6,10 @@ import styles from './app-popup.module.scss'
 type AppPopupProps = {
   children: ReactNode
   text: string
-  position?:
-    | 'top center'
-    | 'top left'
-    | 'top right'
-    | 'left center'
-    | 'right center'
-    | 'bottom center'
 }
 
 const AppPopup = (props: AppPopupProps) => {
-  const { children, text, position = 'top center' } = props
+  const { children, text } = props
 
   if (!text) {
     return children
@@ -26,7 +19,6 @@ const AppPopup = (props: AppPopupProps) => {
     <Popup
       className={styles.appPopup}
       content={text}
-      position={position}
       mouseEnterDelay={0}
       mouseLeaveDelay={0}
       trigger={<div className={styles.trigger}>{children}</div>}

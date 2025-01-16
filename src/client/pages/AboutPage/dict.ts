@@ -4,12 +4,12 @@ export default {
   [Lang.EN]: {
     sections: [
       {
-        icon: 'thumbsUp',
+        icon: 'IDEA',
         header: 'What is "Can Answer That" app ?',
         content: ['-', '-'],
       },
       {
-        icon: 'pointer',
+        icon: 'HAND_POINTER',
         header: 'How to start using it ?',
         content: [
           '- browse through all questions and find something that interests you, the questions are grouped by status and there are search filters you can use to narrow results to more specific',
@@ -19,7 +19,7 @@ export default {
         ],
       },
       {
-        icon: 'write',
+        icon: 'WRITE',
         header: 'When creating new question ...',
         content: [
           '- use only English language',

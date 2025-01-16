@@ -58,12 +58,12 @@ const RandomQuestionPage = () => {
 
   return (
     <AppSegment
-      maxWidth="large"
+      maxWidth="medium"
       centered
       headerProps={{
         text: t('randomQuestionPage.header'),
         iconProps: {
-          name: 'random',
+          name: 'RANDOM',
         },
         marginBottom: 'xsmall',
       }}

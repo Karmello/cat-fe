@@ -76,7 +76,7 @@ const Badge = ({ data }: Props) => {
           iconProps={
             displayEmailConfirmedIcon
               ? {
-                  name: 'checked',
+                  name: 'CHECK',
                   color: 'green',
                   popupText: t('profilePage.badge.emailStatus.confirmed'),
                   position: 'right',
@@ -91,7 +91,7 @@ const Badge = ({ data }: Props) => {
           color="secondary"
         />
         <AppDivider size="xxsmall" />
-        <AppPopup text={countryLabel} position="top center">
+        <AppPopup text={countryLabel}>
           <AppImage src={src} />
         </AppPopup>
       </div>

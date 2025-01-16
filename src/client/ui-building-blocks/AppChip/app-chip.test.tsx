@@ -15,14 +15,14 @@ describe('UI building blocks / AppChip', () => {
   })
 
   it('should render chip with specified icon', () => {
-    render(<AppChip iconName="search" />)
+    render(<AppChip iconName="SEARCH" />)
     const icon = screen.getByTestId('app-icon')
     expect(icon).toBeInTheDocument()
   })
 
   it('should call onIconClick handler when icon is clicked', () => {
     const handleIconClick = jest.fn()
-    render(<AppChip iconName="search" onIconClick={handleIconClick} />)
+    render(<AppChip iconName="SEARCH" onIconClick={handleIconClick} />)
     const icon = screen.getByTestId('app-icon')
     fireEvent.click(icon)
     expect(handleIconClick).toHaveBeenCalled()

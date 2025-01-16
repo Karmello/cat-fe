@@ -73,7 +73,7 @@ const AppFormInput = (props: AppFormInputProps) => {
       <div className={styles.iconContainer}>
         {isPassword && !isClearable && (
           <AppIcon
-            name={displayPassword ? 'displayPassword' : 'hidePassword'}
+            name={displayPassword ? 'EYE' : 'EYE_SLASH'}
             size="small"
             onClick={handlePasswordVisibilityToggle}
             disabled={disabled}
@@ -82,7 +82,7 @@ const AppFormInput = (props: AppFormInputProps) => {
         )}
         {!isPassword && isClearable && value && (
           <AppIcon
-            name="close"
+            name="CLOSE"
             size="small"
             onClick={onClearText}
             disabled={disabled}

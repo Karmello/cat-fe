@@ -18,7 +18,7 @@ const ChipPreview = () => {
         <AppChip text="I am in center" centered />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Icon', marginBottom: 'small' }}>
-        <AppChip text="You can close me" iconName="close" onIconClick={() => null} />
+        <AppChip text="You can close me" iconName="CLOSE" onIconClick={() => null} />
       </AppSegment>
     </>
   )

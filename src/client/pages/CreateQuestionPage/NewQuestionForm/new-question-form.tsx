@@ -70,7 +70,7 @@ const NewQuestionForm = ({
             <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
               <AppButton
                 variant="success"
-                iconName="next"
+                iconName="ARROW_RIGHT"
                 iconPosition="right"
                 text={t('common.buttons.next')}
                 textPosition="right"
@@ -100,7 +100,7 @@ const NewQuestionForm = ({
               type="reset"
               text={t('common.buttons.back')}
               textPosition="left"
-              iconName="prev"
+              iconName="CHEVRON_LEFT"
               fullWidth
               onClick={onBackClick}
             />
@@ -109,7 +109,7 @@ const NewQuestionForm = ({
               text={t('common.buttons.preview')}
               textPosition="right"
               onClick={onPreviewClick}
-              iconName="next"
+              iconName="CHEVRON_RIGHT"
               iconPosition="right"
               disabled={isCreatingQuestion}
             />

@@ -78,7 +78,7 @@ const AppList = ({
               <AppDivider size="large" />
               <AppButton
                 variant="outlined"
-                iconName="scrollTop"
+                iconName="ANGLE_DOUBLE_UP"
                 size="small"
                 position="center"
                 onClick={scrollToTop}

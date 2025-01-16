@@ -86,7 +86,7 @@ const SettingsPage = () => {
       headerProps={{
         text: t('settingsPage.header'),
         iconProps: {
-          name: 'settings',
+          name: 'SETTING',
         },
       }}
       centered

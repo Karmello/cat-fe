@@ -160,7 +160,7 @@ const BrowseQuestionsPage = () => {
         headerProps={{
           text: t('browseQuestionsPage.header'),
           iconProps: {
-            name: 'search',
+            name: 'SEARCH',
           },
         }}
       >

@@ -89,7 +89,7 @@ const Navigation = ({ questionId, questionsData, isDisabled }: Props) => {
     <AppGroup>
       <AppButton
         variant="blank"
-        iconName="prev"
+        iconName="CHEVRON_LEFT"
         size="small"
         onClick={onNavPrevClick}
         id="question-nav-prev"
@@ -105,7 +105,7 @@ const Navigation = ({ questionId, questionsData, isDisabled }: Props) => {
       />
       <AppButton
         variant="blank"
-        iconName="next"
+        iconName="CHEVRON_RIGHT"
         size="small"
         onClick={onNavNextClick}
         id="question-nav-next"

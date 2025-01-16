@@ -19,15 +19,15 @@ const AuthPage = () => {
     return {
       [FormName.AuthenticationForm]: {
         text: t('authPage.login.header'),
-        iconProps: { name: 'login' },
+        iconProps: { name: 'USER_CIRCLE' },
       },
       [FormName.RegistrationForm]: {
         text: t('authPage.register.header'),
-        iconProps: { name: 'register' },
+        iconProps: { name: 'USER_PLUS' },
       },
       [FormName.RecoverPasswordForm]: {
         text: t('authPage.recover.header'),
-        iconProps: { name: 'recover' },
+        iconProps: { name: 'UNLOCK' },
       },
     }
   }, [t])

@@ -31,34 +31,39 @@ const ButtonPreview = () => {
       <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
         <AppGroup>
           <AppButton text="Small" size="small" />
-          <AppButton text="Medium" size="medium" />
+          <AppButton text="Medium" size="medium" variant="info" />
         </AppGroup>
         <AppDivider />
         <AppButton text="Full width" fullWidth />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Icon', marginBottom: 'small' }}>
         <AppGroup>
-          <AppButton text="Approved" iconName="checked" />
-          <AppButton text="Share" iconName="share" variant="outlined" />
-          <AppButton iconName="forward" variant="blank" />
+          <AppButton text="Approved" iconName="CHECK" />
+          <AppButton text="Share" iconName="SHARE" variant="outlined" />
+          <AppButton iconName="ARROW_RIGHT" variant="blank" />
         </AppGroup>
       </AppSegment>
       <AppSegment headerProps={{ text: 'Size + icon', marginBottom: 'small' }}>
         <AppGroup>
-          <AppButton text="Small" size="small" iconName="checked" />
-          <AppButton text="Medium" size="medium" iconName="settings" />
+          <AppButton text="Small" size="small" iconName="CHECK" />
+          <AppButton text="Medium" size="medium" iconName="SETTING" />
         </AppGroup>
         <AppDivider />
         <AppGroup>
-          <AppButton text="Small" size="small" iconName="close" iconPosition="right" />
-          <AppButton text="Medium" size="medium" iconName="next" iconPosition="right" />
+          <AppButton text="Small" size="small" iconName="CLOSE" iconPosition="right" />
+          <AppButton
+            text="Medium"
+            size="medium"
+            iconName="CHEVRON_RIGHT"
+            iconPosition="right"
+          />
         </AppGroup>
       </AppSegment>
       <AppSegment headerProps={{ text: 'Link', marginBottom: 'small' }}>
         <AppButton
           text="Google"
           variant="outlined"
-          iconName="search"
+          iconName="SEARCH"
           href="https://google.com"
         />
       </AppSegment>

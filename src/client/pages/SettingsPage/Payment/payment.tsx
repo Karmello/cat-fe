@@ -36,7 +36,7 @@ const Payment = () => {
             ? t('settingsPage.payment.buttons.seeTransactionDetails')
             : t('settingsPage.payment.buttons.makePayment')
         }
-        iconName={authUser.config.payment ? 'checked' : undefined}
+        iconName={authUser.config.payment ? 'CHECK' : undefined}
         onClick={
           authUser.config.payment ? onTransactionDetailsBtnClick : onMakePaymentBtnClick
         }

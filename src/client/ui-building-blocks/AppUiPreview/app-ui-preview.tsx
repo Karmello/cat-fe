@@ -83,7 +83,7 @@ const AppUiPreview = () => {
         headerProps={{
           text: 'UI Building Blocks',
           iconProps: {
-            name: 'settings',
+            name: 'SETTING',
           },
           size: 'large',
           marginBottom: 'small',

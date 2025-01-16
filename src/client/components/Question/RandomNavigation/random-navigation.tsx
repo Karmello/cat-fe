@@ -26,7 +26,7 @@ const RandomNavigation = ({
       id="question-nav-next"
       variant="outlined"
       size="small"
-      iconName="forward"
+      iconName="ARROW_RIGHT"
       disabled={isLoadingQuestion || isSubmitting}
       onClick={onNextClick}
     />

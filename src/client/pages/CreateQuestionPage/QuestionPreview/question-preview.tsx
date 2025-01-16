@@ -64,7 +64,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
           type="reset"
           text={t('common.buttons.back')}
           textPosition="left"
-          iconName="prev"
+          iconName="CHEVRON_LEFT"
           onClick={onBackClick}
           position="center"
         />

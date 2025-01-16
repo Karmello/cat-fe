@@ -18,7 +18,7 @@ const QuestionPage = () => {
       headerProps={{
         text: t('question.header'),
         iconProps: {
-          name: 'question',
+          name: 'QUESTION_CIRCLE',
         },
         marginBottom: 'xsmall',
       }}

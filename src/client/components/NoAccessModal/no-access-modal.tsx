@@ -46,7 +46,7 @@ const NoAccessModal = () => {
       Header={
         <AppHeader
           text={t('app.modals.noAccess.header')}
-          iconProps={{ name: 'password' }}
+          iconProps={{ name: 'LOCK' }}
           dividing
           dividerProps={{ size: 'xsmall' }}
         />

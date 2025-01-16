@@ -49,28 +49,28 @@ const AppNavigation = ({
           <AppButton
             variant="outlined"
             size="small"
-            iconName="moveToFirst"
+            iconName="ANGLE_DOUBLE_LEFT"
             onClick={() => onPageChange(1)}
             disabled={isDisabled || activePage === 1}
           />
           <AppButton
             variant="outlined"
             size="small"
-            iconName="prev"
+            iconName="CHEVRON_LEFT"
             onClick={() => onPageChange(activePage - 1)}
             disabled={isDisabled || activePage === 1}
           />
           <AppButton
             variant="outlined"
             size="small"
-            iconName="next"
+            iconName="CHEVRON_RIGHT"
             onClick={() => onPageChange(activePage + 1)}
             disabled={isDisabled || activePage === totalPages}
           />
           <AppButton
             variant="outlined"
             size="small"
-            iconName="moveToLast"
+            iconName="ANGLE_DOUBLE_RIGHT"
             onClick={() => onPageChange(totalPages)}
             disabled={isDisabled || activePage === totalPages}
           />

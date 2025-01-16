@@ -16,9 +16,9 @@ import {
 import styles from './activity-list.module.scss'
 
 const CONFIG = {
-  createdAt: 'write',
-  answeredAt: 'checked',
-  reportedAt: 'bug',
+  createdAt: 'WRITE',
+  answeredAt: 'CHECK',
+  reportedAt: 'BUG',
 } as Record<string, IconName>
 
 const ActivityList = () => {

@@ -107,7 +107,7 @@ const CreateQuestionPage = () => {
               ? t('createQuestionPage.headerPreview')
               : t('createQuestionPage.header'),
           iconProps: {
-            name: 'write',
+            name: 'WRITE',
           },
         }}
         maxWidth="medium"
