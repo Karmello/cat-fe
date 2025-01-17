@@ -16,7 +16,7 @@ import AppDivider from '../AppDivider/app-divider'
 type Props = {
   columns: string[]
   rows: object[]
-  mapValue?: (rowData: object, colName: string, i: number) => ReactNode
+  mapValue?: (rowData: object, colName: string) => ReactNode
   Footer?: ReactNode
   showRowNo?: boolean
 }
@@ -42,9 +42,7 @@ const AppTable = ({
         <TableRow key={i}>
           {showRowNo ? <TableCell key={`no_${i}`}>{i + 1}</TableCell> : null}
           {columns.map((colName, j) => (
-            <TableCell key={`${colName}_${i}_${j}`}>
-              {mapValue(row, colName, i)}
-            </TableCell>
+            <TableCell key={`${colName}_${i}_${j}`}>{mapValue(row, colName)}</TableCell>
           ))}
         </TableRow>
       ))}

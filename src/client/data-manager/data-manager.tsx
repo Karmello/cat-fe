@@ -82,7 +82,7 @@ export const DataManager = () => {
   }
 
   const mapValue = useCallback(
-    (rowData: IQuestion, colName: string, rowIndex: number) => {
+    (rowData: IQuestion, colName: string) => {
       const cellValue = rowData[colName]
 
       if (colName === TABLE_COLUMNS[1]) {
@@ -109,7 +109,7 @@ export const DataManager = () => {
         return <>{cellValue}</>
       }
     },
-    [questionCategories]
+    [questionCategories, isFetchingQuestionProposal]
   )
 
   const Footer = (

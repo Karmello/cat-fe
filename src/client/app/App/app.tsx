@@ -14,7 +14,7 @@ const App = () => {
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
-  const { authUser, setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
+  const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
     useAppContext()
 
   const { closeAllModals } = useModalDialogContext()
