@@ -6,7 +6,7 @@ import { Filter } from 'cat-shared/utils'
 import { useAuthenticateUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
 import { useAppContext, usePage } from 'client/hooks'
-import { AppButton, AppDivider, AppGroup, AppParagraph } from 'client/ui-building-blocks'
+import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 
 import {
   DEFAULT_LANG,
@@ -81,11 +81,6 @@ const LoginForm = () => {
 
   const onForgotPasswordClick = () => {
     setAuthForm(FormName.RecoverPasswordForm)
-    window.scrollTo(0, 0)
-  }
-
-  const onRegisterClick = () => {
-    setAuthForm(FormName.RegistrationForm)
     window.scrollTo(0, 0)
   }
 
