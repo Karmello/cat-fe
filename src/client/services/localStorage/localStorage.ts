@@ -36,9 +36,20 @@ const removeLocalItem = (path: string): void => {
   window.localStorage.setItem(ROOT_KEY, JSON.stringify(currentValue))
 }
 
-export const setLocalAuthUser = ({ id, token }: { id: string; token: string }): void => {
+export const setLocalAuthUser = ({
+  id,
+  token,
+  isAdmin,
+}: {
+  id: string
+  token: string
+  isAdmin?: boolean
+}): void => {
   setLocalValue('authUser.id', id)
   setLocalValue('authUser.token', token)
+  if (isAdmin) {
+    setLocalValue('authUser.isAdmin', 'true')
+  }
 }
 
 export const setLocalUserConfig = (id: string, lang?: Lang, theme?: Theme): void => {
@@ -52,9 +63,14 @@ export const setLocalUserConfig = (id: string, lang?: Lang, theme?: Theme): void
 
 export const removeLocalAuthUser = (): void => {
   removeLocalItem('authUser.token')
+  removeLocalItem('authUser.isAdmin')
 }
 
-export const getLocalAuthUser = (): { id?: string; token?: string } => {
+export const getLocalAuthUser = (): {
+  id?: string
+  token?: string
+  isAdmin?: boolean
+} => {
   return getLocalValue('authUser') || {}
 }
 

@@ -67,6 +67,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
 
   return (
     <AppModalDialog
+      size="tiny"
       open={showDeleteQuestionModal}
       onClose={onCloseClick}
       Header={

@@ -14,7 +14,7 @@ const App = () => {
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
-  const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
+  const { authUser, setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
     useAppContext()
 
   const { closeAllModals } = useModalDialogContext()
@@ -64,13 +64,21 @@ const App = () => {
     if (pathname === '/ui') {
       return <AppUiPreview />
     }
-    if (pathname === '/data') {
-      return (
-        <QueryClientProvider client={queryClient}>
-          <DataManager />
-        </QueryClientProvider>
-      )
-    }
+  }
+
+  const localAuthUser = getLocalAuthUser?.()
+
+  if (
+    pathname === '/data' &&
+    localAuthUser &&
+    localAuthUser.token &&
+    Boolean(localAuthUser.isAdmin)
+  ) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <DataManager />
+      </QueryClientProvider>
+    )
   }
 
   return (

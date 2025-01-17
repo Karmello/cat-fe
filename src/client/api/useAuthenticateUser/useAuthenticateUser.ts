@@ -12,6 +12,7 @@ import {
 
 type TData = {
   user: IUser
+  isAdmin?: boolean
 }
 
 type TError = {
@@ -45,7 +46,7 @@ export default ({ authType, onSuccess, onError }: Args) => {
     if (res.ok) {
       const token = res.headers.get(X_AUTH_TOKEN)
       const body = (await res.json()) as TData
-      setLocalAuthUser({ id: body.user._id.toString(), token })
+      setLocalAuthUser({ id: body.user._id.toString(), token, isAdmin: body.isAdmin })
       return Promise.resolve(body)
     } else {
       removeLocalAuthUser()

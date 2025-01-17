@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-export type TData = {
+export type TGetProposedQuestionsData = {
   count: number
   data: IQuestion[]
 }
@@ -26,7 +26,7 @@ export const useGetProposedQuestions = () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as TData
+      const body = (await res.json()) as TGetProposedQuestionsData
       body.data.sort((a, b) => a.createdAt - b.createdAt)
       return Promise.resolve(body)
     } else {
@@ -35,11 +35,11 @@ export const useGetProposedQuestions = () => {
     }
   }
 
-  return useQuery<TData, TError>(
+  return useQuery<TGetProposedQuestionsData, TError>(
     [ApiUrlPath.GetProposedQuestions],
     getProposedQuestions,
     {
-      enabled: true,
+      enabled: false,
       keepPreviousData: true,
       cacheTime: 0,
     }

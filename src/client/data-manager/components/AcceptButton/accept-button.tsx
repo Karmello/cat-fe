@@ -1,39 +1,54 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 
-import { IQuestion } from 'cat-shared/utils'
+import { ApiUrlPath, IQuestion } from 'cat-shared/utils'
 import { AppButton } from 'client/ui-building-blocks'
 import { useCreateQuestion } from 'client/api'
 
-import { useDeleteProposedQuestions } from '../../api'
+import { type TGetProposedQuestionsData, useDeleteProposedQuestions } from '../../api'
 
 type Props = {
   question: IQuestion
   disabled: boolean
-  onSuccess: () => void
 }
 
-export const AcceptButton = ({ question, disabled, onSuccess }: Props) => {
+export const AcceptButton = ({ question, disabled }: Props) => {
+  const queryClient = useQueryClient()
+
   const [loading, setLoading] = useState<boolean>(false)
 
   const { mutateAsync: createQuestion } = useCreateQuestion()
-
   const { mutateAsync: deleteProposedQuestions } = useDeleteProposedQuestions()
+
+  const questionId = question._id.toString()
 
   const onAcceptBtnClick = async () => {
     setLoading(true)
     await createQuestion(question)
-    await deleteProposedQuestions({ questionIds: [question._id.toString()] })
+    await deleteProposedQuestions({ questionIds: [questionId] })
+
+    queryClient.setQueryData(
+      [ApiUrlPath.GetProposedQuestions],
+      ({ count, data }: TGetProposedQuestionsData) => {
+        return {
+          count: count - 1,
+          data: data.filter(item => item._id !== questionId),
+        }
+      }
+    )
+
     setLoading(false)
-    onSuccess()
   }
 
-  return (
-    <AppButton
-      variant="success"
-      text="Accept"
-      onClick={onAcceptBtnClick}
-      loading={loading}
-      disabled={disabled}
-    />
-  )
+  return useMemo(() => {
+    return (
+      <AppButton
+        variant="success"
+        text="Accept"
+        onClick={onAcceptBtnClick}
+        loading={loading}
+        disabled={disabled}
+      />
+    )
+  }, [loading, disabled])
 }

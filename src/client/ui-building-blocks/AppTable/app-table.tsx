@@ -18,6 +18,7 @@ type Props = {
   rows: object[]
   mapValue?: (rowData: object, colName: string, i: number) => ReactNode
   Footer?: ReactNode
+  showRowNo?: boolean
 }
 
 const AppTable = ({
@@ -25,10 +26,12 @@ const AppTable = ({
   rows,
   mapValue = (rowData, colName) => <>{rowData[colName]}</>,
   Footer = null,
+  showRowNo = false,
 }: Props) => (
   <Table celled>
     <TableHeader>
       <TableRow>
+        {showRowNo ? <TableHeaderCell key="no">no</TableHeaderCell> : null}
         {columns.map(colName => (
           <TableHeaderCell key={colName}>{colName}</TableHeaderCell>
         ))}
@@ -37,6 +40,7 @@ const AppTable = ({
     <TableBody>
       {rows.map((row, i) => (
         <TableRow key={i}>
+          {showRowNo ? <TableCell key={`no_${i}`}>{i + 1}</TableCell> : null}
           {columns.map((colName, j) => (
             <TableCell key={`${colName}_${i}_${j}`}>
               {mapValue(row, colName, i)}
@@ -57,7 +61,9 @@ const AppTable = ({
     {Footer ? (
       <TableFooter>
         <TableRow>
-          <TableHeaderCell colSpan={columns.length}>{Footer}</TableHeaderCell>
+          <TableHeaderCell colSpan={showRowNo ? columns.length + 1 : columns.length}>
+            {Footer}
+          </TableHeaderCell>
         </TableRow>
       </TableFooter>
     ) : null}

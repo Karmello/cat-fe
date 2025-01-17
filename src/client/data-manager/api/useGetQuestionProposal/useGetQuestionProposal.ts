@@ -3,10 +3,6 @@ import { useQuery } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-type TData = {
-  data: IQuestion
-}
-
 type TError = {
   msg: AppMsg
 }
@@ -29,7 +25,7 @@ export const useGetQuestionProposal = () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as TData
+      const body = (await res.json()) as IQuestion
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError
@@ -37,9 +33,13 @@ export const useGetQuestionProposal = () => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetQuestionProposal], getQuestionProposal, {
-    enabled: false,
-    cacheTime: 0,
-    keepPreviousData: true,
-  })
+  return useQuery<IQuestion, TError>(
+    [ApiUrlPath.GetQuestionProposal],
+    getQuestionProposal,
+    {
+      enabled: false,
+      cacheTime: 0,
+      keepPreviousData: true,
+    }
+  )
 }
