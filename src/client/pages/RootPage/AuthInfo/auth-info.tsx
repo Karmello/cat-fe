@@ -16,7 +16,7 @@ const AuthInfo = () => {
   const onRegisterBtnClick = useCallback(() => {
     setAuthForm(FormName.RegistrationForm)
     navigateTo({ path: '/auth' })
-  }, [])
+  }, [setAuthForm, navigateTo])
 
   return (
     <div style={{ height: '80px', border: '1px solid transparent' }}>
