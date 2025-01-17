@@ -14,25 +14,36 @@ type Props = {
   }
 }
 
-const Stats = ({ data }: Props) => {
+const Stat = ({ count, dictPath }: { count: number; dictPath: string }) => {
   const { t } = useTranslation()
 
   return (
+    <div>
+      <AppHeader text={formatNumber(count)} size="xxlarge" centered />
+      <AppParagraph text={t(dictPath, { count })} centered />
+    </div>
+  )
+}
+
+const Stats = ({ data }: Props) => {
+  const items = [
+    {
+      count: data?.count.answers,
+      dictPath: 'profilePage.stats.answer',
+    },
+    {
+      count: data?.count.questions,
+      dictPath: 'profilePage.stats.question',
+    },
+  ]
+
+  return (
     <AppSectionLayout autoWrap>
-      <div>
-        <AppHeader text={formatNumber(data?.count?.answers)} size="xxlarge" centered />
-        <AppParagraph
-          text={t('profilePage.stats.answer', { count: data?.count.answers })}
-          centered
-        />
-      </div>
-      <div>
-        <AppHeader text={formatNumber(data?.count?.questions)} size="xxlarge" centered />
-        <AppParagraph
-          text={t('profilePage.stats.question', { count: data?.count.questions })}
-          centered
-        />
-      </div>
+      {items
+        .sort((a, b) => b.count - a.count)
+        .map(({ count, dictPath }, i) => (
+          <Stat key={i} count={count} dictPath={dictPath} />
+        ))}
     </AppSectionLayout>
   )
 }

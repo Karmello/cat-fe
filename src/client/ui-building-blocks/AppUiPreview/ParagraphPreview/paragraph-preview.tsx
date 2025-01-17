@@ -9,11 +9,31 @@ const ParagraphPreview = ({ theme }: Props) => {
   return (
     <>
       <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
-        <AppParagraph text="Small" size="small" marginBottom="xsmall" centered />
-        <AppParagraph text="Medium" size="medium" marginBottom="xsmall" centered />
-        <AppParagraph text="Large" size="large" marginBottom="xsmall" centered />
-        <AppParagraph text="Extra large" size="xlarge" marginBottom="xsmall" centered />
-        <AppParagraph text="Double extra large" size="xxlarge" centered />
+        <AppParagraph
+          text={'This is a small size text. '.repeat(25)}
+          size="small"
+          marginBottom="xsmall"
+        />
+        <AppParagraph
+          text={'This is a medium size text. '.repeat(25)}
+          size="medium"
+          marginBottom="xsmall"
+        />
+        <AppParagraph
+          text={'This is a large size text. '.repeat(25)}
+          size="large"
+          marginBottom="xsmall"
+        />
+        <AppParagraph
+          text={'This is an extra large size text. '.repeat(15)}
+          size="xlarge"
+          marginBottom="xsmall"
+        />
+        <AppParagraph
+          text={'This is a double extra large size text. '.repeat(5)}
+          size="xxlarge"
+          centered
+        />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Loading', marginBottom: 'small' }}>
         <AppParagraph

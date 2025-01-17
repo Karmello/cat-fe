@@ -14,33 +14,45 @@ type Props = {
   }
 }
 
+const Stat = ({ count, label }: { count: string; label: string }) => {
+  return (
+    <div>
+      <AppHeader text={count} size="xxlarge" centered />
+      <AppParagraph text={label} centered />
+    </div>
+  )
+}
+
 const Stats = ({ stats }: Props) => {
   const { t } = useTranslation()
 
   return useMemo(() => {
-    const usersCount = formatNumber(stats.count.users)
-    const questionsCount = formatNumber(stats.count.questions)
-    const answersCount = formatNumber(stats.count.answers)
-
-    const usersLabel = t('homePage.stats.user', { count: stats.count.users })
-    const questionsLabel = t('homePage.stats.question', { count: stats.count.questions })
-    const answersLabel = t('homePage.stats.answer', { count: stats.count.answers })
+    const data = [
+      {
+        countNum: stats.count.users,
+        count: formatNumber(stats.count.users),
+        label: t('homePage.stats.user', { count: stats.count.users }),
+      },
+      {
+        countNum: stats.count.questions,
+        count: formatNumber(stats.count.questions),
+        label: t('homePage.stats.question', { count: stats.count.questions }),
+      },
+      {
+        countNum: stats.count.answers,
+        count: formatNumber(stats.count.answers),
+        label: t('homePage.stats.answer', { count: stats.count.answers }),
+      },
+    ]
 
     return (
       <div data-testid="home-stats">
         <AppSectionLayout autoWrap>
-          <div>
-            <AppHeader text={answersCount} size="xxlarge" centered />
-            <AppParagraph text={answersLabel} centered />
-          </div>
-          <div>
-            <AppHeader text={questionsCount} size="xxlarge" centered />
-            <AppParagraph text={questionsLabel} centered />
-          </div>
-          <div>
-            <AppHeader text={usersCount} size="xxlarge" centered />
-            <AppParagraph text={usersLabel} centered />
-          </div>
+          {data
+            .sort((a, b) => a.countNum - b.countNum)
+            .map(({ count, label }, i) => (
+              <Stat key={i} count={count} label={label} />
+            ))}
         </AppSectionLayout>
       </div>
     )

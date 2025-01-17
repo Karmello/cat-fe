@@ -93,18 +93,20 @@ const ReportQuestionModal = ({ questionId }: Props) => {
 
   return (
     <AppModalDialog
+      size="tiny"
       open={showReportQuestionModal}
       Header={
         <AppHeader
           text={t('app.modals.reportQuestion.header')}
           iconProps={{ name: 'BUG' }}
           dividing
+          dividerProps={{ size: 'xsmall' }}
         />
       }
       Content={
         <>
           <AppParagraph text={t('app.modals.reportQuestion.description')} />
-          <AppDivider />
+          <AppDivider size="small" />
           <Form>
             <Controller
               control={control}
@@ -131,7 +133,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
       Actions={
         <AppGroup position="center">
           <AppButton
-            variant="warning"
+            variant="error"
             size="small"
             text={t('common.buttons.report')}
             loading={isCreatingReport}

@@ -77,7 +77,6 @@ const Badge = ({ data }: Props) => {
             displayEmailConfirmedIcon
               ? {
                   name: 'CHECK',
-                  color: 'green',
                   popupText: t('profilePage.badge.emailStatus.confirmed'),
                   position: 'right',
                   size: 'large',

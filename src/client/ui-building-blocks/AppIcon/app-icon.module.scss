@@ -1,10 +1,6 @@
 .appIcon {
   margin: 0 !important;
 
-  &.defaultColor {
-    color: var(--icon-color) !important;
-  }
-
   &.disabled {
     opacity: 0.5 !important;
   }
@@ -15,20 +11,51 @@
 
   // size
   &.small {
-    font-size: var(--icon-color-small) !important;
+    font-size: var(--icon-size-small) !important;
   }
 
   &.medium {
-    font-size: var(--icon-color-medium) !important;
+    font-size: var(--icon-size-medium) !important;
   }
 
   &.large {
-    font-size: var(--icon-color-large) !important;
+    font-size: var(--icon-size-large) !important;
+  }
+
+  &.xlarge {
+    font-size: var(--icon-size-xlarge) !important;
   }
 
   &.small,
   &.medium,
-  &.large {
+  &.large,
+  &.xlarge {
     height: auto;
+  }
+
+  // variant
+
+  &.success {
+    color: var(--success-color) !important;
+    filter: brightness(115%);
+  }
+
+  &.info {
+    color: var(--info-color) !important;
+    filter: brightness(225%);
+  }
+
+  &.warning {
+    color: var(--warning-color) !important;
+    filter: brightness(115%);
+  }
+
+  &.error {
+    color: var(--error-color) !important;
+    filter: brightness(140%);
+  }
+
+  &.dark {
+    color: var(--btn-text-color) !important;
   }
 }

@@ -9,32 +9,29 @@ const HeaderPreview = ({ theme }: Props) => {
   return (
     <>
       <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>
-        <AppHeader text="Small" size="small" marginBottom="xsmall" centered />
-        <AppHeader text="Medium" size="medium" marginBottom="xsmall" centered />
-        <AppHeader text="Large" size="large" marginBottom="xsmall" centered />
-        <AppHeader text="Extra large" size="xlarge" marginBottom="xsmall" centered />
-        <AppHeader text="Double extra large" size="xxlarge" centered />
-      </AppSegment>
-      <AppSegment headerProps={{ text: 'With an icon', marginBottom: 'small' }}>
         <AppHeader
-          text="Small"
+          text={'This is a small size text. '.repeat(25)}
           size="small"
-          iconProps={{ name: 'PICTURE' }}
           marginBottom="xsmall"
-          centered
         />
         <AppHeader
-          text="Medium"
+          text={'This is a medium size text. '.repeat(25)}
           size="medium"
-          iconProps={{ name: 'BUG' }}
           marginBottom="xsmall"
-          centered
         />
         <AppHeader
-          text="Large"
+          text={'This is a large size text. '.repeat(25)}
           size="large"
-          iconProps={{ name: 'CHECK' }}
           marginBottom="xsmall"
+        />
+        <AppHeader
+          text={'This is an extra large size text. '.repeat(15)}
+          size="xlarge"
+          marginBottom="xsmall"
+        />
+        <AppHeader
+          text={'This is a double extra large size text. '.repeat(5)}
+          size="xxlarge"
           centered
         />
       </AppSegment>

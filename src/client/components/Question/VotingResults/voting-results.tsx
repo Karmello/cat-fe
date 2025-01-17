@@ -1,4 +1,5 @@
 import { IQuestion } from 'cat-shared/utils'
+import { AppDivider, AppGroup, AppIcon } from 'client/ui-building-blocks'
 
 import AnswersListItem from '../AnswersListItem/answers-list-item'
 
@@ -24,6 +25,10 @@ const VotingResults = ({ question }: Props) => {
     }
   })
 
+  const fullyCorrect =
+    question.correctOptions.sort((a, b) => a - b).toString() ===
+    question.answeredStats.byRequestor.sort((a, b) => a - b).toString()
+
   return (
     <>
       {statsData
@@ -46,6 +51,15 @@ const VotingResults = ({ question }: Props) => {
             />
           )
         })}
+      <AppDivider />
+      <AppGroup position="center">
+        {fullyCorrect ? (
+          <AppIcon name="THUMBS_UP" variant="success" size="xlarge" />
+        ) : null}
+        {!fullyCorrect ? (
+          <AppIcon name="THUMBS_DOWN" variant="error" size="xlarge" />
+        ) : null}
+      </AppGroup>
     </>
   )
 }

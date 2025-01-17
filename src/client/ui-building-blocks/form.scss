@@ -162,9 +162,6 @@ $listMaxHeight: 293px;
 
 .appFormSelect div[role='listbox'],
 .appFormAutoComplete div[role='combobox'] {
-  i {
-    color: var(--icon-color) !important;
-  }
   i.dropdown {
     position: absolute !important;
     top: 6px !important;

@@ -39,6 +39,15 @@ const IconsPreview = () => {
           ))}
         </AppGroup>
       </AppSegment>
+      <AppSegment headerProps={{ text: 'Extra large', marginBottom: 'small' }}>
+        <AppGroup gapSize="medium">
+          {keys(APP_ICONS).map((iconName: IconName) => (
+            <AppPopup key={iconName} text={iconName}>
+              <AppIcon name={iconName} size="xlarge" />
+            </AppPopup>
+          ))}
+        </AppGroup>
+      </AppSegment>
     </>
   )
 }

@@ -39,7 +39,7 @@ export type IconName =
   | 'WARNING_SIGN'
   | 'WRITE'
 
-export type IconColor = 'green' | 'yellow'
+export type IconVariant = 'success' | 'info' | 'warning' | 'error' | 'dark'
 
 export type Size =
   | 'xxsmall'

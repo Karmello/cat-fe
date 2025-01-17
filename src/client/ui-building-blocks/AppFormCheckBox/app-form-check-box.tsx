@@ -1,5 +1,5 @@
 import { Form } from 'client/semantic-imports'
-import { AppParagraph } from 'client/ui-building-blocks'
+import { AppDivider, AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './app-form-check-box.module.scss'
 import './app-form-check-box.scss'
@@ -28,23 +28,29 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
         }
 
         return (
-          <Form.Checkbox
-            className={styles.appFormCheckBox}
-            key={value}
-            label={
-              <div className={styles.optionContainer}>
-                <div>
-                  <Form.Checkbox value={value} checked={currentValues.includes(value)} />
+          <>
+            <Form.Checkbox
+              className={styles.appFormCheckBox}
+              key={value}
+              label={
+                <div className={styles.optionContainer}>
+                  <div>
+                    <Form.Checkbox
+                      value={value}
+                      checked={currentValues.includes(value)}
+                    />
+                  </div>
+                  <div>
+                    <AppParagraph text={label} />
+                  </div>
                 </div>
-                <div>
-                  <AppParagraph text={label} />
-                </div>
-              </div>
-            }
-            checked={currentValues.includes(value)}
-            disabled={disabled}
-            onChange={handleChange}
-          />
+              }
+              checked={currentValues.includes(value)}
+              disabled={disabled}
+              onChange={handleChange}
+            />
+            <AppDivider size="xxsmall" />
+          </>
         )
       })}
     </div>

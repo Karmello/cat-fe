@@ -25,9 +25,9 @@ $avatar-size: 300px;
   --lh-xsmall: 0.5rem;
   --lh-small: 1.1rem;
   --lh-medium: 1.25rem;
-  --lh-large: 1.35rem;
-  --lh-xlarge: 1.5rem;
-  --lh-xxlarge: 4rem;
+  --lh-large: 1.6rem;
+  --lh-xlarge: 2rem;
+  --lh-xxlarge: 3.2rem;
 
   // border-width
   --border-width-small: 0.07rem;
@@ -38,9 +38,10 @@ $avatar-size: 300px;
   --border-radius-medium: 0.5rem;
 
   // icon
-  --icon-color-small: 0.85rem;
-  --icon-color-medium: 1.25rem;
-  --icon-color-large: 1.65rem;
+  --icon-size-small: 0.85rem;
+  --icon-size-medium: 1.25rem;
+  --icon-size-large: 1.65rem;
+  --icon-size-xlarge: 2.5rem;
 
   // gaps
   --gap-xxsmall: 4px;
