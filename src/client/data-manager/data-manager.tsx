@@ -50,7 +50,7 @@ export const DataManager = () => {
 
   useEffect(() => {
     fetchProposedQuestions()
-  }, [])
+  }, [fetchProposedQuestions])
 
   const onGenerateQuestionBtnClick = async () => {
     const res = await fetchQuestionProposal()
