@@ -10,17 +10,20 @@ import {
   TableFooter,
 } from 'client/semantic-imports'
 
+import AppParagraph from '../AppParagraph/app-paragraph'
+import AppDivider from '../AppDivider/app-divider'
+
 type Props = {
   columns: string[]
   rows: object[]
-  mapValue?: (rowData: object, colName: string, cellValue: unknown) => ReactNode
+  mapValue?: (rowData: object, colName: string, i: number) => ReactNode
   Footer?: ReactNode
 }
 
 const AppTable = ({
   columns,
   rows,
-  mapValue = (rowData, colName, cellValue) => <>{cellValue}</>,
+  mapValue = (rowData, colName) => <>{rowData[colName]}</>,
   Footer = null,
 }: Props) => (
   <Table celled>
@@ -34,13 +37,22 @@ const AppTable = ({
     <TableBody>
       {rows.map((row, i) => (
         <TableRow key={i}>
-          {columns.map((colName, i) => (
-            <TableCell key={`${colName}_${i}`}>
-              {mapValue(row, colName, row[colName])}
+          {columns.map((colName, j) => (
+            <TableCell key={`${colName}_${i}_${j}`}>
+              {mapValue(row, colName, i)}
             </TableCell>
           ))}
         </TableRow>
       ))}
+      {!rows.length ? (
+        <TableRow>
+          <TableCell colSpan={columns.length}>
+            <AppDivider />
+            <AppParagraph size="medium" text="Nothing to display" centered />
+            <AppDivider />
+          </TableCell>
+        </TableRow>
+      ) : null}
     </TableBody>
     {Footer ? (
       <TableFooter>
