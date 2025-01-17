@@ -6,9 +6,4 @@ export default {
     [ValidationErrorCode.IncorrectPassword]: 'incorrect password',
     [ValidationErrorCode.NoSuchEmail]: 'no such email',
   },
-  [Lang.PL]: {
-    [ValidationErrorCode.AlreadyTaken]: 'jest w użyciu',
-    [ValidationErrorCode.IncorrectPassword]: 'niepoprawne hasło',
-    [ValidationErrorCode.NoSuchEmail]: 'adresu nie ma w bazie',
-  },
 }

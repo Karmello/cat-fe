@@ -21,10 +21,12 @@ export default {
           settings: 'Settings',
           logout: 'Log out',
           login: 'Log in',
+          register: 'Register',
         },
       },
       loggedInAs: 'Logged in as',
       loggedOut: 'Logged out',
+      dontHaveAnAccount: "Don't have an account yet ? Click to register",
     },
     footer: {
       section1: {
@@ -48,54 +50,6 @@ export default {
       buttons: {
         send: 'Send activation link',
         sent: 'Activation link sent',
-      },
-    },
-  },
-  [Lang.PL]: {
-    topBar: {
-      appName: APP_NAME,
-      appNameShort: APP_NAME_SHORT,
-      browse: {
-        label: 'Przeglądaj',
-        items: {
-          all: 'Wszystkie sondy',
-          random: 'Losowo',
-        },
-      },
-      create: 'Dodaj',
-      menu: {
-        label: 'Konto',
-        items: {
-          profile: 'Profil',
-          settings: 'Ustawienia',
-          logout: 'Wyloguj',
-          login: 'Zaloguj',
-        },
-      },
-      loggedInAs: 'Zalogowano jako',
-      loggedOut: 'Nie zalogowano',
-    },
-    footer: {
-      section1: {
-        header: 'Aplikacja',
-        content:
-          "Numbers Don't Lie ma ułatwiać pozyskiwanie opinii, gromadzić i udostępniać wiarygodne i niezmanipulowane statystyki. Będąc stałym użytkownikiem możesz przyczynić się do zbudowania autentycznego źródła informacji.",
-      },
-      section2: {
-        header: 'Kontakt',
-        content: 'Napisz do nas, jeśli masz jakieś pytania, uwagi lub sugestie.',
-      },
-      section3: {
-        header: 'Darowizna',
-        content:
-          'Jeśli masz ochotę, możesz nas wspomóc przesyłając darowiznę przy użyciu serwisu STRIPE PAYMENTS.',
-      },
-    },
-    activationBox: {
-      description: 'Proszę potwierdź swój adres email w celu aktywacji konta.',
-      buttons: {
-        send: 'Wyślij link aktywacyjny',
-        sent: 'Link aktywacyjny wysłany',
       },
     },
   },

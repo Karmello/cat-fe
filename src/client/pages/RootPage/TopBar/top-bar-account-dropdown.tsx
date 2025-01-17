@@ -5,13 +5,14 @@ import { Menu, Dropdown } from 'client/semantic-imports'
 import { AppHeader } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { removeLocalAuthUser, killUserSocket, killQuestionSocket } from 'client/services'
+import { FormName } from 'client/utils'
 
 import styles from './top-bar.module.scss'
 import './top-bar.scss'
 
 type Props = {
   accountStatus: AccountStatus
-  getOnClickHandler: (path: string) => () => void
+  getOnClickHandler: (path: string, action?: string) => () => void
 }
 
 const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
@@ -78,13 +79,26 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
               />
             </Dropdown.Item>
           ) : (
-            <Dropdown.Item onClick={getOnClickHandler('/auth')}>
-              <AppHeader
-                text={t('rootPage.topBar.menu.items.login')}
-                color="light"
-                size="small"
-              />
-            </Dropdown.Item>
+            <>
+              <Dropdown.Item
+                onClick={getOnClickHandler('/auth', FormName.AuthenticationForm)}
+              >
+                <AppHeader
+                  text={t('rootPage.topBar.menu.items.login')}
+                  color="light"
+                  size="small"
+                />
+              </Dropdown.Item>
+              <Dropdown.Item
+                onClick={getOnClickHandler('/auth', FormName.RegistrationForm)}
+              >
+                <AppHeader
+                  text={t('rootPage.topBar.menu.items.register')}
+                  color="light"
+                  size="small"
+                />
+              </Dropdown.Item>
+            </>
           )}
         </Dropdown.Menu>
       </Dropdown>

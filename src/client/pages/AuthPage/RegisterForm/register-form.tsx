@@ -30,11 +30,7 @@ import PasswordInput from './fields/password-input'
 
 import styles from './register-form.module.scss'
 
-type Props = {
-  setActiveForm: (name: FormName) => void
-}
-
-const RegisterForm = ({ setActiveForm }: Props) => {
+const RegisterForm = () => {
   const { t, i18n } = useTranslation()
 
   const [apiErrors, setApiErrors] = useState(null)
@@ -45,6 +41,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
     setAuthUser,
     setRedirectQuestionId,
     redirectQuestionId,
+    setAuthForm,
   } = useAppContext()
 
   const { recaptchaSiteKey } = useEnvContext()
@@ -92,7 +89,7 @@ const RegisterForm = ({ setActiveForm }: Props) => {
   }
 
   const onLoginClick = () => {
-    setActiveForm(FormName.AuthenticationForm)
+    setAuthForm(FormName.AuthenticationForm)
     window.scrollTo(0, 0)
   }
 

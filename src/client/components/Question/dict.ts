@@ -38,42 +38,4 @@ export default {
       [QuestionType.MultiChoice]: 'Multiple choice',
     },
   },
-  [Lang.PL]: {
-    header: 'Sonda',
-    nav: {
-      info: '{{ current }} z {{ total }}',
-      info_page: '{{ current }} z {{ total }} (#{{pageNo}})',
-    },
-    contextMenu: {
-      items: {
-        report: 'Zgłoś',
-        delete: 'Usuń',
-      },
-      msgs: {
-        linkCopied: 'Link skopiowany',
-        open: 'Otwórz',
-      },
-    },
-    buttons: {
-      follow: 'Obserwuj',
-      unfollow: 'Obserwujesz',
-    },
-    info: {
-      creationTimePassed: 'Utworzono {{ timePassed }}',
-      terminationTimePassed: 'Zakończono {{ timePassed }}',
-      submissionTimePassed: 'Odpowiedziano {{ timePassed }}',
-      creationDateTime: '({{ dateTime }})',
-      submittedTimes_one: 'Odpowiedział {{ count }} użytkownik',
-      submittedTimes: 'Odpowiedziało {{ count }} użytkowników',
-    },
-    content: {
-      total: 'Razem',
-      average: 'Średnia',
-      correctAnswer: 'Poprawna odpowiedź',
-    },
-    type: {
-      [QuestionType.SingleChoice]: 'Pojedynczy wybór',
-      [QuestionType.MultiChoice]: 'Wielokrotny wybór',
-    },
-  },
 }

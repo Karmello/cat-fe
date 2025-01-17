@@ -29,29 +29,4 @@ export default {
       header: 'Most popular questions',
     },
   },
-  [Lang.PL]: {
-    stats: {
-      user_one: 'użytkownik',
-      user: 'użytkowników',
-      question_one: 'sonda',
-      question: 'sond(y)',
-      answer_one: 'zagłosowanie',
-      answer: 'zagłosowan(ia)',
-    },
-    latestSurveys: {
-      button: 'Najnowsze sondy',
-    },
-    createNewQuestion: {
-      button: 'Utwórz sondę',
-    },
-    goToAuthPage: {
-      button: 'Zaloguj / Zarejestruj',
-    },
-    topUsers: {
-      header: 'Najaktywniejsi użytkownicy',
-    },
-    topQuestions: {
-      header: 'Najpopularniejsze sondy',
-    },
-  },
 }

@@ -31,34 +31,4 @@ export default {
       '- when searching by text, content of both - question title as well as its options - will be checked',
     ],
   },
-  [Lang.PL]: {
-    header: 'Sondy',
-    fields: {
-      filter: {
-        [Filter.All]: 'Wszystkie',
-        [Filter.Created]: 'Moje',
-        [Filter.Answered]: 'Zagłosowałem',
-        [Filter.NotAnswered]: 'Oczekujące',
-        [Filter.Followed]: 'Obserwowane',
-      },
-      categories: {
-        label: 'Kategorie',
-        placeholder: 'wybierz ...',
-      },
-      search: {
-        label: 'Tekst',
-        placeholder: 'słowo_a słowo_b   lub   "dokładna fraza"',
-      },
-    },
-    list: {
-      total: 'Znaleziono {{ count }}',
-    },
-    buttons: {
-      createdBy: 'Utworzone przez {{ username }}',
-    },
-    messages: [
-      '- filtrując przez kategorie, wyświetlone zostaną sondy, które należą do przynajmniej jednej z wybranych przez ciebie kategorii',
-      '- tekst wyszukiwany jest w opisie sondy i w jej opcjach',
-    ],
-  },
 }

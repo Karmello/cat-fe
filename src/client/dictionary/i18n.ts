@@ -37,24 +37,6 @@ const resources = {
       question: questionDict[Lang.EN],
     },
   },
-  [Lang.PL]: {
-    translation: {
-      common: commonDict[Lang.PL],
-      apiMsgs: apiMsgsDict[Lang.PL],
-      apiValidationErrors: apiValidationErrors[Lang.PL],
-      app: appDict[Lang.PL],
-      rootPage: rootPageDict[Lang.PL],
-      authPage: authPageDict[Lang.PL],
-      homePage: homePageDict[Lang.PL],
-      aboutPage: aboutPageDict[Lang.PL],
-      browseQuestionsPage: browseQuestionsPageDict[Lang.PL],
-      createQuestionPage: createQuestionPageDict[Lang.PL],
-      profilePage: profilePageDict[Lang.PL],
-      settingsPage: settingsPageDict[Lang.PL],
-      randomQuestionPage: randomQuestionPageDict[Lang.PL],
-      question: questionDict[Lang.PL],
-    },
-  },
 }
 
 i18next.use(initReactI18next).init({

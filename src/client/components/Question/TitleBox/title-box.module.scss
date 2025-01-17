@@ -1,14 +1,14 @@
 .titleBox {
   .flex {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     flex-flow: row nowrap;
 
-    .textContainer {
+    > div:first-child {
       flex: 1;
     }
 
-    .avatarContainer {
+    > div:last-child {
       text-align: right;
       margin-left: 28px;
     }

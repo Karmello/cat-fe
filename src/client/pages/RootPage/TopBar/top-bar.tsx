@@ -4,6 +4,7 @@ import classNames from 'classnames'
 import { Menu } from 'client/semantic-imports'
 import { useAppContext, usePage } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
+import { FormName } from 'client/utils'
 
 import TopBarMobile from './top-bar-mobile'
 import TopBarDesktop from './top-bar-desktop'
@@ -14,15 +15,18 @@ import './top-bar.scss'
 const TopBar = () => {
   const { pathname, search } = useLocation()
   const { navigateTo } = usePage()
-  const { authUser, setRedirectQuestionId } = useAppContext()
+  const { authUser, setRedirectQuestionId, setAuthForm } = useAppContext()
 
   const accountStatus = getAccountStatus(authUser)
 
-  const getOnClickHandler = (path: string) => {
+  const getOnClickHandler = (path: string, action?: string) => {
     if (path === '/auth' && pathname === '/question') {
       setRedirectQuestionId(search.split('=')[1])
     }
     return () => {
+      if (path === '/auth' && action) {
+        setAuthForm(action as FormName)
+      }
       navigateTo({
         path,
         query: path === '/profile' ? { _id: authUser._id.toString() } : null,

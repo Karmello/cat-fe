@@ -17,15 +17,11 @@ import {
 import EmailInput from './fields/email-input'
 import NewPasswordInput from './fields/new-password-input'
 
-type Props = {
-  setActiveForm: (name: FormName) => void
-}
-
-const RecoverPasswordForm = ({ setActiveForm }: Props) => {
+const RecoverPasswordForm = () => {
   const [apiErrors, setApiErrors] = useState(null)
 
   const { t } = useTranslation()
-  const { recoverPassToken, setRecoverPassToken } = useAppContext()
+  const { recoverPassToken, setRecoverPassToken, setAuthForm } = useAppContext()
 
   const {
     mutateAsync: getRecoveryLink,
@@ -48,7 +44,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
   const handleRecoverPassword = (formValues: RecoverPasswordFormValues) => {
     return recoverPassword({ formValues, token: recoverPassToken }).then(data => {
       setRecoverPassToken('')
-      setActiveForm(FormName.AuthenticationForm)
+      setAuthForm(FormName.AuthenticationForm)
       if (data?.msg) {
         displaySnackBar(data.msg)
       }
@@ -77,7 +73,7 @@ const RecoverPasswordForm = ({ setActiveForm }: Props) => {
   const onCloseClick = () => {
     killRecoverEmailSocket()
     setRecoverPassToken('')
-    setActiveForm(FormName.AuthenticationForm)
+    setAuthForm(FormName.AuthenticationForm)
     window.scrollTo(0, 0)
   }
 

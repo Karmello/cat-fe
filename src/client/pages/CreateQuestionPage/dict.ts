@@ -30,33 +30,4 @@ export default {
       '- you will see the preview of your new question before adding it',
     ],
   },
-  [Lang.PL]: {
-    header: 'Nowa sonda',
-    headerPreview: 'Nowa sonda (PODGLĄD)',
-    fields: {
-      type: {
-        label: 'Rodzaj',
-        options: {
-          singleChoice: 'Pojedynczy wybór',
-          multiChoice: 'Wielokrotny wybór',
-        },
-      },
-      yourQuestion: 'Opis',
-      answerNumber: 'Opcja {{ n }}',
-      numOfOptions: 'Ilość opcji',
-      category: {
-        label: 'Kategoria',
-        placeholder: 'wybierz ...',
-      },
-      correctOptions: {
-        label: 'Poprawne odpowiedzi',
-        placeholder: 'wybierz ...',
-      },
-    },
-    messages: [
-      '- używaj wyłącznie języka angielskiego',
-      '- upewnij się, że formularz jest wypełniony poprawnie, ponieważ tych danych nie będziesz już mógł później edytować',
-      '- możesz wyświetlić podgląd swojej sondy zanim ją dodasz',
-    ],
-  },
 }

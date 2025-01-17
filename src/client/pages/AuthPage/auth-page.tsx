@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { AppDivider, AppSegment, AppImage } from 'client/ui-building-blocks'
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { AppDivider, AppSegment } from 'client/ui-building-blocks'
-import { AppImage } from 'client/ui-building-blocks'
+import { useAppContext } from 'client/hooks'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -13,7 +13,7 @@ import RecoverPasswordForm from './RecoverPasswordForm/recover-password-form'
 const AuthPage = () => {
   const { t } = useTranslation()
 
-  const [activeForm, setActiveForm] = useState<FormName>(FormName.AuthenticationForm)
+  const { authForm } = useAppContext()
 
   const APP_SEGMENT_CONFIG = useMemo(() => {
     return {
@@ -33,8 +33,8 @@ const AuthPage = () => {
   }, [t])
 
   return (
-    <AppSegment maxWidth="small" centered headerProps={APP_SEGMENT_CONFIG[activeForm]}>
-      {activeForm !== FormName.RegistrationForm && (
+    <AppSegment maxWidth="small" centered headerProps={APP_SEGMENT_CONFIG[authForm]}>
+      {authForm !== FormName.RegistrationForm && (
         <>
           <AppImage
             src={getAssetUrl('cat-bot-small.jpg')}
@@ -48,15 +48,9 @@ const AuthPage = () => {
           <AppDivider />
         </>
       )}
-      {activeForm == FormName.AuthenticationForm && (
-        <LoginForm setActiveForm={setActiveForm} />
-      )}
-      {activeForm === FormName.RegistrationForm && (
-        <RegisterForm setActiveForm={setActiveForm} />
-      )}
-      {activeForm === FormName.RecoverPasswordForm && (
-        <RecoverPasswordForm setActiveForm={setActiveForm} />
-      )}
+      {authForm == FormName.AuthenticationForm && <LoginForm />}
+      {authForm === FormName.RegistrationForm && <RegisterForm />}
+      {authForm === FormName.RecoverPasswordForm && <RecoverPasswordForm />}
     </AppSegment>
   )
 }

@@ -31,27 +31,28 @@ const TitleBox = ({ question, questionsData, topSection = null }: Props) => {
   return (
     <div className={styles.titleBox}>
       {topSection}
-      <TitleBoxChips question={question} />
-      {question && question._id ? (
-        <>
-          <AppDivider size="xxsmall" />
-          <Details question={question} questionsData={questionsData} />
-          <AppDivider size="small" />
-          <ActionBtns question={question} />
-        </>
-      ) : null}
-      <AppDivider size="small" />
+      <AppDivider size="xsmall" />
       <div className={styles.flex}>
-        <div className={styles.textContainer}>
-          {question && <AppHeader text={question?.text} size="large" />}
+        <div>
+          <TitleBoxChips question={question} />
+          {question && question._id ? (
+            <>
+              <AppDivider size="xxsmall" />
+              <Details question={question} questionsData={questionsData} />
+              <AppDivider size="small" />
+              <ActionBtns question={question} />
+            </>
+          ) : null}
         </div>
-        <div className={styles.avatarContainer}>
+        <div>
           <UserAvatar
             userId={question?.creatorId?.toString()}
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
           />
         </div>
       </div>
+      <AppDivider size="medium" />
+      {question && <AppHeader text={question?.text} size="large" />}
     </div>
   )
 }

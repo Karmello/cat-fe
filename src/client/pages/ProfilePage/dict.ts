@@ -31,36 +31,4 @@ export default {
       reportedAt: 'Reported',
     },
   },
-  [Lang.PL]: {
-    header: 'Profil użytkownika',
-    badge: {
-      userSinceInfo: 'Dołączył(a) {{ timePassed }}',
-      emailStatus: {
-        confirmed: 'Email potwierdzony',
-        notConfirmed: 'Email nie potwierdzony',
-      },
-      fullAccount: 'Pełne konto',
-    },
-    stats: {
-      question_zero: 'sond',
-      question_one: 'sonda',
-      question: 'sond(y)',
-      answer_zero: 'zagłosowań',
-      answer_one: 'zagłosowanie',
-      answer: 'zagłosowan(ia)',
-    },
-    buttons: {
-      goToQuestions: 'Przeglądaj sondy',
-    },
-    contextMenu: {
-      changeAvatar: 'Zmień zdjęcie profilowe',
-      updatePersonalDetails: 'Aktualizuj dane personalne',
-    },
-    activity: {
-      title: 'Ostatnia aktywność',
-      createdAt: 'Dodano',
-      answeredAt: 'Odpowiedziano',
-      reportedAt: 'Zgłoszono',
-    },
-  },
 }

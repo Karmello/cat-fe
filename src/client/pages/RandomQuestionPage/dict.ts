@@ -4,7 +4,4 @@ export default {
   [Lang.EN]: {
     header: 'Randomizer',
   },
-  [Lang.PL]: {
-    header: 'Losowa sonda',
-  },
 }

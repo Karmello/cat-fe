@@ -34,36 +34,4 @@ export default {
       },
     },
   },
-  [Lang.PL]: {
-    modals: {
-      deleteQuestion: {
-        header: 'Uwaga',
-        description: 'Twoja sonda zostanie usunięta. Czy na pewno chcesz kontynuować ?',
-      },
-      reportQuestion: {
-        header: 'Zgłaszanie problemu',
-        description: 'Co jest nie tak z tą sondą ?',
-        reasons: {
-          [ReportReason.BadContent]: 'Zawiera niestosowną treść',
-          [ReportReason.Duplicate]: 'To duplikat',
-          [ReportReason.WrongLanguage]: 'Nie jest w języku angielskim',
-          [ReportReason.WrongCategory]: 'Nie pasuje do wybranej kategorii',
-          [ReportReason.Other]: 'Coś innego',
-        },
-      },
-      noAccess: {
-        header: 'Stop',
-        description: {
-          actionNotAllowedReasonOne: 'Musisz być zalogowany.',
-          actionNotAllowedReasonTwo: 'Musisz potwierdzić swój email.',
-          actionNotAllowedReasonThree:
-            'W celu aktywacji pełnego konta, dokonaj jednorazowej płatności - link do formularza znajdziesz w ustawieniach w zakładce "Płatność"',
-        },
-      },
-      deleteAccount: {
-        header: 'Deaktywacja konta',
-        content: 'Czy na pewno chcesz kontynuować ?',
-      },
-    },
-  },
 }

@@ -1,12 +1,15 @@
 import { createContext, useContext, useState, ReactNode } from 'react'
 
 import { AccountStatus, Filter, IUser } from 'cat-shared/utils'
+import { FormName } from 'client/utils'
 
 type TAppContext = {
   isAppLoading: boolean
   setIsAppLoading: (isLoading: boolean) => void
   showAppDimmer: boolean
   setShowAppDimmer: (showAppDimmer: boolean) => void
+  authForm: FormName
+  setAuthForm: (form: FormName) => void
   listActiveQuestionId: string | null
   setListActiveQuestionId: (id: string | null) => void
   randomQuestionIndex: number | null
@@ -48,6 +51,7 @@ type BrowseQuestionsPageState = {
 export const AppContextProvider = ({ children }: Props) => {
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
   const [showAppDimmer, setShowAppDimmer] = useState<boolean>(false)
+  const [authForm, setAuthForm] = useState<FormName>(FormName.AuthenticationForm)
   const [listActiveQuestionId, setListActiveQuestionId] = useState<string | null>(null)
   const [randomQuestionIndex, setRandomQuestionIndex] = useState<number>(null)
   const [recoverPassToken, setRecoverPassToken] = useState<string>('')
@@ -75,6 +79,8 @@ export const AppContextProvider = ({ children }: Props) => {
         setIsAppLoading,
         showAppDimmer,
         setShowAppDimmer,
+        authForm,
+        setAuthForm,
         listActiveQuestionId,
         setListActiveQuestionId,
         randomQuestionIndex,

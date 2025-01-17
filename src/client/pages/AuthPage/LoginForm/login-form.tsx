@@ -19,11 +19,7 @@ import UsernameInput from './fields/username-input'
 import PasswordInput from './fields/password-input'
 import AppForm from 'client/ui-building-blocks/AppForm/app-form'
 
-type Props = {
-  setActiveForm: (name: FormName) => void
-}
-
-const LoginForm = ({ setActiveForm }: Props) => {
+const LoginForm = () => {
   const { t, i18n } = useTranslation()
 
   const {
@@ -31,6 +27,7 @@ const LoginForm = ({ setActiveForm }: Props) => {
     setAuthUser,
     redirectQuestionId,
     setRedirectQuestionId,
+    setAuthForm,
   } = useAppContext()
 
   const { navigateTo } = usePage()
@@ -83,12 +80,12 @@ const LoginForm = ({ setActiveForm }: Props) => {
   }
 
   const onForgotPasswordClick = () => {
-    setActiveForm(FormName.RecoverPasswordForm)
+    setAuthForm(FormName.RecoverPasswordForm)
     window.scrollTo(0, 0)
   }
 
   const onRegisterClick = () => {
-    setActiveForm(FormName.RegistrationForm)
+    setAuthForm(FormName.RegistrationForm)
     window.scrollTo(0, 0)
   }
 
@@ -128,21 +125,6 @@ const LoginForm = ({ setActiveForm }: Props) => {
         text={t('authPage.login.forgotPassword')}
         disabled={isAuthenticating}
         onClick={onForgotPasswordClick}
-        position="center"
-        size="small"
-      />
-      <AppDivider size="small" />
-      <AppParagraph
-        text={t('authPage.login.dontHaveAnAccount')}
-        centered
-        size="small"
-        marginBottom="xsmall"
-      />
-      <AppButton
-        variant="success"
-        text={t('authPage.login.register')}
-        disabled={isAuthenticating}
-        onClick={onRegisterClick}
         position="center"
         size="small"
       />
