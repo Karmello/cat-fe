@@ -5,7 +5,7 @@ export default {
     sections: [
       {
         icon: 'IDEA',
-        header: 'What is "Can Answer That" app ?',
+        header: 'What is "Can Answer That ?" app ?',
         content: ['-', '-'],
       },
       {
