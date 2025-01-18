@@ -24,7 +24,6 @@ export { default as TableBody } from 'semantic-ui-react/dist/commonjs/collection
 export { default as TableRow } from 'semantic-ui-react/dist/commonjs/collections/Table/TableRow'
 export { default as TableCell } from 'semantic-ui-react/dist/commonjs/collections/Table/TableCell'
 export { default as TableFooter } from 'semantic-ui-react/dist/commonjs/collections/Table/TableFooter'
-export { default as TransitionablePortal } from 'semantic-ui-react/dist/commonjs/addons/TransitionablePortal/TransitionablePortal'
 
 export { type SemanticCOLORS } from 'semantic-ui-react/dist/commonjs/generic'
 export { type SemanticICONS } from 'semantic-ui-react/dist/commonjs/generic'

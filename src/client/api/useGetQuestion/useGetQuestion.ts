@@ -32,7 +32,7 @@ export default (args: Args) => {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         signal: abortController.signal,
       },
-      0
+      200
     )
 
     abortController.clear()
@@ -49,6 +49,6 @@ export default (args: Args) => {
   return useQuery<TData, TError>([ApiUrlPath.GetQuestion, args.questionId], getQuestion, {
     enabled: false,
     cacheTime: 0,
-    keepPreviousData: true,
+    keepPreviousData: false,
   })
 }

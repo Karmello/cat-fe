@@ -1,0 +1,13 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const jsx_runtime_1 = require("react/jsx-runtime");
+const keys_1 = __importDefault(require("lodash/keys"));
+const ui_building_blocks_1 = require("client/ui-building-blocks");
+const IconsPreview = () => {
+    return ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppSegment, { headerProps: { text: 'Small', marginBottom: 'small' }, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppGroup, { gapSize: "medium", children: (0, keys_1.default)(ui_building_blocks_1.APP_ICONS).map((iconName) => ((0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppPopup, { text: iconName, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppIcon, { name: iconName, size: "small" }) }, iconName))) }) }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppSegment, { headerProps: { text: 'Medium', marginBottom: 'small' }, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppGroup, { gapSize: "medium", children: (0, keys_1.default)(ui_building_blocks_1.APP_ICONS).map((iconName) => ((0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppPopup, { text: iconName, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppIcon, { name: iconName, size: "medium" }) }, iconName))) }) }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppSegment, { headerProps: { text: 'Large', marginBottom: 'small' }, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppGroup, { gapSize: "medium", children: (0, keys_1.default)(ui_building_blocks_1.APP_ICONS).map((iconName) => ((0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppPopup, { text: iconName, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppIcon, { name: iconName, size: "large" }) }, iconName))) }) }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppSegment, { headerProps: { text: 'Extra large', marginBottom: 'small' }, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppGroup, { gapSize: "medium", children: (0, keys_1.default)(ui_building_blocks_1.APP_ICONS).map((iconName) => ((0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppPopup, { text: iconName, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppIcon, { name: iconName, size: "xlarge" }) }, iconName))) }) })] }));
+};
+exports.default = IconsPreview;
+//# sourceMappingURL=icons-preview.js.map

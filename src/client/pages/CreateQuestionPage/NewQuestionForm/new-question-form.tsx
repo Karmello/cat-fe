@@ -14,19 +14,15 @@ import NumOfOptionsSlider from './fields/num-of-options-slider'
 import OptionInputs from './fields/option-inputs'
 import CorrectOptionsAutocomplete from './fields/correct-options-autocomplete'
 
-import type { Screen } from '../create-question-page'
+import type { View } from '../create-question-page'
 
 type Props = {
   isCreatingQuestion: boolean
-  activeScreen: Screen
-  setActiveScreen: (screen: Screen) => void
+  activeView: View
+  setActiveView: (view: View) => void
 }
 
-const NewQuestionForm = ({
-  isCreatingQuestion,
-  activeScreen,
-  setActiveScreen,
-}: Props) => {
+const NewQuestionForm = ({ isCreatingQuestion, activeView, setActiveView }: Props) => {
   const { t } = useTranslation()
 
   const {
@@ -42,26 +38,26 @@ const NewQuestionForm = ({
 
   const onNextClick = () => {
     handleSubmit(() => {
-      setActiveScreen('FORM_2')
+      setActiveView('FORM_2')
       fixScrollPosition(false)
     })()
   }
 
   const onPreviewClick = () => {
     handleSubmit(() => {
-      setActiveScreen('PREVIEW')
+      setActiveView('PREVIEW')
       fixScrollPosition(false)
     })()
   }
 
   const onBackClick = () => {
-    setActiveScreen('FORM_1')
+    setActiveView('FORM_1')
     fixScrollPosition(false)
   }
 
   return (
     <>
-      {activeScreen === 'FORM_1' && (
+      {activeView === 'FORM_1' && (
         <>
           <AppForm>
             <TextInput isLoading={isCreatingQuestion} />
@@ -88,7 +84,7 @@ const NewQuestionForm = ({
           </AppForm>
         </>
       )}
-      {activeScreen === 'FORM_2' && (
+      {activeView === 'FORM_2' && (
         <AppForm>
           <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
           <AppDivider size="medium" />

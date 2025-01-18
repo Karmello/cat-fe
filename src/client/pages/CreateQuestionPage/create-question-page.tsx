@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { IQuestion, QuestionType } from 'cat-shared/utils'
 import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
-import { Question } from 'client/components'
+import { QuestionModal } from 'client/components'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
@@ -29,12 +29,12 @@ import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
 import { fixScrollPosition } from 'client/helpers'
 
-export type Screen = 'FORM_1' | 'FORM_2' | 'PREVIEW'
+export type View = 'FORM_1' | 'FORM_2' | 'PREVIEW'
 
 const CreateQuestionPage = () => {
   const { t } = useTranslation()
 
-  const [activeScreen, setActiveScreen] = useState<Screen>('FORM_1')
+  const [activeView, setActiveView] = useState<View>('FORM_1')
 
   const { navigateTo } = usePage()
   const { showQuestionModal, toggleNoAccessModal } = useModalDialogContext()
@@ -43,7 +43,7 @@ const CreateQuestionPage = () => {
   const accountStatus = getAccountStatus(authUser)
 
   const {
-    data: questionData,
+    data: createQuestionData,
     mutateAsync: createQuestion,
     isLoading: isCreatingQuestion,
   } = useCreateQuestion()
@@ -79,7 +79,7 @@ const CreateQuestionPage = () => {
           if (data?.msg) {
             displaySnackBar(data.msg)
           }
-          setActiveScreen('FORM_1')
+          setActiveView('FORM_1')
           fixScrollPosition(false)
           reset()
         })
@@ -87,7 +87,7 @@ const CreateQuestionPage = () => {
           if (err?.msg) {
             displaySnackBar(err.msg)
           }
-          setActiveScreen('FORM_1')
+          setActiveView('FORM_1')
           fixScrollPosition(false)
           reset()
         })
@@ -103,7 +103,7 @@ const CreateQuestionPage = () => {
       <AppSegment
         headerProps={{
           text:
-            activeScreen === 'PREVIEW'
+            activeView === 'PREVIEW'
               ? t('createQuestionPage.headerPreview')
               : t('createQuestionPage.header'),
           iconProps: {
@@ -113,7 +113,7 @@ const CreateQuestionPage = () => {
         maxWidth="medium"
         centered
       >
-        {activeScreen !== 'PREVIEW' && (
+        {activeView !== 'PREVIEW' && (
           <>
             <AppMessageBox
               paragraphs={t('createQuestionPage.messages', { returnObjects: true })}
@@ -130,23 +130,25 @@ const CreateQuestionPage = () => {
             <AppDivider size="large" />
           </>
         )}
-        {activeScreen === 'PREVIEW' ? (
+        {activeView === 'PREVIEW' ? (
           <QuestionPreview
             isCreatingQuestion={isCreatingQuestion}
-            setActiveScreen={setActiveScreen}
+            setActiveView={setActiveView}
             onSubmit={handleCreateQuestion}
           />
         ) : (
           <NewQuestionForm
             isCreatingQuestion={isCreatingQuestion}
-            activeScreen={activeScreen}
-            setActiveScreen={setActiveScreen}
+            activeView={activeView}
+            setActiveView={setActiveView}
           />
         )}
       </AppSegment>
-      {showQuestionModal && (
-        <Question questionId={questionData?.question._id.toString()} isInModal />
-      )}
+      <QuestionModal
+        question={createQuestionData?.question}
+        open={showQuestionModal}
+        loading={isCreatingQuestion}
+      />
     </FormProvider>
   )
 }

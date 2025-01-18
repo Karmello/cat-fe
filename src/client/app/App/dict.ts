@@ -9,7 +9,7 @@ export default {
           'You are about to delete your question. Are you sure you want to do this ?',
       },
       reportQuestion: {
-        header: 'Question reporting',
+        header: 'Report question',
         description: 'What is the reason you are reporting this query ?',
         reasons: {
           [ReportReason.BadContent]: 'It has got an inappropriate content',

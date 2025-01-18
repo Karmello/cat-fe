@@ -2,7 +2,7 @@ import { Lang, QuestionType } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {
-    header: 'Question',
+    header: 'Can Answer That ?',
     nav: {
       info: '{{ current }} of {{ total }}',
       info_page: '{{ current }} of {{ total }} (#{{pageNo}})',

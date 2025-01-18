@@ -3,15 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
 import { IQuestion } from 'cat-shared/utils'
-import { Question } from 'client/components'
+import { QuestionModal } from 'client/components'
 import { AppList } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
-import { TData as TQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
+import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import QuestionListItem from './question-list-item'
 
 type Props = {
-  questionsData: TQuestionsData
+  questionsData: TGetQuestionsData
   isLoading: boolean
   isFetching: boolean
   title?: string
@@ -88,13 +88,11 @@ const QuestionsList = ({
         gridLayoutVariant="grid"
         onPageChange={onPageChange}
       />
-      {showQuestionModal && (
-        <Question
-          questionId={listActiveQuestionId}
-          questionsData={questionsData}
-          isInModal
-        />
-      )}
+      <QuestionModal
+        questionsData={questionsData}
+        question={questionsData.data.find(q => q._id.toString() === listActiveQuestionId)}
+        open={showQuestionModal}
+      />
     </>
   )
 }

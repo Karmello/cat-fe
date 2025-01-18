@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, AppMsg } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-type TData = {
+export type TGetRandomQuestionIdsData = {
   data: string[]
 }
 
@@ -12,7 +12,7 @@ type TError = {
 }
 
 type Args = {
-  onSuccess?: (data: TData) => void
+  onSuccess?: (data: TGetRandomQuestionIdsData) => void
   onError?: (err: TError) => void
 }
 
@@ -30,7 +30,7 @@ export default (args: Args) => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as TData
+      const body = (await res.json()) as TGetRandomQuestionIdsData
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError
@@ -38,10 +38,14 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetRandomQuestions], getRandomQuestionsIds, {
-    enabled: false,
-    cacheTime: 0,
-    onSuccess: args.onSuccess,
-    onError: args.onError,
-  })
+  return useQuery<TGetRandomQuestionIdsData, TError>(
+    [ApiUrlPath.GetRandomQuestions],
+    getRandomQuestionsIds,
+    {
+      enabled: false,
+      cacheTime: 0,
+      onSuccess: args.onSuccess,
+      onError: args.onError,
+    }
+  )
 }

@@ -1,0 +1,1 @@
+{"version":3,"file":"shortenText.js","sourceRoot":"","sources":["../../../src/client/helpers/shortenText.ts"],"names":[],"mappings":";;AAAA,kBAAe,CAAC,IAAY,EAAE,SAAiB,EAAE,EAAE;IACjD,IAAI,IAAI,CAAC,MAAM,GAAG,SAAS,EAAE,CAAC;QAC5B,OAAO,IAAI,CAAC,SAAS,CAAC,CAAC,EAAE,SAAS,CAAC,GAAG,MAAM,CAAA;IAC9C,CAAC;IAED,OAAO,IAAI,CAAA;AACb,CAAC,CAAA"}

@@ -30,7 +30,7 @@ export type AppHeaderProps = {
 
 const AppHeader = (props: AppHeaderProps) => {
   const {
-    text,
+    text = '',
     size = 'medium',
     marginBottom = false,
     color,

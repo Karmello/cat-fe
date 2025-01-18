@@ -4,21 +4,19 @@ import values from 'lodash/values'
 
 import { IQuestion } from 'cat-shared/utils'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
+import { Question } from 'client/components'
 import { useAppContext } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
 
-import TitleBox from 'client/components/Question/TitleBox/title-box'
-import SubmitForm from 'client/components/Question/SubmitForm/submit-form'
-
-import { Screen } from '../create-question-page'
+import { type View } from '../create-question-page'
 
 type Props = {
   isCreatingQuestion: boolean
-  setActiveScreen: (screen: Screen) => void
+  setActiveView: (view: View) => void
   onSubmit: () => void
 }
 
-const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Props) => {
+const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props) => {
   const { t } = useTranslation()
 
   const { authUser } = useAppContext()
@@ -37,7 +35,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
   } as IQuestion
 
   const onBackClick = () => {
-    setActiveScreen('FORM_2')
+    setActiveView('FORM_2')
     fixScrollPosition(false)
   }
 
@@ -47,16 +45,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveScreen, onSubmit }: Prop
 
   return (
     <>
-      <TitleBox question={question} questionsData={{ count: 1, data: [question] }} />
-      <AppDivider size="large" />
-      <SubmitForm
-        question={question}
-        isFetchingQuestion={false}
-        isCreatingAnswer={false}
-        onSubmit={null}
-        isSubmitting={false}
-        previewMode
-      />
+      <Question question={question} previewMode />
       <AppDivider size="large" />
       <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
         <AppButton

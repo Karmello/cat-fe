@@ -1,17 +1,18 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Question } from 'client/components'
-import { displaySnackBar } from 'client/services'
-import { useGetRandomQuestionsIds } from 'client/api'
-import { useAppContext } from 'client/hooks'
-
 import {
-  AppParagraph,
-  AppSegment,
   AppButton,
   AppDivider,
+  AppParagraph,
+  AppSegment,
 } from 'client/ui-building-blocks'
+
+import { Question } from 'client/components'
+import { QuestionContextMenu } from 'client/components/Question'
+import { displaySnackBar } from 'client/services'
+import { useAppContext } from 'client/hooks'
+import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
@@ -54,7 +55,30 @@ const RandomQuestionPage = () => {
   const questionId =
     randomQuestionIndex !== null ? randomIdsData?.data[randomQuestionIndex] : null
 
-  const loadingIds = isLoadingRandomIds || isFetchingRandomIds
+  const isGettingIds = isLoadingRandomIds || isFetchingRandomIds
+
+  const {
+    data: getQuestionData,
+    isLoading: isLoadingQuestion,
+    isFetching: isFetchingQuestion,
+    refetch: fetchQuestion,
+  } = useGetQuestion({ questionId })
+
+  const isGettingQuestion = isLoadingQuestion || isFetchingQuestion
+
+  const question = getQuestionData?.data?.[0] || null
+
+  useEffect(() => {
+    if (questionId) {
+      fetchQuestion()
+    }
+  }, [fetchQuestion, questionId])
+
+  const onNextBtnClick = useCallback(() => {
+    if (!isGettingQuestion) {
+      setRandomQuestionIndex(randomQuestionIndex + 1)
+    }
+  }, [setRandomQuestionIndex, isGettingQuestion, randomQuestionIndex])
 
   return (
     <AppSegment
@@ -62,14 +86,32 @@ const RandomQuestionPage = () => {
       centered
       headerProps={{
         text: t('randomQuestionPage.header'),
-        iconProps: {
-          name: 'RANDOM',
-        },
+        iconProps: { name: 'RANDOM' },
         marginBottom: 'xsmall',
+        rightSlot: (
+          <QuestionContextMenu
+            question={question}
+            isDisabled={isGettingIds || isGettingQuestion || !question}
+          />
+        ),
       }}
     >
-      {(loadingIds || questionId) && <Question questionId={questionId} />}
-      {randomIdsData && randomIdsData.data.length === 0 && !loadingIds && (
+      <AppButton
+        data-testid="question-nav-next"
+        id="question-nav-next"
+        variant="outlined"
+        text={t('common.buttons.next')}
+        position="right"
+        iconName="CHEVRON_RIGHT"
+        iconPosition="right"
+        onClick={onNextBtnClick}
+        loading={isGettingQuestion}
+      />
+      <AppDivider size="small" />
+      {(isGettingIds || questionId) && (
+        <Question question={question} refetchQuestion={fetchQuestion} />
+      )}
+      {randomIdsData && randomIdsData.data.length === 0 && !isGettingIds && (
         <>
           <AppDivider size="small" />
           <AppParagraph
@@ -81,7 +123,7 @@ const RandomQuestionPage = () => {
             text={t('common.buttons.refresh')}
             onClick={fetchRandomIds}
             position="center"
-            loading={loadingIds}
+            loading={isGettingIds}
           />
         </>
       )}

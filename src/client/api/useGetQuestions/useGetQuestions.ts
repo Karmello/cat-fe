@@ -13,7 +13,7 @@ import {
 import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-export type TData = {
+export type TGetQuestionsData = {
   count: number
   data: IQuestion[]
 }
@@ -31,7 +31,7 @@ type Args = {
     search: string
     pageNo: number
   }
-  onSuccess?: (data: TData) => void
+  onSuccess?: (data: TGetQuestionsData) => void
   onError?: (err: TError) => void
 }
 
@@ -79,7 +79,7 @@ export default (args: Args) => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as TData
+      const body = (await res.json()) as TGetQuestionsData
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError
@@ -87,13 +87,17 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetQuestions, args.params], getQuestions, {
-    enabled: pathname === '/browse' && !args.showQuestionModal,
-    keepPreviousData: true,
-    cacheTime: 0,
-    refetchInterval: TEN_MINUTES_IN_MS,
-    refetchIntervalInBackground: true,
-    onSuccess: args.onSuccess,
-    onError: args.onError,
-  })
+  return useQuery<TGetQuestionsData, TError>(
+    [ApiUrlPath.GetQuestions, args.params],
+    getQuestions,
+    {
+      enabled: pathname === '/browse' && !args.showQuestionModal,
+      keepPreviousData: true,
+      cacheTime: 0,
+      refetchInterval: TEN_MINUTES_IN_MS,
+      refetchIntervalInBackground: true,
+      onSuccess: args.onSuccess,
+      onError: args.onError,
+    }
+  )
 }

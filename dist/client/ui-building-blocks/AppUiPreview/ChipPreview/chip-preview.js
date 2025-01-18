@@ -1,0 +1,9 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const jsx_runtime_1 = require("react/jsx-runtime");
+const ui_building_blocks_1 = require("client/ui-building-blocks");
+const ChipPreview = () => {
+    return ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppSegment, { headerProps: { text: 'Variant', marginBottom: 'small' }, children: (0, jsx_runtime_1.jsxs)(ui_building_blocks_1.AppGroup, { position: "center", children: [(0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { text: "Success", variant: "success" }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { text: "Info", variant: "info" }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { text: "Warning", variant: "warning" }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { text: "Error", variant: "error" }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { text: "Outlined", variant: "outlined" }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { text: "Blank", variant: "blank" }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { text: "Dark", variant: "dark" })] }) }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppSegment, { headerProps: { text: 'Alignment', marginBottom: 'small' }, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { text: "I am in center", centered: true }) }), (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppSegment, { headerProps: { text: 'Icon', marginBottom: 'small' }, children: (0, jsx_runtime_1.jsx)(ui_building_blocks_1.AppChip, { variant: "dark", text: "You can close me", iconName: "CLOSE", onIconClick: () => null }) })] }));
+};
+exports.default = ChipPreview;
+//# sourceMappingURL=chip-preview.js.map
