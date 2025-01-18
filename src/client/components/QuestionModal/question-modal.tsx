@@ -11,7 +11,7 @@ import { copyToClipboard } from 'client/helpers'
 import { useGetQuestion } from 'client/api'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
-import { QuestionModalNav } from './QuestionModalNav'
+import { QuestionModalHeader } from './QuestionModalHeader'
 
 type Props = {
   questionsData?: TGetQuestionsData
@@ -87,9 +87,10 @@ const QuestionModal = ({
       size="small"
       onClose={onClose}
       Header={
-        <QuestionModalNav
+        <QuestionModalHeader
           questionsData={questionsData}
-          questionId={question?._id.toString()}
+          question={getQuestionData?.data[0] || question}
+          isDisabled={isLoadingQuestion || isFetchingQuestion}
         />
       }
       Content={

@@ -1,7 +1,7 @@
 import { useMemo, CSSProperties } from 'react'
 
 import { Dropdown } from 'client/semantic-imports'
-import { AppHeader } from 'client/ui-building-blocks'
+import { AppHeader, Pointing } from 'client/ui-building-blocks'
 
 import styles from './app-context-menu.module.scss'
 import './app-context-menu.scss'
@@ -17,15 +17,7 @@ type Props = {
   isLoading?: boolean
   isDisabled?: boolean
   style?: CSSProperties
-  pointing?:
-    | 'top left'
-    | 'left'
-    | 'right'
-    | 'bottom'
-    | 'top'
-    | 'top right'
-    | 'bottom left'
-    | 'bottom right'
+  pointing?: Pointing
 }
 
 const AppContextMenu = ({

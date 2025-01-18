@@ -13,11 +13,11 @@ export default {
       answer_one: 'answer submitted',
       answer: 'answers submitted',
     },
-    latestSurveys: {
+    latestQuestions: {
       button: 'Latest questions',
     },
-    createNewQuestion: {
-      button: 'Add new question',
+    startAnswering: {
+      button: 'Start answering',
     },
     goToAuthPage: {
       button: 'Log in / Register',

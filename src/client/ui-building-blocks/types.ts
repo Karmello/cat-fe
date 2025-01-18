@@ -52,7 +52,7 @@ export type Size =
 
 export type Alignment = 'horizontal' | 'vertical' | 'verticalMobile'
 
-export type Position = 'left' | 'center' | 'right'
+export type Position = 'left' | 'center' | 'right' | 'spaceBetween'
 
 export type ButtonVariant =
   | 'success'
@@ -77,3 +77,13 @@ export type TextColor =
 export type TextDecoration = 'none' | 'underlined' | 'lineThrough'
 
 export type GridLayoutVariant = 'relaxed' | 'grid' | 'list'
+
+export type Pointing =
+  | 'top left'
+  | 'left'
+  | 'right'
+  | 'bottom'
+  | 'top'
+  | 'top right'
+  | 'bottom left'
+  | 'bottom right'

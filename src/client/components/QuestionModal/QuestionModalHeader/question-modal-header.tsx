@@ -2,21 +2,22 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
-import { READ_QUESTIONS_MAX } from 'cat-shared/utils'
+import { IQuestion, READ_QUESTIONS_MAX } from 'cat-shared/utils'
 import { Direction } from 'client/utils'
 import { useAppContext, usePage } from 'client/hooks'
 import { AppButton, AppGroup } from 'client/ui-building-blocks'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
+import { QuestionContextMenu } from 'client/components/Question/QuestionContextMenu'
 
 type Props = {
   questionsData: TGetQuestionsData
-  questionId: string
+  question?: IQuestion
   isDisabled?: boolean
 }
 
-export const QuestionModalNav = ({
+export const QuestionModalHeader = ({
   questionsData = { count: 0, data: [] },
-  questionId,
+  question = null,
   isDisabled = false,
 }: Props) => {
   const { t } = useTranslation()
@@ -28,8 +29,10 @@ export const QuestionModalNav = ({
   const { browseQuestionsPageState } = useAppContext()
   const { pageNo } = browseQuestionsPageState
 
+  const questionId = question?._id.toString() || null
+
   useEffect(() => {
-    if (questionId && questionsData) {
+    if (question && questionsData) {
       if (pathname === '/home') {
         setCurrentIndex(questionsData.data.findIndex(q => q._id === questionId))
       } else if (pathname === '/browse') {
@@ -39,9 +42,7 @@ export const QuestionModalNav = ({
         )
       }
     }
-  }, [pathname, pageNo, questionId, questionsData, questionsData?.data])
-
-  if (currentIndex === -1 || !questionsData || questionsData.count <= 1) return null
+  }, [pathname, pageNo, question, questionsData, questionsData?.data])
 
   const onNavigate = (direction: Direction) => {
     if (isDisabled) {
@@ -91,31 +92,42 @@ export const QuestionModalNav = ({
     return null
   }
 
+  const hideNav = currentIndex === -1 || !questionsData || questionsData.count <= 1
+
   return (
-    <AppGroup position="right">
-      <AppButton
-        variant="blank"
-        iconName="CHEVRON_LEFT"
-        size="small"
-        onClick={onNavPrevClick}
-        id="question-nav-prev"
+    <AppGroup position="spaceBetween">
+      <QuestionContextMenu
+        question={question}
+        isDisabled={isDisabled}
+        pointing="top left"
       />
-      <AppButton
-        variant="blank"
-        size="small"
-        text={
-          totalPages > 1
-            ? t('question.nav.info_page', { pageNo, current, total })
-            : t('question.nav.info', { current, total })
-        }
-      />
-      <AppButton
-        variant="blank"
-        iconName="CHEVRON_RIGHT"
-        size="small"
-        onClick={onNavNextClick}
-        id="question-nav-next"
-      />
+      {!hideNav ? (
+        <AppGroup position="right">
+          <AppButton
+            variant="blank"
+            iconName="CHEVRON_LEFT"
+            size="small"
+            onClick={onNavPrevClick}
+            id="question-nav-prev"
+          />
+          <AppButton
+            variant="blank"
+            size="small"
+            text={
+              totalPages > 1
+                ? t('question.nav.info_page', { pageNo, current, total })
+                : t('question.nav.info', { current, total })
+            }
+          />
+          <AppButton
+            variant="blank"
+            iconName="CHEVRON_RIGHT"
+            size="small"
+            onClick={onNavNextClick}
+            id="question-nav-next"
+          />
+        </AppGroup>
+      ) : null}
     </AppGroup>
   )
 }

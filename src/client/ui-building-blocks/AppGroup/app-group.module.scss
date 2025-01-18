@@ -34,6 +34,10 @@
     justify-content: flex-end;
   }
 
+  &.spaceBetween {
+    justify-content: space-between;
+  }
+
   // full width
 
   &.fullWidth {

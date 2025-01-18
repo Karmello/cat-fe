@@ -2,16 +2,21 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
 import { Filter, IQuestion } from 'cat-shared/utils'
-import { AppContextMenu } from 'client/ui-building-blocks'
+import { AppContextMenu, Pointing } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 
 type Props = {
   question?: IQuestion
   isDisabled: boolean
+  pointing?: Pointing
 }
 
-export const QuestionContextMenu = ({ question = null, isDisabled }: Props) => {
+export const QuestionContextMenu = ({
+  question = null,
+  isDisabled,
+  pointing = 'top left',
+}: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
@@ -54,7 +59,5 @@ export const QuestionContextMenu = ({ question = null, isDisabled }: Props) => {
     },
   ]
 
-  return (
-    <AppContextMenu items={MENU_ITEMS} isDisabled={isDisabled} pointing="top right" />
-  )
+  return <AppContextMenu items={MENU_ITEMS} isDisabled={isDisabled} pointing={pointing} />
 }

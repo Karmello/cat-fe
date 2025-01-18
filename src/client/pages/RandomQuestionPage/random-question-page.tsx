@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useEffect, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -92,6 +92,7 @@ const RandomQuestionPage = () => {
           <QuestionContextMenu
             question={question}
             isDisabled={isGettingIds || isGettingQuestion || !question}
+            pointing="top right"
           />
         ),
       }}

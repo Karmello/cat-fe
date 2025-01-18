@@ -23,14 +23,12 @@ import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-it
 
 type Props = {
   question: IQuestion
-  isLoading?: boolean
   previewMode?: boolean
   onSubmitSuccess?: () => void
 }
 
 export const QuestionSubmitForm = ({
   question,
-  isLoading = false,
   previewMode,
   onSubmitSuccess = null,
 }: Props) => {
@@ -39,7 +37,7 @@ export const QuestionSubmitForm = ({
   const { authUser } = useAppContext()
   const { toggleNoAccessModal, toggleQuestionModal } = useModalDialogContext()
 
-  const { mutateAsync: createAnswer } = useCreateAnswer()
+  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
 
   const {
     control,
@@ -65,8 +63,6 @@ export const QuestionSubmitForm = ({
     formValues: QuestionSubmitFormValues,
     reset: UseFormReset<QuestionSubmitFormValues>
   ): Promise<unknown> => {
-    if (isLoading) return
-
     if (isAccountConfirmed(getAccountStatus(authUser))) {
       if (!values(formValues.votes).some(selected => selected)) return
 
@@ -98,11 +94,6 @@ export const QuestionSubmitForm = ({
 
   const votes = watch('votes')
   const selectedAnswersCount = values(votes).filter(selected => selected).length
-
-  const isSubmitBtnDisabled =
-    !isLoading && (!isValid || !isDirty || selectedAnswersCount === 0)
-
-  const isResetBtnDisabled = isLoading || !isValid || !isDirty
 
   return (
     <Form
@@ -141,7 +132,7 @@ export const QuestionSubmitForm = ({
                   <AnswersListItem
                     key={question._id?.toString() + '_' + i}
                     last={i === options.length - 1}
-                    disabled={isLoading}
+                    disabled={isCreatingAnswer}
                     marked={Boolean(votes[i])}
                     editMode
                     highlightOnHover
@@ -165,14 +156,16 @@ export const QuestionSubmitForm = ({
             <AppButton
               variant="info"
               text={t('common.buttons.submit')}
-              disabled={isSubmitBtnDisabled}
-              loading={isLoading}
+              disabled={!isValid || !isDirty || selectedAnswersCount === 0}
+              loading={isCreatingAnswer}
               type="submit"
             />
             <AppButton
               variant="blank"
               text={t('common.buttons.reset')}
-              disabled={isResetBtnDisabled}
+              disabled={
+                isCreatingAnswer || !isValid || !isDirty || selectedAnswersCount === 0
+              }
               onClick={onResetClick}
               type="reset"
               id="submit-form-reset-btn"

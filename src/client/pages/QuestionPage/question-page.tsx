@@ -39,6 +39,7 @@ const QuestionPage = () => {
           <QuestionContextMenu
             question={question}
             isDisabled={isLoading || isFetching || !question}
+            pointing="top right"
           />
         ),
       }}

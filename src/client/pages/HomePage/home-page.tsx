@@ -59,6 +59,10 @@ const HomePage = () => {
       navigateTo({ path: '/browse' })
     }
 
+    const onStartAnsweringClick = () => {
+      navigateTo({ path: '/random' })
+    }
+
     return (
       <>
         <div className={styles.topSection}>
@@ -76,12 +80,17 @@ const HomePage = () => {
               <AppParagraph text="Can Answer That ?" size="xxlarge" isHeader />
               <AppButton
                 variant="success"
-                text={t('homePage.latestSurveys.button')}
-                onClick={onLatestSurveysClick}
+                text={t('homePage.startAnswering.button')}
+                onClick={onStartAnsweringClick}
               />
             </AppGridLayout>
             <AppDivider size="small" />
             <Stats stats={stats.data} />
+            <AppButton
+              variant="success"
+              text={t('homePage.latestQuestions.button')}
+              onClick={onLatestSurveysClick}
+            />
           </div>
         </div>
         <AppDivider size="large" />
