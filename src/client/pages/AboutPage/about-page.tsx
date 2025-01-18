@@ -1,7 +1,15 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AppSegment, IconName, AppParagraph } from 'client/ui-building-blocks'
+import {
+  AppSegment,
+  IconName,
+  AppParagraph,
+  AppImage,
+  AppDivider,
+} from 'client/ui-building-blocks'
+
+import { getAssetUrl } from 'client/services'
 
 type Section = { icon: IconName; header: string; content: string[] }
 
@@ -10,7 +18,16 @@ const AboutPage = () => {
 
   return (
     <div data-testid="about-page">
-      <AppSegment maxWidth="large" centered>
+      <AppSegment maxWidth="medium" centered>
+        <AppImage
+          src={getAssetUrl('cat-bot-small.jpg')}
+          width="250px"
+          height="250px"
+          rounded
+          centered
+          alt="logo"
+        />
+        <AppDivider size="large" />
         {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
           (section: Section, i: number) => {
             return (
