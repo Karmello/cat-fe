@@ -42,7 +42,7 @@ export const QuestionModalHeader = ({
         )
       }
     }
-  }, [pathname, pageNo, question, questionsData, questionsData?.data])
+  }, [pathname, pageNo, questionId, question, questionsData, questionsData?.data])
 
   const onNavigate = (direction: Direction) => {
     if (isDisabled) {
