@@ -1,6 +1,13 @@
 {
+  "id": "/",
   "name": "Can Answer That ?",
   "short_name": "Cat",
+  "description": "Quiz web application",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff",
+  "orientation": "any",
   "icons": [
     {
       "src": "imgs/50x50.png",
@@ -57,8 +64,5 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ],
-  "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  ]
 }
