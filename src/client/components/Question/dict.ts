@@ -31,7 +31,8 @@ export default {
     content: {
       total: 'Total',
       average: 'Average',
-      correctAnswer: 'Correct answer',
+      correctAnswers: 'Correct answers',
+      correctAnswers_one: 'Correct answer',
     },
     type: {
       [QuestionType.SingleChoice]: 'Single choice',

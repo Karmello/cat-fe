@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next'
+
 import { IQuestion } from 'cat-shared/utils'
-import { AppDivider, AppGroup, AppIcon } from 'client/ui-building-blocks'
+import { AppDivider, AppIcon, AppMessageBox } from 'client/ui-building-blocks'
 
 import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-item'
 
@@ -8,6 +10,8 @@ type Props = {
 }
 
 export const QuestionVoteResults = ({ question }: Props) => {
+  const { t } = useTranslation()
+
   const totalVotesNum = question.options.reduce(
     (acc, current, i) => (acc += question.answeredStats?.all[i]),
     0
@@ -41,7 +45,6 @@ export const QuestionVoteResults = ({ question }: Props) => {
               key={i}
               last={i === statsData.length - 1}
               marked={i < statsData.length && item.didAuthUserVote}
-              correct={question.correctOptions.includes(item.no - 1)}
               content={question.options[item.no - 1]}
               count={{
                 item: votesCount,
@@ -52,14 +55,22 @@ export const QuestionVoteResults = ({ question }: Props) => {
           )
         })}
       <AppDivider />
-      <AppGroup position="center">
-        {fullyCorrect ? (
-          <AppIcon name="THUMBS_UP" variant="success" size="xlarge" />
-        ) : null}
-        {!fullyCorrect ? (
-          <AppIcon name="THUMBS_DOWN" variant="error" size="xlarge" />
-        ) : null}
-      </AppGroup>
+      <AppMessageBox
+        imgNode={
+          <>
+            {fullyCorrect ? (
+              <AppIcon name="THUMBS_UP" variant="success" size="xlarge" />
+            ) : null}
+            {!fullyCorrect ? (
+              <AppIcon name="THUMBS_DOWN" variant="error" size="xlarge" />
+            ) : null}
+          </>
+        }
+        paragraphs={[
+          `${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`,
+          question.explanation,
+        ]}
+      />
     </>
   )
 }

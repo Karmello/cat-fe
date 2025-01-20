@@ -24,7 +24,15 @@ import { AcceptButton } from './components/AcceptButton'
 
 import styles from './data-manager.module.scss'
 
-const TABLE_COLUMNS = ['type', 'category', 'text', 'options', 'correctOptions', '']
+const TABLE_COLUMNS = [
+  'type',
+  'category',
+  'text',
+  'options',
+  'correctOptions',
+  'explanation',
+  '',
+]
 
 export const DataManager = () => {
   const queryClient = useQueryClient()
@@ -103,7 +111,7 @@ export const DataManager = () => {
             ))}
           </ul>
         )
-      } else if (colName === TABLE_COLUMNS[5]) {
+      } else if (colName === TABLE_COLUMNS[6]) {
         return <AcceptButton question={rowData} disabled={isFetchingQuestionProposal} />
       } else {
         return <>{cellValue}</>
