@@ -29,12 +29,12 @@ import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
 import { fixScrollPosition } from 'client/helpers'
 
-export type View = 'FORM_1' | 'FORM_2' | 'PREVIEW'
+export type View = 'FORM' | 'PREVIEW'
 
 const CreateQuestionPage = () => {
   const { t } = useTranslation()
 
-  const [activeView, setActiveView] = useState<View>('FORM_1')
+  const [activeView, setActiveView] = useState<View>('FORM')
 
   const { navigateTo } = usePage()
   const { showQuestionModal, toggleNoAccessModal } = useModalDialogContext()
@@ -55,14 +55,12 @@ const CreateQuestionPage = () => {
     defaultValues,
   })
 
-  const { reset, getValues, watch } = form
+  const { reset, resetField, getValues, watch } = form
 
   useEffect(() => {
     const subscription = watch(({ type }, { name }) => {
       if (name === 'type') {
-        reset(getCreateQuestionInitialValues(type), {
-          keepDefaultValues: true,
-        })
+        resetField('correctOptions')
       }
     })
     return () => subscription.unsubscribe()
@@ -79,7 +77,7 @@ const CreateQuestionPage = () => {
           if (data?.msg) {
             displaySnackBar(data.msg)
           }
-          setActiveView('FORM_1')
+          setActiveView('FORM')
           fixScrollPosition(false)
           reset()
         })
@@ -87,7 +85,7 @@ const CreateQuestionPage = () => {
           if (err?.msg) {
             displaySnackBar(err.msg)
           }
-          setActiveView('FORM_1')
+          setActiveView('FORM')
           fixScrollPosition(false)
           reset()
         })
@@ -139,7 +137,6 @@ const CreateQuestionPage = () => {
         ) : (
           <NewQuestionForm
             isCreatingQuestion={isCreatingQuestion}
-            activeView={activeView}
             setActiveView={setActiveView}
           />
         )}

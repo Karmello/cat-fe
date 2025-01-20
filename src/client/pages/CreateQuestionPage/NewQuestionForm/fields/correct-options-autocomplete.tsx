@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { QuestionType } from 'cat-shared/utils'
 import { AppFormAutoComplete } from 'client/ui-building-blocks'
 
 type Props = {
@@ -17,7 +18,7 @@ const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
     getValues,
   } = useFormContext()
 
-  const { numOfOptions } = getValues()
+  const { type, numOfOptions } = getValues()
 
   const OPTIONS = useMemo(() => {
     return Array.from({ length: numOfOptions }, (v: unknown, k: number) => ({
@@ -43,7 +44,7 @@ const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
             disabled={isLoading}
             onChange={onChange}
             required
-            multiple
+            multiple={type === QuestionType.MultiChoice}
             error={String(errors.correctOptions?.message || '')}
           />
         )

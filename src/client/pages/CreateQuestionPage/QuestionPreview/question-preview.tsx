@@ -35,7 +35,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props)
   } as IQuestion
 
   const onBackClick = () => {
-    setActiveView('FORM_2')
+    setActiveView('FORM')
     fixScrollPosition(false)
   }
 
