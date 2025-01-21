@@ -83,12 +83,13 @@ module.exports = {
         host: '0.0.0.0',
         port: CLIENT_PORT,
         historyApiFallback: true,
-        proxy: {
-          '/api': {
+        proxy: [
+          {
+            context: '/api',
             target: 'http://cat-fe:' + SERVER_PORT,
             secure: false,
-          },
-        },
+          }
+        ],
       }
     : undefined,
   resolve: {
