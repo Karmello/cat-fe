@@ -7,6 +7,7 @@ import isEmpty from 'lodash/isEmpty'
 import { IQuestion } from 'cat-shared/utils'
 import { AppDivider, AppHeader, AppLoader } from 'client/ui-building-blocks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
+import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
 
 import {
@@ -21,17 +22,19 @@ import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
 type Props = {
   question?: IQuestion
   previewMode?: boolean
-  isFetchingQuestion?: boolean
-  isFetchingAnswers?: boolean
-  refetchQuestion?: () => Promise<unknown>
+  isBeingFetched?: boolean
+  isBeingSubmitted?: boolean
+  areResultsBeingLoaded?: boolean
+  handleQuestionSubmission?: (formValues: QuestionSubmitFormValues) => void
 }
 
 const Question = ({
   question = null,
   previewMode = false,
-  isFetchingQuestion = false,
-  isFetchingAnswers = false,
-  refetchQuestion = null,
+  isBeingFetched = false,
+  isBeingSubmitted = false,
+  areResultsBeingLoaded = false,
+  handleQuestionSubmission = null,
 }: Props) => {
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
@@ -47,8 +50,6 @@ const Question = ({
       document.getElementById('question-nav-prev')?.click()
     },
   })
-
-  // const question = questionData?.data[0]
 
   // managing sockets
   useEffect(() => {
@@ -81,21 +82,22 @@ const Question = ({
     const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
 
     return (
-      <AppLoader active={isFetchingQuestion || !questionId}>
+      <AppLoader active={!questionId || isBeingFetched}>
         <div {...(useSwipeHandlers ? swipeHandlers : {})}>
           <AppDivider size="xsmall" />
           <QuestionMeta question={question} />
           <AppDivider size="medium" />
           <AppHeader text={question?.text} size="large" />
           <AppDivider size="small" />
-          <AppLoader active={isFetchingAnswers}>
+          <AppLoader active={areResultsBeingLoaded}>
             {hasBeenAnswered ? (
               <QuestionVoteResults question={question} />
             ) : (
               <QuestionSubmitForm
                 question={question}
                 previewMode={previewMode}
-                onSubmitSuccess={refetchQuestion}
+                isBeingSubmitted={isBeingSubmitted}
+                handleQuestionSubmission={handleQuestionSubmission}
               />
             )}
           </AppLoader>

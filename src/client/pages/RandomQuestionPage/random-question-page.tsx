@@ -11,8 +11,8 @@ import {
 import { Question } from 'client/components'
 import { QuestionContextMenu } from 'client/components/Question'
 import { displaySnackBar } from 'client/services'
-import { useAppContext } from 'client/hooks'
-import { useGetRandomQuestionsIds, useGetQuestion } from 'client/api'
+import { useAppContext, useQuestion } from 'client/hooks'
+import { useGetRandomQuestionsIds } from 'client/api'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
@@ -58,27 +58,15 @@ const RandomQuestionPage = () => {
   const isGettingIds = isLoadingRandomIds || isFetchingRandomIds
 
   const {
-    data: getQuestionData,
-    isLoading: isLoadingQuestion,
-    isFetching: isFetchingQuestion,
-    refetch: fetchQuestion,
-  } = useGetQuestion({ questionId })
-
-  const isGettingQuestion = isLoadingQuestion || isFetchingQuestion
-
-  const question = getQuestionData?.data?.[0] || null
-
-  useEffect(() => {
-    if (questionId) {
-      fetchQuestion()
-    }
-  }, [fetchQuestion, questionId])
+    question,
+    isQuestionBeingFetched,
+    isQuestionBeingSubmitted,
+    handleQuestionSubmission,
+  } = useQuestion(questionId)
 
   const onNextBtnClick = useCallback(() => {
-    if (!isGettingQuestion) {
-      setRandomQuestionIndex(randomQuestionIndex + 1)
-    }
-  }, [setRandomQuestionIndex, isGettingQuestion, randomQuestionIndex])
+    setRandomQuestionIndex(randomQuestionIndex + 1)
+  }, [setRandomQuestionIndex, randomQuestionIndex])
 
   return (
     <AppSegment
@@ -91,7 +79,9 @@ const RandomQuestionPage = () => {
         rightSlot: (
           <QuestionContextMenu
             question={question}
-            isDisabled={isGettingIds || isGettingQuestion || !question}
+            isDisabled={
+              isGettingIds || isQuestionBeingFetched || isQuestionBeingSubmitted
+            }
             pointing="top right"
           />
         ),
@@ -106,12 +96,16 @@ const RandomQuestionPage = () => {
         iconName="CHEVRON_RIGHT"
         iconPosition="right"
         onClick={onNextBtnClick}
-        loading={isGettingQuestion}
+        disabled={isGettingIds || isQuestionBeingSubmitted}
+        loading={isQuestionBeingFetched}
       />
       <AppDivider size="small" />
-      {(isGettingIds || questionId) && (
-        <Question question={question} refetchQuestion={fetchQuestion} />
-      )}
+      <Question
+        question={question}
+        isBeingFetched={isQuestionBeingFetched}
+        isBeingSubmitted={isQuestionBeingSubmitted}
+        handleQuestionSubmission={handleQuestionSubmission}
+      />
       {randomIdsData && randomIdsData.data.length === 0 && !isGettingIds && (
         <>
           <AppDivider size="small" />

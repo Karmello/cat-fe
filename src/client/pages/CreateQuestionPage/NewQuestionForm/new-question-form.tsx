@@ -61,7 +61,7 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
             type="reset"
             text={t('common.buttons.reset')}
             onClick={onResetBtnClick}
-            disabled={isCreatingQuestion || !(isDirty || !isEmpty(errors))}
+            disabled={isCreatingQuestion || (!isDirty && isEmpty(errors))}
           />
           <AppButton
             variant="success"
@@ -75,7 +75,8 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
         </AppGroup>
       </AppForm>
     )
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isCreatingQuestion, isDirty, errors])
 }
 
 export default NewQuestionForm

@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
@@ -6,9 +5,8 @@ import { AppMsgType, IQuestion } from 'cat-shared/utils'
 import { AppModalDialog, AppGroup, AppButton } from 'client/ui-building-blocks'
 import { Question } from 'client/components'
 import { displaySnackBar } from 'client/services'
-import { usePage, useModalDialogContext } from 'client/hooks'
+import { usePage, useQuestion } from 'client/hooks'
 import { copyToClipboard } from 'client/helpers'
-import { useGetQuestion } from 'client/api'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import { QuestionModalHeader } from './QuestionModalHeader'
@@ -30,37 +28,15 @@ const QuestionModal = ({
   const { pathname } = useLocation()
 
   const { navigateTo } = usePage()
-  const { toggleQuestionModal } = useModalDialogContext()
 
   const questionId = question?._id.toString() || null
 
   const {
-    data: getQuestionData,
-    refetch: fetchQuestion,
-    isLoading: isLoadingQuestion,
-    isFetching: isFetchingQuestion,
-  } = useGetQuestion({
-    questionId,
-  })
-
-  useEffect(() => {
-    if (questionId) {
-      refetchQuestion()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionId])
-
-  const refetchQuestion = async () => {
-    return fetchQuestion().then(res => {
-      if (res.isError && res.error?.msg) {
-        toggleQuestionModal(false)
-        displaySnackBar(res.error.msg)
-        setTimeout(() => {
-          navigateTo({ path: '/home' })
-        })
-      }
-    })
-  }
+    question: questionData,
+    isQuestionBeingFetched,
+    isQuestionBeingSubmitted,
+    handleQuestionSubmission,
+  } = useQuestion(questionId)
 
   const onCopyLinkBtnClick = () => {
     const href = window.location.origin + '/question?_id=' + question._id
@@ -89,15 +65,16 @@ const QuestionModal = ({
       Header={
         <QuestionModalHeader
           questionsData={questionsData}
-          question={getQuestionData?.data[0] || question}
-          isDisabled={isLoadingQuestion || isFetchingQuestion}
+          question={questionData || question}
+          isDisabled={isQuestionBeingFetched || isQuestionBeingSubmitted}
         />
       }
       Content={
         <Question
-          question={getQuestionData?.data[0] || question}
-          isFetchingAnswers={isLoadingQuestion || isFetchingQuestion}
-          refetchQuestion={refetchQuestion}
+          question={questionData || question}
+          isBeingSubmitted={isQuestionBeingSubmitted}
+          areResultsBeingLoaded={!questionData || isQuestionBeingFetched}
+          handleQuestionSubmission={handleQuestionSubmission}
         />
       }
       Actions={

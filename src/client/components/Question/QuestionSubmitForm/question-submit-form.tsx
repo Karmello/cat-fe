@@ -1,7 +1,7 @@
 /* eslint-disable indent */
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useForm, Controller, UseFormReset } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import values from 'lodash/values'
 import times from 'lodash/times'
 
@@ -10,13 +10,11 @@ import { Form } from 'client/semantic-imports'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
-import { useCreateAnswer } from 'client/api'
 
 import {
   getSubmitQuestionInitialValues,
   isAccountConfirmed,
   getAccountStatus,
-  displaySnackBar,
 } from 'client/services'
 
 import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-item'
@@ -24,20 +22,20 @@ import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-it
 type Props = {
   question: IQuestion
   previewMode?: boolean
-  onSubmitSuccess?: () => void
+  isBeingSubmitted?: boolean
+  handleQuestionSubmission?: (formValues: QuestionSubmitFormValues) => void
 }
 
 export const QuestionSubmitForm = ({
-  question,
-  previewMode,
-  onSubmitSuccess = null,
+  question = null,
+  previewMode = false,
+  isBeingSubmitted = false,
+  handleQuestionSubmission,
 }: Props) => {
   const { t } = useTranslation()
 
   const { authUser } = useAppContext()
-  const { toggleNoAccessModal, toggleQuestionModal } = useModalDialogContext()
-
-  const { mutateAsync: createAnswer, isLoading: isCreatingAnswer } = useCreateAnswer()
+  const { toggleNoAccessModal } = useModalDialogContext()
 
   const {
     control,
@@ -59,28 +57,12 @@ export const QuestionSubmitForm = ({
   }, [question._id])
 
   // onSubmit handler
-  const onSubmit = async (
-    formValues: QuestionSubmitFormValues,
-    reset: UseFormReset<QuestionSubmitFormValues>
-  ): Promise<unknown> => {
+  const onSubmit = async (formValues: QuestionSubmitFormValues): Promise<unknown> => {
     if (isAccountConfirmed(getAccountStatus(authUser))) {
-      if (!values(formValues.votes).some(selected => selected)) return
-
-      const onSuccess = () => {
-        reset()
-        onSubmitSuccess?.()
+      if (!values(formValues.votes).some(selected => selected)) {
+        return
       }
-
-      const onError = err => {
-        if (err?.msg) {
-          toggleQuestionModal(false)
-          displaySnackBar(err.msg)
-        }
-      }
-
-      return createAnswer({ questionId: question._id.toString(), formValues })
-        .then(onSuccess)
-        .catch(onError)
+      handleQuestionSubmission(formValues)
     } else {
       toggleNoAccessModal(true)
     }
@@ -98,7 +80,7 @@ export const QuestionSubmitForm = ({
   return (
     <Form
       onSubmit={handleSubmit(data => {
-        return onSubmit(data, reset)
+        return onSubmit(data)
       })}
     >
       <Controller
@@ -132,7 +114,7 @@ export const QuestionSubmitForm = ({
                   <AnswersListItem
                     key={question._id?.toString() + '_' + i}
                     last={i === options.length - 1}
-                    disabled={isCreatingAnswer}
+                    disabled={isBeingSubmitted}
                     marked={Boolean(votes[i])}
                     editMode
                     highlightOnHover
@@ -157,14 +139,14 @@ export const QuestionSubmitForm = ({
               variant="info"
               text={t('common.buttons.submit')}
               disabled={!isValid || !isDirty || selectedAnswersCount === 0}
-              loading={isCreatingAnswer}
+              loading={isBeingSubmitted}
               type="submit"
             />
             <AppButton
               variant="blank"
               text={t('common.buttons.reset')}
               disabled={
-                isCreatingAnswer || !isValid || !isDirty || selectedAnswersCount === 0
+                isBeingSubmitted || !isValid || !isDirty || selectedAnswersCount === 0
               }
               onClick={onResetClick}
               type="reset"
