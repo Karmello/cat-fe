@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 import { IQuestion, READ_QUESTIONS_MAX } from 'cat-shared/utils'
 import { Direction } from 'client/utils'
 import { useAppContext, usePage } from 'client/hooks'
-import { AppButton, AppGroup } from 'client/ui-building-blocks'
+import { AppGroup, AppParagraph } from 'client/ui-building-blocks'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 import { QuestionContextMenu } from 'client/components/Question/QuestionContextMenu'
 
@@ -102,16 +102,19 @@ export const QuestionModalHeader = ({
         pointing="top left"
       />
       {!hideNav ? (
-        <AppGroup position="right">
-          <AppButton
-            variant="blank"
-            iconName="CHEVRON_LEFT"
-            size="small"
-            onClick={onNavPrevClick}
+        <>
+          <button
             id="question-nav-prev"
+            onClick={onNavPrevClick}
+            style={{ display: 'none' }}
           />
-          <AppButton
-            variant="blank"
+          <button
+            id="question-nav-next"
+            onClick={onNavNextClick}
+            style={{ display: 'none' }}
+          />
+          <AppParagraph
+            isHeader
             size="small"
             text={
               totalPages > 1
@@ -119,14 +122,7 @@ export const QuestionModalHeader = ({
                 : t('question.nav.info', { current, total })
             }
           />
-          <AppButton
-            variant="blank"
-            iconName="CHEVRON_RIGHT"
-            size="small"
-            onClick={onNavNextClick}
-            id="question-nav-next"
-          />
-        </AppGroup>
+        </>
       ) : null}
     </AppGroup>
   )

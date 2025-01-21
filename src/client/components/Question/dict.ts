@@ -9,6 +9,8 @@ export default {
     },
     contextMenu: {
       items: {
+        copyLink: 'Copy link',
+        openInNewTab: 'Open in new tab',
         report: 'Report',
         delete: 'Delete',
       },

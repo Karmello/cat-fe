@@ -25,6 +25,7 @@ export default {
       refresh: 'Refresh',
       copyLink: 'Copy link',
       newTab: 'New tab',
+      prev: 'Prev',
       next: 'Next',
     },
     errors: {

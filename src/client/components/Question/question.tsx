@@ -1,6 +1,4 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
-import { useSwipeable } from 'react-swipeable'
 import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
@@ -36,20 +34,9 @@ const Question = ({
   areResultsBeingLoaded = false,
   handleQuestionSubmission = null,
 }: Props) => {
-  const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()
-
-  // mobile swipe handlers
-  const swipeHandlers = useSwipeable({
-    onSwipedLeft: () => {
-      document.getElementById('question-nav-next')?.click()
-    },
-    onSwipedRight: () => {
-      document.getElementById('question-nav-prev')?.click()
-    },
-  })
 
   // managing sockets
   useEffect(() => {
@@ -79,15 +66,12 @@ const Question = ({
     const hasBeenAnswered =
       authUser && question && question?.answeredStats?.byRequestor.length > 0
 
-    const useSwipeHandlers = ['/home', '/browse', '/random'].includes(pathname)
-
     return (
       <AppLoader active={!questionId || isBeingFetched}>
-        <div {...(useSwipeHandlers ? swipeHandlers : {})}>
+        <div>
           <AppDivider size="xsmall" />
           <QuestionMeta question={question} />
           <AppDivider size="medium" />
-          <AppHeader text={question?.text} size="large" />
           <AppDivider size="small" />
           <AppLoader active={areResultsBeingLoaded}>
             {hasBeenAnswered ? (

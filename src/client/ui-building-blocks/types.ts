@@ -50,6 +50,8 @@ export type Size =
   | 'xlarge'
   | 'xxlarge'
 
+export type TextAlign = 'left' | 'center' | 'right' | 'justify'
+
 export type Alignment = 'horizontal' | 'vertical' | 'verticalMobile'
 
 export type Position = 'left' | 'center' | 'right' | 'spaceBetween'

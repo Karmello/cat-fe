@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
-import { AppMsgType, IQuestion } from 'cat-shared/utils'
+import { IQuestion } from 'cat-shared/utils'
 import { AppModalDialog, AppGroup, AppButton } from 'client/ui-building-blocks'
 import { Question } from 'client/components'
-import { displaySnackBar } from 'client/services'
 import { usePage, useQuestion } from 'client/hooks'
-import { copyToClipboard } from 'client/helpers'
+
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import { QuestionModalHeader } from './QuestionModalHeader'
+import { useCallback } from 'react'
 
 type Props = {
   questionsData?: TGetQuestionsData
@@ -38,23 +38,18 @@ const QuestionModal = ({
     handleQuestionSubmission,
   } = useQuestion(questionId)
 
-  const onCopyLinkBtnClick = () => {
-    const href = window.location.origin + '/question?_id=' + question._id
-    copyToClipboard(href)
-    displaySnackBar({
-      type: AppMsgType.Info,
-      text: t('question.contextMenu.msgs.linkCopied'),
-    })
-  }
-
-  const onOpenBtnClick = () => {
-    const href = window.location.origin + '/question?_id=' + question._id
-    window.open(href)
-  }
-
   const onClose = () => {
     navigateTo({ path: pathname, preventScroll: true })
   }
+
+  const onPrevClick = useCallback(
+    () => document.getElementById('question-nav-prev')?.click(),
+    []
+  )
+  const onNextClick = useCallback(
+    () => document.getElementById('question-nav-next')?.click(),
+    []
+  )
 
   return (
     <AppModalDialog
@@ -82,28 +77,24 @@ const QuestionModal = ({
           fullWidth="mobile"
           alignment="horizontal"
           position="right"
-          gapSize="xsmall"
+          gapSize="xxsmall"
         >
-          <AppButton
-            text={t('common.buttons.copyLink')}
-            disabled={!question}
-            iconName="COPY_OUTLINE"
-            onClick={onCopyLinkBtnClick}
-            size="small"
-            variant="blank"
-          />
-          <AppButton
-            text={t('common.buttons.newTab')}
-            disabled={!question}
-            iconName="SHARE_SQUARE"
-            onClick={onOpenBtnClick}
-            size="small"
-            variant="blank"
-          />
           <AppButton
             variant="dark"
             text={t('common.buttons.close')}
             onClick={onClose}
+            size="small"
+          />
+          <AppButton
+            variant="outlined"
+            text={t('common.buttons.prev')}
+            onClick={onPrevClick}
+            size="small"
+          />
+          <AppButton
+            variant="outlined"
+            text={t('common.buttons.next')}
+            onClick={onNextClick}
             size="small"
           />
         </AppGroup>

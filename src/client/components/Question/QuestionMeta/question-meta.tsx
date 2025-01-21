@@ -1,5 +1,5 @@
 import { AccountStatus, IQuestion } from 'cat-shared/utils'
-import { AppDivider } from 'client/ui-building-blocks'
+import { AppDivider, AppHeader } from 'client/ui-building-blocks'
 import { getAccountStatus } from 'client/services'
 import { useAppContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
@@ -36,7 +36,9 @@ export const QuestionMeta = ({ question, questionsData }: Props) => {
             <>
               <AppDivider size="xxsmall" />
               <QuestionMetaText question={question} questionsData={questionsData} />
-              <AppDivider size="small" />
+              <AppDivider size="medium" />
+              <AppHeader text={question.text} size="large" />
+              <AppDivider size="xsmall" />
               <QuestionMetaBtns question={question} />
             </>
           ) : null}

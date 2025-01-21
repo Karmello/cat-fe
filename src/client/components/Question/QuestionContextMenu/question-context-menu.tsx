@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
-import { Filter, IQuestion } from 'cat-shared/utils'
+import { AppMsgType, Filter, IQuestion } from 'cat-shared/utils'
 import { AppContextMenu, Pointing } from 'client/ui-building-blocks'
-import { getAccountStatus, isAccountFull } from 'client/services'
+import { getAccountStatus, isAccountFull, displaySnackBar } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
+import { copyToClipboard } from 'client/helpers'
 
 type Props = {
   question?: IQuestion
@@ -25,6 +26,20 @@ export const QuestionContextMenu = ({
   const { authUser, browseQuestionsPageState } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
+  const onCopyLinkBtnClick = () => {
+    const href = window.location.origin + '/question?_id=' + question._id
+    copyToClipboard(href)
+    displaySnackBar({
+      type: AppMsgType.Info,
+      text: t('question.contextMenu.msgs.linkCopied'),
+    })
+  }
+
+  const onOpenBtnClick = () => {
+    const href = window.location.origin + '/question?_id=' + question._id
+    window.open(href)
+  }
+
   let isDeletable = false
   let isReportable = false
 
@@ -39,6 +54,14 @@ export const QuestionContextMenu = ({
   }
 
   const MENU_ITEMS = [
+    {
+      label: t('question.contextMenu.items.copyLink'),
+      onClick: onCopyLinkBtnClick,
+    },
+    {
+      label: t('question.contextMenu.items.openInNewTab'),
+      onClick: onOpenBtnClick,
+    },
     {
       label: t('question.contextMenu.items.report'),
       onClick: () => {
