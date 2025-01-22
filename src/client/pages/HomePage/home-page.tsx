@@ -95,7 +95,6 @@ const HomePage = () => {
         </div>
         <AppDivider size="large" />
         <UsersList />
-        <AppDivider />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}

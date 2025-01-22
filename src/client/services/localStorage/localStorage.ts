@@ -69,7 +69,7 @@ export const removeLocalAuthUser = (): void => {
 export const getLocalAuthUser = (): {
   id?: string
   token?: string
-  isAdmin?: boolean
+  isAdmin?: string
 } => {
   return getLocalValue('authUser') || {}
 }

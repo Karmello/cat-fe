@@ -3,6 +3,8 @@ import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, IQuestion } from 'cat-shared/utils'
 import { useGetQuestionCategories } from 'client/api'
+import { displaySomethingWentWrongError } from 'client/services'
+import { usePage } from 'client/hooks'
 
 import {
   AppDivider,
@@ -37,6 +39,8 @@ const TABLE_COLUMNS = [
 export const DataManager = () => {
   const queryClient = useQueryClient()
 
+  const { navigateTo } = usePage()
+
   const { data: questionCategories } = useGetQuestionCategories({})
 
   const {
@@ -60,6 +64,10 @@ export const DataManager = () => {
     fetchProposedQuestions()
   }, [fetchProposedQuestions])
 
+  const onBackToAppBtnClick = () => {
+    navigateTo({ path: '/' })
+  }
+
   const onGenerateQuestionBtnClick = async () => {
     const res = await fetchQuestionProposal()
 
@@ -73,6 +81,8 @@ export const DataManager = () => {
           }
         }
       )
+    } else {
+      displaySomethingWentWrongError()
     }
   }
 
@@ -147,8 +157,14 @@ export const DataManager = () => {
       >
         <AppParagraph
           text="A place for managing all application data, especially for handling questions creation process."
-          marginBottom="medium"
+          marginBottom="xsmall"
         />
+        <AppButton
+          text="Back to app"
+          iconName="ANGLE_DOUBLE_LEFT"
+          onClick={onBackToAppBtnClick}
+        />
+        <AppDivider />
         <AppSegment
           headerProps={{
             text: `Proposed questions (${proposedQuestions?.count || 0})`,

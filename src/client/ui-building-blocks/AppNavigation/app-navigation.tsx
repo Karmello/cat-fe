@@ -45,7 +45,7 @@ const AppNavigation = ({
           value={String(activePage)}
           onChange={e => onPageChange(Number(e.target.value))}
         />
-        <AppGroup gapSize="xsmall">
+        <AppGroup gapSize="xxsmall">
           <AppButton
             variant="outlined"
             size="small"

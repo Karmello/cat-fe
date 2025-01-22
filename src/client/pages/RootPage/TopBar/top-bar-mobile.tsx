@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Menu, Dropdown } from 'client/semantic-imports'
 import { AccountStatus } from 'cat-shared/utils'
 import { AppHeader } from 'client/ui-building-blocks'
+import { getLocalAuthUser } from 'client/services'
 
 import TopBarAccountDropdown from './top-bar-account-dropdown'
 
@@ -16,6 +17,8 @@ type Props = {
 
 const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
   const { t } = useTranslation()
+
+  const localAuthUser = getLocalAuthUser()
 
   return (
     <>
@@ -53,6 +56,15 @@ const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
             <Dropdown.Item onClick={getOnClickHandler('/create')}>
               <AppHeader text={t('rootPage.topBar.creator')} color="light" size="small" />
             </Dropdown.Item>
+            {localAuthUser.isAdmin === 'true' ? (
+              <Dropdown.Item onClick={getOnClickHandler('/data')}>
+                <AppHeader
+                  text={t('rootPage.topBar.dataManager')}
+                  color="light"
+                  size="small"
+                />
+              </Dropdown.Item>
+            ) : null}
           </Dropdown.Menu>
         </Dropdown>
       </Menu.Menu>
