@@ -4,9 +4,21 @@
     <loc>https://cat-app.com/</loc>
   </url>
   <url>
-    <loc>https://www.cat-app.com/</loc>
+    <loc>https://cat-app.com/auth</loc>
   </url>
   <url>
-    <loc>https://app.cat-app.com/</loc>
+    <loc>https://cat-app.com/home</loc>
+  </url>
+  <url>
+    <loc>https://cat-app.com/random</loc>
+  </url>
+  <url>
+    <loc>https://cat-app.com/browse</loc>
+  </url>
+  <url>
+    <loc>https://cat-app.com/create</loc>
+  </url>
+  <url>
+    <loc>https://cat-app.com/about</loc>
   </url>
 </urlset>
