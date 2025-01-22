@@ -29,7 +29,7 @@ export const QuestionModalHeader = ({
   const { browseQuestionsPageState } = useAppContext()
   const { pageNo } = browseQuestionsPageState
 
-  const questionId = question?._id.toString() || null
+  const questionId = question?._id?.toString() || null
 
   useEffect(() => {
     if (question && questionsData) {

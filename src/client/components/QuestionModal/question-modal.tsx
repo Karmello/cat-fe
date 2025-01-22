@@ -60,13 +60,13 @@ const QuestionModal = ({
       Header={
         <QuestionModalHeader
           questionsData={questionsData}
-          question={questionData || question}
+          question={{ ...questionData, ...question }}
           isDisabled={isQuestionBeingFetched || isQuestionBeingSubmitted}
         />
       }
       Content={
         <Question
-          question={questionData || question}
+          question={{ ...questionData, ...question }}
           isBeingSubmitted={isQuestionBeingSubmitted}
           areResultsBeingLoaded={!questionData || isQuestionBeingFetched}
           handleQuestionSubmission={handleQuestionSubmission}
