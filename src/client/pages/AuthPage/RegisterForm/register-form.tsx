@@ -68,7 +68,7 @@ const RegisterForm = () => {
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
       if (data.user.config.confirmed) {
-        setBrowseQuestionsPageState(state => ({ ...state, tabKey: Filter.NotAnswered }))
+        setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.NotAnswered }))
       }
 
       setAuthUser(data.user)

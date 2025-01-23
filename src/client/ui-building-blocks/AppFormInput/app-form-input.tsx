@@ -7,6 +7,8 @@ import { AppIcon, AppFormFieldLabel } from 'client/ui-building-blocks'
 
 import styles from './app-form-input.module.scss'
 
+import './app-form-input.scss'
+
 type AppFormInputProps = {
   id?: string
   type?: 'text' | 'password'

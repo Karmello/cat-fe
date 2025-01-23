@@ -18,9 +18,9 @@ import IconsPreview from './IconsPreview/icons-preview'
 import HeaderPreview from './HeaderPreview/header-preview'
 import ParagraphPreview from './ParagraphPreview/paragraph-preview'
 import GroupPreview from './GroupPreview/group-preview'
-import FormPreview from './FormPreview/form-preview'
 import LoaderPreview from './LoaderPreview/loader-preview'
 import MessageBoxPreview from './MessageBoxPreview/message-box-preview'
+import FormPreview from './FormPreview/form-preview'
 
 import styles from './app-ui-preview.module.scss'
 
@@ -31,9 +31,9 @@ const TABS = [
   'header',
   'paragraph',
   'group',
-  'form',
   'loader',
   'messageBox',
+  'form',
 ]
 
 const AppUiPreview = () => {
@@ -129,13 +129,13 @@ const AppUiPreview = () => {
             <GroupPreview />
           </div>
           <div>
-            <FormPreview />
-          </div>
-          <div>
             <LoaderPreview />
           </div>
           <div>
             <MessageBoxPreview />
+          </div>
+          <div>
+            <FormPreview />
           </div>
         </AppFluidMenu>
       </AppSegment>

@@ -52,7 +52,7 @@ const HomePage = () => {
     const onLatestSurveysClick = () => {
       setBrowseQuestionsPageState(state => ({
         ...state,
-        tabKey: authUser ? Filter.NotAnswered : Filter.All,
+        filter: authUser ? Filter.NotAnswered : Filter.All,
         user: authUser || null,
         pageNo: 1,
       }))

@@ -29,7 +29,7 @@ const App = () => {
       setSettingsPageState({ tabNo: 1 })
       setBrowseQuestionsPageState(state => ({
         ...state,
-        tabKey: Filter.All,
+        filter: Filter.All,
         user: null,
         categories: [],
         search: '',

@@ -18,12 +18,16 @@ export default () => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.CreateQuestion, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-      body: JSON.stringify(payload),
-      signal: abortController.signal,
-    })
+    const res = await fetch(
+      ApiUrlPath.CreateQuestion,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+        body: JSON.stringify(payload),
+        signal: abortController.signal,
+      },
+      500
+    )
 
     abortController.clear()
 

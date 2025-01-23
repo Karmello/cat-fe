@@ -5,7 +5,7 @@ import { Alignment, Position, Size } from '../types'
 
 import styles from './app-group.module.scss'
 
-type AppGroupProps = {
+export type AppGroupProps = {
   children: ReactElement[]
   alignment?: Alignment
   position?: Position

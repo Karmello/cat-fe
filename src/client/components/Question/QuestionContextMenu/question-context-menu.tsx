@@ -45,10 +45,7 @@ export const QuestionContextMenu = ({
 
   if (authUser && question) {
     if (isAccountFull(accountStatus)) {
-      isDeletable =
-        authUser._id === question.creatorId &&
-        pathname === '/browse' &&
-        browseQuestionsPageState.tabKey === Filter.Created
+      isDeletable = authUser._id === question.creatorId
       isReportable = authUser._id !== question.creatorId
     }
   }

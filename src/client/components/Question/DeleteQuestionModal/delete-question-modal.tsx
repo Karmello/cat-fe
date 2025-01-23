@@ -29,18 +29,16 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
 
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
     onSuccess: data => {
-      setListActiveQuestionId(null)
-      toggleDeleteQuestionModal(false)
       if (data?.msg) {
         displaySnackBar(data.msg)
       }
-      setTimeout(() => {
-        if (pathname === '/question') {
-          navigateTo({ path: '/browse' })
-        } else {
-          goToCleanRoute(true)
-        }
-      })
+      toggleDeleteQuestionModal(false)
+      setListActiveQuestionId(null)
+      if (pathname === '/question') {
+        navigateTo({ path: '/browse' })
+      } else {
+        goToCleanRoute(true)
+      }
     },
     onError: err => {
       setListActiveQuestionId(null)

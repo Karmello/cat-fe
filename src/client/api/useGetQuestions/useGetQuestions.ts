@@ -27,7 +27,7 @@ type Args = {
   params: {
     filter: Filter
     user: IUser
-    categories: string[]
+    category: string
     search: string
     pageNo: number
   }
@@ -39,7 +39,7 @@ type ReqParams = {
   pageNo: string
   userId: string
   filter: Filter
-  categories: string
+  category: string
   search: string
 }
 
@@ -47,19 +47,13 @@ export default (args: Args) => {
   const { pathname } = useLocation()
 
   const getParams = (): ReqParams => {
-    const { filter, user, categories, search, pageNo } = args.params
+    const { filter, user, category, search, pageNo } = args.params
     const params = {} as ReqParams
     params.pageNo = String(pageNo)
     params.filter = filter
-    if (categories.length > 0) {
-      params.categories = categories.join('_')
-    }
-    if (search) {
-      params.search = search
-    }
-    if (user) {
-      params.userId = user._id.toString()
-    }
+    if (category && category !== 'any') params.category = category
+    if (search) params.search = search
+    if (user) params.userId = user._id.toString()
     return params
   }
 
@@ -87,17 +81,13 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TGetQuestionsData, TError>(
-    [ApiUrlPath.GetQuestions, args.params],
-    getQuestions,
-    {
-      enabled: pathname === '/browse' && !args.showQuestionModal,
-      keepPreviousData: true,
-      cacheTime: 0,
-      refetchInterval: TEN_MINUTES_IN_MS,
-      refetchIntervalInBackground: true,
-      onSuccess: args.onSuccess,
-      onError: args.onError,
-    }
-  )
+  return useQuery<TGetQuestionsData, TError>([ApiUrlPath.GetQuestions], getQuestions, {
+    enabled: false,
+    keepPreviousData: true,
+    cacheTime: 0,
+    refetchInterval: TEN_MINUTES_IN_MS,
+    refetchIntervalInBackground: true,
+    onSuccess: args.onSuccess,
+    onError: args.onError,
+  })
 }

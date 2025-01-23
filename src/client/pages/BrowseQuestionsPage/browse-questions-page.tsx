@@ -1,65 +1,16 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { TFunction } from 'i18next'
 
 import { Filter, READ_QUESTIONS_MAX } from 'cat-shared/utils'
+import { AppSegment } from 'client/ui-building-blocks'
 import { QuestionsList } from 'client/components'
 import { useGetQuestions } from 'client/api'
-import { BrowseQuestionsFormValues, DEFAULT_THEME } from 'client/utils'
+import { BrowseQuestionsFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
-
-import {
-  AppFluidMenu,
-  IconName,
-  AppMessageBox,
-  AppDivider,
-  AppSegment,
-  AppImage,
-} from 'client/ui-building-blocks'
-
-import {
-  displaySnackBar,
-  getLocalLastUserConfig,
-  isAccountFull,
-  getAccountStatus,
-  getAssetUrl,
-} from 'client/services'
+import { displaySnackBar, isAccountFull, getAccountStatus } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
-
-export const getBrowseQuestionsFormConfig = (t: TFunction) =>
-  [
-    {
-      filter: Filter.NotAnswered,
-      label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-        Filter.NotAnswered
-      ],
-    },
-    {
-      filter: Filter.Answered,
-      label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-        Filter.Answered
-      ],
-    },
-    {
-      filter: Filter.Created,
-      label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-        Filter.Created
-      ],
-    },
-    {
-      filter: Filter.Followed,
-      label: t('browseQuestionsPage.fields.filter', { returnObjects: true })[
-        Filter.Followed
-      ],
-    },
-    {
-      filter: Filter.All,
-      label: '',
-      icon: null,
-    },
-  ] as { filter: Filter; label: string; icon: IconName }[]
 
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation()
@@ -67,7 +18,7 @@ const BrowseQuestionsPage = () => {
   const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
     useAppContext()
 
-  const { tabKey, user, categories, search, pageNo } = browseQuestionsPageState
+  const { user, filter, category, search, pageNo } = browseQuestionsPageState
 
   const accountStatus = getAccountStatus(authUser)
 
@@ -76,27 +27,28 @@ const BrowseQuestionsPage = () => {
   const form = useForm<BrowseQuestionsFormValues>({
     mode: 'onChange',
     defaultValues: {
-      categories: [],
+      filter: Filter.NotAnswered,
+      category: 'any',
       search: '',
     },
   })
 
   useEffect(() => {
-    form.reset({ categories, search }, { keepDefaultValues: true })
+    form.reset({ filter, category, search }, { keepDefaultValues: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const { data, refetch, isLoading, isFetching } = useGetQuestions({
     showQuestionModal,
     params: {
-      filter: tabKey,
       user,
-      categories,
+      filter,
+      category,
       search,
       pageNo,
     },
     onSuccess: data => {
-      form.reset({ categories, search }, { keepDefaultValues: true })
+      form.reset({ filter, category, search }, { keepDefaultValues: true })
       if (!data?.data?.length) {
         setBrowseQuestionsPageState(state => ({ ...state, pageNo: 1 }))
       }
@@ -108,82 +60,48 @@ const BrowseQuestionsPage = () => {
     },
   })
 
-  const onSubmitClick = data => {
-    if (data.search !== search || data.categories.toString() !== categories.toString()) {
-      setBrowseQuestionsPageState(state => ({
-        ...state,
-        categories: data.categories,
-        search: data.search,
-      }))
-    } else {
-      refetch()
+  useLayoutEffect(() => {
+    refetch()
+  }, [])
+
+  const onSubmitClick = (data: BrowseQuestionsFormValues) => {
+    setBrowseQuestionsPageState(state => ({
+      ...state,
+      filter: data.filter,
+      category: data.category,
+      search: data.search,
+    }))
+    setTimeout(refetch)
+  }
+
+  const onPageChange = (pageNo: number) => {
+    if (!isLoading && !isFetching) {
+      setBrowseQuestionsPageState(state => ({ ...state, pageNo }))
+      setTimeout(refetch)
     }
   }
 
-  const formConfig = useMemo(() => {
-    return getBrowseQuestionsFormConfig(t)
-  }, [t])
-
-  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
-
-  const showMenu =
-    isAccountFull(accountStatus) &&
-    tabKey !== Filter.All &&
-    (!user || user._id.toString() === authUser._id.toString())
-
-  const visibleMenuItems = formConfig.filter(({ label }) => label)
-
-  let menuItems = []
-
-  if (showMenu) {
-    menuItems = visibleMenuItems.map(({ label }) => ({
-      label,
-      disabled: !showMenu,
-      onClick: i => {
-        if (!isFetching) {
-          setBrowseQuestionsPageState(state => ({
-            ...state,
-            tabKey: visibleMenuItems[i].filter,
-            pageNo: 1,
-          }))
-          return true
-        } else {
-          return false
-        }
-      },
-    }))
-  }
+  // const showMenu =
+  //   isAccountFull(accountStatus) &&
+  //   tabKey !== Filter.All &&
+  //   (!user || user._id.toString() === authUser._id.toString())
 
   return (
     <FormProvider {...form}>
       <AppSegment
         headerProps={{
           text: t('browseQuestionsPage.header'),
-          iconProps: {
-            name: 'SEARCH',
-          },
+          iconProps: { name: 'SEARCH' },
         }}
+        marginBottom="medium"
       >
-        <AppMessageBox
-          paragraphs={t('browseQuestionsPage.messages', { returnObjects: true })}
-          imgNode={
-            <AppImage
-              src={getAssetUrl(`survey-browse-${currentTheme}.png`)}
-              width="75px"
-              height="75px"
-            />
-          }
-          size="small"
+        <SearchForm
+          activePage={pageNo}
+          totalPages={Math.ceil(data?.count / READ_QUESTIONS_MAX) || 1}
+          isLoading={isLoading || isFetching}
+          onPageChange={onPageChange}
+          onSubmitClick={onSubmitClick}
         />
-        <AppDivider />
-        <AppFluidMenu
-          menuItems={menuItems}
-          defaultItemIndex={visibleMenuItems.findIndex(item => item.filter === tabKey)}
-        >
-          <AppSegment centered maxWidth="medium" marginBottom={false}>
-            <SearchForm isLoading={isFetching} onSubmitClick={onSubmitClick} />
-          </AppSegment>
-        </AppFluidMenu>
       </AppSegment>
       <QuestionsList
         questionsData={data}

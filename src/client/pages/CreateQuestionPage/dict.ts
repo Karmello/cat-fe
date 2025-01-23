@@ -21,7 +21,8 @@ export default {
       },
       correctOptions: {
         label: 'Correct options',
-        placeholder: 'select ...',
+        placeholder1: 'select one option ...',
+        placeholder2: 'select one or more options ...',
       },
     },
     messages: [

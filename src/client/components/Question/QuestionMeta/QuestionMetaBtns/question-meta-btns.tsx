@@ -78,6 +78,10 @@ export const QuestionMetaBtns = ({ question }: Props) => {
   const isFollowable =
     authUser && authUser.config?.confirmed && authUser._id !== question?.creatorId
 
+  if (question.isRequestorFollowing === undefined) {
+    return null
+  }
+
   return (
     <>
       {isFollowable && (
@@ -93,7 +97,7 @@ export const QuestionMetaBtns = ({ question }: Props) => {
           disabled={!question}
           onClick={onFollowBtnClick}
           size="small"
-          variant="info"
+          variant={question?.isRequestorFollowing ? 'success' : 'outlined'}
         />
       )}
     </>

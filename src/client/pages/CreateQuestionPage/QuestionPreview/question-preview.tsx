@@ -56,6 +56,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props)
           iconName="CHEVRON_LEFT"
           onClick={onBackClick}
           position="center"
+          disabled={isCreatingQuestion}
         />
         <AppButton
           variant="info"

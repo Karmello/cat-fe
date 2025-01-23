@@ -1,6 +1,6 @@
 import { Error } from 'mongoose'
 
-import { QuestionType } from 'cat-shared/utils'
+import { Filter, QuestionType } from 'cat-shared/utils'
 import { YES, NO } from 'client/utils'
 
 export type AuthType = 'TOKEN' | 'CREDENTIALS'
@@ -47,7 +47,8 @@ export type QuestionSubmitFormValues = {
 }
 
 export type BrowseQuestionsFormValues = {
-  categories: string[]
+  filter: Filter
+  category: string
   search: string
 }
 

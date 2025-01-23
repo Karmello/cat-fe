@@ -10,7 +10,7 @@ import { fixScrollPosition } from 'client/helpers'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
-import CategoryAutocomplete from './fields/category-autocomplete'
+import CategorySelect from './fields/category-select'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import OptionInputs from './fields/option-inputs'
 import CorrectOptionsAutocomplete from './fields/correct-options-autocomplete'
@@ -33,6 +33,7 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
 
   const onResetBtnClick = e => {
     e.preventDefault()
+    fixScrollPosition(false)
     reset()
   }
 
@@ -46,7 +47,7 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
   return useMemo(() => {
     return (
       <AppForm>
-        <CategoryAutocomplete isLoading={isCreatingQuestion} />
+        <CategorySelect isLoading={isCreatingQuestion} />
         <TextInput isLoading={isCreatingQuestion} />
         <AppDivider size="medium" border />
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />

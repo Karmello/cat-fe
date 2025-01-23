@@ -2,12 +2,12 @@
 
 .appGroup {
   display: flex;
+  align-items: center;
 
   // alignment
 
   &.horizontal {
     flex-flow: row wrap;
-    align-items: center;
   }
 
   &.vertical {

@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
@@ -20,6 +21,17 @@ const QuestionPage = () => {
     handleQuestionSubmission,
   } = useQuestion(_id)
 
+  const renderQuestion = useMemo(() => {
+    return (
+      <Question
+        question={question}
+        isBeingFetched={isQuestionBeingFetched}
+        isBeingSubmitted={isQuestionBeingSubmitted}
+        handleQuestionSubmission={handleQuestionSubmission}
+      />
+    )
+  }, [question, isQuestionBeingFetched, isQuestionBeingSubmitted])
+
   return (
     <AppSegment
       maxWidth="medium"
@@ -37,12 +49,7 @@ const QuestionPage = () => {
         ),
       }}
     >
-      <Question
-        question={question}
-        isBeingFetched={isQuestionBeingFetched}
-        isBeingSubmitted={isQuestionBeingSubmitted}
-        handleQuestionSubmission={handleQuestionSubmission}
-      />
+      {renderQuestion}
     </AppSegment>
   )
 }

@@ -5,14 +5,16 @@ export default {
     header: 'Question browser',
     fields: {
       filter: {
-        [Filter.All]: 'All questions',
-        [Filter.Created]: 'My questions',
-        [Filter.Answered]: 'Submitted',
-        [Filter.NotAnswered]: 'Waiting',
-        [Filter.Followed]: 'My follows',
+        label: 'Status',
+        options: {
+          [Filter.Created]: 'My questions',
+          [Filter.Answered]: 'Answered',
+          [Filter.NotAnswered]: 'Waiting',
+          [Filter.Followed]: 'My follows',
+        },
       },
-      categories: {
-        label: 'Categories',
+      category: {
+        label: 'Category',
         placeholder: 'select ...',
       },
       search: {
@@ -20,15 +22,14 @@ export default {
         placeholder: 'word_a word_b   or   "exact phrase"',
       },
     },
+    nav: {
+      page: 'Page',
+    },
     list: {
       total: '{{ count }} in total',
     },
     buttons: {
       createdBy: 'Created by {{ username }}',
     },
-    messages: [
-      '- when filtering by categories, a question will need to be of at least one of selected categories to show up in the list',
-      '- when searching by text, content of both - question title as well as its options - will be checked',
-    ],
   },
 }

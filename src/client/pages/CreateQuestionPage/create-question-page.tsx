@@ -3,7 +3,8 @@ import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion, QuestionType } from 'cat-shared/utils'
-import { CreateQuestionFormValues, DEFAULT_THEME } from 'client/utils'
+import { AppSegment } from 'client/ui-building-blocks'
+import { CreateQuestionFormValues } from 'client/utils'
 import { QuestionModal } from 'client/components'
 import { useCreateQuestion } from 'client/api'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
@@ -14,16 +15,7 @@ import {
   isAccountFull,
   getAccountStatus,
   createQuestionFormValuesToBody,
-  getAssetUrl,
-  getLocalLastUserConfig,
 } from 'client/services'
-
-import {
-  AppSegment,
-  AppMessageBox,
-  AppImage,
-  AppDivider,
-} from 'client/ui-building-blocks'
 
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
@@ -94,8 +86,6 @@ const CreateQuestionPage = () => {
     }
   }
 
-  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
-
   return (
     <FormProvider {...form}>
       <AppSegment
@@ -111,23 +101,6 @@ const CreateQuestionPage = () => {
         maxWidth="medium"
         centered
       >
-        {activeView !== 'PREVIEW' && (
-          <>
-            <AppMessageBox
-              paragraphs={t('createQuestionPage.messages', { returnObjects: true })}
-              imgNode={
-                <AppImage
-                  src={getAssetUrl(`survey-create-${currentTheme}.png`)}
-                  width="75px"
-                  height="75px"
-                  alt="Create new question"
-                />
-              }
-              size="small"
-            />
-            <AppDivider size="large" />
-          </>
-        )}
         {activeView === 'PREVIEW' ? (
           <QuestionPreview
             isCreatingQuestion={isCreatingQuestion}

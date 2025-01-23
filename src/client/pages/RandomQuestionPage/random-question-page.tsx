@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react'
+import { useEffect, useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -68,6 +68,17 @@ const RandomQuestionPage = () => {
     setRandomQuestionIndex(randomQuestionIndex + 1)
   }, [setRandomQuestionIndex, randomQuestionIndex])
 
+  const renderQuestion = useMemo(() => {
+    return (
+      <Question
+        question={question}
+        isBeingFetched={isQuestionBeingFetched}
+        isBeingSubmitted={isQuestionBeingSubmitted}
+        handleQuestionSubmission={handleQuestionSubmission}
+      />
+    )
+  }, [question, isQuestionBeingFetched, isQuestionBeingSubmitted])
+
   return (
     <AppSegment
       maxWidth="medium"
@@ -100,12 +111,7 @@ const RandomQuestionPage = () => {
         loading={isQuestionBeingFetched}
       />
       <AppDivider size="small" />
-      <Question
-        question={question}
-        isBeingFetched={isQuestionBeingFetched}
-        isBeingSubmitted={isQuestionBeingSubmitted}
-        handleQuestionSubmission={handleQuestionSubmission}
-      />
+      {renderQuestion}
       {randomIdsData && randomIdsData.data.length === 0 && !isGettingIds && (
         <>
           <AppDivider size="small" />

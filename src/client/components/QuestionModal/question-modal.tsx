@@ -1,10 +1,11 @@
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
 import { IQuestion } from 'cat-shared/utils'
 import { AppModalDialog, AppGroup, AppButton } from 'client/ui-building-blocks'
 import { Question } from 'client/components'
-import { usePage, useQuestion } from 'client/hooks'
+import { usePage, useQuestion, useModalDialogContext } from 'client/hooks'
 
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -28,8 +29,21 @@ const QuestionModal = ({
   const { pathname } = useLocation()
 
   const { navigateTo } = usePage()
+  const { toggleQuestionModal } = useModalDialogContext()
+
+  const [isFirstTimeOpened, setIsFirstTimeOpened] = useState<boolean>(true)
 
   const questionId = question?._id.toString() || null
+
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => {
+        setIsFirstTimeOpened(false)
+      }, 250)
+    } else {
+      setIsFirstTimeOpened(true)
+    }
+  }, [open])
 
   const {
     question: questionData,
@@ -39,6 +53,7 @@ const QuestionModal = ({
   } = useQuestion(questionId)
 
   const onClose = () => {
+    toggleQuestionModal(false)
     navigateTo({ path: pathname, preventScroll: true })
   }
 
@@ -51,10 +66,21 @@ const QuestionModal = ({
     []
   )
 
+  const renderQuestion = useMemo(() => {
+    return (
+      <Question
+        question={{ ...questionData, ...question }}
+        isBeingSubmitted={isQuestionBeingSubmitted}
+        areResultsBeingLoaded={!questionData || isQuestionBeingFetched}
+        handleQuestionSubmission={handleQuestionSubmission}
+      />
+    )
+  }, [questionData, question, isQuestionBeingSubmitted, isQuestionBeingFetched])
+
   return (
     <AppModalDialog
       open={open}
-      loading={loading}
+      loading={isFirstTimeOpened || loading}
       size="small"
       onClose={onClose}
       Header={
@@ -64,14 +90,7 @@ const QuestionModal = ({
           isDisabled={isQuestionBeingFetched || isQuestionBeingSubmitted}
         />
       }
-      Content={
-        <Question
-          question={{ ...questionData, ...question }}
-          isBeingSubmitted={isQuestionBeingSubmitted}
-          areResultsBeingLoaded={!questionData || isQuestionBeingFetched}
-          handleQuestionSubmission={handleQuestionSubmission}
-        />
-      }
+      Content={renderQuestion}
       Actions={
         <AppGroup
           fullWidth="mobile"

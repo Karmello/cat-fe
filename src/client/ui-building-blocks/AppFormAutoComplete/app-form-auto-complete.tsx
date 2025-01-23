@@ -8,6 +8,8 @@ import isArray from 'lodash/isArray'
 import { Form } from 'client/semantic-imports'
 import { AppFormFieldLabel } from 'client/ui-building-blocks'
 
+import './app-form-auto-complete.scss'
+
 type AppFormAutoCompleteProps = {
   label: string
   placeholder: string
@@ -15,7 +17,7 @@ type AppFormAutoCompleteProps = {
   options: { value: string; text: string }[]
   disabled?: boolean
   multiple?: boolean
-  required?: boolean
+  search?: boolean
   error?: string
   onChange: (...event: unknown[]) => void
 }
@@ -30,41 +32,29 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
     options = [],
     disabled = false,
     multiple = false,
-    required = false,
+    search = true,
     error = '',
     onChange,
   } = props
 
-  const excludeAllOption = !multiple || required
+  const excludeAllOption = !multiple
 
   return (
     <div className={classNames('appFormAutoComplete', error && 'error')}>
       <Form.Dropdown
         label={<AppFormFieldLabel label={label} error={error} />}
         placeholder={placeholder}
-        value={
-          excludeAllOption
-            ? value
-            : typeof value === 'object' && value.length
-              ? value.filter(v => v !== 'all')
-              : ['all']
-        }
-        options={
-          excludeAllOption || value.length
-            ? options
-            : [{ value: 'all', text: 'All' }, ...options]
-        }
+        value={value}
+        options={options}
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
-          if (isArray(data.value) && data.value.length > 1) {
-            onChange({ target: { value: data.value.filter(v => v !== 'all') } })
-          } else {
-            onChange({ target: { value: data.value } })
-          }
+          const value = e.target.value
+          onChange({ target: { value: value !== undefined ? value : data.value } })
         }}
-        search
+        search={search}
         selection
         multiple={multiple}
         disabled={disabled}
+        selectOnBlur={false}
         noResultsMessage={t('common.info.nothingToDisplay')}
       />
     </div>

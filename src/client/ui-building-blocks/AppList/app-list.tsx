@@ -7,7 +7,6 @@ import {
   AppLoader,
   AppGridLayout,
   AppParagraph,
-  AppNavigation,
   GridLayoutVariant,
   AppSegment,
 } from '..'
@@ -39,29 +38,17 @@ const AppList = ({
   isFetching,
   noItemsMsg,
   pageSize,
-  activePage,
   gridLayoutVariant = 'relaxed',
-  onPageChange,
 }: Props) => {
   const { t } = useTranslation()
 
-  const displayNavigation = onPageChange && activePage !== undefined
   const displayNoItemsInfo = !isLoading && !isFetching && !data.data.length
   const displayScrollTopBtn = pageSize !== undefined && data?.data?.length >= pageSize / 2
-  const displayLoader = isLoading || (isFetching && !data?.data.length)
+  const displayLoader = isLoading || isFetching
 
   return (
     <div data-testid="app-list" className={styles.appList}>
       <AppSegment headerProps={{ text: title }}>
-        {displayNavigation && (
-          <AppNavigation
-            data={data}
-            isDisabled={isLoading || isFetching}
-            pageSize={pageSize}
-            activePage={activePage}
-            onPageChange={onPageChange}
-          />
-        )}
         <AppLoader active={displayLoader}>
           <AppGridLayout variant={gridLayoutVariant}>
             {data.data?.map(renderItem)}

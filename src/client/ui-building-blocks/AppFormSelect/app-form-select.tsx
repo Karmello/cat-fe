@@ -8,9 +8,11 @@ import { AppFormFieldLabel } from 'client/ui-building-blocks'
 import { Position } from '../types'
 
 import classes from '../classes.module.scss'
+import './app-form-select.scss'
 
 type AppFormSelectProps = {
   label?: string
+  placeholder?: string
   value: string
   options: { value: string; text: string }[]
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
@@ -22,6 +24,7 @@ type AppFormSelectProps = {
 const AppFormSelect = (props: AppFormSelectProps) => {
   const {
     label = '',
+    placeholder = '',
     value,
     options,
     onChange,
@@ -37,6 +40,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
     >
       <Form.Dropdown
         label={label && <AppFormFieldLabel label={label} error={error} />}
+        placeholder={placeholder}
         value={value}
         options={options}
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
@@ -45,6 +49,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
         }}
         selection
         disabled={disabled}
+        selectOnBlur={false}
       />
     </div>
   )

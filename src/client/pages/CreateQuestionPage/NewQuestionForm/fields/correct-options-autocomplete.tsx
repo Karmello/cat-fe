@@ -3,7 +3,7 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { QuestionType } from 'cat-shared/utils'
-import { AppFormAutoComplete } from 'client/ui-building-blocks'
+import { AppFormAutoComplete, AppFormSelect } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -35,19 +35,33 @@ const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
         required: t('common.validation.required'),
       }}
       render={({ field: { value, onChange } }) => {
-        return (
-          <AppFormAutoComplete
-            value={value}
-            options={OPTIONS || []}
-            label={t('createQuestionPage.fields.correctOptions.label')}
-            placeholder={t('createQuestionPage.fields.correctOptions.placeholder')}
-            disabled={isLoading}
-            onChange={onChange}
-            required
-            multiple={type === QuestionType.MultiChoice}
-            error={String(errors.correctOptions?.message || '')}
-          />
-        )
+        if (type === QuestionType.SingleChoice) {
+          return (
+            <AppFormSelect
+              value={!value.length ? '' : value[0]}
+              options={OPTIONS || []}
+              label={t('createQuestionPage.fields.correctOptions.label')}
+              placeholder={t('createQuestionPage.fields.correctOptions.placeholder1')}
+              disabled={isLoading}
+              onChange={onChange}
+              error={String(errors.correctOptions?.message || '')}
+            />
+          )
+        } else {
+          return (
+            <AppFormAutoComplete
+              value={value}
+              options={OPTIONS || []}
+              label={t('createQuestionPage.fields.correctOptions.label')}
+              placeholder={t('createQuestionPage.fields.correctOptions.placeholder2')}
+              disabled={isLoading}
+              onChange={onChange}
+              multiple
+              search={false}
+              error={String(errors.correctOptions?.message || '')}
+            />
+          )
+        }
       }}
     />
   )

@@ -1,7 +1,9 @@
-import { useMutation } from '@tanstack/react-query'
+import { useLocation } from 'react-router-dom'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { ApiUrlPath, AppMsg, X_AUTH_TOKEN } from 'cat-shared/utils'
+import { ApiUrlPath, AppMsg, Filter, X_AUTH_TOKEN } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
+import { TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 type TData = {
   msg: AppMsg
@@ -21,6 +23,9 @@ type Args = {
 }
 
 export default ({ onSuccess, onError }: Args) => {
+  const queryClient = useQueryClient()
+  const { pathname } = useLocation()
+
   const deleteQuestion = async ({ questionId }: TVariables) => {
     const token = getLocalAuthUser().token
 
@@ -42,6 +47,17 @@ export default ({ onSuccess, onError }: Args) => {
     abortController.clear()
 
     if (res.ok) {
+      const queryKey = [ApiUrlPath.GetQuestions] as string[]
+      if (pathname === '/home') {
+        queryKey.push(Filter.Top)
+      }
+      queryClient.setQueryData(queryKey, (data: TGetQuestionsData) => {
+        return {
+          count: data.count - 1,
+          data: data.data.filter(q => q._id.toString() !== questionId),
+        }
+      })
+
       const body = (await res.json()) as TData
       return Promise.resolve(body)
     } else {

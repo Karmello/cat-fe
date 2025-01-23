@@ -1,14 +1,14 @@
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { AppFormAutoComplete } from 'client/ui-building-blocks'
+import { AppFormSelect } from 'client/ui-building-blocks'
 import { useGetQuestionCategories } from 'client/api'
 
 type Props = {
   isLoading: boolean
 }
 
-const CategoryAutocomplete = ({ isLoading }: Props) => {
+const CategorySelect = ({ isLoading }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
@@ -38,14 +38,13 @@ const CategoryAutocomplete = ({ isLoading }: Props) => {
       }}
       render={({ field: { value, onChange } }) => {
         return (
-          <AppFormAutoComplete
+          <AppFormSelect
             value={value}
             options={categories ? categories[i18n.language.toLowerCase()] : []}
             label={t('createQuestionPage.fields.category.label')}
             placeholder={t('createQuestionPage.fields.category.placeholder')}
             disabled={isLoading || isFetchingCategories}
             onChange={onChange}
-            required
             error={String(errors.category?.message || '')}
           />
         )
@@ -54,4 +53,4 @@ const CategoryAutocomplete = ({ isLoading }: Props) => {
   )
 }
 
-export default CategoryAutocomplete
+export default CategorySelect

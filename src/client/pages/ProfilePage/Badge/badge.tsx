@@ -41,7 +41,7 @@ const Badge = ({ data }: Props) => {
   const onUserQuestionsClick = () => {
     setBrowseQuestionsPageState(state => ({
       ...state,
-      tabKey: Filter.Created,
+      filter: Filter.Created,
       user: data?.user,
       pageNo: 1,
     }))

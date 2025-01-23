@@ -1,7 +1,8 @@
+import { useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { QUESTION_SEARCH_MAX_LENGTH } from 'cat-shared/utils'
+import { Filter, QUESTION_SEARCH_MAX_LENGTH } from 'cat-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
 import { useAppContext } from 'client/hooks'
@@ -9,19 +10,27 @@ import { useAppContext } from 'client/hooks'
 import {
   AppButton,
   AppGroup,
-  AppDivider,
-  AppFormAutoComplete,
   AppFormInput,
-  AppChip,
   AppForm,
+  AppFormSelect,
+  AppDivider,
 } from 'client/ui-building-blocks'
 
 type Props = {
+  activePage: number
+  totalPages: number
   isLoading: boolean
+  onPageChange: (pageNo: number) => void
   onSubmitClick: (data: BrowseQuestionsFormValues) => void
 }
 
-const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
+const SearchForm = ({
+  activePage,
+  totalPages,
+  isLoading = false,
+  onPageChange,
+  onSubmitClick,
+}: Props) => {
   const { t, i18n } = useTranslation()
 
   const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
@@ -32,7 +41,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
   const {
     control,
     handleSubmit,
-    formState: { isDirty, isSubmitting },
+    formState: { isDirty },
     setValue,
     setError,
   } = useFormContext<BrowseQuestionsFormValues>()
@@ -41,7 +50,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
     {
       onError: err => {
         if (err?.msg) {
-          setError('categories', {
+          setError('category', {
             message: t(`apiMsgs.${err.msg.code}`),
           })
         }
@@ -53,8 +62,9 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
     setValue('search', '', { shouldDirty: true })
   }
 
-  const onClearClick = () => {
-    setValue('categories', [], { shouldDirty: true })
+  const onResetClick = () => {
+    setValue('filter', Filter.NotAnswered, { shouldDirty: true })
+    setValue('category', 'any', { shouldDirty: true })
     setValue('search', '', { shouldDirty: true })
   }
 
@@ -62,6 +72,25 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
     if (isLoading) return
     setBrowseQuestionsPageState(state => ({ ...state, user: null, pageNo: 1 }))
   }
+
+  const FILTER_OPTIONS = useMemo(() => {
+    const labels = t('browseQuestionsPage.fields.filter.options', { returnObjects: true })
+    return [
+      { value: Filter.NotAnswered, text: labels[Filter.NotAnswered] },
+      { value: Filter.Answered, text: labels[Filter.Answered] },
+      { value: Filter.Created, text: labels[Filter.Created] },
+      { value: Filter.Followed, text: labels[Filter.Followed] },
+    ]
+  }, [])
+
+  const CATEGORY_OPTIONS = useMemo(() => {
+    return categories
+      ? [
+          { key: 'any', value: 'any', text: 'Any' },
+          ...categories[i18n.language.toLowerCase()],
+        ]
+      : []
+  }, [categories])
 
   return (
     <AppForm
@@ -75,7 +104,7 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
         })
       })}
     >
-      {user && user._id.toString() !== authUser._id.toString() && (
+      {/* {user && user._id.toString() !== authUser._id.toString() && (
         <>
           <AppChip
             variant="outlined"
@@ -88,54 +117,114 @@ const SearchForm = ({ isLoading = false, onSubmitClick }: Props) => {
           />
           <AppDivider />
         </>
-      )}
-      <Controller
-        control={control}
-        name="categories"
-        render={({ field: { value, onChange } }) => {
-          return (
-            <AppFormAutoComplete
-              label={t('browseQuestionsPage.fields.categories.label')}
-              placeholder={t('browseQuestionsPage.fields.categories.placeholder')}
-              value={value}
-              options={categories ? categories[i18n.language.toLowerCase()] : []}
-              disabled={isFetchingCategories}
-              onChange={onChange}
-              multiple
-            />
-          )
-        }}
-      />
-      <Controller
-        control={control}
-        name="search"
-        render={({ field: { value, onChange } }) => {
-          return (
-            <AppFormInput
-              value={value}
-              onChange={onChange}
-              label={t('browseQuestionsPage.fields.search.label')}
-              placeholder={t('browseQuestionsPage.fields.search.placeholder')}
-              maxLength={QUESTION_SEARCH_MAX_LENGTH}
-              onClearText={onSearchClearClick}
-            />
-          )
-        }}
-      />
-      <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
+      )} */}
+      <AppGroup fullWidth alignment="verticalMobile">
+        <AppGroup alignment="verticalMobile">
+          <Controller
+            control={control}
+            name="filter"
+            render={({ field: { value, onChange } }) => {
+              return (
+                <AppFormSelect
+                  label={t('browseQuestionsPage.fields.filter.label')}
+                  value={value}
+                  options={FILTER_OPTIONS}
+                  onChange={onChange}
+                  disabled={isLoading}
+                />
+              )
+            }}
+          />
+          <Controller
+            control={control}
+            name="category"
+            render={({ field: { value, onChange } }) => {
+              return (
+                <AppFormSelect
+                  label={t('browseQuestionsPage.fields.category.label')}
+                  value={value}
+                  options={CATEGORY_OPTIONS}
+                  disabled={isLoading || isFetchingCategories}
+                  onChange={onChange}
+                />
+              )
+            }}
+          />
+        </AppGroup>
+        <Controller
+          control={control}
+          name="search"
+          render={({ field: { value, onChange } }) => {
+            return (
+              <AppFormInput
+                value={value}
+                onChange={onChange}
+                label={t('browseQuestionsPage.fields.search.label')}
+                placeholder={t('browseQuestionsPage.fields.search.placeholder')}
+                maxLength={QUESTION_SEARCH_MAX_LENGTH}
+                onClearText={onSearchClearClick}
+                disabled={isLoading}
+              />
+            )
+          }}
+        />
+      </AppGroup>
+      <AppGroup fullWidth="mobile" alignment="verticalMobile">
         <AppButton
           variant="info"
           id="search-form-submit-btn"
           text={t('common.buttons.search')}
-          loading={isSubmitting}
+          loading={isLoading}
         />
         <AppButton
           variant="blank"
-          text={t('common.buttons.clear')}
+          text={t('common.buttons.reset')}
           type="reset"
-          onClick={onClearClick}
+          onClick={onResetClick}
           disabled={!isDirty || isLoading}
         />
+      </AppGroup>
+      <AppDivider border size="xxsmall" />
+      <AppGroup fullWidth="mobile" alignment="verticalMobile">
+        <AppFormSelect
+          options={Array.from({ length: totalPages }).map((value, index) => ({
+            value: String(index + 1),
+            text: t('common.list.pagination.pageNo', { pageNo: index + 1 }),
+          }))}
+          value={String(activePage)}
+          onChange={e => onPageChange(Number(e.target.value))}
+          disabled={isLoading}
+        />
+        <AppGroup gapSize="xxsmall">
+          <AppButton
+            variant="success"
+            size="small"
+            iconName="ANGLE_DOUBLE_LEFT"
+            onClick={() => onPageChange(1)}
+            disabled={isLoading || activePage === 1}
+          />
+          <AppButton
+            variant="success"
+            size="small"
+            iconName="CHEVRON_LEFT"
+            onClick={() => onPageChange(activePage - 1)}
+            disabled={isLoading || activePage === 1}
+          />
+          <AppButton
+            variant="success"
+            size="small"
+            iconName="CHEVRON_RIGHT"
+            onClick={() => onPageChange(activePage + 1)}
+            disabled={isLoading || activePage === totalPages}
+          />
+          <AppButton
+            variant="success"
+            size="small"
+            iconName="ANGLE_DOUBLE_RIGHT"
+            onClick={() => onPageChange(totalPages)}
+            disabled={isLoading || activePage === totalPages}
+          />
+        </AppGroup>
       </AppGroup>
     </AppForm>
   )
