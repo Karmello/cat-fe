@@ -31,8 +31,7 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
     setBrowseQuestionsPageState(state => ({
       ...state,
       filter: Filter.All,
-      user: null,
-      categories: [],
+      category: 'any',
       search: '',
       pageNo: 1,
     }))

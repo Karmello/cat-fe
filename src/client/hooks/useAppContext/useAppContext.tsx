@@ -41,7 +41,6 @@ type SettingsPageState = {
 }
 
 type BrowseQuestionsPageState = {
-  user: IUser | null
   pageNo: number
   filter: Filter
   category: string
@@ -63,7 +62,6 @@ export const AppContextProvider = ({ children }: Props) => {
 
   const [browseQuestionsPageState, setBrowseQuestionsPageState] =
     useState<BrowseQuestionsPageState>({
-      user: null,
       pageNo: 1,
       filter: Filter.NotAnswered,
       category: 'any',

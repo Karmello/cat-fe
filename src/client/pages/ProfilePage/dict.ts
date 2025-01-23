@@ -18,7 +18,7 @@ export default {
       answer: 'questions answered',
     },
     buttons: {
-      goToQuestions: 'Browse',
+      goToQuestions: 'See your questions',
     },
     contextMenu: {
       changeAvatar: 'Change avatar',

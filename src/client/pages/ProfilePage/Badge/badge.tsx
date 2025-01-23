@@ -42,7 +42,6 @@ const Badge = ({ data }: Props) => {
     setBrowseQuestionsPageState(state => ({
       ...state,
       filter: Filter.Created,
-      user: data?.user,
       pageNo: 1,
     }))
     navigateTo({ path: '/browse' })
@@ -65,7 +64,7 @@ const Badge = ({ data }: Props) => {
 
   const timePassed = humanizeFromToNow(data?.user.config.registeredAt, i18n.language)
 
-  const enableGoToQuestionsButton = isAccountFull(accountStatus)
+  const displayGoToQuestionsButton = isProfileUserAuthUser && isAccountFull(accountStatus)
 
   return (
     <>
@@ -94,13 +93,16 @@ const Badge = ({ data }: Props) => {
           <AppImage src={src} />
         </AppPopup>
       </div>
-      <AppDivider size="small" />
-      <AppButton
-        variant="success"
-        text={t('profilePage.buttons.goToQuestions')}
-        disabled={!enableGoToQuestionsButton}
-        onClick={onUserQuestionsClick}
-      />
+      {displayGoToQuestionsButton ? (
+        <>
+          <AppDivider size="small" />
+          <AppButton
+            variant="success"
+            text={t('profilePage.buttons.goToQuestions')}
+            onClick={onUserQuestionsClick}
+          />
+        </>
+      ) : null}
     </>
   )
 }

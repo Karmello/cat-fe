@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next'
 import { Filter, QUESTION_SEARCH_MAX_LENGTH } from 'cat-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
-import { useAppContext } from 'client/hooks'
 
 import {
   AppButton,
@@ -20,6 +19,7 @@ type Props = {
   activePage: number
   totalPages: number
   isLoading: boolean
+  singleStatusOption: boolean
   onPageChange: (pageNo: number) => void
   onSubmitClick: (data: BrowseQuestionsFormValues) => void
 }
@@ -28,15 +28,11 @@ const SearchForm = ({
   activePage,
   totalPages,
   isLoading = false,
+  singleStatusOption = false,
   onPageChange,
   onSubmitClick,
 }: Props) => {
   const { t, i18n } = useTranslation()
-
-  const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
-    useAppContext()
-
-  const { user } = browseQuestionsPageState
 
   const {
     control,
@@ -68,20 +64,18 @@ const SearchForm = ({
     setValue('search', '', { shouldDirty: true })
   }
 
-  const onUserFilterClear = () => {
-    if (isLoading) return
-    setBrowseQuestionsPageState(state => ({ ...state, user: null, pageNo: 1 }))
-  }
-
   const FILTER_OPTIONS = useMemo(() => {
     const labels = t('browseQuestionsPage.fields.filter.options', { returnObjects: true })
+    if (singleStatusOption) {
+      return [{ value: Filter.All, text: labels[Filter.All] }]
+    }
     return [
       { value: Filter.NotAnswered, text: labels[Filter.NotAnswered] },
       { value: Filter.Answered, text: labels[Filter.Answered] },
       { value: Filter.Created, text: labels[Filter.Created] },
       { value: Filter.Followed, text: labels[Filter.Followed] },
     ]
-  }, [])
+  }, [singleStatusOption, t])
 
   const CATEGORY_OPTIONS = useMemo(() => {
     return categories
@@ -90,7 +84,7 @@ const SearchForm = ({
           ...categories[i18n.language.toLowerCase()],
         ]
       : []
-  }, [categories])
+  }, [categories, i18n.language])
 
   return (
     <AppForm
@@ -104,20 +98,6 @@ const SearchForm = ({
         })
       })}
     >
-      {/* {user && user._id.toString() !== authUser._id.toString() && (
-        <>
-          <AppChip
-            variant="outlined"
-            text={t('browseQuestionsPage.buttons.createdBy', {
-              username: user.username,
-            })}
-            iconName="CLOSE"
-            onIconClick={onUserFilterClear}
-            centered
-          />
-          <AppDivider />
-        </>
-      )} */}
       <AppGroup fullWidth alignment="verticalMobile">
         <AppGroup alignment="verticalMobile">
           <Controller
@@ -130,7 +110,7 @@ const SearchForm = ({
                   value={value}
                   options={FILTER_OPTIONS}
                   onChange={onChange}
-                  disabled={isLoading}
+                  disabled={isLoading || FILTER_OPTIONS.length === 1}
                 />
               )
             }}
@@ -193,7 +173,7 @@ const SearchForm = ({
           }))}
           value={String(activePage)}
           onChange={e => onPageChange(Number(e.target.value))}
-          disabled={isLoading}
+          disabled={isLoading || totalPages === 1}
         />
         <AppGroup gapSize="xxsmall">
           <AppButton

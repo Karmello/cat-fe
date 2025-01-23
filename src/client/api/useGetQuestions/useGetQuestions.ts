@@ -1,14 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import {
-  ApiUrlPath,
-  X_AUTH_TOKEN,
-  IQuestion,
-  Filter,
-  AppMsg,
-  IUser,
-} from 'cat-shared/utils'
-
+import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'cat-shared/utils'
 import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
@@ -25,7 +17,6 @@ type Args = {
   showQuestionModal: boolean
   params: {
     filter: Filter
-    user: IUser
     category: string
     search: string
     pageNo: number
@@ -36,7 +27,6 @@ type Args = {
 
 type ReqParams = {
   pageNo: string
-  userId: string
   filter: Filter
   category: string
   search: string
@@ -44,13 +34,12 @@ type ReqParams = {
 
 export default (args: Args) => {
   const getParams = (): ReqParams => {
-    const { filter, user, category, search, pageNo } = args.params
+    const { filter, category, search, pageNo } = args.params
     const params = {} as ReqParams
     params.pageNo = String(pageNo)
     params.filter = filter
     if (category && category !== 'any') params.category = category
     if (search) params.search = search
-    if (user) params.userId = user._id.toString()
     return params
   }
 

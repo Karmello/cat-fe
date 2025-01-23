@@ -53,7 +53,6 @@ const HomePage = () => {
       setBrowseQuestionsPageState(state => ({
         ...state,
         filter: authUser ? Filter.NotAnswered : Filter.All,
-        user: authUser || null,
         pageNo: 1,
       }))
       navigateTo({ path: '/browse' })

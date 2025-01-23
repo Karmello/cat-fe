@@ -35,6 +35,23 @@ export const QuestionVoteResults = ({ question }: Props) => {
 
   return (
     <>
+      <AppMessageBox
+        imgNode={
+          <>
+            {fullyCorrect ? (
+              <AppIcon name="THUMBS_UP" variant="success" size="xlarge" />
+            ) : null}
+            {!fullyCorrect ? (
+              <AppIcon name="THUMBS_DOWN" variant="error" size="xlarge" />
+            ) : null}
+          </>
+        }
+        paragraphs={[
+          `${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`,
+          question.explanation,
+        ]}
+      />
+      <AppDivider />
       {statsData
         .sort((a, b) => b.votes - a.votes)
         .map((item, i) => {
@@ -54,23 +71,6 @@ export const QuestionVoteResults = ({ question }: Props) => {
             />
           )
         })}
-      <AppDivider />
-      <AppMessageBox
-        imgNode={
-          <>
-            {fullyCorrect ? (
-              <AppIcon name="THUMBS_UP" variant="success" size="xlarge" />
-            ) : null}
-            {!fullyCorrect ? (
-              <AppIcon name="THUMBS_DOWN" variant="error" size="xlarge" />
-            ) : null}
-          </>
-        }
-        paragraphs={[
-          `${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`,
-          question.explanation,
-        ]}
-      />
     </>
   )
 }

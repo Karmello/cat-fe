@@ -7,6 +7,7 @@ export default {
       filter: {
         label: 'Status',
         options: {
+          [Filter.All]: 'All',
           [Filter.Created]: 'My questions',
           [Filter.Answered]: 'Answered',
           [Filter.NotAnswered]: 'Waiting',

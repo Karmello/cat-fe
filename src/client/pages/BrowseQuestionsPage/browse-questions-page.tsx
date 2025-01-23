@@ -18,7 +18,7 @@ const BrowseQuestionsPage = () => {
   const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
     useAppContext()
 
-  const { user, filter, category, search, pageNo } = browseQuestionsPageState
+  const { filter, category, search, pageNo } = browseQuestionsPageState
 
   const accountStatus = getAccountStatus(authUser)
 
@@ -27,13 +27,18 @@ const BrowseQuestionsPage = () => {
   const form = useForm<BrowseQuestionsFormValues>({
     mode: 'onChange',
     defaultValues: {
-      filter: Filter.NotAnswered,
-      category: 'any',
-      search: '',
+      filter: browseQuestionsPageState.filter,
+      category: browseQuestionsPageState.category,
+      search: browseQuestionsPageState.search,
     },
   })
 
+  const singleStatusOption = !(isAccountFull(accountStatus) && filter !== Filter.All)
+
   useEffect(() => {
+    if (singleStatusOption) {
+      setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.All }))
+    }
     form.reset({ filter, category, search }, { keepDefaultValues: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -41,7 +46,6 @@ const BrowseQuestionsPage = () => {
   const { data, refetch, isLoading, isFetching } = useGetQuestions({
     showQuestionModal,
     params: {
-      user,
       filter,
       category,
       search,
@@ -81,11 +85,6 @@ const BrowseQuestionsPage = () => {
     }
   }
 
-  // const showMenu =
-  //   isAccountFull(accountStatus) &&
-  //   tabKey !== Filter.All &&
-  //   (!user || user._id.toString() === authUser._id.toString())
-
   return (
     <FormProvider {...form}>
       <AppSegment
@@ -101,6 +100,7 @@ const BrowseQuestionsPage = () => {
           isLoading={isLoading || isFetching}
           onPageChange={onPageChange}
           onSubmitClick={onSubmitClick}
+          singleStatusOption={singleStatusOption}
         />
       </AppSegment>
       <QuestionsList

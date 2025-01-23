@@ -78,6 +78,8 @@ const QuestionModal = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionData, question, isQuestionBeingSubmitted, isQuestionBeingFetched])
 
+  const showNavBtns = questionsData?.count > 1
+
   return (
     <AppModalDialog
       open={open}
@@ -105,18 +107,22 @@ const QuestionModal = ({
             onClick={onClose}
             size="small"
           />
-          <AppButton
-            variant="success"
-            text={t('common.buttons.prev')}
-            onClick={onPrevClick}
-            size="small"
-          />
-          <AppButton
-            variant="success"
-            text={t('common.buttons.next')}
-            onClick={onNextClick}
-            size="small"
-          />
+          {showNavBtns ? (
+            <AppButton
+              variant="success"
+              text={t('common.buttons.prev')}
+              onClick={onPrevClick}
+              size="small"
+            />
+          ) : null}
+          {showNavBtns ? (
+            <AppButton
+              variant="success"
+              text={t('common.buttons.next')}
+              onClick={onNextClick}
+              size="small"
+            />
+          ) : null}
         </AppGroup>
       }
     />
