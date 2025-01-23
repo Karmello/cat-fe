@@ -7,6 +7,7 @@ import { Filter } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { AppLoader, AppDimmer } from 'client/ui-building-blocks'
+import { DataManager } from 'client/data-manager'
 import { NoAccessModal } from 'client/components'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 
@@ -160,6 +161,11 @@ const RootPage = () => {
       return null
     }
 
+    const localAuthUser = getLocalAuthUser?.()
+
+    const displayDataManager =
+      localAuthUser && localAuthUser.token && Boolean(localAuthUser.isAdmin)
+
     return (
       <>
         <AppDimmer />
@@ -182,6 +188,9 @@ const RootPage = () => {
                 <Route path="/random" element={<RandomQuestionPage />} />
                 <Route path="/create" element={<CreateQuestionPage />} />
                 <Route path="/about" element={<AboutPage />} />
+                {displayDataManager ? (
+                  <Route path="/data" element={<DataManager />} />
+                ) : null}
                 <Route path="/" element={null} />
               </Routes>
             </PageContainer>

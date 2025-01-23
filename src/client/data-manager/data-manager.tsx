@@ -142,7 +142,6 @@ export const DataManager = () => {
 
   return (
     <div className={styles.dataManager}>
-      <AppDivider />
       <AppSegment
         headerProps={{
           text: 'Data Manager',

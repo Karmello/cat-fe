@@ -8,7 +8,6 @@ import { RootPage } from 'client/pages'
 import { displaySnackBar, getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 import { useAppContext, useModalDialogContext } from 'client/hooks'
 import { AppUiPreview, AppSnackBar } from 'client/ui-building-blocks'
-import { DataManager } from 'client/data-manager'
 
 const App = () => {
   const navigate = useNavigate()
@@ -64,21 +63,6 @@ const App = () => {
     if (pathname === '/ui') {
       return <AppUiPreview />
     }
-  }
-
-  const localAuthUser = getLocalAuthUser?.()
-
-  if (
-    pathname === '/data' &&
-    localAuthUser &&
-    localAuthUser.token &&
-    Boolean(localAuthUser.isAdmin)
-  ) {
-    return (
-      <QueryClientProvider client={queryClient}>
-        <DataManager />
-      </QueryClientProvider>
-    )
   }
 
   return (
