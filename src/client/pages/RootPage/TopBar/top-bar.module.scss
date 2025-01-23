@@ -3,7 +3,7 @@
 .topBarContainer,
 .topBar {
   font-family: var(--font-family), sans-serif !important;
-  background-color: var(--dark-bg-color) !important;
+  background-color: var(--header-footer-bg-color) !important;
 }
 
 .topBarContainer {
@@ -24,7 +24,7 @@
 }
 
 .menu {
-  background-color: var(--dark-bg-color) !important;
+  background-color: var(--header-footer-bg-color) !important;
 }
 
 .item:hover {

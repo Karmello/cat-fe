@@ -1,4 +1,4 @@
-$formCtrlBg: var(--form-bg-color);
+$formCtrlBg: var(--form-ctrl-bg-color);
 $formCtrlLineHeight: 18px;
 $formCtrlLetterSpacing: 0px;
 $listMaxHeight: 293px;
@@ -13,7 +13,7 @@ $listMaxHeight: 293px;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
     letter-spacing: $formCtrlLetterSpacing !important;
-    color: var(--text-color) !important;
+    color: var(--dark-text-color) !important;
 
     min-height: var(--ctrl-height-medium) !important;
   }
@@ -23,7 +23,7 @@ $listMaxHeight: 293px;
   }
 
   input:focus::placeholder {
-    color: var(--text-color) !important;
+    color: var(--dark-text-color) !important;
   }
 }
 
@@ -35,7 +35,7 @@ $listMaxHeight: 293px;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
     letter-spacing: $formCtrlLetterSpacing !important;
-    color: var(--text-color) !important;
+    color: var(--dark-text-color) !important;
   }
 
   div[role='listbox'],
@@ -66,7 +66,7 @@ $listMaxHeight: 293px;
 
 .appFormAutoComplete {
   .ui.dropdown .menu {
-    background: var(--bg-color) !important;
+    background: var(--form-ctrl-bg-color) !important;
   }
 
   input,
@@ -77,7 +77,7 @@ $listMaxHeight: 293px;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
     letter-spacing: $formCtrlLetterSpacing !important;
-    color: var(--text-color) !important;
+    color: var(--dark-text-color) !important;
   }
 
   div[role='alert'].default {
@@ -86,7 +86,7 @@ $listMaxHeight: 293px;
 
   div[role='combobox'].active {
     div[role='alert'].default {
-      color: var(--text-color) !important;
+      color: var(--dark-text-color) !important;
     }
   }
 
@@ -112,9 +112,8 @@ $listMaxHeight: 293px;
   }
 
   div[role='combobox'] a {
-    background-color: var(--success-color) !important;
-    filter: brightness(115%);
-    color: var(--btn-text-color) !important;
+    background-color: var(--green) !important;
+    color: var(--dark-text-color) !important;
     cursor: default !important;
     font-weight: normal !important;
     text-decoration: none !important;
@@ -125,7 +124,7 @@ $listMaxHeight: 293px;
     border-radius: var(--border-radius-small) !important;
 
     i {
-      color: var(--text-inverted-color) !important;
+      color: var(--dark-text-color) !important;
     }
   }
 
@@ -146,7 +145,7 @@ $listMaxHeight: 293px;
     font-weight: normal !important;
     line-height: $formCtrlLineHeight !important;
     letter-spacing: $formCtrlLetterSpacing !important;
-    color: var(--text-color) !important;
+    color: var(--dark-text-color) !important;
 
     min-height: var(--ctrl-height-medium) !important;
   }
@@ -156,7 +155,7 @@ $listMaxHeight: 293px;
   }
 
   input:focus::placeholder {
-    color: var(--text-color) !important;
+    color: var(--dark-text-color) !important;
   }
 }
 

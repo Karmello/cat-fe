@@ -80,19 +80,19 @@ const QuestionModal = ({
           gapSize="xxsmall"
         >
           <AppButton
-            variant="dark"
+            variant="outlined"
             text={t('common.buttons.close')}
             onClick={onClose}
             size="small"
           />
           <AppButton
-            variant="outlined"
+            variant="success"
             text={t('common.buttons.prev')}
             onClick={onPrevClick}
             size="small"
           />
           <AppButton
-            variant="outlined"
+            variant="success"
             text={t('common.buttons.next')}
             onClick={onNextClick}
             size="small"

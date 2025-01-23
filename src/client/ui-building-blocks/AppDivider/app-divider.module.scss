@@ -1,14 +1,11 @@
 .appDividerContainer {
   position: relative;
   display: flex;
-  background-color: lightblue;
-  box-shadow: 0px 0px 0px 1px black inset;
 
   .size {
     position: absolute;
     top: 0;
     left: 0;
-    color: black;
   }
 }
 

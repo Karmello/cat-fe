@@ -1,30 +1,77 @@
+// color variables
+$white: #fbfdfc;
+$black: #161620;
+$gray: #8c9dad;
+$light-gray: #edf7f8;
+$blue: #2b5180;
+$light-blue: #7dc3c3;
+$dark-blue: #232d39;
+$green: #f3c186;
+$yellow: #f9ecb5;
+$red: #d3545b;
+
 :root {
-  --success-color: #04b34f;
-  --info-color: #0057b8;
-  --warning-color: #ff9900;
-  --error-color: #a6192e;
+  // semantic colors
+  --success: #{$green};
+  --info: #{$blue};
+  --warning: #{$yellow};
+  --error: #{$red};
+  --dark: #{$dark-blue};
 
-  --dark-bg-color: black;
+  // bg
+  --light-bg-color: #{$white};
+  --dark-bg-color: #{$dark-blue};
 
-  --light-text-color: white;
-  --gray-text-color: gray;
-  --dark-text-color: black;
-  --highlighted-text-color: #ff9900;
+  // text
+  --light-text-color: #{$white};
+  --gray-text-color: #{$gray};
+  --dark-text-color: #{$dark-blue};
+  --highlighted-text-color: #{$light-blue};
 
-  --btn-text-color: white;
+  // border
+  --light-border-color: #{$light-gray};
+  --normal-border-color: #{$gray};
+  --dark-border-color: #{$dark-blue};
 }
 
 html[data-theme='light'] {
-  --bg-color: white;
-  --bg-inverted-color: black;
-  --form-bg-color: #fffff0;
-  --text-color: black;
-  --text-inverted-color: white;
-  --container-color: #f5f5f5;
-  --container-hover-color: #fffff0;
-  --border-color: lightgray;
-  --border-inverted: gray;
-  --highlighted-text-color-bg: rgba(190, 219, 237, 0.3);
+  // bg
+  --bg-color: var(--light-bg-color);
+  --bg-inverted-color: var(--dark-bg-color);
+  --header-footer-bg-color: #{$dark-blue};
+  --form-ctrl-bg-color: #{$light-gray};
+  --item-bg-color: #{$light-gray};
+  --item-hover-bg-color: #{$yellow};
+  --item-selected-bg-color: var(--light-bg-color);
+
+  // text
+  --text-color: var(--dark-text-color);
+  --text-inverted-color: var(--light-text-color);
+
+  // border
+  --border-color: var(--normal-border-color);
+  --border-color-inverted: var(--normal-border-color);
+  --item-border-color: var(--light-border-color);
+  --item-marked-border-color: var(--normal-border-color);
 }
 
-// html[data-theme='dark'] {}
+html[data-theme='dark'] {
+  // bg
+  --bg-color: var(--dark-bg-color);
+  --bg-inverted-color: var(--light-bg-color);
+  --header-footer-bg-color: #{$black};
+  --form-ctrl-bg-color: #{$light-gray};
+  --item-bg-color: #{$black};
+  --item-hover-bg-color: black;
+  --item-selected-bg-color: var(--light-bg-color);
+
+  // text
+  --text-color: var(--light-text-color);
+  --text-inverted-color: var(--dark-text-color);
+
+  // border
+  --border-color: var(--normal-border-color);
+  --border-color-inverted: var(--normal-border-color);
+  --item-border-color: #{black};
+  --item-marked-border-color: var(--light-border-color);
+}

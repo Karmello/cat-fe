@@ -36,26 +36,22 @@
   // variant
 
   &.success {
-    color: var(--success-color) !important;
-    filter: brightness(115%);
+    color: var(--success) !important;
   }
 
   &.info {
-    color: var(--info-color) !important;
-    filter: brightness(225%);
+    color: var(--info) !important;
   }
 
   &.warning {
-    color: var(--warning-color) !important;
-    filter: brightness(115%);
+    color: var(--warning) !important;
   }
 
   &.error {
-    color: var(--error-color) !important;
-    filter: brightness(140%);
+    color: var(--error) !important;
   }
 
   &.dark {
-    color: var(--btn-text-color) !important;
+    color: var(--dark) !important;
   }
 }

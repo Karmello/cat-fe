@@ -2,9 +2,9 @@
 
 .item {
   cursor: pointer;
-  background-color: var(--container-color);
+  background-color: var(--item-bg-color);
   border-radius: 15px;
-  box-shadow: black 2px 2px 8px -8px;
+  box-shadow: black 3px 3px 8px -8px;
 }
 
 @media only screen and (min-width: $breakpoint-2) {
@@ -14,7 +14,7 @@
 }
 
 .item:hover {
-  background-color: var(--container-hover-color);
+  background-color: var(--item-hover-bg-color);
 }
 
 .item > div {

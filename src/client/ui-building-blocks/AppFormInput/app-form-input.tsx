@@ -75,6 +75,7 @@ const AppFormInput = (props: AppFormInputProps) => {
           <AppIcon
             name={displayPassword ? 'EYE' : 'EYE_SLASH'}
             size="small"
+            variant="info"
             onClick={handlePasswordVisibilityToggle}
             disabled={disabled}
             pointer
@@ -84,6 +85,7 @@ const AppFormInput = (props: AppFormInputProps) => {
           <AppIcon
             name="CLOSE"
             size="small"
+            variant="info"
             onClick={onClearText}
             disabled={disabled}
             pointer

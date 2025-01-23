@@ -1,7 +1,7 @@
 @use 'src/client/ui-building-blocks/variables.scss' as *;
 
 .footer {
-  background-color: var(--dark-bg-color);
+  background-color: var(--header-footer-bg-color);
   border-top: var(--border-width-small) solid var(--border-color);
 }
 

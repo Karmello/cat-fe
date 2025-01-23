@@ -1,7 +1,7 @@
 .table {
   position: relative;
   padding: 14px 15px 12px 15px;
-  border-radius: 5px;
+  border-radius: 3px;
 
   &.editMode {
     align-items: center;
@@ -12,11 +12,11 @@
   }
 
   &:not(.summary) {
-    border: 2px solid var(--highlighted-text-color-bg);
+    border: 2px solid var(--item-border-color);
   }
 
   &.marked {
-    border: 2px solid var(--text-color);
+    border: 2px solid var(--item-marked-border-color);
   }
 
   &.pointer {
@@ -25,7 +25,7 @@
 
   &.tableHovered:hover {
     @media (hover: hover) {
-      border: 2px solid var(--text-color) !important;
+      border: 2px solid var(--item-marked-border-color) !important;
     }
   }
 
@@ -34,7 +34,7 @@
     top: 0;
     left: 0;
     height: 100%;
-    background-color: var(--highlighted-text-color-bg);
+    background-color: var(--item-bg-color);
   }
 
   .cellsContainer {

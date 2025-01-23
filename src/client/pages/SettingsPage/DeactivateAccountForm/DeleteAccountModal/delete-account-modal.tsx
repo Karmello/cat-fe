@@ -47,7 +47,7 @@ const DeleteAccountModal = ({ onClose }: Props) => {
       Header={
         <AppHeader
           text={t('app.modals.deleteAccount.header')}
-          iconProps={{ name: 'WARNING_SIGN' }}
+          iconProps={{ name: 'WARNING_SIGN', variant: 'error' }}
           dividing
           dividerProps={{ size: 'xsmall' }}
         />

@@ -1,38 +1,34 @@
 @mixin success {
-  background-color: var(--success-color) !important;
-  color: var(--light-text-color) !important;
+  background-color: var(--success) !important;
+  color: var(--dark-text-color) !important;
   border: var(--border-width-medium) solid transparent !important;
-  filter: brightness(115%);
   i {
-    color: var(--light-text-color) !important;
+    color: var(--dark-text-color) !important;
   }
 }
 
 @mixin info {
-  background-color: var(--info-color) !important;
+  background-color: var(--info) !important;
   color: var(--light-text-color) !important;
   border: var(--border-width-medium) solid transparent !important;
-  filter: brightness(225%);
   i {
     color: var(--light-text-color) !important;
   }
 }
 
 @mixin warning {
-  background-color: var(--warning-color) !important;
-  color: var(--text-color) !important;
+  background-color: var(--warning) !important;
+  color: var(--dark-text-color) !important;
   border: var(--border-width-medium) solid transparent !important;
-  filter: brightness(115%);
   i {
-    color: var(--text-color) !important;
+    color: var(--dark-text-color) !important;
   }
 }
 
 @mixin error {
-  background-color: var(--error-color) !important;
+  background-color: var(--error) !important;
   color: var(--light-text-color) !important;
   border: var(--border-width-medium) solid transparent !important;
-  filter: brightness(140%);
   i {
     color: var(--light-text-color) !important;
   }
@@ -57,10 +53,10 @@
 }
 
 @mixin dark {
-  background-color: var(--dark-bg-color) !important;
-  color: var(--btn-text-color) !important;
-  border: var(--border-width-medium) solid var(--dark-bg-color) !important;
+  background-color: var(--dark) !important;
+  color: var(--light-text-color) !important;
+  border: var(--border-width-medium) solid var(--dark-border-color) !important;
   i {
-    color: var(--btn-text-color) !important;
+    color: var(--light-text-color) !important;
   }
 }
