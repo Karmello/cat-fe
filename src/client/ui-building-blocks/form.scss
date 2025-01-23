@@ -112,7 +112,7 @@ $listMaxHeight: 293px;
   }
 
   div[role='combobox'] a {
-    background-color: var(--green) !important;
+    background-color: var(--success) !important;
     color: var(--dark-text-color) !important;
     cursor: default !important;
     font-weight: normal !important;
@@ -125,6 +125,7 @@ $listMaxHeight: 293px;
 
     i {
       color: var(--dark-text-color) !important;
+      opacity: 1 !important;
     }
   }
 
