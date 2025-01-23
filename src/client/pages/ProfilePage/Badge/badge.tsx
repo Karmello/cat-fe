@@ -42,6 +42,8 @@ const Badge = ({ data }: Props) => {
     setBrowseQuestionsPageState(state => ({
       ...state,
       filter: Filter.Created,
+      category: 'any',
+      search: '',
       pageNo: 1,
     }))
     navigateTo({ path: '/browse' })

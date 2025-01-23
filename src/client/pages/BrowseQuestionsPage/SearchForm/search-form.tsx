@@ -59,7 +59,9 @@ const SearchForm = ({
   }
 
   const onResetClick = () => {
-    setValue('filter', Filter.NotAnswered, { shouldDirty: true })
+    setValue('filter', singleStatusOption ? Filter.All : Filter.NotAnswered, {
+      shouldDirty: true,
+    })
     setValue('category', 'any', { shouldDirty: true })
     setValue('search', '', { shouldDirty: true })
   }

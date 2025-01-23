@@ -27,9 +27,9 @@ const BrowseQuestionsPage = () => {
   const form = useForm<BrowseQuestionsFormValues>({
     mode: 'onChange',
     defaultValues: {
-      filter: browseQuestionsPageState.filter,
-      category: browseQuestionsPageState.category,
-      search: browseQuestionsPageState.search,
+      filter: Filter.NotAnswered,
+      category: 'any',
+      search: '',
     },
   })
 
