@@ -62,7 +62,7 @@ const BrowseQuestionsPage = () => {
 
   useLayoutEffect(() => {
     refetch()
-  }, [])
+  }, [refetch])
 
   const onSubmitClick = (data: BrowseQuestionsFormValues) => {
     setBrowseQuestionsPageState(state => ({

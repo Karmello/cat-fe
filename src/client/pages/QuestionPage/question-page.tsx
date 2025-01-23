@@ -30,6 +30,7 @@ const QuestionPage = () => {
         handleQuestionSubmission={handleQuestionSubmission}
       />
     )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question, isQuestionBeingFetched, isQuestionBeingSubmitted])
 
   return (

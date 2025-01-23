@@ -75,6 +75,7 @@ const QuestionModal = ({
         handleQuestionSubmission={handleQuestionSubmission}
       />
     )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionData, question, isQuestionBeingSubmitted, isQuestionBeingFetched])
 
   return (

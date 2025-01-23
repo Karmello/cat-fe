@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { useLocation } from 'react-router-dom'
 
 import {
   ApiUrlPath,
@@ -44,8 +43,6 @@ type ReqParams = {
 }
 
 export default (args: Args) => {
-  const { pathname } = useLocation()
-
   const getParams = (): ReqParams => {
     const { filter, user, category, search, pageNo } = args.params
     const params = {} as ReqParams

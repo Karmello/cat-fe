@@ -3,7 +3,6 @@ import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DropdownProps } from 'semantic-ui-react'
 import classNames from 'classnames'
-import isArray from 'lodash/isArray'
 
 import { Form } from 'client/semantic-imports'
 import { AppFormFieldLabel } from 'client/ui-building-blocks'
@@ -36,8 +35,6 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
     error = '',
     onChange,
   } = props
-
-  const excludeAllOption = !multiple
 
   return (
     <div className={classNames('appFormAutoComplete', error && 'error')}>
