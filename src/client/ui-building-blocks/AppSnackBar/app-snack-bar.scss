@@ -6,29 +6,29 @@
   }
 
   .Toastify__toast--info,
-  .Toastify__toast--warning {
+  .Toastify__toast--error {
     color: var(--light-text-color) !important;
   }
 
   .Toastify__toast--success,
-  .Toastify__toast--error {
-    color: var(--light-text-color) !important;
+  .Toastify__toast--warning {
+    color: var(--dark-text-color) !important;
   }
 
   .Toastify__toast--success {
-    background-color: var(--green) !important;
+    background-color: var(--success) !important;
   }
 
   .Toastify__toast--info {
-    background-color: var(--blue) !important;
+    background-color: var(--info) !important;
   }
 
   .Toastify__toast--warning {
-    background-color: var(--yellow) !important;
+    background-color: var(--warning) !important;
   }
 
   .Toastify__toast--error {
-    background-color: var(--red) !important;
+    background-color: var(--error) !important;
   }
 
   .Toastify__toast-body {
