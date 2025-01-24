@@ -37,7 +37,13 @@ const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
   } = props
 
   return (
-    <div className={classNames('appFormAutoComplete', error && 'error')}>
+    <div
+      className={classNames(
+        'appFormAutoComplete',
+        error && 'error',
+        options.length >= 5 && 'minHeight'
+      )}
+    >
       <Form.Dropdown
         label={<AppFormFieldLabel label={label} error={error} />}
         placeholder={placeholder}

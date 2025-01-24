@@ -1,4 +1,12 @@
 .appFormAutoComplete {
+  &.minHeight {
+    .ui.selection.dropdown {
+      .menu {
+        min-height: 220px;
+      }
+    }
+  }
+
   .ui.selection.dropdown {
     min-height: var(--ctrl-height-medium);
     background: var(--form-ctrl-bg-color);

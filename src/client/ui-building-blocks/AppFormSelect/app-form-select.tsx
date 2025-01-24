@@ -36,7 +36,11 @@ const AppFormSelect = (props: AppFormSelectProps) => {
   return (
     <div
       data-testid="app-form-select"
-      className={classNames('appFormSelect', classes[position])}
+      className={classNames(
+        'appFormSelect',
+        classes[position],
+        options.length >= 5 && 'minHeight'
+      )}
     >
       <Form.Dropdown
         label={label && <AppFormFieldLabel label={label} error={error} />}
