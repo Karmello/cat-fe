@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 
-import { Filter, IUser } from 'cat-shared/utils'
-import { useGetCountries } from 'client/api'
+import { Filter } from 'cat-shared/utils'
 import { useAppContext, usePage } from 'client/hooks'
+import { useGetCountries } from 'client/api'
+import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 
 import {
   AppDivider,
@@ -21,17 +22,7 @@ import {
   isAccountFull,
 } from 'client/services'
 
-type Props = {
-  data: {
-    count: {
-      questions: number
-      answers: number
-    }
-    user: IUser
-  }
-}
-
-const Badge = ({ data }: Props) => {
+const Badge = ({ data }: TGetUserData) => {
   const { t, i18n } = useTranslation()
   const { navigateTo } = usePage()
 

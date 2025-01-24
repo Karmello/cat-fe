@@ -5,11 +5,12 @@ import qs from 'qs'
 import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-type TData = {
+export type TGetUserData = {
   data: {
     count: {
       questions: number
       answers: number
+      correctAnswers: number
     }
     user: IUser
   }
@@ -40,7 +41,7 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as TData
+      const body = (await res.json()) as TGetUserData
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError
@@ -48,7 +49,7 @@ export default () => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetUser, _id], getUser, {
+  return useQuery<TGetUserData, TError>([ApiUrlPath.GetUser, _id], getUser, {
     enabled: false,
     cacheTime: 0,
   })

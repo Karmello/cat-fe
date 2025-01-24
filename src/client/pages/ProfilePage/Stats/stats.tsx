@@ -1,49 +1,57 @@
 import { useTranslation } from 'react-i18next'
 
-import { IUser } from 'cat-shared/utils'
-import { formatNumber } from 'client/helpers'
 import { AppHeader, AppParagraph, AppSectionLayout } from 'client/ui-building-blocks'
+import { formatNumber } from 'client/helpers'
+import { type TGetUserData } from 'client/api/useGetUser/useGetUser'
 
-type Props = {
-  data: {
-    count: {
-      questions: number
-      answers: number
-    }
-    user: IUser
-  }
-}
-
-const Stat = ({ count, dictPath }: { count: number; dictPath: string }) => {
+const Stat = ({
+  count,
+  value,
+  dictPath,
+}: {
+  count: number
+  value: string
+  dictPath: string
+}) => {
   const { t } = useTranslation()
 
   return (
     <div>
-      <AppHeader text={formatNumber(count)} size="xxlarge" centered />
+      <AppHeader text={value} size="xxlarge" centered />
       <AppParagraph text={t(dictPath, { count })} centered />
     </div>
   )
 }
 
-const Stats = ({ data }: Props) => {
+const Stats = ({ data }: TGetUserData) => {
   const items = [
     {
       count: data?.count.answers,
       dictPath: 'profilePage.stats.answer',
-    },
-    {
-      count: data?.count.questions,
-      dictPath: 'profilePage.stats.question',
+      formatValue: (count: number) => formatNumber(count),
     },
   ]
 
+  if (data.count.answers > 0) {
+    items.push({
+      count: data?.count.correctAnswers,
+      dictPath: 'profilePage.stats.correctness',
+      formatValue: (count: number) =>
+        `${Math.round((count / data.count.answers) * 100)}%`,
+    })
+  }
+
+  items.push({
+    count: data?.count.questions,
+    dictPath: 'profilePage.stats.question',
+    formatValue: (count: number) => formatNumber(count),
+  })
+
   return (
     <AppSectionLayout autoWrap>
-      {items
-        .sort((a, b) => b.count - a.count)
-        .map(({ count, dictPath }, i) => (
-          <Stat key={i} count={count} dictPath={dictPath} />
-        ))}
+      {items.map(({ count, dictPath, formatValue }, i) => (
+        <Stat key={i} count={count} value={formatValue(count)} dictPath={dictPath} />
+      ))}
     </AppSectionLayout>
   )
 }
@@ -53,6 +61,7 @@ Stats.defaultProps = {
     count: {
       questions: 0,
       answers: 0,
+      correctAnswers: 0,
     },
   },
 }

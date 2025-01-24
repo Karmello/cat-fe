@@ -16,6 +16,7 @@ export default {
       question: 'questions created',
       answer_one: 'question answered',
       answer: 'questions answered',
+      correctness: 'correctness',
     },
     buttons: {
       goToQuestions: 'See your questions',
