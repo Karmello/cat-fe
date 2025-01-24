@@ -6,16 +6,17 @@ export default {
       {
         icon: 'IDEA',
         header: 'What is "Can Answer That ?" app ?',
-        content: ['-', '-'],
+        content: [
+          "- it's a Quiz Web application consisting of tons of questions divided into different categories",
+        ],
       },
       {
         icon: 'HAND_POINTER',
-        header: 'How to start using it ?',
+        header: 'How to use it ?',
         content: [
-          '- browse through all questions and find something that interests you, the questions are grouped by status and there are search filters you can use to narrow results to more specific',
-          '- answer some questions that you feel are related to you, by doing so you make the statistics more reliable, your contribution matters very much',
-          '- create your own question, customize it in terms of a type, category, number of answers it has and more, add it to the database, so it is instantly visible to other users',
-          "- share question link on the internet if you think it's worth checking out by wider audience, by doing so you make it more possible for the community to grow",
+          '- you can use randomizer to quickly navigate through all questions in random order',
+          '- question browser is for browsing through the whole database of questions using filters',
+          '- use creator if you want to add your own question with answers',
         ],
       },
       {

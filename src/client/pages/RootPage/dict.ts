@@ -33,7 +33,7 @@ export default {
       section1: {
         header: 'About',
         content:
-          'Although the app has been officially released to production it is still being developed and new features are expected to be coming out constantly in the future.',
+          '"Can Answer That App" is a Quiz Web application consisting of tons of questions divided into different categories.',
       },
       section2: {
         header: 'Contact',

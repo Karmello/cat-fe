@@ -51,6 +51,7 @@ const AboutPage = () => {
           }
         )}
       </AppSegment>
+      <AppParagraph text="Can Answer That App © 2025" centered size="small" />
     </div>
   )
 }
