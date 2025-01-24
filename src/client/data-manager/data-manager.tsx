@@ -56,10 +56,6 @@ export const DataManager = () => {
   const { mutateAsync: deleteProposedQuestions, isLoading: isDeletingProposedQuestions } =
     useDeleteProposedQuestions()
 
-  useLayoutEffect(() => {
-    document.title = 'CAT [Data Manager]'
-  }, [])
-
   useEffect(() => {
     fetchProposedQuestions()
   }, [fetchProposedQuestions])

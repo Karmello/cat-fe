@@ -40,10 +40,6 @@ const AppUiPreview = () => {
   const { search } = useLocation()
   const push = useNavigate()
 
-  useLayoutEffect(() => {
-    document.title = 'CAT [UI Building Blocks]'
-  }, [])
-
   const queryParams = qs.parse(search.slice(1))
   let themeParam = queryParams.theme
   let tabParam = queryParams.tab
