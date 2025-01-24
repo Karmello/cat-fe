@@ -23,6 +23,7 @@ describe('services / appForm', () => {
           10: '',
         },
         correctOptions: [],
+        explanation: '',
       })
     })
   })

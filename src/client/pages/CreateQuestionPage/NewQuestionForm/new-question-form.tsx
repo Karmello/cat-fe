@@ -14,6 +14,7 @@ import CategorySelect from './fields/category-select'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import OptionInputs from './fields/option-inputs'
 import CorrectOptionsAutocomplete from './fields/correct-options-autocomplete'
+import ExplanationTextArea from './fields/explanation-text-area'
 
 import { type View } from '../create-question-page'
 
@@ -55,6 +56,7 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
         <AppDivider size="medium" border />
         <TypeSelect />
         <CorrectOptionsAutocomplete isLoading={isCreatingQuestion} />
+        <ExplanationTextArea isLoading={isCreatingQuestion} />
         <AppDivider size="medium" border />
         <AppGroup size="small" fullWidth="mobile">
           <AppButton

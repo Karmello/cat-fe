@@ -24,6 +24,11 @@ export default {
         placeholder1: 'select one option ...',
         placeholder2: 'select one or more options ...',
       },
+      explanation: {
+        label: 'Explanation',
+        placeholder:
+          'Write some short explanation about the answers for your question ...',
+      },
     },
     messages: [
       '- please use English language',

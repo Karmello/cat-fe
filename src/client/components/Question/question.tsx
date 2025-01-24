@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'cat-shared/utils'
-import { AppDivider, AppHeader, AppLoader } from 'client/ui-building-blocks'
+import { AppDivider, AppLoader } from 'client/ui-building-blocks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
@@ -54,8 +54,6 @@ const Question = ({
       <>
         <AppDivider size="xsmall" />
         <QuestionMeta question={question} />
-        <AppDivider size="medium" />
-        <AppHeader text={question.text} size="large" />
         <AppDivider size="small" />
         <QuestionSubmitForm question={question} previewMode />
       </>

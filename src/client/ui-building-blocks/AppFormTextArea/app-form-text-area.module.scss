@@ -1,0 +1,23 @@
+.appFormTextArea {
+  textarea {
+    resize: none !important;
+    background: var(--form-ctrl-bg-color) !important;
+    border: var(--border-width-medium) solid var(--border-color) !important;
+    border-radius: var(--border-radius-small) !important;
+    font-size: var(--font-medium) !important;
+    font-weight: normal !important;
+    line-height: var(--form-ctrl-line-height) !important;
+    letter-spacing: var(--form-ctrl-letter-spacing) !important;
+    color: var(--dark-text-color) !important;
+  }
+
+  textarea::placeholder {
+    color: var(--gray-text-color) !important;
+  }
+
+  &.resizable {
+    textarea {
+      resize: vertical !important;
+    }
+  }
+}
