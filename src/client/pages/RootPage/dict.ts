@@ -44,6 +44,7 @@ export default {
         header: 'Donation',
         content:
           "You don't know what to do with you money ? Donate using STRIPE PAYMENTS.",
+        fbBtn: 'FB fun page',
       },
     },
     activationBox: {

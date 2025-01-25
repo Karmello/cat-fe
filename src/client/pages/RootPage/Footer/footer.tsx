@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { APP_EMAIL, Theme } from 'client/utils'
+import { APP_EMAIL, FB_FUN_PAGE, Theme } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
 
@@ -10,6 +10,8 @@ import {
   AppHeader,
   AppSectionLayout,
   AppImage,
+  AppGroup,
+  AppSegment,
 } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
@@ -70,13 +72,24 @@ const Footer = () => {
             size="small"
             marginBottom="small"
           />
-          <AppButton
-            variant="info"
-            text={APP_EMAIL}
-            position="center"
-            size="small"
-            href={'mailto:' + APP_EMAIL}
-          />
+          <AppGroup alignment="verticalMobile" position="center">
+            <AppButton
+              variant="info"
+              text={APP_EMAIL}
+              position="center"
+              size="small"
+              href={'mailto:' + APP_EMAIL}
+            />
+            <AppButton
+              variant="info"
+              text={t('rootPage.footer.section3.fbBtn')}
+              position="center"
+              size="small"
+              iconName="SHARE_SQUARE"
+              iconPosition="right"
+              href={FB_FUN_PAGE}
+            />
+          </AppGroup>
         </div>
         <div>
           <AppHeader
