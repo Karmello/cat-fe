@@ -8,7 +8,7 @@ type AppFormFieldLabelProps = {
 const AppFormFieldLabel = ({ label, error = '' }: AppFormFieldLabelProps) => {
   return (
     <AppParagraph
-      text={!error ? label : `${label} ${error}`}
+      text={!error ? label : `${label} - ${error}`}
       color={error ? 'error' : 'primary'}
       size="small"
       marginBottom="xxsmall"

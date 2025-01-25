@@ -70,7 +70,7 @@ describe('UI building blocks / AppFormSelect', () => {
         error="is required"
       />
     )
-    const error = screen.getByText('Country is required')
+    const error = screen.getByText('Country - is required')
     expect(error).toBeInTheDocument()
   })
 

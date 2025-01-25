@@ -65,7 +65,7 @@ export default {
       loading: 'Loading ...',
     },
     validation: {
-      required: '- is required',
+      required: 'is required',
       minLength: 'must be {{ min }} characters at min',
       maxLength: 'must be {{ max }} characters at max',
       invalid: 'is invalid',

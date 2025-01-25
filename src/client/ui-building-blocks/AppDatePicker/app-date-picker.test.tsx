@@ -57,6 +57,6 @@ describe('UI building blocks / AppDatePicker', () => {
         error={error}
       />
     )
-    expect(screen.getByText('Test Label ' + error)).toBeInTheDocument()
+    expect(screen.getByText('Test Label - ' + error)).toBeInTheDocument()
   })
 })

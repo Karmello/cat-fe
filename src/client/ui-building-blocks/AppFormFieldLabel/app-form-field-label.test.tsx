@@ -10,7 +10,7 @@ describe('UI building blocks / AppFormFieldLabel', () => {
 
   it('should render AppFormFieldLabel component with error prop', () => {
     render(<AppFormFieldLabel label="Test Label" error="Error Message" />)
-    const appFormFieldLabel = screen.getByText('Test Label Error Message')
+    const appFormFieldLabel = screen.getByText('Test Label - Error Message')
     expect(appFormFieldLabel).toBeInTheDocument()
   })
 })
