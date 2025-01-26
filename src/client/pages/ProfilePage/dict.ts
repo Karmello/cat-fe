@@ -17,6 +17,7 @@ export default {
       answer_one: 'question answered',
       answer: 'questions answered',
       correctness: 'correctness',
+      allAnswer: 'of all questions answered',
     },
     buttons: {
       goToQuestions: 'See your questions',

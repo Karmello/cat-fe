@@ -30,6 +30,12 @@ const Stats = ({ data }: TGetUserData) => {
       dictPath: 'profilePage.stats.answer',
       formatValue: (count: number) => formatNumber(count),
     },
+    {
+      count: data?.count.answers,
+      dictPath: 'profilePage.stats.allAnswer',
+      formatValue: (count: number) =>
+        `${Math.round((count / data.count.questionsTotal) * 100)}%`,
+    },
   ]
 
   if (data.count.answers > 0) {
@@ -49,9 +55,11 @@ const Stats = ({ data }: TGetUserData) => {
 
   return (
     <AppSectionLayout autoWrap>
-      {items.map(({ count, dictPath, formatValue }, i) => (
-        <Stat key={i} count={count} value={formatValue(count)} dictPath={dictPath} />
-      ))}
+      {items
+        .filter(item => item.count)
+        .map(({ count, dictPath, formatValue }, i) => (
+          <Stat key={i} count={count} value={formatValue(count)} dictPath={dictPath} />
+        ))}
     </AppSectionLayout>
   )
 }
@@ -62,6 +70,7 @@ Stats.defaultProps = {
       questions: 0,
       answers: 0,
       correctAnswers: 0,
+      questionsTotal: 0,
     },
   },
 }
