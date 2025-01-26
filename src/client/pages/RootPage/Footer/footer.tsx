@@ -11,7 +11,6 @@ import {
   AppSectionLayout,
   AppImage,
   AppGroup,
-  AppSegment,
 } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
