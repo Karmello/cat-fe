@@ -21,8 +21,15 @@ const TopBarDesktop = ({ accountStatus, getOnClickHandler }: Props) => {
 
   return (
     <>
-      <Menu.Item link as="h4" onClick={getOnClickHandler('/home')}>
+      <Menu.Item link as="h4" onClick={getOnClickHandler('/about')}>
         <AppHeader text={t('rootPage.topBar.appName')} color="highlighted" />
+      </Menu.Item>
+      <Menu.Item onClick={getOnClickHandler('/home')}>
+        <AppHeader
+          text={t('rootPage.topBar.browse.items.home')}
+          color="light"
+          size="small"
+        />
       </Menu.Item>
       <Menu.Item onClick={getOnClickHandler('/random')}>
         <AppHeader

@@ -112,6 +112,9 @@ const RegisterForm = () => {
 
   return (
     <>
+      <AppParagraph text="By creating an account you allow us to store data entered below in our database, so we can recognize you anytime you are logged in." />
+      <AppDivider border />
+      <AppDivider />
       <FormProvider {...form}>
         <AppForm onSubmit={onSubmit}>
           <div className={styles.recaptchaContainer}>
@@ -122,6 +125,7 @@ const RegisterForm = () => {
               onChange={onRecaptchaChange}
             />
           </div>
+          <AppDivider size="small" />
           <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
           <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
           <PasswordInput isLoading={isRegistering} />
@@ -131,7 +135,7 @@ const RegisterForm = () => {
           <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
             <AppButton
               variant="info"
-              text={t('common.buttons.submit')}
+              text={t('common.buttons.createAnAccount')}
               onClick={onSubmit}
               loading={isRegistering}
               disabled={!recaptchaSelected}

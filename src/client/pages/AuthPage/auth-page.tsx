@@ -24,6 +24,7 @@ const AuthPage = () => {
       [FormName.RegistrationForm]: {
         text: t('authPage.register.header'),
         iconProps: { name: 'USER_PLUS' },
+        marginBottom: 'small',
       },
       [FormName.RecoverPasswordForm]: {
         text: t('authPage.recover.header'),

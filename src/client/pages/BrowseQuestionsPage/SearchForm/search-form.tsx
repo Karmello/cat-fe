@@ -100,8 +100,8 @@ const SearchForm = ({
         })
       })}
     >
-      <AppGroup fullWidth alignment="verticalMobile">
-        <AppGroup alignment="verticalMobile">
+      <AppGroup fullWidth alignment="verticalMobile" gapSize="small">
+        <AppGroup alignment="verticalMobile" gapSize="small">
           <Controller
             control={control}
             name="filter"
@@ -167,7 +167,7 @@ const SearchForm = ({
         />
       </AppGroup>
       <AppDivider border size="xxsmall" />
-      <AppGroup fullWidth="mobile" alignment="verticalMobile">
+      <AppGroup fullWidth="mobile" alignment="verticalMobile" gapSize="small">
         <AppFormSelect
           options={Array.from({ length: totalPages }).map((value, index) => ({
             value: String(index + 1),

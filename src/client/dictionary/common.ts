@@ -27,6 +27,9 @@ export default {
       newTab: 'New tab',
       prev: 'Prev',
       next: 'Next',
+      register: 'Register',
+      login: 'Log in',
+      createAnAccount: 'Create an account',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',

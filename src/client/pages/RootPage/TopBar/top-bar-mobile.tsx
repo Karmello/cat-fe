@@ -22,7 +22,7 @@ const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
 
   return (
     <>
-      <Menu.Item link as="h4" onClick={getOnClickHandler('/home')}>
+      <Menu.Item link as="h4" onClick={getOnClickHandler('/about')}>
         <AppHeader text={t('rootPage.topBar.appNameShort')} color="highlighted" />
       </Menu.Item>
       <Menu.Menu>
@@ -39,6 +39,13 @@ const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
           }
         >
           <Dropdown.Menu className={styles.menu}>
+            <Dropdown.Item className={styles.item} onClick={getOnClickHandler('/home')}>
+              <AppHeader
+                text={t('rootPage.topBar.browse.items.home')}
+                color="light"
+                size="small"
+              />
+            </Dropdown.Item>
             <Dropdown.Item className={styles.item} onClick={getOnClickHandler('/random')}>
               <AppHeader
                 text={t('rootPage.topBar.browse.items.random')}

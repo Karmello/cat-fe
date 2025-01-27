@@ -7,8 +7,9 @@ export default {
       appName: APP_NAME,
       appNameShort: APP_NAME_SHORT,
       browse: {
-        label: 'Actions',
+        label: 'Places',
         items: {
+          home: 'Home',
           all: 'Question browser',
           random: 'Randomizer',
         },
@@ -33,7 +34,7 @@ export default {
       section1: {
         header: 'About',
         content:
-          '"Can Answer That App" is a Quiz Web application consisting of tons of questions divided into different categories.',
+          '"Can Answer That ?" is a Quiz Web application consisting of tons of questions divided into different categories.',
       },
       section2: {
         header: 'Contact',
@@ -48,9 +49,10 @@ export default {
       },
     },
     activationBox: {
-      description: 'Please confirm your email address in order to activate your account.',
+      description:
+        'The last step is to confirm your email address in order to activate and finish registering your new account. Please click the button below and check your mail inbox.',
       buttons: {
-        send: 'Send activation link',
+        send: 'Send me activation link',
         sent: 'Activation link sent',
       },
     },

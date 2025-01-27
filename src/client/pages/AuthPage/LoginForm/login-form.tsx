@@ -99,7 +99,7 @@ const LoginForm = () => {
           <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
             <AppButton
               variant="info"
-              text={t('common.buttons.submit')}
+              text={t('common.buttons.login')}
               type="submit"
               loading={isAuthenticating}
               disabled={!isDirty || !isEmpty(errors)}

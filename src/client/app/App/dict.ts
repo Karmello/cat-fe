@@ -20,10 +20,12 @@ export default {
         },
       },
       noAccess: {
-        header: 'Stop',
+        header: 'Action required',
         description: {
-          actionNotAllowedReasonOne: 'You need to be logged in.',
-          actionNotAllowedReasonTwo: 'You need to confirm your e-mail.',
+          actionNotAllowedReasonOne:
+            "In order to make it possible for you to answer any of the questions - you need to have an account, which we can then reuse to store and retrieve data such as history of your answers etc. If you don't have an account yet - click REGISTER, otherwise just LOG IN.",
+          actionNotAllowedReasonTwo:
+            'Last step in registering your new account is to confirm your e-mail. Just go to your email inbox, find email with the title "CAT App - account activation", open it and click ACTIVATE. After that, your account will be ready to use :)',
           actionNotAllowedReasonThree:
             'To activate all the features for good, please go to settings and make one time payment.',
         },

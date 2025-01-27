@@ -2,12 +2,16 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'cat-shared/utils'
-import { useAppContext, useModalDialogContext } from 'client/hooks'
-import { getAccountStatus } from 'client/services'
+import { FormName } from 'client/utils'
+import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { getAccountStatus, getAssetUrl } from 'client/services'
 
 import {
   AppButton,
+  AppDivider,
+  AppGroup,
   AppHeader,
+  AppImage,
   AppModalDialog,
   AppParagraph,
 } from 'client/ui-building-blocks'
@@ -15,9 +19,10 @@ import {
 const NoAccessModal = () => {
   const { t } = useTranslation()
 
-  const { authUser } = useAppContext()
+  const { authUser, setAuthForm } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
+  const { navigateTo } = usePage()
   const { showNoAccessModal, toggleNoAccessModal } = useModalDialogContext()
 
   const MSG_TEXT = useMemo(() => {
@@ -38,6 +43,18 @@ const NoAccessModal = () => {
     toggleNoAccessModal(false)
   }
 
+  const onRegister = () => {
+    setAuthForm(FormName.RegistrationForm)
+    toggleNoAccessModal(false)
+    navigateTo({ path: '/auth' })
+  }
+
+  const onLogin = () => {
+    setAuthForm(FormName.AuthenticationForm)
+    toggleNoAccessModal(false)
+    navigateTo({ path: '/auth' })
+  }
+
   return (
     <AppModalDialog
       size="tiny"
@@ -46,20 +63,49 @@ const NoAccessModal = () => {
       Header={
         <AppHeader
           text={t('app.modals.noAccess.header')}
-          iconProps={{ name: 'LOCK' }}
+          iconProps={{ name: 'LOCK', variant: 'info' }}
           dividing
           dividerProps={{ size: 'xsmall' }}
         />
       }
-      Content={<AppParagraph text={MSG_TEXT[accountStatus]} />}
+      Content={
+        <>
+          <AppDivider size="small" />
+          <AppImage
+            src={getAssetUrl('cat-bot-small.jpg')}
+            width="250px"
+            height="250px"
+            centered
+            rounded
+            alt="logo"
+          />
+          <AppDivider />
+          <AppParagraph text={MSG_TEXT[accountStatus]} />
+          <AppDivider border />
+        </>
+      }
       Actions={
-        <AppButton
-          variant="dark"
-          size="small"
-          text={t('common.buttons.close')}
-          onClick={onClose}
-          position="center"
-        />
+        <AppGroup gapSize="xsmall">
+          <AppButton
+            variant="outlined"
+            size="small"
+            text={t('common.buttons.close')}
+            onClick={onClose}
+            position="center"
+          />
+          <AppButton
+            variant="success"
+            size="small"
+            text={t('common.buttons.register')}
+            onClick={onRegister}
+          />
+          <AppButton
+            variant="success"
+            size="small"
+            text={t('common.buttons.login')}
+            onClick={onLogin}
+          />
+        </AppGroup>
       }
     />
   )
