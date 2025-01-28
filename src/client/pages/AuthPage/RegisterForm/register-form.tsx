@@ -4,11 +4,17 @@ import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
 import isEmpty from 'lodash/isEmpty'
 
-import { Filter } from 'cat-shared/utils'
+import { AppMsgCode, AppMsgType, Filter, ValidationErrorCode } from 'cat-shared/utils'
 import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
-import { getLocalLastUserConfig, parseApiErrors, startUserSocket } from 'client/services'
 import { useEnvContext, useAppContext, usePage } from 'client/hooks'
 import { useRegisterUser } from 'client/api'
+
+import {
+  getLocalLastUserConfig,
+  parseApiErrors,
+  startUserSocket,
+  displayFormValidationError,
+} from 'client/services'
 
 import {
   AppButton,
@@ -81,6 +87,17 @@ const RegisterForm = () => {
         navigateTo({ path: '/profile?_id=' + data.user._id })
       }
     },
+    onError: err => {
+      if (err.valErr) {
+        Object.keys(err.valErr).forEach(fieldName => {
+          displayFormValidationError(
+            fieldName,
+            null,
+            err.valErr[fieldName].message as ValidationErrorCode
+          )
+        })
+      }
+    },
   })
 
   const onClearClick = () => {
@@ -97,26 +114,42 @@ const RegisterForm = () => {
     setRecaptchaSelected(!recaptchaSelected)
   }
 
-  const onSubmit = handleSubmit(data => {
-    return register({
-      ...data,
-      dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
-    }).catch(err => {
-      if (err?.valErr) {
-        setApiErrors(parseApiErrors(err.valErr))
+  const onSubmit = handleSubmit(
+    data => {
+      return register({
+        ...data,
+        dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
+      }).catch(err => {
+        if (err?.valErr) {
+          setApiErrors(parseApiErrors(err.valErr))
+        }
+      })
+    },
+    errors => {
+      if (errors) {
+        Object.keys(errors).forEach(fieldName => {
+          displayFormValidationError(fieldName, errors[fieldName].message)
+        })
       }
-    })
-  })
+    }
+  )
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
     <>
-      <AppParagraph text="By creating an account you allow us to store data entered below in our database, so we can recognize you anytime you are logged in." />
+      <AppParagraph text="By creating an account you allow us to store the below data in our database for identification purposes." />
       <AppDivider border />
       <AppDivider />
       <FormProvider {...form}>
         <AppForm onSubmit={onSubmit}>
+          <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
+          <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
+          <PasswordInput isLoading={isRegistering} />
+          <DateOfBirthPicker isLoading={isRegistering} />
+          <CountryAutocomplete isLoading={isRegistering} />
+          <SexCheckbox isLoading={isRegistering} />
+          <AppDivider border />
           <div className={styles.recaptchaContainer}>
             <ReCAPTCHA
               sitekey={recaptchaSiteKey}
@@ -125,13 +158,6 @@ const RegisterForm = () => {
               onChange={onRecaptchaChange}
             />
           </div>
-          <AppDivider size="small" />
-          <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
-          <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
-          <PasswordInput isLoading={isRegistering} />
-          <DateOfBirthPicker isLoading={isRegistering} />
-          <CountryAutocomplete isLoading={isRegistering} />
-          <SexCheckbox isLoading={isRegistering} />
           <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
             <AppButton
               variant="info"

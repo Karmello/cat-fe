@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import isEmpty from 'lodash/isEmpty'
 
+import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
+import { ValidationErrorCode } from 'cat-shared/utils'
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
-import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
 
 import {
@@ -12,6 +14,7 @@ import {
   startRecoverEmailSocket,
   killRecoverEmailSocket,
   displaySnackBar,
+  displayFormValidationError,
 } from 'client/services'
 
 import EmailInput from './fields/email-input'
@@ -62,7 +65,7 @@ const RecoverPasswordForm = () => {
   const {
     handleSubmit,
     reset,
-    formState: { isDirty },
+    formState: { isDirty, errors },
   } = form
 
   const onClearClick = () => {
@@ -80,6 +83,15 @@ const RecoverPasswordForm = () => {
   const handleApiError = err => {
     if (err?.valErr) {
       setApiErrors(parseApiErrors(err?.valErr))
+      if (err.valErr) {
+        Object.keys(err.valErr).forEach(fieldName => {
+          displayFormValidationError(
+            fieldName,
+            null,
+            err.valErr[fieldName].message as ValidationErrorCode
+          )
+        })
+      }
     }
   }
 
@@ -108,10 +120,16 @@ const RecoverPasswordForm = () => {
             <AppButton
               variant="info"
               text={
-                recoverPassToken ? t('common.buttons.save') : t('common.buttons.submit')
+                recoverPassToken
+                  ? t('common.buttons.update')
+                  : t('common.buttons.recover')
               }
               loading={isLoading}
-              disabled={!isDirty || (!recoverPassToken && getRecoveryLinkSuccess)}
+              disabled={
+                !isDirty ||
+                !isEmpty(errors) ||
+                (!recoverPassToken && getRecoveryLinkSuccess)
+              }
               type="submit"
             />
             <AppButton

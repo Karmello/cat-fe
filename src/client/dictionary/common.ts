@@ -13,6 +13,7 @@ export default {
       reset: 'Reset',
       deactivate: 'Deactivate',
       save: 'Save',
+      update: 'Update',
       share: 'Share',
       create: 'Create',
       more: 'More',
@@ -29,6 +30,7 @@ export default {
       next: 'Next',
       register: 'Register',
       login: 'Log in',
+      recover: 'Recover',
       createAnAccount: 'Create an account',
     },
     errors: {

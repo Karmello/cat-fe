@@ -47,12 +47,11 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props)
     <>
       <Question question={question} previewMode />
       <AppDivider size="large" />
-      <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
+      <AppGroup size="small" fullWidth="mobile" position="right">
         <AppButton
           variant="success"
           type="reset"
           text={t('common.buttons.back')}
-          textPosition="left"
           iconName="CHEVRON_LEFT"
           onClick={onBackClick}
           position="center"

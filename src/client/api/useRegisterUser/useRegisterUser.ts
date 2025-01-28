@@ -17,9 +17,10 @@ type TVariables = RegisterFormValues
 
 type Args = {
   onSuccess: (data: TData) => void
+  onError: (data: TError) => void
 }
 
-export default ({ onSuccess }: Args) => {
+export default ({ onSuccess, onError }: Args) => {
   const registerUser = async (formValues: TVariables) => {
     const abortController = getAbortController(25)
 
@@ -45,5 +46,6 @@ export default ({ onSuccess }: Args) => {
 
   return useMutation<TData, TError, TVariables>(registerUser, {
     onSuccess,
+    onError,
   })
 }

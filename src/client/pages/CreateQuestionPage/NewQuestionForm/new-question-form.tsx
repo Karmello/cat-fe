@@ -58,7 +58,7 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
         <CorrectOptionsAutocomplete isLoading={isCreatingQuestion} />
         <ExplanationTextArea isLoading={isCreatingQuestion} />
         <AppDivider size="medium" border />
-        <AppGroup size="small" fullWidth="mobile">
+        <AppGroup size="small" fullWidth="mobile" position="right">
           <AppButton
             variant="blank"
             type="reset"
@@ -69,7 +69,6 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
           <AppButton
             variant="success"
             text={t('common.buttons.preview')}
-            textPosition="right"
             onClick={onPreviewClick}
             iconName="CHEVRON_RIGHT"
             iconPosition="right"
