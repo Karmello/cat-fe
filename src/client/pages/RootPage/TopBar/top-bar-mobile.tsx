@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { Menu, Dropdown } from 'client/semantic-imports'
@@ -17,19 +18,25 @@ type Props = {
 
 const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
 
   const localAuthUser = getLocalAuthUser()
 
   return (
     <>
-      <Menu.Item link as="h4" onClick={getOnClickHandler('/about')}>
+      <Menu.Item
+        link
+        as="h4"
+        onClick={getOnClickHandler('/about')}
+        active={pathname === '/about'}
+      >
         <AppHeader text={t('rootPage.topBar.appNameShort')} color="highlighted" />
       </Menu.Item>
       <Menu.Menu>
         <Dropdown
           simple
           item
-          aria-label="browse"
+          aria-label="places"
           trigger={
             <AppHeader
               text={t('rootPage.topBar.browse.label')}
@@ -39,32 +46,49 @@ const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
           }
         >
           <Dropdown.Menu className={styles.menu}>
-            <Dropdown.Item className={styles.item} onClick={getOnClickHandler('/home')}>
+            <Dropdown.Item
+              className={styles.item}
+              onClick={getOnClickHandler('/home')}
+              active={pathname === '/home'}
+            >
               <AppHeader
                 text={t('rootPage.topBar.browse.items.home')}
                 color="light"
                 size="small"
               />
             </Dropdown.Item>
-            <Dropdown.Item className={styles.item} onClick={getOnClickHandler('/random')}>
+            <Dropdown.Item
+              className={styles.item}
+              onClick={getOnClickHandler('/random')}
+              active={pathname === '/random'}
+            >
               <AppHeader
                 text={t('rootPage.topBar.browse.items.random')}
                 color="light"
                 size="small"
               />
             </Dropdown.Item>
-            <Dropdown.Item onClick={getOnClickHandler('/browse')}>
+            <Dropdown.Item
+              onClick={getOnClickHandler('/browse')}
+              active={pathname === '/browse'}
+            >
               <AppHeader
                 text={t('rootPage.topBar.browse.items.all')}
                 color="light"
                 size="small"
               />
             </Dropdown.Item>
-            <Dropdown.Item onClick={getOnClickHandler('/create')}>
+            <Dropdown.Item
+              onClick={getOnClickHandler('/create')}
+              active={pathname === '/create'}
+            >
               <AppHeader text={t('rootPage.topBar.creator')} color="light" size="small" />
             </Dropdown.Item>
             {localAuthUser.isAdmin === 'true' ? (
-              <Dropdown.Item onClick={getOnClickHandler('/data')}>
+              <Dropdown.Item
+                onClick={getOnClickHandler('/data')}
+                active={pathname === '/data'}
+              >
                 <AppHeader
                   text={t('rootPage.topBar.dataManager')}
                   color="light"

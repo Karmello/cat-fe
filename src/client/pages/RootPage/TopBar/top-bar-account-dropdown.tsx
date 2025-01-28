@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { AccountStatus, Filter } from 'cat-shared/utils'
@@ -17,10 +18,12 @@ type Props = {
 
 const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+
   const { navigateTo } = usePage()
   const { closeAllModals } = useModalDialogContext()
 
-  const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
+  const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState, authForm } =
     useAppContext()
 
   const onLogoutClick = () => {
@@ -53,14 +56,20 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
         <Dropdown.Menu className={styles.menu}>
           {accountStatus !== AccountStatus.UNKNOWN && (
             <>
-              <Dropdown.Item onClick={getOnClickHandler('/profile')}>
+              <Dropdown.Item
+                onClick={getOnClickHandler('/profile')}
+                active={pathname === '/profile'}
+              >
                 <AppHeader
                   text={t('rootPage.topBar.menu.items.profile')}
                   color="light"
                   size="small"
                 />
               </Dropdown.Item>
-              <Dropdown.Item onClick={getOnClickHandler('/settings')}>
+              <Dropdown.Item
+                onClick={getOnClickHandler('/settings')}
+                active={pathname === '/settings'}
+              >
                 <AppHeader
                   text={t('rootPage.topBar.menu.items.settings')}
                   color="light"
@@ -81,6 +90,7 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
             <>
               <Dropdown.Item
                 onClick={getOnClickHandler('/auth', FormName.AuthenticationForm)}
+                active={pathname === '/auth' && authForm === FormName.AuthenticationForm}
               >
                 <AppHeader
                   text={t('rootPage.topBar.menu.items.login')}
@@ -90,6 +100,7 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
               </Dropdown.Item>
               <Dropdown.Item
                 onClick={getOnClickHandler('/auth', FormName.RegistrationForm)}
+                active={pathname === '/auth' && authForm === FormName.RegistrationForm}
               >
                 <AppHeader
                   text={t('rootPage.topBar.menu.items.register')}
