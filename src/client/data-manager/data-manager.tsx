@@ -24,8 +24,6 @@ import {
 
 import { AcceptButton } from './components/AcceptButton'
 
-import styles from './data-manager.module.scss'
-
 const TABLE_COLUMNS = [
   'type',
   'category',
@@ -137,54 +135,52 @@ export const DataManager = () => {
   )
 
   return (
-    <div className={styles.dataManager}>
+    <AppSegment
+      headerProps={{
+        text: 'Data Manager',
+        iconProps: {
+          name: 'DATABASE',
+        },
+        size: 'large',
+        marginBottom: 'small',
+      }}
+      // maxWidth="large"
+      centered
+    >
+      <AppParagraph
+        text="A place for managing all application data, especially for handling questions creation process."
+        marginBottom="xsmall"
+      />
+      <AppButton
+        text="Back to app"
+        iconName="ANGLE_DOUBLE_LEFT"
+        onClick={onBackToAppBtnClick}
+      />
+      <AppDivider />
       <AppSegment
         headerProps={{
-          text: 'Data Manager',
-          iconProps: {
-            name: 'DATABASE',
-          },
-          size: 'large',
-          marginBottom: 'small',
+          text: `Proposed questions (${proposedQuestions?.count || 0})`,
+          marginBottom: 'xsmall',
         }}
-        maxWidth="large"
-        centered
       >
-        <AppParagraph
-          text="A place for managing all application data, especially for handling questions creation process."
-          marginBottom="xsmall"
-        />
         <AppButton
-          text="Back to app"
-          iconName="ANGLE_DOUBLE_LEFT"
-          onClick={onBackToAppBtnClick}
+          variant="info"
+          text="Generate question"
+          loading={isFetchingQuestionProposal}
+          disabled={isLoadingProposedQuestions || isFetchingProposedQuestions}
+          onClick={onGenerateQuestionBtnClick}
         />
-        <AppDivider />
-        <AppSegment
-          headerProps={{
-            text: `Proposed questions (${proposedQuestions?.count || 0})`,
-            marginBottom: 'xsmall',
-          }}
-        >
-          <AppButton
-            variant="info"
-            text="Generate question"
-            loading={isFetchingQuestionProposal}
-            disabled={isLoadingProposedQuestions || isFetchingProposedQuestions}
-            onClick={onGenerateQuestionBtnClick}
+        <AppDivider size="small" />
+        <AppLoader active={isLoadingProposedQuestions || isFetchingProposedQuestions}>
+          <AppTable
+            columns={TABLE_COLUMNS}
+            rows={proposedQuestions?.data || []}
+            mapValue={mapValue}
+            Footer={proposedQuestions?.data.length > 0 ? Footer : null}
+            showRowNo
           />
-          <AppDivider size="small" />
-          <AppLoader active={isLoadingProposedQuestions || isFetchingProposedQuestions}>
-            <AppTable
-              columns={TABLE_COLUMNS}
-              rows={proposedQuestions?.data || []}
-              mapValue={mapValue}
-              Footer={proposedQuestions?.data.length > 0 ? Footer : null}
-              showRowNo
-            />
-          </AppLoader>
-        </AppSegment>
+        </AppLoader>
       </AppSegment>
-    </div>
+    </AppSegment>
   )
 }
