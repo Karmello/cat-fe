@@ -17,5 +17,6 @@
 
   > div:not(:first-child) {
     flex: 3;
+    align-content: flex-end;
   }
 }

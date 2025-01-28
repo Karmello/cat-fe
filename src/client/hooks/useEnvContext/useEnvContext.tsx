@@ -1,6 +1,7 @@
 import { createContext, useContext, ReactNode } from 'react'
 
 type TEnvContext = {
+  adminUserId: string
   awsBucketUrl: string
   recaptchaSiteKey: string
   donationPaymentLink: string
@@ -15,6 +16,7 @@ type Props = {
 
 export const EnvContextProvider = ({
   children,
+  adminUserId,
   awsBucketUrl,
   recaptchaSiteKey,
   donationPaymentLink,
@@ -23,6 +25,7 @@ export const EnvContextProvider = ({
   return (
     <EnvContext.Provider
       value={{
+        adminUserId,
         awsBucketUrl,
         recaptchaSiteKey,
         donationPaymentLink,

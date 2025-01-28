@@ -20,6 +20,7 @@ import 'rsuite/Slider/styles/index.less'
 import './styles/index.scss'
 
 let env = {
+  ADMIN_USER_ID: '',
   AWS_BUCKET_URL: '',
   RECAPTCHA_SITE_KEY: '',
   DONATION_PAYMENT_LINK: '',
@@ -35,6 +36,7 @@ if (envElement) {
 const Node = () => (
   <BrowserRouter>
     <EnvContextProvider
+      adminUserId={env.ADMIN_USER_ID || process.env.ADMIN_USER_ID}
       awsBucketUrl={env.AWS_BUCKET_URL || process.env.AWS_BUCKET_URL}
       recaptchaSiteKey={env.RECAPTCHA_SITE_KEY || process.env.RECAPTCHA_SITE_KEY}
       donationPaymentLink={env.DONATION_PAYMENT_LINK || process.env.DONATION_PAYMENT_LINK}

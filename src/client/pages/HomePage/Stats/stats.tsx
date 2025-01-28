@@ -49,7 +49,7 @@ const Stats = ({ stats }: Props) => {
       <div data-testid="home-stats">
         <AppSectionLayout autoWrap>
           {data
-            .sort((a, b) => a.countNum - b.countNum)
+            .sort((a, b) => b.countNum - a.countNum)
             .map(({ count, label }, i) => (
               <Stat key={i} count={count} label={label} />
             ))}

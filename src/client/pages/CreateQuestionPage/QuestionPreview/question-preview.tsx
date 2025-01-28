@@ -5,7 +5,7 @@ import values from 'lodash/values'
 import { IQuestion } from 'cat-shared/utils'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { Question } from 'client/components'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
 
 import { type View } from '../create-question-page'
@@ -20,6 +20,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props)
   const { t } = useTranslation()
 
   const { authUser } = useAppContext()
+  const { navigateTo } = usePage()
   const { getValues } = useFormContext()
 
   const { type, category, text, options, correctOptions } = getValues()
@@ -39,6 +40,10 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props)
     fixScrollPosition(false)
   }
 
+  const onCancelClick = () => {
+    navigateTo({ path: '/home' })
+  }
+
   const onCreateClick = () => {
     return onSubmit()
   }
@@ -49,12 +54,17 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props)
       <AppDivider size="large" />
       <AppGroup size="small" fullWidth="mobile" position="right">
         <AppButton
+          variant="outlined"
+          text={t('common.buttons.cancel')}
+          onClick={onCancelClick}
+          disabled={isCreatingQuestion}
+        />
+        <AppButton
           variant="success"
           type="reset"
           text={t('common.buttons.back')}
           iconName="CHEVRON_LEFT"
           onClick={onBackClick}
-          position="center"
           disabled={isCreatingQuestion}
         />
         <AppButton

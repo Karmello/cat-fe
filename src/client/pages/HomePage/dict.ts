@@ -3,15 +3,15 @@ import { Lang } from 'cat-shared/utils'
 export default {
   [Lang.EN]: {
     stats: {
-      user_zero: 'users registered',
-      user_one: 'user registered',
-      user: 'users registered',
-      question_zero: 'questions created',
-      question_one: 'question created',
-      question: 'questions created',
-      answer_zero: 'answers submitted',
-      answer_one: 'answer submitted',
-      answer: 'answers submitted',
+      user_zero: 'users',
+      user_one: 'user',
+      user: 'users',
+      question_zero: 'questions',
+      question_one: 'question',
+      question: 'questions',
+      answer_zero: 'answers',
+      answer_one: 'answer',
+      answer: 'answers',
     },
     latestQuestions: {
       button: 'See the latest questions',

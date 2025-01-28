@@ -8,7 +8,7 @@ import styles from './app-grid-layout.module.scss'
 type AppGridLayoutProps = {
   children: ReactNode[]
   variant?: GridLayoutVariant
-  justifyContent?: 'center' | 'space-around' | 'flex-start'
+  justifyContent?: 'center' | 'space-around' | 'space-evenly' | 'flex-start'
   alignItems?: 'center'
 }
 

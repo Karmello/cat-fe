@@ -8,6 +8,7 @@ import {
   AppGridLayout,
   AppImage,
   AppParagraph,
+  AppSegment,
 } from 'client/ui-building-blocks'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
@@ -54,6 +55,7 @@ const HomePage = () => {
         ...state,
         filter: authUser ? Filter.NotAnswered : Filter.All,
         pageNo: 1,
+        search: '',
       }))
       navigateTo({ path: '/browse' })
     }
@@ -75,7 +77,7 @@ const HomePage = () => {
             />
           </div>
           <div>
-            <AppGridLayout justifyContent="space-around" alignItems="center">
+            <AppGridLayout justifyContent="space-evenly" alignItems="center">
               <AppParagraph text="Can Answer That ?" size="xxlarge" isHeader />
               <AppButton
                 variant="success"
@@ -84,15 +86,16 @@ const HomePage = () => {
               />
             </AppGridLayout>
             <AppDivider size="small" />
-            <Stats stats={stats.data} />
-            <AppButton
-              variant="success"
-              text={t('homePage.latestQuestions.button')}
-              onClick={onLatestSurveysClick}
-            />
+            <AppSegment maxWidth="medium" centered>
+              <Stats stats={stats.data} />
+              <AppButton
+                variant="success"
+                text={t('homePage.latestQuestions.button')}
+                onClick={onLatestSurveysClick}
+              />
+            </AppSegment>
           </div>
         </div>
-        <AppDivider size="large" />
         <UsersList />
         <QuestionsList
           questionsData={topQuestions.data}

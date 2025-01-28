@@ -32,6 +32,7 @@ export default {
       login: 'Log in',
       recover: 'Recover',
       createAnAccount: 'Create an account',
+      answer: 'Answer',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',

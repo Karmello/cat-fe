@@ -39,6 +39,7 @@ const BrowseQuestionsPage = () => {
     if (singleStatusOption) {
       setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.All }))
     }
+    console.log(search)
     form.reset({ filter, category, search }, { keepDefaultValues: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

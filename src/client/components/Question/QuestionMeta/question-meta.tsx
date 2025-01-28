@@ -43,6 +43,7 @@ export const QuestionMeta = ({ question, questionsData }: Props) => {
           <UserAvatar
             userId={question?.creatorId?.toString()}
             onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+            hideIfAdmin
           />
         </div>
       </div>

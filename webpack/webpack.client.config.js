@@ -88,7 +88,7 @@ module.exports = {
             context: '/api',
             target: 'http://cat-fe:' + SERVER_PORT,
             secure: false,
-          }
+          },
         ],
       }
     : undefined,
@@ -104,6 +104,7 @@ module.exports = {
     ...(isDevMode
       ? [
           new webpack.EnvironmentPlugin([
+            'ADMIN_USER_ID',
             'AWS_BUCKET_URL',
             'RECAPTCHA_SITE_KEY',
             'DONATION_PAYMENT_LINK',

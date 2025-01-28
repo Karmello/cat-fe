@@ -40,7 +40,12 @@ const QuestionListItem = (props: Props) => {
             <AppHeader data-testid="title" text={item.text} />
           </div>
           <div>
-            <UserAvatar userId={item.creatorId.toString()} size="small" rounded />
+            <UserAvatar
+              userId={item.creatorId.toString()}
+              size="small"
+              rounded
+              hideIfAdmin
+            />
           </div>
         </div>
         <div>

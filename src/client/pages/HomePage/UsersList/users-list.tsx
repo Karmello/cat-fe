@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { IUser } from 'cat-shared/utils'
 import { useGetTopUsers } from 'client/api'
 import { UserAvatar } from 'client/components'
-import { AppList } from 'client/ui-building-blocks'
+import { AppDivider, AppList } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 
 const UsersList = () => {
@@ -35,14 +35,21 @@ const UsersList = () => {
     )
   }
 
+  if (data?.count <= 1) {
+    return null
+  }
+
   return (
-    <AppList
-      data={data}
-      renderItem={renderItem}
-      title={t('homePage.topUsers.header')}
-      isLoading={isLoading || isFetching}
-      isFetching={isFetching}
-    />
+    <>
+      <AppDivider size="large" />
+      <AppList
+        data={data}
+        renderItem={renderItem}
+        title={t('homePage.topUsers.header')}
+        isLoading={isLoading || isFetching}
+        isFetching={isFetching}
+      />
+    </>
   )
 }
 

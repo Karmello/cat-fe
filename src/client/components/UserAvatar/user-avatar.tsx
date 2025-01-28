@@ -7,6 +7,8 @@ type Props = {
   size?: Size
   rounded?: boolean
   popupContent?: string
+  hideIfAdmin?: boolean
+  asProfileLink?: boolean
   onClick?: () => void
 }
 
@@ -15,9 +17,15 @@ const UserAvatar = ({
   size = 'medium',
   rounded = true,
   popupContent,
+  hideIfAdmin = false,
+  asProfileLink = true,
   onClick,
 }: Props) => {
-  const { awsBucketUrl } = useEnvContext()
+  const { awsBucketUrl, adminUserId } = useEnvContext()
+
+  if (hideIfAdmin && userId === adminUserId) {
+    return null
+  }
 
   return (
     <AppPopup text={popupContent}>
@@ -26,7 +34,7 @@ const UserAvatar = ({
         rounded={rounded}
         src={getUserAvatarUrl(awsBucketUrl, userId)}
         defaultImg={getAssetUrl('avatar-default.png')}
-        onClick={onClick}
+        onClick={asProfileLink ? onClick : undefined}
       />
     </AppPopup>
   )

@@ -30,8 +30,7 @@ const Badge = ({ data }: TGetUserData) => {
   const { authUser, setBrowseQuestionsPageState } = useAppContext()
 
   const onUserQuestionsClick = () => {
-    setBrowseQuestionsPageState(state => ({
-      ...state,
+    setBrowseQuestionsPageState(() => ({
       filter: Filter.Created,
       category: 'any',
       search: '',

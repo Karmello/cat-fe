@@ -7,6 +7,7 @@ import { MAX_NUM_OF_QUESTION_OPTIONS } from 'cat-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
 import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
 import { fixScrollPosition } from 'client/helpers'
+import { usePage } from 'client/hooks'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
@@ -26,11 +27,17 @@ type Props = {
 const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
   const { t } = useTranslation()
 
+  const { navigateTo } = usePage()
+
   const {
     handleSubmit,
     reset,
     formState: { isDirty, errors },
   } = useFormContext<CreateQuestionFormValues>()
+
+  const onCancelClick = () => {
+    navigateTo({ path: '/home' })
+  }
 
   const onResetBtnClick = e => {
     e.preventDefault()
@@ -59,6 +66,12 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
         <ExplanationTextArea isLoading={isCreatingQuestion} />
         <AppDivider size="medium" border />
         <AppGroup size="small" fullWidth="mobile" position="right">
+          <AppButton
+            variant="outlined"
+            text={t('common.buttons.cancel')}
+            onClick={onCancelClick}
+            disabled={isCreatingQuestion}
+          />
           <AppButton
             variant="blank"
             type="reset"

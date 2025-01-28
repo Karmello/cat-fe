@@ -137,7 +137,7 @@ export const QuestionSubmitForm = ({
           <AppGroup fullWidth="mobile" position="center" alignment="verticalMobile">
             <AppButton
               variant="info"
-              text={t('common.buttons.submit')}
+              text={t('common.buttons.answer')}
               disabled={!isValid || !isDirty || selectedAnswersCount === 0}
               loading={isBeingSubmitted}
               type="submit"
