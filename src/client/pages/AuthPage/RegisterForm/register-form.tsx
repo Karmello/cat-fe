@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
 import isEmpty from 'lodash/isEmpty'
 
-import { AppMsgCode, AppMsgType, Filter, ValidationErrorCode } from 'cat-shared/utils'
+import { Filter, ValidationErrorCode } from 'cat-shared/utils'
 import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
 import { useEnvContext, useAppContext, usePage } from 'client/hooks'
 import { useRegisterUser } from 'client/api'
