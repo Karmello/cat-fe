@@ -14,10 +14,10 @@ export default {
       answer: 'answers submitted',
     },
     latestQuestions: {
-      button: 'Latest questions',
+      button: 'See the latest questions',
     },
     startAnswering: {
-      button: 'Start answering',
+      button: "Let's see !",
     },
     goToAuthPage: {
       button: 'Log in / Register',

@@ -7,14 +7,25 @@ import {
   AppParagraph,
   AppImage,
   AppDivider,
+  AppButton,
 } from 'client/ui-building-blocks'
 
 import { getAssetUrl } from 'client/services'
+import { usePage } from 'client/hooks'
 
-type Section = { icon: IconName; header: string; content: string[] }
+type Section = {
+  icon: IconName
+  header: string
+  content: {
+    text: string
+    button: { label: string; href: string }
+  }[]
+}
 
 const AboutPage = () => {
   const { t } = useTranslation()
+
+  const { navigateTo } = usePage()
 
   return (
     <div data-testid="about-page">
@@ -42,8 +53,26 @@ const AboutPage = () => {
                   }}
                   marginBottom="medium"
                 >
-                  {section.content.map((p, i) => (
-                    <AppParagraph key={i} text={p} size="small" marginBottom="xsmall" />
+                  {section.content.map(({ text, button }, i) => (
+                    <>
+                      <AppParagraph
+                        key={i}
+                        text={text}
+                        size="small"
+                        marginBottom="xsmall"
+                      />
+                      {button ? (
+                        <>
+                          <AppButton
+                            text={button.label}
+                            onClick={() => {
+                              navigateTo({ path: button.href })
+                            }}
+                          />
+                          <AppDivider size="small" />
+                        </>
+                      ) : null}
+                    </>
                   ))}
                 </AppSegment>
               </div>
@@ -51,7 +80,7 @@ const AboutPage = () => {
           }
         )}
       </AppSegment>
-      <AppParagraph text="Can Answer That App © 2025" centered size="small" />
+      <AppParagraph text="Can Answer That ? © 2025" centered size="small" />
     </div>
   )
 }

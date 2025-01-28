@@ -1,3 +1,4 @@
+import { HTMLAttributeAnchorTarget } from 'react'
 import classNames from 'classnames'
 
 import { Button } from 'client/semantic-imports'
@@ -13,6 +14,7 @@ type AppButtonProps = {
   size?: Extract<Size, 'small' | 'medium'>
   iconName?: IconName
   href?: string
+  hrefTarget?: HTMLAttributeAnchorTarget
   position?: Position
   textPosition?: Position
   iconPosition?: 'left' | 'right'
@@ -35,6 +37,7 @@ const AppButton = (props: AppButtonProps) => {
     size = 'small',
     iconName,
     href,
+    hrefTarget = '_blank',
     position = 'left',
     textPosition = 'center',
     iconPosition = 'left',
@@ -93,7 +96,7 @@ const AppButton = (props: AppButtonProps) => {
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noreferrer">
+      <a href={href} target={hrefTarget} rel="noreferrer">
         <Btn />
       </a>
     )
