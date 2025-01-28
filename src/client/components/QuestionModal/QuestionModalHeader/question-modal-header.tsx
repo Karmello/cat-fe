@@ -96,34 +96,36 @@ export const QuestionModalHeader = ({
 
   return (
     <AppGroup position="spaceBetween">
+      <div>
+        {!hideNav ? (
+          <>
+            <button
+              id="question-nav-prev"
+              onClick={onNavPrevClick}
+              style={{ display: 'none' }}
+            />
+            <button
+              id="question-nav-next"
+              onClick={onNavNextClick}
+              style={{ display: 'none' }}
+            />
+            <AppParagraph
+              isHeader
+              size="small"
+              text={
+                totalPages > 1
+                  ? t('question.nav.info_page', { pageNo, current, total })
+                  : t('question.nav.info', { current, total })
+              }
+            />
+          </>
+        ) : null}
+      </div>
       <QuestionContextMenu
         question={question}
         isDisabled={isDisabled}
-        pointing="top left"
+        pointing="top right"
       />
-      {!hideNav ? (
-        <>
-          <button
-            id="question-nav-prev"
-            onClick={onNavPrevClick}
-            style={{ display: 'none' }}
-          />
-          <button
-            id="question-nav-next"
-            onClick={onNavNextClick}
-            style={{ display: 'none' }}
-          />
-          <AppParagraph
-            isHeader
-            size="small"
-            text={
-              totalPages > 1
-                ? t('question.nav.info_page', { pageNo, current, total })
-                : t('question.nav.info', { current, total })
-            }
-          />
-        </>
-      ) : null}
     </AppGroup>
   )
 }
