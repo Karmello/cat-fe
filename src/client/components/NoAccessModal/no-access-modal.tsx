@@ -19,11 +19,13 @@ import {
 const NoAccessModal = () => {
   const { t } = useTranslation()
 
-  const { authUser, setAuthForm } = useAppContext()
+  const { authUser, setAuthForm, setListActiveQuestionId } = useAppContext()
   const accountStatus = getAccountStatus(authUser)
 
   const { navigateTo } = usePage()
-  const { showNoAccessModal, toggleNoAccessModal } = useModalDialogContext()
+
+  const { showNoAccessModal, toggleNoAccessModal, toggleQuestionModal } =
+    useModalDialogContext()
 
   const MSG_TEXT = useMemo(() => {
     return {
@@ -46,12 +48,16 @@ const NoAccessModal = () => {
   const onRegister = () => {
     setAuthForm(FormName.RegistrationForm)
     toggleNoAccessModal(false)
+    toggleQuestionModal(false)
+    setListActiveQuestionId(null)
     navigateTo({ path: '/auth' })
   }
 
   const onLogin = () => {
     setAuthForm(FormName.AuthenticationForm)
     toggleNoAccessModal(false)
+    toggleQuestionModal(false)
+    setListActiveQuestionId(null)
     navigateTo({ path: '/auth' })
   }
 

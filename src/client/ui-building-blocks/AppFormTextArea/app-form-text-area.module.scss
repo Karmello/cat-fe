@@ -15,6 +15,11 @@
     color: var(--gray-text-color) !important;
   }
 
+  textarea::selection {
+    color: var(--text-color) !important;
+    background-color: var(--bg-color) !important;
+  }
+
   &.resizable {
     textarea {
       resize: vertical !important;

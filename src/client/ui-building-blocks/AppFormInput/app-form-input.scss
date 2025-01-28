@@ -20,4 +20,9 @@
   input:focus::placeholder {
     color: var(--dark-text-color) !important;
   }
+
+  input::selection {
+    color: var(--text-color) !important;
+    background-color: var(--bg-color) !important;
+  }
 }
