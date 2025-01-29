@@ -2,8 +2,15 @@ import { useMemo, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
+import {
+  AppSegment,
+  AppFlexContainer,
+  AppFlexItem,
+  AppButton,
+  AppDivider,
+} from 'client/ui-building-blocks'
+
 import { AccountStatus } from 'cat-shared/utils'
-import { AppSegment, AppFluidMenu } from 'client/ui-building-blocks'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
@@ -89,16 +96,36 @@ const SettingsPage = () => {
           name: 'SETTING',
         },
       }}
+      maxWidth="medium"
       centered
     >
-      <AppFluidMenu menuItems={menuItems} defaultItemIndex={tabNo - 1}>
-        <AppSettingsForm />
-        <UpdateUserDetailsForm />
-        <UpdatePasswordForm />
-        <UploadAvatarForm userId={authUser._id.toString()} />
-        <Payment />
-        <DeactivateAccounForm />
-      </AppFluidMenu>
+      <AppFlexContainer rowGap="25px">
+        <AppFlexItem>
+          <AppFlexContainer rowGap="5px" columnGap="5px">
+            {menuItems.map((item, i) => (
+              <AppFlexItem key={i} flexGrow={i === menuItems.length - 1 ? 0 : 1}>
+                <AppButton
+                  variant={i + 1 === tabNo ? 'success' : 'outlined'}
+                  text={item.label}
+                  fullWidth
+                  onClick={() => {
+                    setSettingsPageState({ tabNo: i + 1 })
+                  }}
+                />
+              </AppFlexItem>
+            ))}
+          </AppFlexContainer>
+          <AppDivider border size="large" />
+        </AppFlexItem>
+        <AppFlexItem minWidth="100%">
+          {tabNo === 1 ? <AppSettingsForm /> : null}
+          {tabNo === 2 ? <UpdateUserDetailsForm /> : null}
+          {tabNo === 3 ? <UpdatePasswordForm /> : null}
+          {tabNo === 4 ? <UploadAvatarForm userId={authUser._id.toString()} /> : null}
+          {tabNo === 5 ? <Payment /> : null}
+          {tabNo === 6 ? <DeactivateAccounForm /> : null}
+        </AppFlexItem>
+      </AppFlexContainer>
     </AppSegment>
   )
 }

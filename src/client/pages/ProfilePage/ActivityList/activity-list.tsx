@@ -67,7 +67,7 @@ const ActivityList = () => {
       isFetching={isFetching}
       pageSize={ACTIVITY_LIST_MAX_ITEMS}
     >
-      <>{activityData.data?.map(renderActivityItem)}</>
+      <>{activityData?.data?.map(renderActivityItem)}</>
     </AppList>
   )
 }

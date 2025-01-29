@@ -16,7 +16,7 @@ export const DATE_PICKER_LOCALES = {
 export const TEN_MINUTES_IN_MS = 1000 * 60 * 10
 export const MIN_REQ_TIME_MS = 200
 
-export const AVATAR_SIZE = 300
+export const AVATAR_SIZE = 250
 export const COUNTRY_FLAG_SIZE = 48
 
 export const DEFAULT_THEME = 'light'

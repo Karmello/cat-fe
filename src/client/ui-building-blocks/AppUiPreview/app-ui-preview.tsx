@@ -8,8 +8,10 @@ import {
   AppDivider,
   AppParagraph,
   AppSegment,
-  AppFluidMenu,
   AppFormSelect,
+  AppFlexContainer,
+  AppFlexItem,
+  AppButton,
 } from 'client/ui-building-blocks'
 
 import ButtonPreview from './ButtonPreview/button-preview'
@@ -105,35 +107,35 @@ const AppUiPreview = () => {
           position="right"
         />
         <AppDivider />
-        <AppFluidMenu menuItems={menuItems} defaultItemIndex={TABS.indexOf(tab)}>
-          <div>
-            <ButtonPreview />
-          </div>
-          <div>
-            <ChipPreview />
-          </div>
-          <div>
-            <IconsPreview />
-          </div>
-          <div>
-            <HeaderPreview theme={theme} />
-          </div>
-          <div>
-            <ParagraphPreview theme={theme} />
-          </div>
-          <div>
-            <GroupPreview />
-          </div>
-          <div>
-            <LoaderPreview />
-          </div>
-          <div>
-            <MessageBoxPreview />
-          </div>
-          <div>
-            <FormPreview />
-          </div>
-        </AppFluidMenu>
+        <AppFlexContainer flexWrap="nowrap" columnGap="50px">
+          <AppFlexItem>
+            <AppFlexContainer flexFlow="column" rowGap="5px" columnGap="5px">
+              {menuItems.map((item, i) => (
+                <AppFlexItem key={i} minWidth="200px">
+                  <AppButton
+                    variant={i === TABS.indexOf(tab) ? 'success' : 'outlined'}
+                    text={item.label}
+                    fullWidth
+                    onClick={() => {
+                      setTab(TABS[i])
+                    }}
+                  />
+                </AppFlexItem>
+              ))}
+            </AppFlexContainer>
+          </AppFlexItem>
+          <AppFlexItem flexGrow={1}>
+            {tab === TABS[0] ? <ButtonPreview /> : null}
+            {tab === TABS[1] ? <ChipPreview /> : null}
+            {tab === TABS[2] ? <IconsPreview /> : null}
+            {tab === TABS[3] ? <HeaderPreview theme={theme} /> : null}
+            {tab === TABS[4] ? <ParagraphPreview theme={theme} /> : null}
+            {tab === TABS[5] ? <GroupPreview /> : null}
+            {tab === TABS[6] ? <LoaderPreview /> : null}
+            {tab === TABS[7] ? <MessageBoxPreview /> : null}
+            {tab === TABS[8] ? <FormPreview /> : null}
+          </AppFlexItem>
+        </AppFlexContainer>
       </AppSegment>
     </div>
   )
