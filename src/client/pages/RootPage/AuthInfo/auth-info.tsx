@@ -19,7 +19,7 @@ const AuthInfo = () => {
   }, [setAuthForm, navigateTo])
 
   return (
-    <div style={{ height: '80px', border: '1px solid transparent' }}>
+    <div style={{ height: '120px', border: '1px solid transparent' }}>
       {!authUser && (pathname !== '/auth' || authForm !== FormName.RegistrationForm) ? (
         <>
           <AppDivider size="xxsmall" />

@@ -2,6 +2,11 @@ import { Lang } from 'cat-shared/utils'
 
 export default {
   [Lang.EN]: {
+    intro: {
+      header: 'Can Answer That ?',
+      subheader1: 'Quiz web application',
+      subheader2: 'for checking your knowledge and learning',
+    },
     stats: {
       user_zero: 'users',
       user_one: 'user',
@@ -17,10 +22,7 @@ export default {
       button: 'See the latest questions',
     },
     startAnswering: {
-      button: "Let's see !",
-    },
-    goToAuthPage: {
-      button: 'Log in / Register',
+      button: "Let's start !",
     },
     topUsers: {
       header: 'Most active users',

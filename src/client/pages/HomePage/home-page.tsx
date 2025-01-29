@@ -78,14 +78,31 @@ const HomePage = () => {
           </div>
           <div>
             <AppGridLayout justifyContent="space-evenly" alignItems="center">
-              <AppParagraph text="Can Answer That ?" size="xxlarge" isHeader />
+              <div>
+                <AppParagraph
+                  text={t('homePage.intro.header')}
+                  size="xxlarge"
+                  isHeader
+                  marginBottom="xxsmall"
+                />
+                <AppParagraph
+                  text={t('homePage.intro.subheader1')}
+                  color="secondary"
+                  size="large"
+                />
+                <AppParagraph
+                  text={t('homePage.intro.subheader2')}
+                  color="secondary"
+                  size="large"
+                />
+              </div>
               <AppButton
                 variant="success"
                 text={t('homePage.startAnswering.button')}
                 onClick={onStartAnsweringClick}
               />
             </AppGridLayout>
-            <AppDivider size="small" />
+            <AppDivider size="large" border />
             <AppSegment maxWidth="medium" centered>
               <Stats stats={stats.data} />
               <AppButton

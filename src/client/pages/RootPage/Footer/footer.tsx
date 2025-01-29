@@ -71,14 +71,7 @@ const Footer = () => {
             size="small"
             marginBottom="small"
           />
-          <AppGroup alignment="verticalMobile" position="center">
-            <AppButton
-              variant="info"
-              text={APP_EMAIL}
-              position="center"
-              size="small"
-              href={'mailto:' + APP_EMAIL}
-            />
+          <AppGroup alignment="vertical" position="center" gapSize="medium">
             <AppButton
               variant="info"
               text={t('rootPage.footer.section3.fbBtn')}
@@ -87,6 +80,13 @@ const Footer = () => {
               iconName="SHARE_SQUARE"
               iconPosition="right"
               href={FB_FUN_PAGE}
+            />
+            <AppButton
+              variant="info"
+              text={APP_EMAIL}
+              position="center"
+              size="small"
+              href={'mailto:' + APP_EMAIL}
             />
           </AppGroup>
         </div>
