@@ -43,7 +43,7 @@ const Badge = ({ data }: TGetUserData) => {
   const timePassed = humanizeFromToNow(data?.user.config.registeredAt, i18n.language)
 
   return (
-    <div style={{ minHeight: '125px' }}>
+    <>
       <AppHeader
         text={data?.user.username}
         size="xlarge"
@@ -67,7 +67,7 @@ const Badge = ({ data }: TGetUserData) => {
       <AppPopup text={countryLabel}>
         <AppImage src={src} />
       </AppPopup>
-    </div>
+    </>
   )
 }
 

@@ -10,6 +10,7 @@ import {
   AppFlexContainer,
   AppFlexItem,
   AppButton,
+  AppLoader,
 } from 'client/ui-building-blocks'
 
 import {
@@ -37,7 +38,14 @@ const ProfilePage = () => {
 
   const { setSettingsPageState, authUser, setBrowseQuestionsPageState } = useAppContext()
 
-  const { data: profilePageData, refetch, isSuccess, isError } = useGetUser()
+  const {
+    data: profilePageData,
+    refetch,
+    isSuccess,
+    isError,
+    isLoading,
+    isFetching,
+  } = useGetUser()
 
   useEffect(() => {
     if (pathname === '/profile') {
@@ -108,44 +116,46 @@ const ProfilePage = () => {
         ) : null,
       }}
     >
-      <>
+      <AppLoader active={isLoading || isFetching}>
         {!isError && (
-          <AppFlexContainer flexFlow="row-reverse" justifyContent="center">
+          <AppFlexContainer
+            justifyContent="space-evenly"
+            alignItems="center"
+            rowGap="60px"
+            columnGap="50px"
+          >
             <AppFlexItem>
-              <UserAvatar
-                userId={profilePageData?.data?.user._id.toString()}
-                size="large"
-              />
-              <AppDivider />
-            </AppFlexItem>
-            <AppFlexItem flexGrow={1}>
-              <AppFlexContainer flexFlow="column" rowGap="25px">
+              <AppFlexContainer justifyContent="space-between" columnGap="50px">
                 <AppFlexItem>
                   <Badge data={profilePageData?.data} />
                 </AppFlexItem>
-                <AppFlexItem>
-                  <AppDivider border size="xxsmall" />
-                  <AppDivider />
-                  <Stats data={profilePageData?.data} />
-                  {displayGoToQuestionsButton ? (
-                    <>
-                      <AppDivider />
-                      <AppButton
-                        variant="success"
-                        text={t('profilePage.buttons.goToQuestions')}
-                        onClick={onUserQuestionsClick}
-                        position="center"
-                      />
-                    </>
-                  ) : null}
+                <AppFlexItem flexGrow={1}>
+                  <UserAvatar
+                    userId={profilePageData?.data?.user._id.toString()}
+                    size="large"
+                  />
                 </AppFlexItem>
               </AppFlexContainer>
             </AppFlexItem>
+            <AppFlexItem>
+              <Stats data={profilePageData?.data} />
+              {displayGoToQuestionsButton ? (
+                <>
+                  <AppDivider size="small" />
+                  <AppButton
+                    variant="success"
+                    text={t('profilePage.buttons.goToQuestions')}
+                    onClick={onUserQuestionsClick}
+                    position="center"
+                  />
+                </>
+              ) : null}
+            </AppFlexItem>
           </AppFlexContainer>
         )}
-        <AppDivider size="large" />
-        {isSuccess && <ActivityList />}
-      </>
+      </AppLoader>
+      <AppDivider size="large" />
+      {isSuccess && <ActivityList />}
     </AppSegment>
   )
 }
