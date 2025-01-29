@@ -29,8 +29,6 @@ const Footer = () => {
     window.open(donationPaymentLink, '_blank')
   }
 
-  const html = document.querySelector('html')
-
   return (
     <div data-testid="footer" className={styles.footer}>
       <AppFlexContainer flexWrap="wrap" border>
