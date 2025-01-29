@@ -6,12 +6,15 @@ import { AppMsgType } from 'cat-shared/utils'
 import { removeBlob, displaySnackBar, getUserAvatarUrl } from 'client/services'
 import { useUpdateUserAvatar } from 'client/api'
 import { useEnvContext } from 'client/hooks'
+
 import {
   AppHeader,
   AppButton,
   AppDivider,
   AppSegment,
   AppGroup,
+  AppFlexContainer,
+  AppFlexItem,
 } from 'client/ui-building-blocks'
 
 import CropperSection from './CropperSection/cropper-section'
@@ -139,8 +142,21 @@ const UploadAvatarForm = ({ userId }: Props) => {
         style={{ display: 'none' }}
         onChange={onChoose}
       />
-      <div className={styles.uploadAvatarForm}>
-        <div>
+      <AppFlexContainer
+        flexFlow="row-reverse"
+        justifyContent="space-around"
+        columnGap="50px"
+        rowGap="50px"
+      >
+        <AppFlexItem flexGrow={1}>
+          <CropperSection
+            cropper={cropper}
+            setCropper={setCropper}
+            setCroppedAreaPixels={setCroppedAreaPixels}
+            userId={userId}
+          />
+        </AppFlexItem>
+        <AppFlexItem flexGrow={1} minWidth="250px" maxWidth="250px">
           <AppButton
             variant="success"
             text={t('settingsPage.buttons.open')}
@@ -209,16 +225,8 @@ const UploadAvatarForm = ({ userId }: Props) => {
               onClick={onCancelClick}
             />
           </AppGroup>
-        </div>
-        <div>
-          <CropperSection
-            cropper={cropper}
-            setCropper={setCropper}
-            setCroppedAreaPixels={setCroppedAreaPixels}
-            userId={userId}
-          />
-        </div>
-      </div>
+        </AppFlexItem>
+      </AppFlexContainer>
     </AppSegment>
   )
 }

@@ -61,6 +61,11 @@ const TopBarDesktop = ({ accountStatus, getOnClickHandler }: Props) => {
           <AppHeader text={t('rootPage.topBar.dataManager')} color="light" size="small" />
         </Menu.Item>
       ) : null}
+      {process.env.NODE_ENV === 'development' ? (
+        <Menu.Item onClick={getOnClickHandler('/ui')} active={pathname === '/ui'}>
+          <AppHeader text={t('rootPage.topBar.ui')} color="light" size="small" />
+        </Menu.Item>
+      ) : null}
       <TopBarAccountDropdown
         accountStatus={accountStatus}
         getOnClickHandler={getOnClickHandler}

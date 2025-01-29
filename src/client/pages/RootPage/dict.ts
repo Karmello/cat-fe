@@ -16,6 +16,7 @@ export default {
       },
       creator: 'Creator',
       dataManager: 'Data manager',
+      ui: 'UI',
       menu: {
         label: 'Account',
         items: {

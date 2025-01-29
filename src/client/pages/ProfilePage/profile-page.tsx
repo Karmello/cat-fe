@@ -124,6 +124,8 @@ const ProfilePage = () => {
                   <Badge data={profilePageData?.data} />
                 </AppFlexItem>
                 <AppFlexItem>
+                  <AppDivider border size="xxsmall" />
+                  <AppDivider />
                   <Stats data={profilePageData?.data} />
                   {displayGoToQuestionsButton ? (
                     <>

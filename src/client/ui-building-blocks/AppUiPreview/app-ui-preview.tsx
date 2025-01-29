@@ -74,7 +74,7 @@ const AppUiPreview = () => {
   useEffect(() => {
     const html = document.querySelector('html')
     html.dataset.theme = theme
-    push(`/ui?theme=${theme}&tab=${tab}`)
+    push(`/ui?theme=${theme}&tab=${tab}`, { replace: true })
   }, [push, theme, tab])
 
   return (

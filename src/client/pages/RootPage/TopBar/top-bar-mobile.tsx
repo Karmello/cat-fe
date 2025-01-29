@@ -96,6 +96,14 @@ const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
                 />
               </Dropdown.Item>
             ) : null}
+            {process.env.NODE_ENV === 'development' ? (
+              <Dropdown.Item
+                onClick={getOnClickHandler('/ui')}
+                active={pathname === '/ui'}
+              >
+                <AppHeader text={t('rootPage.topBar.ui')} color="light" size="small" />
+              </Dropdown.Item>
+            ) : null}
           </Dropdown.Menu>
         </Dropdown>
       </Menu.Menu>
