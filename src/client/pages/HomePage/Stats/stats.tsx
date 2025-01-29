@@ -1,7 +1,13 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AppHeader, AppSectionLayout, AppParagraph } from 'client/ui-building-blocks'
+import {
+  AppHeader,
+  AppParagraph,
+  AppFlexContainer,
+  AppFlexItem,
+} from 'client/ui-building-blocks'
+
 import { formatNumber } from 'client/helpers'
 
 type Props = {
@@ -47,13 +53,15 @@ const Stats = ({ stats }: Props) => {
 
     return (
       <div data-testid="home-stats">
-        <AppSectionLayout autoWrap>
+        <AppFlexContainer justifyContent="center" columnGap="50px" rowGap="25px">
           {data
             .sort((a, b) => b.countNum - a.countNum)
             .map(({ count, label }, i) => (
-              <Stat key={i} count={count} label={label} />
+              <AppFlexItem key={i}>
+                <Stat count={count} label={label} />
+              </AppFlexItem>
             ))}
-        </AppSectionLayout>
+        </AppFlexContainer>
       </div>
     )
   }, [stats, t])

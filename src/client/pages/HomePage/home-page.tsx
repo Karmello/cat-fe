@@ -5,10 +5,10 @@ import { useQueryClient } from '@tanstack/react-query'
 import {
   AppButton,
   AppDivider,
-  AppGridLayout,
   AppImage,
   AppParagraph,
-  AppSegment,
+  AppFlexContainer,
+  AppFlexItem,
 } from 'client/ui-building-blocks'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
@@ -19,8 +19,6 @@ import { useModalDialogContext, useAppContext, usePage } from 'client/hooks'
 
 import Stats from './Stats/stats'
 import UsersList from './UsersList/users-list'
-
-import styles from './home-page.module.scss'
 
 const API_PATH = process.env.API_PATH
 
@@ -66,8 +64,8 @@ const HomePage = () => {
 
     return (
       <>
-        <div className={styles.topSection}>
-          <div>
+        <AppFlexContainer justifyContent="space-around" columnGap="50px">
+          <AppFlexItem>
             <AppImage
               src={getAssetUrl('cat-bot-small.jpg')}
               width="250px"
@@ -75,44 +73,52 @@ const HomePage = () => {
               rounded
               alt="logo"
             />
-          </div>
-          <div>
-            <AppGridLayout justifyContent="space-evenly" alignItems="center">
-              <div>
+            <AppDivider />
+          </AppFlexItem>
+          <AppFlexItem flexGrow={1}>
+            <AppFlexContainer flexFlow="column" alignItems="center">
+              <AppFlexItem textAlign="center">
                 <AppParagraph
                   text={t('homePage.intro.header')}
                   size="xxlarge"
                   isHeader
                   marginBottom="xxsmall"
                 />
+              </AppFlexItem>
+              <AppFlexItem textAlign="center">
                 <AppParagraph
                   text={t('homePage.intro.subheader1')}
                   color="secondary"
                   size="large"
                 />
+              </AppFlexItem>
+              <AppFlexItem textAlign="center">
                 <AppParagraph
                   text={t('homePage.intro.subheader2')}
                   color="secondary"
                   size="large"
+                  marginBottom
                 />
-              </div>
+              </AppFlexItem>
               <AppButton
                 variant="success"
                 text={t('homePage.startAnswering.button')}
                 onClick={onStartAnsweringClick}
               />
-            </AppGridLayout>
-            <AppDivider size="large" border />
-            <AppSegment maxWidth="medium" centered>
+            </AppFlexContainer>
+            <AppDivider border size="large" />
+            <AppFlexContainer flexFlow="column" alignItems="center">
               <Stats stats={stats.data} />
+              <AppDivider size="small" />
               <AppButton
                 variant="success"
                 text={t('homePage.latestQuestions.button')}
                 onClick={onLatestSurveysClick}
               />
-            </AppSegment>
-          </div>
-        </div>
+            </AppFlexContainer>
+          </AppFlexItem>
+        </AppFlexContainer>
+        <AppDivider size="large" />
         <UsersList />
         <QuestionsList
           questionsData={topQuestions.data}

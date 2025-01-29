@@ -5,7 +5,7 @@ export default {
     intro: {
       header: 'Can Answer That ?',
       subheader1: 'Quiz web application',
-      subheader2: 'for checking your knowledge and learning',
+      subheader2: 'for testing your knowledge and learning',
     },
     stats: {
       user_zero: 'users',
