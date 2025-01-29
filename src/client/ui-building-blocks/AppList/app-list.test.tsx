@@ -6,52 +6,50 @@ const scrollToSpy = jest.spyOn(global, 'scrollTo')
 
 describe('UI building blocks / AppList', () => {
   it('should render with default "data" prop', () => {
-    render(<AppList renderItem={() => <div data-testid="item">item</div>} />)
+    render(
+      <AppList>
+        <div data-testid="item">item</div>
+      </AppList>
+    )
     expect(screen.queryByTestId('app-list')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(0)
   })
 
   it('should render an empty list', () => {
     render(
-      <AppList
-        data={{ count: 0, data: [] }}
-        renderItem={() => <div data-testid="item">item</div>}
-      />
+      <AppList data={{ count: 0, data: [] }}>
+        <div data-testid="item">item</div>
+      </AppList>
     )
     expect(screen.queryByTestId('app-list')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(0)
   })
 
   it('should render a list with items', () => {
+    const data = { count: 2, data: [{ id: 1 }, { id: 2 }] }
     render(
-      <AppList
-        data={{ count: 2, data: [{ id: 1 }, { id: 2 }] }}
-        renderItem={(item: { id: string }) => (
+      <AppList data={data} isLoading={false} isFetching={false}>
+        {data.data.map(item => (
           <div key={item.id} data-testid="item">
             item
           </div>
-        )}
-        isLoading={false}
-        isFetching={false}
-      />
+        ))}
+      </AppList>
     )
     expect(screen.queryByTestId('app-list')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(2)
   })
 
   it('should render a list with title', () => {
+    const data = { count: 2, data: [{ id: 1 }, { id: 2 }] }
     render(
-      <AppList
-        title="List title"
-        data={{ count: 2, data: [{ id: 1 }, { id: 2 }] }}
-        renderItem={(item: { id: string }) => (
+      <AppList title="List title" data={data} isLoading={false} isFetching={false}>
+        {data.data.map(item => (
           <div key={item.id} data-testid="item">
             item
           </div>
-        )}
-        isLoading={false}
-        isFetching={false}
-      />
+        ))}
+      </AppList>
     )
     expect(screen.queryByTestId('list')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(2)
@@ -59,36 +57,35 @@ describe('UI building blocks / AppList', () => {
   })
 
   it('should display appLoader', () => {
-    render(<AppList isLoading renderItem={() => <div data-testid="item">item</div>} />)
+    render(
+      <AppList isLoading>
+        <div data-testid="item">item</div>
+      </AppList>
+    )
     expect(screen.getByTestId('app-loader')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(0)
   })
 
   it('should display appLoader', () => {
     render(
-      <AppList
-        isFetching
-        data={{ count: 0, data: [] }}
-        renderItem={() => <div data-testid="item">item</div>}
-      />
+      <AppList isFetching data={{ count: 0, data: [] }}>
+        <div data-testid="item">item</div>
+      </AppList>
     )
     expect(screen.getByTestId('app-loader')).toBeDefined()
     expect(screen.queryAllByTestId('item')).toHaveLength(0)
   })
 
   it('should display scroll top button and click on it', () => {
+    const data = { count: 1, data: [{ id: 1 }] }
     render(
-      <AppList
-        pageSize={2}
-        data={{ count: 1, data: [{ id: 1 }] }}
-        renderItem={(item: { id: string }) => (
+      <AppList pageSize={2} data={data} isLoading={false} isFetching={false}>
+        {data.data.map(item => (
           <div key={item.id} data-testid="item">
             item
           </div>
-        )}
-        isLoading={false}
-        isFetching={false}
-      />
+        ))}
+      </AppList>
     )
     const scrollTopBtn = screen.getByTestId('scroll-top-btn')
     expect(scrollTopBtn).toBeDefined()

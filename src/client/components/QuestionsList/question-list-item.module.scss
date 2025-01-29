@@ -7,12 +7,6 @@
   box-shadow: black 3px 3px 8px -8px;
 }
 
-@media only screen and (min-width: $breakpoint-2) {
-  .item {
-    max-width: 500px;
-  }
-}
-
 .item:hover {
   background-color: var(--item-hover-bg-color);
 }

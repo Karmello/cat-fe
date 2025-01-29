@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
+import { AppList, AppFlexContainer, AppFlexItem } from 'client/ui-building-blocks'
 import { IQuestion } from 'cat-shared/utils'
 import { QuestionModal } from 'client/components'
-import { AppList } from 'client/ui-building-blocks'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -64,13 +64,15 @@ const QuestionsList = ({
     }
 
     return (
-      <QuestionListItem
-        key={item._id.toString()}
-        activePage={activePage}
-        item={item}
-        isFetching={isLoading || isFetching}
-        onItemClick={onItemClick}
-      />
+      <AppFlexItem flexGrow={1} flexBasis="30%" minWidth="300px">
+        <QuestionListItem
+          key={item._id.toString()}
+          activePage={activePage}
+          item={item}
+          isFetching={isLoading || isFetching}
+          onItemClick={onItemClick}
+        />
+      </AppFlexItem>
     )
   }
 
@@ -78,16 +80,18 @@ const QuestionsList = ({
     <>
       <AppList
         data={questionsData}
-        renderItem={renderItem}
         title={title}
         isLoading={isLoading}
         isFetching={isFetching}
         noItemsMsg={t('common.info.nothingToDisplay')}
         pageSize={pageSize}
         activePage={activePage}
-        gridLayoutVariant="grid"
         onPageChange={onPageChange}
-      />
+      >
+        <AppFlexContainer rowGap="15px" columnGap="15px">
+          {questionsData.data?.map(renderItem)}
+        </AppFlexContainer>
+      </AppList>
       <QuestionModal
         questionsData={questionsData}
         question={questionsData.data.find(q => q._id.toString() === listActiveQuestionId)}

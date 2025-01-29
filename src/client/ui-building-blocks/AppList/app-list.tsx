@@ -1,28 +1,19 @@
 import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import {
-  AppButton,
-  AppDivider,
-  AppLoader,
-  AppGridLayout,
-  AppParagraph,
-  GridLayoutVariant,
-  AppSegment,
-} from '..'
+import { AppButton, AppDivider, AppLoader, AppParagraph, AppSegment } from '..'
 
 import styles from './app-list.module.scss'
 
 type Props = {
+  children: ReactNode
   data?: { count: number; data: unknown[] }
-  renderItem: (item: unknown, i: number) => ReactNode
   title?: string
   isLoading?: boolean
   isFetching?: boolean
   noItemsMsg?: string
   pageSize?: number
   activePage?: number
-  gridLayoutVariant?: GridLayoutVariant
   onPageChange?: (pageNo: number) => void
 }
 
@@ -31,14 +22,13 @@ const scrollToTop = () => {
 }
 
 const AppList = ({
+  children,
   data = { count: 0, data: [] },
-  renderItem,
   title,
   isLoading,
   isFetching,
   noItemsMsg,
   pageSize,
-  gridLayoutVariant = 'relaxed',
 }: Props) => {
   const { t } = useTranslation()
 
@@ -50,9 +40,7 @@ const AppList = ({
     <div data-testid="app-list" className={styles.appList}>
       <AppSegment headerProps={{ text: title }}>
         <AppLoader active={displayLoader}>
-          <AppGridLayout variant={gridLayoutVariant}>
-            {data.data?.map(renderItem)}
-          </AppGridLayout>
+          {children}
           {displayNoItemsInfo && (
             <AppParagraph
               text={noItemsMsg || t('common.info.nothingToDisplay')}

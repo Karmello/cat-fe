@@ -44,11 +44,12 @@ const UsersList = () => {
       <AppDivider size="large" />
       <AppList
         data={data}
-        renderItem={renderItem}
         title={t('homePage.topUsers.header')}
         isLoading={isLoading || isFetching}
         isFetching={isFetching}
-      />
+      >
+        <>{data?.data?.map(renderItem)}</>
+      </AppList>
     </>
   )
 }

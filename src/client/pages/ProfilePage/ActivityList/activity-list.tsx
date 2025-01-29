@@ -62,13 +62,13 @@ const ActivityList = () => {
   return (
     <AppList
       data={{ count: activityData?.data.length, data: activityData?.data }}
-      renderItem={renderActivityItem}
       title={t('profilePage.activity.title')}
       isLoading={isLoading}
       isFetching={isFetching}
       pageSize={ACTIVITY_LIST_MAX_ITEMS}
-      gridLayoutVariant="list"
-    />
+    >
+      <>{activityData.data?.map(renderActivityItem)}</>
+    </AppList>
   )
 }
 
