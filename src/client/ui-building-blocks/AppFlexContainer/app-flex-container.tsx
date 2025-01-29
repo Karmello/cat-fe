@@ -1,8 +1,10 @@
 import { ReactNode } from 'react'
+import classNames from 'classnames'
 
 import styles from './app-flex-container.module.scss'
 
 type Props = {
+  dataTestId?: string
   children: ReactNode | ReactNode[]
   flexFlow?: 'column' | 'column-reverse' | 'row' | 'row-reverse'
   flexWrap?: 'nowrap' | 'wrap' | 'wrap-reverse'
@@ -16,9 +18,11 @@ type Props = {
   alignItems?: 'center' | 'flex-start' | 'flex-end'
   columnGap?: string
   rowGap?: string
+  border?: boolean
 }
 
 const AppFlexContainer = ({
+  dataTestId = '',
   children,
   flexFlow = 'row',
   flexWrap = 'wrap',
@@ -26,10 +30,12 @@ const AppFlexContainer = ({
   alignItems = 'flex-start',
   columnGap = '0px',
   rowGap = '0px',
+  border = false,
 }: Props) => {
   return (
     <div
-      className={styles.appFlexContainer}
+      data-testid={dataTestId}
+      className={classNames(styles.appFlexContainer, border && styles.border)}
       style={{ flexFlow, flexWrap, justifyContent, alignItems, columnGap, rowGap }}
     >
       {children}

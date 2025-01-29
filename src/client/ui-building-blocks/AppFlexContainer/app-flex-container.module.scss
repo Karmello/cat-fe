@@ -1,3 +1,5 @@
+@use 'src/client/ui-building-blocks/variables.scss' as *;
+
 .appFlexContainer {
   // border: 3px solid red;
   display: flex;
@@ -5,4 +7,10 @@
   // > * {
   //   border: 2px dashed;
   // }
+}
+
+.appFlexContainer.border {
+  > * {
+    box-shadow: 1px 1px 0 var(--border-color);
+  }
 }

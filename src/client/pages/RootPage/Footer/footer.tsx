@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { APP_EMAIL, FB_FUN_PAGE, Theme } from 'client/utils'
+import { APP_EMAIL, FB_FUN_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
 
@@ -8,9 +8,10 @@ import {
   AppButton,
   AppParagraph,
   AppHeader,
-  AppSectionLayout,
   AppImage,
   AppGroup,
+  AppFlexContainer,
+  AppFlexItem,
 } from 'client/ui-building-blocks'
 
 import styles from './footer.module.scss'
@@ -32,8 +33,14 @@ const Footer = () => {
 
   return (
     <div data-testid="footer" className={styles.footer}>
-      <AppSectionLayout border inverted={html.dataset.theme === Theme.light}>
-        <div>
+      <AppFlexContainer flexWrap="wrap" border>
+        <AppFlexItem
+          flexGrow={1}
+          flexBasis="33.3%"
+          minWidth="300px"
+          minHeight="275px"
+          padding="15px 30px"
+        >
           <AppHeader
             text={t('rootPage.footer.section1.header')}
             centered
@@ -55,8 +62,14 @@ const Footer = () => {
             size="small"
             onClick={onAboutMoreClick}
           />
-        </div>
-        <div>
+        </AppFlexItem>
+        <AppFlexItem
+          flexGrow={1}
+          flexBasis="33.3%"
+          minWidth="300px"
+          minHeight="275px"
+          padding="15px 30px"
+        >
           <AppHeader
             text={t('rootPage.footer.section2.header')}
             centered
@@ -89,8 +102,14 @@ const Footer = () => {
               href={'mailto:' + APP_EMAIL}
             />
           </AppGroup>
-        </div>
-        <div>
+        </AppFlexItem>
+        <AppFlexItem
+          flexGrow={1}
+          flexBasis="33.3%"
+          minWidth="300px"
+          minHeight="275px"
+          padding="15px 30px"
+        >
           <AppHeader
             text={t('rootPage.footer.section3.header')}
             centered
@@ -113,8 +132,8 @@ const Footer = () => {
             onClick={onDonationMoreClick}
             centered
           />
-        </div>
-      </AppSectionLayout>
+        </AppFlexItem>
+      </AppFlexContainer>
     </div>
   )
 }

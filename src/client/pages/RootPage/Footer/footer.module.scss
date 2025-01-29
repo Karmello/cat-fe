@@ -3,20 +3,10 @@
 .footer {
   background-color: var(--header-footer-bg-color);
   border-top: var(--border-width-small) solid var(--border-color);
-}
-
-.footer > * {
-  min-height: 300px;
-  padding: var(--page-container-padding-mobile);
+  min-height: 275px;
 }
 
 .footer img {
   margin: 0 auto;
   border-radius: 7px;
-}
-
-@media only screen and (min-width: $breakpoint-1) {
-  .footer > * {
-    max-width: 100%;
-  }
 }
