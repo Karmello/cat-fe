@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { Filter } from 'cat-shared/utils'
-import { useAppContext, usePage } from 'client/hooks'
+import { useAppContext } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 
@@ -11,7 +10,6 @@ import {
   AppImage,
   AppParagraph,
   AppPopup,
-  AppButton,
 } from 'client/ui-building-blocks'
 
 import {
@@ -19,25 +17,13 @@ import {
   isAccountConfirmed,
   getCountryFlagUrl,
   getAccountStatus,
-  isAccountFull,
 } from 'client/services'
 
 const Badge = ({ data }: TGetUserData) => {
   const { t, i18n } = useTranslation()
-  const { navigateTo } = usePage()
 
   const { data: countries } = useGetCountries({})
-  const { authUser, setBrowseQuestionsPageState } = useAppContext()
-
-  const onUserQuestionsClick = () => {
-    setBrowseQuestionsPageState(() => ({
-      filter: Filter.Created,
-      category: 'any',
-      search: '',
-      pageNo: 1,
-    }))
-    navigateTo({ path: '/browse' })
-  }
+  const { authUser } = useAppContext()
 
   const accountStatus = getAccountStatus(authUser)
 
@@ -56,46 +42,32 @@ const Badge = ({ data }: TGetUserData) => {
 
   const timePassed = humanizeFromToNow(data?.user.config.registeredAt, i18n.language)
 
-  const displayGoToQuestionsButton = isProfileUserAuthUser && isAccountFull(accountStatus)
-
   return (
-    <>
-      <div style={{ minHeight: '125px' }}>
-        <AppHeader
-          text={data?.user.username}
-          size="xlarge"
-          iconProps={
-            displayEmailConfirmedIcon
-              ? {
-                  name: 'CHECK',
-                  popupText: t('profilePage.badge.emailStatus.confirmed'),
-                  position: 'right',
-                  size: 'large',
-                }
-              : null
-          }
-        />
-        <AppParagraph
-          text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
-          size="small"
-          color="secondary"
-        />
-        <AppDivider size="xxsmall" />
-        <AppPopup text={countryLabel}>
-          <AppImage src={src} />
-        </AppPopup>
-      </div>
-      {displayGoToQuestionsButton ? (
-        <>
-          <AppDivider size="small" />
-          <AppButton
-            variant="success"
-            text={t('profilePage.buttons.goToQuestions')}
-            onClick={onUserQuestionsClick}
-          />
-        </>
-      ) : null}
-    </>
+    <div style={{ minHeight: '125px' }}>
+      <AppHeader
+        text={data?.user.username}
+        size="xlarge"
+        iconProps={
+          displayEmailConfirmedIcon
+            ? {
+                name: 'CHECK',
+                popupText: t('profilePage.badge.emailStatus.confirmed'),
+                position: 'right',
+                size: 'large',
+              }
+            : null
+        }
+      />
+      <AppParagraph
+        text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
+        size="small"
+        color="secondary"
+      />
+      <AppDivider size="xxsmall" />
+      <AppPopup text={countryLabel}>
+        <AppImage src={src} />
+      </AppPopup>
+    </div>
   )
 }
 

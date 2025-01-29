@@ -1,8 +1,9 @@
 @use 'src/client/ui-building-blocks/variables.scss' as *;
 
 .appFlexContainer {
-  // border: 3px solid red;
   display: flex;
+
+  // border: 3px solid red;
 
   // > * {
   //   border: 2px dashed;

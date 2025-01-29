@@ -7,19 +7,27 @@ import {
   AppContextMenu,
   AppDivider,
   AppSegment,
-  AppGridLayout,
+  AppFlexContainer,
+  AppFlexItem,
+  AppButton,
 } from 'client/ui-building-blocks'
 
+import {
+  removeBlob,
+  getUserAvatarUrl,
+  displaySnackBar,
+  isAccountFull,
+  getAccountStatus,
+} from 'client/services'
+
+import { Filter } from 'cat-shared/utils'
 import { UserAvatar } from 'client/components'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext } from 'client/hooks'
-import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
 
 import Badge from './Badge/badge'
 import Stats from './Stats/stats'
 import ActivityList from './ActivityList/activity-list'
-
-import styles from './profile-page.module.scss'
 
 const ProfilePage = () => {
   const { t } = useTranslation()
@@ -27,7 +35,7 @@ const ProfilePage = () => {
   const { navigateTo } = usePage()
   const { awsBucketUrl } = useEnvContext()
 
-  const { setSettingsPageState, authUser } = useAppContext()
+  const { setSettingsPageState, authUser, setBrowseQuestionsPageState } = useAppContext()
 
   const { data: profilePageData, refetch, isSuccess, isError } = useGetUser()
 
@@ -71,8 +79,22 @@ const ProfilePage = () => {
     },
   })
 
+  const onUserQuestionsClick = () => {
+    setBrowseQuestionsPageState(() => ({
+      filter: Filter.Created,
+      category: 'any',
+      search: '',
+      pageNo: 1,
+    }))
+    navigateTo({ path: '/browse' })
+  }
+
   const isProfileUserAuthUser =
     authUser._id.toString() === profilePageData?.data.user._id.toString()
+
+  const accountStatus = getAccountStatus(authUser)
+
+  const displayGoToQuestionsButton = isProfileUserAuthUser && isAccountFull(accountStatus)
 
   return (
     <AppSegment
@@ -88,24 +110,36 @@ const ProfilePage = () => {
     >
       <>
         {!isError && (
-          <div className={styles.grid}>
-            <div className={styles.avatarContainer}>
+          <AppFlexContainer flexFlow="row-reverse" justifyContent="center">
+            <AppFlexItem>
               <UserAvatar
                 userId={profilePageData?.data?.user._id.toString()}
                 size="large"
               />
-            </div>
-            <div>
-              <AppGridLayout variant="grid">
-                <div>
+              <AppDivider />
+            </AppFlexItem>
+            <AppFlexItem flexGrow={1}>
+              <AppFlexContainer flexFlow="column" rowGap="25px">
+                <AppFlexItem>
                   <Badge data={profilePageData?.data} />
-                </div>
-                <div>
+                </AppFlexItem>
+                <AppFlexItem>
                   <Stats data={profilePageData?.data} />
-                </div>
-              </AppGridLayout>
-            </div>
-          </div>
+                  {displayGoToQuestionsButton ? (
+                    <>
+                      <AppDivider />
+                      <AppButton
+                        variant="success"
+                        text={t('profilePage.buttons.goToQuestions')}
+                        onClick={onUserQuestionsClick}
+                        position="center"
+                      />
+                    </>
+                  ) : null}
+                </AppFlexItem>
+              </AppFlexContainer>
+            </AppFlexItem>
+          </AppFlexContainer>
         )}
         <AppDivider size="large" />
         {isSuccess && <ActivityList />}

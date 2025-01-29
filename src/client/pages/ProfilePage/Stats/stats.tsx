@@ -1,6 +1,12 @@
 import { useTranslation } from 'react-i18next'
 
-import { AppHeader, AppParagraph, AppSectionLayout } from 'client/ui-building-blocks'
+import {
+  AppHeader,
+  AppParagraph,
+  AppFlexContainer,
+  AppFlexItem,
+} from 'client/ui-building-blocks'
+
 import { formatNumber } from 'client/helpers'
 import { type TGetUserData } from 'client/api/useGetUser/useGetUser'
 
@@ -54,13 +60,15 @@ const Stats = ({ data }: TGetUserData) => {
   })
 
   return (
-    <AppSectionLayout autoWrap>
+    <AppFlexContainer justifyContent="center" columnGap="50px" rowGap="25px">
       {items
         .filter(item => item.count)
         .map(({ count, dictPath, formatValue }, i) => (
-          <Stat key={i} count={count} value={formatValue(count)} dictPath={dictPath} />
+          <AppFlexItem key={i}>
+            <Stat count={count} value={formatValue(count)} dictPath={dictPath} />
+          </AppFlexItem>
         ))}
-    </AppSectionLayout>
+    </AppFlexContainer>
   )
 }
 
