@@ -71,8 +71,8 @@ const SettingsPage = () => {
       {
         label: t('settingsPage.tabs.payment'),
         onClick: onTabSwitch(5),
-        disabled: !accountConfirmed,
-        hide: authUser.config.payment?.type === AccountStatus.FREE,
+        disabled:
+          !accountConfirmed || authUser.config.payment?.type === AccountStatus.FREE,
       },
       {
         label: t('settingsPage.tabs.deactivation'),
@@ -100,20 +100,21 @@ const SettingsPage = () => {
       centered
     >
       <AppFlexContainer rowGap="25px">
-        <AppFlexItem>
+        <AppFlexItem flexGrow={1}>
           <AppFlexContainer rowGap="5px" columnGap="5px">
-            {menuItems.map((item, i) => (
-              <AppFlexItem key={i} flexGrow={i === menuItems.length - 1 ? 0 : 1}>
-                <AppButton
-                  variant={i + 1 === tabNo ? 'success' : 'outlined'}
-                  text={item.label}
-                  fullWidth
-                  onClick={() => {
-                    setSettingsPageState({ tabNo: i + 1 })
-                  }}
-                />
-              </AppFlexItem>
-            ))}
+            {menuItems.map((item, i) => {
+              return (
+                <AppFlexItem key={i} flexGrow={1} flexBasis="30%">
+                  <AppButton
+                    variant={i + 1 === tabNo ? 'success' : 'outlined'}
+                    text={item.label}
+                    fullWidth
+                    disabled={item.disabled}
+                    onClick={item.onClick}
+                  />
+                </AppFlexItem>
+              )
+            })}
           </AppFlexContainer>
           <AppDivider border size="large" />
         </AppFlexItem>

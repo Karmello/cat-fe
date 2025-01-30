@@ -121,11 +121,10 @@ const ProfilePage = () => {
           <AppFlexContainer
             justifyContent="space-evenly"
             alignItems="center"
-            rowGap="60px"
             columnGap="50px"
           >
             <AppFlexItem>
-              <AppFlexContainer justifyContent="space-between" columnGap="50px">
+              <AppFlexContainer justifyContent="space-between" columnGap="150px">
                 <AppFlexItem>
                   <Badge data={profilePageData?.data} />
                 </AppFlexItem>
@@ -137,7 +136,8 @@ const ProfilePage = () => {
                 </AppFlexItem>
               </AppFlexContainer>
             </AppFlexItem>
-            <AppFlexItem>
+            <AppFlexItem flexGrow={1}>
+              <AppDivider border size="large" />
               <Stats data={profilePageData?.data} />
               {displayGoToQuestionsButton ? (
                 <>

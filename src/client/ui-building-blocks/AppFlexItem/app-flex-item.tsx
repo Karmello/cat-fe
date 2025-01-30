@@ -7,6 +7,7 @@ type Props = {
   flexGrow?: number
   flexBasis?: string
   textAlign?: 'center' | 'left' | 'right'
+  width?: string
   minWidth?: string
   maxWidth?: string
   minHeight?: string
@@ -18,6 +19,7 @@ const AppFlexItem = ({
   flexGrow = 0,
   flexBasis = '',
   textAlign = 'left',
+  width = 'initial',
   minWidth = 'initial',
   maxWidth = 'initial',
   minHeight = 'initial',
@@ -26,7 +28,16 @@ const AppFlexItem = ({
   return (
     <div
       className={styles.appFlexItem}
-      style={{ flexGrow, flexBasis, textAlign, minWidth, maxWidth, minHeight, padding }}
+      style={{
+        flexGrow,
+        flexBasis,
+        textAlign,
+        width,
+        minWidth,
+        maxWidth,
+        minHeight,
+        padding,
+      }}
     >
       {children}
     </div>
