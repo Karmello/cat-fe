@@ -2,6 +2,7 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import {
   AppButton,
+  AppDivider,
   AppFormInput,
   AppFlexContainer,
   AppFlexItem,
@@ -21,38 +22,46 @@ export const DataManagerForm = ({
   const { control } = useFormContext()
 
   return (
-    <AppFlexContainer alignItems="flex-end" columnGap="10px">
-      <AppFlexItem>
-        <CategorySelect isLoading={isFetchingQuestionProposal} />
-      </AppFlexItem>
-      <AppFlexItem>
-        <Controller
-          control={control}
-          name="subject"
-          disabled={isFetchingQuestionProposal}
-          render={({ field: { value, onChange } }) => {
-            return (
-              <AppFormInput
-                value={value}
-                label="Subject"
-                placeholder="..."
+    <>
+      <AppDivider size="xsmall" />
+      <AppFlexContainer alignItems="flex-end" rowGap="30px">
+        <AppFlexItem flexGrow={1}>
+          <AppFlexContainer alignItems="flex-end" columnGap="10px" rowGap="20px">
+            <AppFlexItem flexGrow={1}>
+              <CategorySelect isLoading={isFetchingQuestionProposal} />
+            </AppFlexItem>
+            <AppFlexItem flexGrow={1}>
+              <Controller
+                control={control}
+                name="subject"
                 disabled={isFetchingQuestionProposal}
-                onChange={onChange}
+                render={({ field: { value, onChange } }) => {
+                  return (
+                    <AppFormInput
+                      value={value}
+                      label="Subject"
+                      placeholder="..."
+                      disabled={isFetchingQuestionProposal}
+                      onChange={onChange}
+                    />
+                  )
+                }}
               />
-            )
-          }}
-        />
-      </AppFlexItem>
-      <AppFlexItem flexGrow={1}>
-        <AppButton
-          variant="info"
-          text="Generate question"
-          position="right"
-          loading={isFetchingQuestionProposal}
-          disabled={isFetchingQuestionProposal}
-          onClick={onGenerateQuestionBtnClick}
-        />
-      </AppFlexItem>
-    </AppFlexContainer>
+            </AppFlexItem>
+          </AppFlexContainer>
+        </AppFlexItem>
+        <AppFlexItem flexGrow={3}>
+          <AppButton
+            variant="info"
+            text="Generate question"
+            position="right"
+            loading={isFetchingQuestionProposal}
+            disabled={isFetchingQuestionProposal}
+            onClick={onGenerateQuestionBtnClick}
+          />
+        </AppFlexItem>
+      </AppFlexContainer>
+      <AppDivider />
+    </>
   )
 }

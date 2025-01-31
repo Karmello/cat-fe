@@ -8,6 +8,7 @@
   }
 
   .ui.selection.dropdown {
+    width: 100%;
     min-height: var(--ctrl-height-medium);
     background: var(--form-ctrl-bg-color);
     border: var(--border-width-medium) solid var(--border-color) !important;
