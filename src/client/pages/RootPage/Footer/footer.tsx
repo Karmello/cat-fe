@@ -37,7 +37,7 @@ const Footer = () => {
           flexBasis="33.3%"
           minWidth="300px"
           minHeight="275px"
-          padding="15px 30px"
+          padding="25px"
         >
           <AppHeader
             text={t('rootPage.footer.section1.header')}
@@ -66,7 +66,7 @@ const Footer = () => {
           flexBasis="33.3%"
           minWidth="300px"
           minHeight="275px"
-          padding="15px 30px"
+          padding="25px"
         >
           <AppHeader
             text={t('rootPage.footer.section2.header')}
@@ -106,7 +106,7 @@ const Footer = () => {
           flexBasis="33.3%"
           minWidth="300px"
           minHeight="275px"
-          padding="15px 30px"
+          padding="25px"
         >
           <AppHeader
             text={t('rootPage.footer.section3.header')}

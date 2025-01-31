@@ -119,6 +119,7 @@ const ProfilePage = () => {
       <AppLoader active={isLoading || isFetching}>
         {!isError && (
           <AppFlexContainer
+            flexFlow="column"
             justifyContent="space-evenly"
             alignItems="center"
             columnGap="50px"
@@ -135,9 +136,9 @@ const ProfilePage = () => {
                   />
                 </AppFlexItem>
               </AppFlexContainer>
+              <AppDivider border size="large" />
             </AppFlexItem>
             <AppFlexItem flexGrow={1}>
-              <AppDivider border size="large" />
               <Stats data={profilePageData?.data} />
               {displayGoToQuestionsButton ? (
                 <>

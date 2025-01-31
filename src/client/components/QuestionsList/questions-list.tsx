@@ -64,7 +64,12 @@ const QuestionsList = ({
     }
 
     return (
-      <AppFlexItem flexGrow={1} flexBasis="30%" minWidth="300px">
+      <AppFlexItem
+        key={item._id.toString()}
+        flexGrow={1}
+        flexBasis="30%"
+        minWidth="300px"
+      >
         <QuestionListItem
           key={item._id.toString()}
           activePage={activePage}

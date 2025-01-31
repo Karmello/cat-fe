@@ -5,10 +5,10 @@ import { AppFormSelect } from 'client/ui-building-blocks'
 import { useGetQuestionCategories } from 'client/api'
 
 type Props = {
-  isLoading: boolean
+  isLoading?: boolean
 }
 
-const CategorySelect = ({ isLoading }: Props) => {
+const CategorySelect = ({ isLoading = false }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {

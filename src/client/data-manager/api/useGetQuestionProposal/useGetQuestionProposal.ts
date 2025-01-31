@@ -7,14 +7,23 @@ type TError = {
   msg: AppMsg
 }
 
-export const useGetQuestionProposal = () => {
+export const useGetQuestionProposal = (
+  getParams: () => { category: string; subject: string }
+) => {
   const getQuestionProposal = async () => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
+    const { category, subject } = getParams()
+
+    let url = `${ApiUrlPath.GetQuestionProposal}?category=${category}`
+    if (subject) {
+      url += `&subject=${subject}`
+    }
+
     const res = await fetch(
-      ApiUrlPath.GetQuestionProposal,
+      url,
       {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         signal: abortController.signal,

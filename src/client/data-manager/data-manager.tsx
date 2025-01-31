@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, IQuestion } from 'cat-shared/utils'
@@ -22,6 +23,7 @@ import {
   useGetQuestionProposal,
 } from './api'
 
+import { DataManagerForm } from './components/DataManagerForm'
 import { AcceptButton } from './components/AcceptButton'
 
 const TABLE_COLUMNS = [
@@ -39,6 +41,13 @@ export const DataManager = () => {
 
   const { navigateTo } = usePage()
 
+  const formContext = useForm({
+    defaultValues: {
+      category: '67853c6f182c98ed8158532d',
+      subject: '',
+    },
+  })
+
   const { data: questionCategories } = useGetQuestionCategories({})
 
   const {
@@ -49,7 +58,7 @@ export const DataManager = () => {
   } = useGetProposedQuestions()
 
   const { isFetching: isFetchingQuestionProposal, refetch: fetchQuestionProposal } =
-    useGetQuestionProposal()
+    useGetQuestionProposal(() => formContext.getValues())
 
   const { mutateAsync: deleteProposedQuestions, isLoading: isDeletingProposedQuestions } =
     useDeleteProposedQuestions()
@@ -144,7 +153,6 @@ export const DataManager = () => {
         size: 'large',
         marginBottom: 'small',
       }}
-      // maxWidth="large"
       centered
     >
       <AppParagraph
@@ -163,13 +171,12 @@ export const DataManager = () => {
           marginBottom: 'xsmall',
         }}
       >
-        <AppButton
-          variant="info"
-          text="Generate question"
-          loading={isFetchingQuestionProposal}
-          disabled={isLoadingProposedQuestions || isFetchingProposedQuestions}
-          onClick={onGenerateQuestionBtnClick}
-        />
+        <FormProvider {...formContext}>
+          <DataManagerForm
+            isFetchingQuestionProposal={isFetchingQuestionProposal}
+            onGenerateQuestionBtnClick={onGenerateQuestionBtnClick}
+          />
+        </FormProvider>
         <AppDivider size="small" />
         <AppLoader active={isLoadingProposedQuestions || isFetchingProposedQuestions}>
           <AppTable
