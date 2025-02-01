@@ -6,7 +6,7 @@
   gap: 10px;
   border: var(--border-medium) solid var(--border-color);
   border-radius: 8px;
-  padding: 15px 18px;
+  padding: 15px 12px;
   background-color: var(--item-bg-color);
 
   .imgNode {
@@ -21,7 +21,7 @@
 
 @media only screen and (max-width: $breakpoint-1) {
   .appMessageBox {
-    flex-flow: row wrap;
+    // flex-flow: row wrap;
 
     .contentContainer {
       flex: auto;

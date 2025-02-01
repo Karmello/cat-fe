@@ -141,7 +141,7 @@ const RegisterForm = () => {
   return (
     <>
       <AppMessageBox
-        headerNode={t('authPage.register.info')}
+        headerNode={<AppParagraph text={t('authPage.register.info')} size="small" />}
         imgNode={<AppIcon name="INFO" variant="info" />}
       />
       <AppDivider />
