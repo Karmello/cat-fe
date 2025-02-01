@@ -58,7 +58,7 @@ export const QuestionSubmitForm = ({
     return () => {
       setIsSubmitQuestionFormDirty(false)
     }
-  }, [isDirty, setIsSubmitQuestionFormDirty])
+  }, [isDirty, isSubmitQuestionFormDirty, setIsSubmitQuestionFormDirty])
 
   useEffect(() => {
     const values = getSubmitQuestionInitialValues(question)

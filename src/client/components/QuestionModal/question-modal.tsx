@@ -64,7 +64,7 @@ const QuestionModal = ({
     } else {
       toggleSubmitQuestionModal(true)
     }
-  }, [isSubmitQuestionFormDirty])
+  }, [isSubmitQuestionFormDirty, toggleSubmitQuestionModal])
   const onNextClick = useCallback(() => {
     if (!isSubmitQuestionFormDirty) {
       document.getElementById('question-nav-next')?.click()
