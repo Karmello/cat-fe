@@ -71,7 +71,7 @@ const QuestionModal = ({
     } else {
       toggleSubmitQuestionModal(true)
     }
-  }, [isSubmitQuestionFormDirty])
+  }, [isSubmitQuestionFormDirty, toggleSubmitQuestionModal])
 
   const renderQuestion = useMemo(() => {
     return (

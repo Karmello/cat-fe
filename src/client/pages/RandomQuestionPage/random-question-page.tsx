@@ -73,7 +73,12 @@ const RandomQuestionPage = () => {
     } else {
       toggleSubmitQuestionModal(true)
     }
-  }, [isSubmitQuestionFormDirty, setRandomQuestionIndex, randomQuestionIndex])
+  }, [
+    isSubmitQuestionFormDirty,
+    setRandomQuestionIndex,
+    randomQuestionIndex,
+    toggleSubmitQuestionModal,
+  ])
 
   const renderQuestion = useMemo(() => {
     return (
