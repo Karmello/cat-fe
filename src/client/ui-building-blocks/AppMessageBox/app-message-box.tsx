@@ -29,7 +29,7 @@ const AppMessageBox = (props: AppMessageBoxProps) => {
         {headerNode && (
           <>
             {headerNode}
-            <AppDivider size="small" />
+            {paragraphs.length > 0 ? <AppDivider size="small" /> : null}
           </>
         )}
         {paragraphs.map((p, i) => (

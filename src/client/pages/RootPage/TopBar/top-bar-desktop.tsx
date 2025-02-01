@@ -17,7 +17,6 @@ type Props = {
 
 const TopBarDesktop = ({ accountStatus, getOnClickHandler }: Props) => {
   const { t } = useTranslation()
-
   const { pathname } = useLocation()
 
   const localAuthUser = getLocalAuthUser()
@@ -27,17 +26,10 @@ const TopBarDesktop = ({ accountStatus, getOnClickHandler }: Props) => {
       <Menu.Item
         link
         as="h4"
-        onClick={getOnClickHandler('/about')}
-        active={pathname === '/about'}
+        onClick={getOnClickHandler('/home')}
+        active={pathname === '/home'}
       >
         <AppHeader text={t('rootPage.topBar.appName')} color="highlighted" />
-      </Menu.Item>
-      <Menu.Item onClick={getOnClickHandler('/home')} active={pathname === '/home'}>
-        <AppHeader
-          text={t('rootPage.topBar.browse.items.home')}
-          color="light"
-          size="small"
-        />
       </Menu.Item>
       <Menu.Item onClick={getOnClickHandler('/random')} active={pathname === '/random'}>
         <AppHeader

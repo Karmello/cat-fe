@@ -9,6 +9,7 @@ import {
   AppParagraph,
   AppFlexContainer,
   AppFlexItem,
+  AppGroup,
 } from 'client/ui-building-blocks'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
@@ -62,6 +63,10 @@ const HomePage = () => {
       navigateTo({ path: '/random' })
     }
 
+    const onAboutClick = () => {
+      navigateTo({ path: '/about' })
+    }
+
     return (
       <>
         <AppFlexContainer justifyContent="space-around" columnGap="50px">
@@ -110,11 +115,18 @@ const HomePage = () => {
             <AppFlexContainer flexFlow="column" alignItems="center">
               <Stats stats={stats.data} />
               <AppDivider size="small" />
-              <AppButton
-                variant="success"
-                text={t('homePage.latestQuestions.button')}
-                onClick={onLatestSurveysClick}
-              />
+              <AppGroup alignment="verticalMobile">
+                <AppButton
+                  variant="success"
+                  text={t('homePage.latestQuestions.button')}
+                  onClick={onLatestSurveysClick}
+                />
+                <AppButton
+                  variant="outlined"
+                  text={t('homePage.about.button')}
+                  onClick={onAboutClick}
+                />
+              </AppGroup>
             </AppFlexContainer>
           </AppFlexItem>
         </AppFlexContainer>

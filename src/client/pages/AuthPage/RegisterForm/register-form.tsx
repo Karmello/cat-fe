@@ -21,6 +21,8 @@ import {
   AppDivider,
   AppForm,
   AppGroup,
+  AppIcon,
+  AppMessageBox,
   AppParagraph,
 } from 'client/ui-building-blocks'
 
@@ -138,8 +140,10 @@ const RegisterForm = () => {
 
   return (
     <>
-      <AppParagraph text="By creating an account you allow us to store the below data in our database for identification purposes." />
-      <AppDivider border />
+      <AppMessageBox
+        headerNode={t('authPage.register.info')}
+        imgNode={<AppIcon name="INFO" variant="info" />}
+      />
       <AppDivider />
       <FormProvider {...form}>
         <AppForm onSubmit={onSubmit}>

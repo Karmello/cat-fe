@@ -3,7 +3,13 @@ import { InputOnChangeData } from 'semantic-ui-react'
 import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
-import { AppIcon, AppFormFieldLabel } from 'client/ui-building-blocks'
+
+import {
+  AppIcon,
+  AppFormFieldLabel,
+  AppParagraph,
+  AppDivider,
+} from 'client/ui-building-blocks'
 
 import styles from './app-form-input.module.scss'
 
@@ -17,6 +23,7 @@ type AppFormInputProps = {
   autoComplete?: string
   spellCheck?: boolean
   label: string
+  info?: string
   disabled?: boolean
   error?: string
   value: string
@@ -35,6 +42,7 @@ const AppFormInput = (props: AppFormInputProps) => {
     autoComplete = 'off',
     spellCheck = false,
     label = '',
+    info = '',
     disabled = false,
     error = '',
     value,
@@ -72,6 +80,12 @@ const AppFormInput = (props: AppFormInputProps) => {
         value={value}
         onChange={onChange}
       />
+      {info ? (
+        <>
+          <AppDivider size="xxsmall" />
+          <AppParagraph text={info} size="small" color="secondary" />
+        </>
+      ) : null}
       <div className={styles.iconContainer}>
         {isPassword && !isClearable && (
           <AppIcon

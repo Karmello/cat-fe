@@ -8,6 +8,7 @@ import {
   AppImage,
   AppDivider,
   AppButton,
+  ButtonVariant,
 } from 'client/ui-building-blocks'
 
 import { getAssetUrl } from 'client/services'
@@ -18,7 +19,7 @@ type Section = {
   header: string
   content: {
     text: string
-    button: { label: string; href: string }
+    button: { variant: ButtonVariant; label: string; href: string; target: string }
   }[]
 }
 
@@ -64,10 +65,17 @@ const AboutPage = () => {
                       {button ? (
                         <>
                           <AppButton
+                            variant={button.variant || 'success'}
                             text={button.label}
-                            onClick={() => {
-                              navigateTo({ path: button.href })
-                            }}
+                            onClick={
+                              !button.target
+                                ? () => {
+                                    navigateTo({ path: button.href })
+                                  }
+                                : undefined
+                            }
+                            href={button.target ? button.href : undefined}
+                            hrefTarget={button.target}
                           />
                           <AppDivider size="small" />
                         </>

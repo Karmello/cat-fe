@@ -38,6 +38,7 @@ const NewEmailInput = ({ isLoading, apiErrors }: Props) => {
             onChange={onChange}
             label={t('common.email.label')}
             placeholder={t('common.email.placeholder')}
+            info={t('authPage.register.email.info')}
             maxLength={EMAIL_MAX_LENGTH}
             autoComplete="off"
             spellCheck={false}

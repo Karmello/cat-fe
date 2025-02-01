@@ -21,6 +21,9 @@ export default {
     latestQuestions: {
       button: 'See the latest questions',
     },
+    about: {
+      button: 'About the app',
+    },
     startAnswering: {
       button: "Let's start !",
     },

@@ -40,6 +40,7 @@ const PasswordInput = ({ isLoading }: Props) => {
             value={value}
             onChange={onChange}
             label={t('common.password.password')}
+            info={t('authPage.register.password.info')}
             type="password"
             placeholder={`${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`}
             maxLength={PASSWORD_MAX_LENGTH}

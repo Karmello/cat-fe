@@ -18,6 +18,7 @@ export type IconName =
   | 'HAND_POINTER'
   | 'HOURGLASS_TWO'
   | 'IDEA'
+  | 'INFO'
   | 'KEYBOARD_OUTLINE'
   | 'LOCK'
   | 'PICTURE'

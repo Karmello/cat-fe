@@ -43,9 +43,9 @@ export default {
           'Do not hesitate to get in touch in case you have some questions, comments or suggestions.',
       },
       section3: {
-        header: 'Donation',
+        header: 'Support',
         content:
-          "You don't know what to do with you money ? Donate using STRIPE PAYMENTS.",
+          'The project is completely free but if you will, you can support us by donating some small amount of money using STRIPE PAYMENTS.',
         fbBtn: 'FB fan page',
       },
     },

@@ -29,6 +29,7 @@ export const APP_ICONS = {
   HAND_POINTER: 'hand pointer',
   HOURGLASS_TWO: 'hourglass two',
   IDEA: 'idea',
+  INFO: 'info circle',
   KEYBOARD_OUTLINE: 'keyboard outline',
   LOCK: 'lock',
   PICTURE: 'picture',
