@@ -84,6 +84,7 @@ const QuestionsList = ({
   return (
     <>
       <AppList
+        id="questions-list"
         data={questionsData}
         title={title}
         isLoading={isLoading}

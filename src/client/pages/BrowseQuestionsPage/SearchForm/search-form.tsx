@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Filter, QUESTION_SEARCH_MAX_LENGTH } from 'cat-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
 import { useGetQuestionCategories } from 'client/api'
+import { useAppContext } from 'client/hooks'
 
 import {
   AppButton,
@@ -34,6 +35,8 @@ const SearchForm = ({
 }: Props) => {
   const { t, i18n } = useTranslation()
 
+  const { setBrowseQuestionsPageState } = useAppContext()
+
   const {
     control,
     handleSubmit,
@@ -56,6 +59,7 @@ const SearchForm = ({
 
   const onSearchClearClick = () => {
     setValue('search', '', { shouldDirty: true })
+    setBrowseQuestionsPageState(state => ({ ...state, search: '' }))
   }
 
   const onResetClick = () => {
@@ -64,6 +68,19 @@ const SearchForm = ({
     })
     setValue('category', 'any', { shouldDirty: true })
     setValue('search', '', { shouldDirty: true })
+    setBrowseQuestionsPageState(state => ({
+      ...state,
+      filter: Filter.NotAnswered,
+      category: 'any',
+      search: '',
+    }))
+  }
+
+  const updatePageStateOnChange = (fieldName: string, fieldValue: string) => {
+    setBrowseQuestionsPageState(state => ({
+      ...state,
+      [fieldName]: fieldValue,
+    }))
   }
 
   const FILTER_OPTIONS = useMemo(() => {
@@ -111,7 +128,10 @@ const SearchForm = ({
                   label={t('browseQuestionsPage.fields.filter.label')}
                   value={value}
                   options={FILTER_OPTIONS}
-                  onChange={onChange}
+                  onChange={e => {
+                    updatePageStateOnChange('filter', e.target.value as string)
+                    onChange(e)
+                  }}
                   disabled={isLoading || FILTER_OPTIONS.length === 1}
                 />
               )
@@ -127,7 +147,10 @@ const SearchForm = ({
                   value={value}
                   options={CATEGORY_OPTIONS}
                   disabled={isLoading || isFetchingCategories}
-                  onChange={onChange}
+                  onChange={e => {
+                    updatePageStateOnChange('category', e.target.value as string)
+                    onChange(e)
+                  }}
                 />
               )
             }}
@@ -140,7 +163,10 @@ const SearchForm = ({
             return (
               <AppFormInput
                 value={value}
-                onChange={onChange}
+                onChange={e => {
+                  updatePageStateOnChange('search', e.target.value as string)
+                  onChange(e)
+                }}
                 label={t('browseQuestionsPage.fields.search.label')}
                 placeholder={t('browseQuestionsPage.fields.search.placeholder')}
                 maxLength={QUESTION_SEARCH_MAX_LENGTH}

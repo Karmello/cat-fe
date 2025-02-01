@@ -33,7 +33,6 @@ const HomePage = () => {
   const stats = useGetStats()
 
   const topQuestions = useGetTopQuestions({
-    showQuestionModal,
     onError: err => {
       if (err?.msg) {
         displaySnackBar(err.msg)
@@ -52,8 +51,9 @@ const HomePage = () => {
       setBrowseQuestionsPageState(state => ({
         ...state,
         filter: authUser ? Filter.NotAnswered : Filter.All,
-        pageNo: 1,
+        category: 'any',
         search: '',
+        pageNo: 1,
       }))
       navigateTo({ path: '/browse' })
     }

@@ -10,6 +10,7 @@ import { AppIconProps } from '../AppIcon/app-icon'
 import styles from './app-header.module.scss'
 
 export type AppHeaderProps = {
+  id?: string
   text: string
   size?: Size
   marginBottom?: boolean | Size
@@ -30,6 +31,7 @@ export type AppHeaderProps = {
 
 const AppHeader = (props: AppHeaderProps) => {
   const {
+    id,
     text = '',
     size = 'medium',
     marginBottom = false,
@@ -59,6 +61,7 @@ const AppHeader = (props: AppHeaderProps) => {
   return (
     <>
       <div
+        id={id}
         className={classNames(
           styles.appHeader,
           centered && styles.centered,

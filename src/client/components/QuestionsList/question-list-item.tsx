@@ -37,6 +37,20 @@ const QuestionListItem = (props: Props) => {
       <div>
         <div>
           <div>
+            {questionCategories ? (
+              <>
+                <AppChip
+                  key={item.category}
+                  variant="success"
+                  text={
+                    questionCategories[i18n.language.toLowerCase()].find(
+                      c => c.key === item.category
+                    ).text
+                  }
+                />
+                <AppDivider size="xsmall" />
+              </>
+            ) : null}
             <AppHeader data-testid="title" text={item.text} />
           </div>
           <div>
@@ -49,20 +63,6 @@ const QuestionListItem = (props: Props) => {
           </div>
         </div>
         <div>
-          {questionCategories ? (
-            <>
-              <AppChip
-                key={item.category}
-                variant="success"
-                text={
-                  questionCategories[i18n.language.toLowerCase()].find(
-                    c => c.key === item.category
-                  ).text
-                }
-              />
-              <AppDivider size="xsmall" />
-            </>
-          ) : null}
           {item.submittedTimes ? (
             <AppParagraph
               text={t('question.info.submittedTimes', {

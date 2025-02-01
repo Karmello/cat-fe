@@ -6,6 +6,7 @@ import { AppButton, AppDivider, AppLoader, AppParagraph, AppSegment } from '..'
 import styles from './app-list.module.scss'
 
 type Props = {
+  id?: string
   children: ReactNode
   data?: { count: number; data: unknown[] }
   title?: string
@@ -22,6 +23,7 @@ const scrollToTop = () => {
 }
 
 const AppList = ({
+  id,
   children,
   data = { count: 0, data: [] },
   title,
@@ -37,8 +39,8 @@ const AppList = ({
   const displayLoader = isLoading || isFetching
 
   return (
-    <div data-testid="app-list" className={styles.appList}>
-      <AppSegment headerProps={{ text: title }}>
+    <div id={id} data-testid="app-list" className={styles.appList}>
+      <AppSegment headerProps={{ id: `${id}-header` || undefined, text: title }}>
         <AppLoader active={displayLoader}>
           {children}
           {displayNoItemsInfo && (

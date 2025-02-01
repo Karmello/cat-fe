@@ -4,8 +4,9 @@ export default {
   [Lang.EN]: {
     header: 'Can Answer That ?',
     nav: {
-      info: '{{ current }} of {{ total }}',
-      info_page: '{{ current }} of {{ total }} (#{{pageNo}})',
+      one_page: 'Page #{{ pageNo }}, Question #{{ current }}',
+      multiple_pages:
+        'Page #{{ pageNo }} ({{ first }} - {{ last }}), Question #{{ current }}',
     },
     contextMenu: {
       items: {

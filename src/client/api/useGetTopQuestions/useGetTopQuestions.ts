@@ -15,7 +15,6 @@ type TError = {
 }
 
 type Args = {
-  showQuestionModal: boolean
   onError?: (err: TError) => void
 }
 

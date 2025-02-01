@@ -83,16 +83,16 @@ export const QuestionModalHeader = ({
     onNavigate(Direction.Next)
   }
 
-  const totalPages = Math.ceil(questionsData.count / READ_QUESTIONS_MAX)
-
   const current = currentIndex + 1
-  const total = questionsData.count
 
   if (!questionsData?.data?.find(q => q._id.toString() === questionId)) {
     return null
   }
 
-  const hideNav = currentIndex === -1 || !questionsData || questionsData.count <= 1
+  const hideNav = currentIndex === -1 || !questionsData
+
+  const first = (pageNo - 1) * READ_QUESTIONS_MAX + 1
+  const last = (pageNo - 1) * READ_QUESTIONS_MAX + questionsData.data.length
 
   return (
     <AppGroup position="spaceBetween">
@@ -113,9 +113,9 @@ export const QuestionModalHeader = ({
               isHeader
               size="small"
               text={
-                totalPages > 1
-                  ? t('question.nav.info_page', { pageNo, current, total })
-                  : t('question.nav.info', { current, total })
+                questionsData.data.length > 1
+                  ? t('question.nav.multiple_pages', { pageNo, current, first, last })
+                  : t('question.nav.one_page', { pageNo, current })
               }
             />
           </>

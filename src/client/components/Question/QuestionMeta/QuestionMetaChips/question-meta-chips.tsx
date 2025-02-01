@@ -18,11 +18,6 @@ export const QuestionMetaChips = ({ question }: Props) => {
   return (
     <div className={styles.questionMetaChips}>
       <AppGroup gapSize="xxsmall">
-        <AppChip
-          key={question.type}
-          variant="info"
-          text={t('question.type', { returnObjects: true })[question.type]}
-        />
         {question.category && questionCategories ? (
           <AppChip
             key={question.category}
@@ -34,6 +29,11 @@ export const QuestionMetaChips = ({ question }: Props) => {
             }
           />
         ) : null}
+        <AppChip
+          key={question.type}
+          variant="info"
+          text={t('question.type', { returnObjects: true })[question.type]}
+        />
       </AppGroup>
     </div>
   )
