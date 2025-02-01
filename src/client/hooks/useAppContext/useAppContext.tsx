@@ -8,6 +8,8 @@ type TAppContext = {
   setIsAppLoading: (isLoading: boolean) => void
   showAppDimmer: boolean
   setShowAppDimmer: (showAppDimmer: boolean) => void
+  isSubmitQuestionFormDirty: boolean
+  setIsSubmitQuestionFormDirty: (isDirty: boolean) => void
   authForm: FormName
   setAuthForm: (form: FormName) => void
   listActiveQuestionId: string | null
@@ -50,6 +52,8 @@ type BrowseQuestionsPageState = {
 export const AppContextProvider = ({ children }: Props) => {
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
   const [showAppDimmer, setShowAppDimmer] = useState<boolean>(false)
+  const [isSubmitQuestionFormDirty, setIsSubmitQuestionFormDirty] =
+    useState<boolean>(false)
   const [authForm, setAuthForm] = useState<FormName>(FormName.AuthenticationForm)
   const [listActiveQuestionId, setListActiveQuestionId] = useState<string | null>(null)
   const [randomQuestionIndex, setRandomQuestionIndex] = useState<number>(null)
@@ -77,6 +81,8 @@ export const AppContextProvider = ({ children }: Props) => {
         setIsAppLoading,
         showAppDimmer,
         setShowAppDimmer,
+        isSubmitQuestionFormDirty,
+        setIsSubmitQuestionFormDirty,
         authForm,
         setAuthForm,
         listActiveQuestionId,

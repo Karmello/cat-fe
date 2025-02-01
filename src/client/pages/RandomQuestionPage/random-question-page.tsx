@@ -11,13 +11,16 @@ import {
 import { Question } from 'client/components'
 import { QuestionContextMenu } from 'client/components/Question'
 import { displaySnackBar } from 'client/services'
-import { useAppContext, useQuestion } from 'client/hooks'
+import { useAppContext, useModalDialogContext, useQuestion } from 'client/hooks'
 import { useGetRandomQuestionsIds } from 'client/api'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
 
-  const { randomQuestionIndex, setRandomQuestionIndex } = useAppContext()
+  const { randomQuestionIndex, setRandomQuestionIndex, isSubmitQuestionFormDirty } =
+    useAppContext()
+
+  const { toggleSubmitQuestionModal } = useModalDialogContext()
 
   const {
     data: randomIdsData,
@@ -65,8 +68,12 @@ const RandomQuestionPage = () => {
   } = useQuestion(questionId)
 
   const onNextBtnClick = useCallback(() => {
-    setRandomQuestionIndex(randomQuestionIndex + 1)
-  }, [setRandomQuestionIndex, randomQuestionIndex])
+    if (!isSubmitQuestionFormDirty) {
+      setRandomQuestionIndex(randomQuestionIndex + 1)
+    } else {
+      toggleSubmitQuestionModal(true)
+    }
+  }, [isSubmitQuestionFormDirty, setRandomQuestionIndex, randomQuestionIndex])
 
   const renderQuestion = useMemo(() => {
     return (

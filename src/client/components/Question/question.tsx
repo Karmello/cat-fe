@@ -16,6 +16,7 @@ import {
 
 import ReportQuestionModal from './ReportQuestionModal/report-question-modal'
 import DeleteQuestionModal from './DeleteQuestionModal/delete-question-modal'
+import SubmitQuestionModal from './SubmitQuestionModal/submit-question-modal'
 
 type Props = {
   question?: IQuestion
@@ -85,6 +86,7 @@ const Question = ({
           </AppLoader>
           <ReportQuestionModal questionId={questionId} />
           <DeleteQuestionModal questionId={questionId} />
+          <SubmitQuestionModal />
         </div>
       </AppLoader>
     )

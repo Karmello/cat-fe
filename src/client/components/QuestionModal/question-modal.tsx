@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 import { IQuestion } from 'cat-shared/utils'
 import { AppModalDialog, AppGroup, AppButton } from 'client/ui-building-blocks'
 import { Question } from 'client/components'
-import { usePage, useQuestion, useModalDialogContext } from 'client/hooks'
+import { useAppContext, usePage, useQuestion, useModalDialogContext } from 'client/hooks'
 
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -28,8 +28,9 @@ const QuestionModal = ({
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
+  const { isSubmitQuestionFormDirty } = useAppContext()
   const { navigateTo } = usePage()
-  const { toggleQuestionModal } = useModalDialogContext()
+  const { toggleQuestionModal, toggleSubmitQuestionModal } = useModalDialogContext()
 
   const [isFirstTimeOpened, setIsFirstTimeOpened] = useState<boolean>(true)
 
@@ -57,14 +58,20 @@ const QuestionModal = ({
     navigateTo({ path: pathname, preventScroll: true })
   }
 
-  const onPrevClick = useCallback(
-    () => document.getElementById('question-nav-prev')?.click(),
-    []
-  )
-  const onNextClick = useCallback(
-    () => document.getElementById('question-nav-next')?.click(),
-    []
-  )
+  const onPrevClick = useCallback(() => {
+    if (!isSubmitQuestionFormDirty) {
+      document.getElementById('question-nav-prev')?.click()
+    } else {
+      toggleSubmitQuestionModal(true)
+    }
+  }, [isSubmitQuestionFormDirty])
+  const onNextClick = useCallback(() => {
+    if (!isSubmitQuestionFormDirty) {
+      document.getElementById('question-nav-next')?.click()
+    } else {
+      toggleSubmitQuestionModal(true)
+    }
+  }, [isSubmitQuestionFormDirty])
 
   const renderQuestion = useMemo(() => {
     return (

@@ -33,6 +33,7 @@ export default {
       recover: 'Recover',
       createAnAccount: 'Create an account',
       answer: 'Answer',
+      ok: 'OK',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',

@@ -34,7 +34,8 @@ export const QuestionSubmitForm = ({
 }: Props) => {
   const { t } = useTranslation()
 
-  const { authUser } = useAppContext()
+  const { authUser, isSubmitQuestionFormDirty, setIsSubmitQuestionFormDirty } =
+    useAppContext()
   const { toggleNoAccessModal } = useModalDialogContext()
 
   const {
@@ -49,6 +50,15 @@ export const QuestionSubmitForm = ({
       votes: {},
     },
   })
+
+  useEffect(() => {
+    if (isDirty !== isSubmitQuestionFormDirty) {
+      setIsSubmitQuestionFormDirty(isDirty)
+    }
+    return () => {
+      setIsSubmitQuestionFormDirty(false)
+    }
+  }, [isDirty])
 
   useEffect(() => {
     const values = getSubmitQuestionInitialValues(question)
