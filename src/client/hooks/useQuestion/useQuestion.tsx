@@ -27,7 +27,6 @@ export const useQuestion = (id: string): ReturnObj => {
     if (id) {
       run()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
 
   const question = data?.data?.[0] || null

@@ -58,7 +58,6 @@ const AppBlobImage = ({
         setBlobUrl(blobToSet)
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, defaultImg])
 
   const handleOnClick = e => {

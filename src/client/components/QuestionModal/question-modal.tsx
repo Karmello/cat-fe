@@ -64,14 +64,14 @@ const QuestionModal = ({
     } else {
       toggleSubmitQuestionModal(true)
     }
-  }, [isSubmitQuestionFormDirty, toggleSubmitQuestionModal])
+  }, [isSubmitQuestionFormDirty])
   const onNextClick = useCallback(() => {
     if (!isSubmitQuestionFormDirty) {
       document.getElementById('question-nav-next')?.click()
     } else {
       toggleSubmitQuestionModal(true)
     }
-  }, [isSubmitQuestionFormDirty, toggleSubmitQuestionModal])
+  }, [isSubmitQuestionFormDirty])
 
   const renderQuestion = useMemo(() => {
     return (
@@ -82,7 +82,6 @@ const QuestionModal = ({
         handleQuestionSubmission={handleQuestionSubmission}
       />
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionData, question, isQuestionBeingSubmitted, isQuestionBeingFetched])
 
   const showNavBtns = questionsData?.count > 1

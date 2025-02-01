@@ -90,7 +90,6 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
         </AppGroup>
       </AppForm>
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isCreatingQuestion, isDirty, isEmpty(errors)])
 }
 

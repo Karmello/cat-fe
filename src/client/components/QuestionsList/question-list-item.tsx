@@ -29,7 +29,6 @@ const QuestionListItem = (props: Props) => {
     if (!props.isFetching) {
       setDisplayCreatedAtInfo(!item.requestorAnsweredAt)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.isFetching])
 
   return (

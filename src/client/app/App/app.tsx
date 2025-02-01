@@ -55,7 +55,6 @@ const App = () => {
         },
       },
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   if (process.env.NODE_ENV === 'development') {

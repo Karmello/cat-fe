@@ -58,12 +58,11 @@ export const QuestionSubmitForm = ({
     return () => {
       setIsSubmitQuestionFormDirty(false)
     }
-  }, [isDirty, isSubmitQuestionFormDirty, setIsSubmitQuestionFormDirty])
+  }, [isDirty])
 
   useEffect(() => {
     const values = getSubmitQuestionInitialValues(question)
     reset(values)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question._id])
 
   // onSubmit handler

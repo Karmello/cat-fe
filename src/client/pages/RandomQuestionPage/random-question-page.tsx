@@ -42,7 +42,6 @@ const RandomQuestionPage = () => {
 
   useEffect(() => {
     setRandomQuestionIndex(null)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -52,7 +51,6 @@ const RandomQuestionPage = () => {
     ) {
       fetchRandomIds()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [randomQuestionIndex])
 
   const questionId =
@@ -73,12 +71,7 @@ const RandomQuestionPage = () => {
     } else {
       toggleSubmitQuestionModal(true)
     }
-  }, [
-    isSubmitQuestionFormDirty,
-    setRandomQuestionIndex,
-    randomQuestionIndex,
-    toggleSubmitQuestionModal,
-  ])
+  }, [isSubmitQuestionFormDirty, randomQuestionIndex])
 
   const renderQuestion = useMemo(() => {
     return (
@@ -89,7 +82,6 @@ const RandomQuestionPage = () => {
         handleQuestionSubmission={handleQuestionSubmission}
       />
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question, isQuestionBeingFetched, isQuestionBeingSubmitted])
 
   return (

@@ -43,7 +43,6 @@ const QuestionsList = ({
     } else {
       closeAllModals()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listActiveQuestionId])
 
   const onPageChange = (pageNo: number) => {

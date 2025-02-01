@@ -116,7 +116,6 @@ const RootPage = () => {
         }
       )
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -145,7 +144,6 @@ const RootPage = () => {
         toggleQuestionModal(Boolean(_id))
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search])
 
   return useMemo(() => {
@@ -199,7 +197,6 @@ const RootPage = () => {
         </div>
       </>
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, isAppLoading, t])
 }
 

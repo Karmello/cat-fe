@@ -50,6 +50,5 @@ export const AcceptButton = ({ question, disabled }: Props) => {
         disabled={disabled}
       />
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, disabled])
 }
