@@ -40,7 +40,7 @@ export const QuestionVoteResults = ({ question }: Props) => {
           <AppHeader
             text={`${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`}
             iconProps={{
-              name: 'THUMBS_UP',
+              name: fullyCorrect ? 'THUMBS_UP' : 'THUMBS_DOWN',
               size: 'xlarge',
               variant: fullyCorrect ? 'success' : 'error',
             }}
