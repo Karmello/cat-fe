@@ -119,6 +119,9 @@ const QuestionModal = ({
               text={t('common.buttons.prev')}
               onClick={onPrevClick}
               size="small"
+              disabled={
+                questionsData?.data.findIndex(q => q._id.toString() === questionId) === 0
+              }
             />
           ) : null}
           {showNavBtns ? (
@@ -127,6 +130,10 @@ const QuestionModal = ({
               text={t('common.buttons.next')}
               onClick={onNextClick}
               size="small"
+              disabled={
+                questionsData?.data.findIndex(q => q._id.toString() === questionId) ===
+                questionsData?.data.length - 1
+              }
             />
           ) : null}
         </AppGroup>

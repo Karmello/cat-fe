@@ -9,7 +9,7 @@ export default {
           actionNotAllowedReasonOne:
             "In order to make it possible for you to answer any of the questions or create new - you need to have an account, which we can then reuse to store and retrieve data such as history of your answers etc. If you don't have an account yet - click REGISTER, otherwise just LOG IN.",
           actionNotAllowedReasonTwo:
-            'Last step in registering your new account is to confirm your e-mail. Just go to your email inbox, find email with the title "CAT App - account activation", open it and click ACTIVATE. After that, your account will be ready to use :)',
+            'Your account is not fully activated. You still need to confirm your e-mail. Just go to your inbox, find email with the title "CAT App - account verification", open it and click VERIFY. After that, your account will be ready to use :)',
           actionNotAllowedReasonThree:
             'To activate all the features for good, please go to settings and make one time payment.',
         },
