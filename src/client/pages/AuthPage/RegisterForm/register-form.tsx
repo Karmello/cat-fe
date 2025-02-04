@@ -21,7 +21,6 @@ import {
   AppDivider,
   AppForm,
   AppGroup,
-  AppHeader,
   AppMessageBox,
   AppParagraph,
 } from 'client/ui-building-blocks'

@@ -6,7 +6,6 @@ import {
   AppButton,
   AppDivider,
   AppFormCheckBox,
-  AppIcon,
   AppMessageBox,
   AppSegment,
 } from 'client/ui-building-blocks'
