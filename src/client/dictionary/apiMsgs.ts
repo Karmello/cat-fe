@@ -13,11 +13,11 @@ export default {
     [AppMsgCode.NotFullAccount]: 'Not a full account',
     [AppMsgCode.IllegalAction]: 'Illegal action performed',
     [AppMsgCode.ActivationLinkSent]:
-      'Your activation link has been sent to you. Please check your mailbox.',
+      'The verification link has been sent to you. Please check your mailbox.',
     [AppMsgCode.DeactivationLinkSent]:
-      'Your deactivation link has been sent to you. Please check your mailbox.',
+      'The deactivation link has been sent to you. Please check your mailbox.',
     [AppMsgCode.RecoveryLinkSent]:
-      'Your password recovery link has been sent to you. Please check your mailbox.',
+      'The password recovery link has been sent to you. Please check your mailbox.',
     [AppMsgCode.PasswordUpdated]: 'Password updated',
     [AppMsgCode.PasswordRecovered]:
       'Your password has been reset and sent to your mailbox. Please log in and update it as soon as possible.',

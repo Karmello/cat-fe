@@ -10,6 +10,7 @@ import {
   AppDivider,
   AppButton,
   AppSegment,
+  AppHeader,
 } from 'client/ui-building-blocks'
 
 const AccountActivationMsg = () => {
@@ -38,8 +39,14 @@ const AccountActivationMsg = () => {
   if (!authUser || isAccountConfirmed(accountStatus)) return null
 
   return (
-    <AppSegment maxWidth="small" centered>
+    <AppSegment maxWidth="large" centered>
       <AppMessageBox
+        headerNode={
+          <AppHeader
+            text={t('rootPage.activationBox.header')}
+            iconProps={{ name: 'INFO', variant: 'info' }}
+          />
+        }
         paragraphs={[t('rootPage.activationBox.description')]}
         buttonNode={
           <AppButton

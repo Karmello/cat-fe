@@ -5,6 +5,7 @@ import {
   AppParagraph,
   AppFlexContainer,
   AppFlexItem,
+  AppDivider,
 } from 'client/ui-building-blocks'
 
 import { formatNumber } from 'client/helpers'
@@ -40,7 +41,7 @@ const Stats = ({ data }: TGetUserData) => {
       count: data?.count.answers,
       dictPath: 'profilePage.stats.allAnswer',
       formatValue: (count: number) =>
-        `${Math.round((count / data.count.questionsTotal) * 100)}%`,
+        `${((count / data.count.questionsTotal) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
     },
   ]
 
@@ -49,7 +50,7 @@ const Stats = ({ data }: TGetUserData) => {
       count: data?.count.correctAnswers,
       dictPath: 'profilePage.stats.correctness',
       formatValue: (count: number) =>
-        `${Math.round((count / data.count.answers) * 100)}%`,
+        `${((count / data.count.answers) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
     })
   }
 
@@ -60,15 +61,16 @@ const Stats = ({ data }: TGetUserData) => {
   })
 
   return (
-    <AppFlexContainer justifyContent="center" columnGap="50px" rowGap="25px">
-      {items
-        .filter(item => item.count)
-        .map(({ count, dictPath, formatValue }, i) => (
+    <>
+      <AppDivider border size="large" />
+      <AppFlexContainer justifyContent="center" columnGap="50px" rowGap="25px">
+        {items.map(({ count, dictPath, formatValue }, i) => (
           <AppFlexItem key={i}>
             <Stat count={count} value={formatValue(count)} dictPath={dictPath} />
           </AppFlexItem>
         ))}
-    </AppFlexContainer>
+      </AppFlexContainer>
+    </>
   )
 }
 

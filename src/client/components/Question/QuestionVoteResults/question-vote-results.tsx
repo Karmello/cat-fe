@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'cat-shared/utils'
-import { AppDivider, AppIcon, AppMessageBox } from 'client/ui-building-blocks'
+import { AppDivider, AppHeader, AppMessageBox } from 'client/ui-building-blocks'
 
 import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-item'
 
@@ -36,20 +36,17 @@ export const QuestionVoteResults = ({ question }: Props) => {
   return (
     <>
       <AppMessageBox
-        imgNode={
-          <>
-            {fullyCorrect ? (
-              <AppIcon name="THUMBS_UP" variant="success" size="xlarge" />
-            ) : null}
-            {!fullyCorrect ? (
-              <AppIcon name="THUMBS_DOWN" variant="error" size="xlarge" />
-            ) : null}
-          </>
+        headerNode={
+          <AppHeader
+            text={`${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`}
+            iconProps={{
+              name: 'THUMBS_UP',
+              size: 'xlarge',
+              variant: fullyCorrect ? 'success' : 'error',
+            }}
+          />
         }
-        paragraphs={[
-          `${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`,
-          question.explanation,
-        ]}
+        paragraphs={[question.explanation]}
       />
       <AppDivider />
       {statsData

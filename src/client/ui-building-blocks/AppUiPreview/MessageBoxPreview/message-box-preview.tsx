@@ -2,11 +2,8 @@ import {
   AppSegment,
   AppMessageBox,
   AppHeader,
-  AppImage,
   AppDivider,
 } from 'client/ui-building-blocks'
-
-import { getAssetUrl } from 'client/services'
 
 const MessageBoxPreview = () => {
   return (
@@ -22,13 +19,15 @@ const MessageBoxPreview = () => {
           paragraphs={['- paragraph 1', '- paragraph 2', '- paragraph 3']}
         />
       </AppSegment>
-      <AppSegment headerProps={{ text: 'With an image', marginBottom: 'small' }}>
+      <AppSegment headerProps={{ text: 'With an icon', marginBottom: 'small' }}>
         <AppMessageBox
-          headerNode={<AppHeader text="Message box header" />}
-          paragraphs={['- paragraph 1', '- paragraph 2', '- paragraph 3']}
-          imgNode={
-            <AppImage src={getAssetUrl('logo.png')} width="175px" height="185px" />
+          headerNode={
+            <AppHeader
+              text="Message box header"
+              iconProps={{ name: 'INFO', variant: 'info' }}
+            />
           }
+          paragraphs={['- paragraph 1', '- paragraph 2', '- paragraph 3']}
         />
       </AppSegment>
       <AppSegment headerProps={{ text: 'Size', marginBottom: 'small' }}>

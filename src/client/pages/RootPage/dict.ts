@@ -50,11 +50,12 @@ export default {
       },
     },
     activationBox: {
+      header: 'Email verification',
       description:
-        'The last step is to confirm your email address in order to activate and finish registering your new account. Please click the button below and check your mail inbox.',
+        'The last step is to confirm your email address in order to finish registering and fully activate your account. Please click the button below to receive verification link and check your mail inbox for further instructions. Thank you !',
       buttons: {
-        send: 'Send me activation link',
-        sent: 'Activation link sent',
+        send: 'Send me verification link',
+        sent: 'Verification link sent',
       },
     },
   },

@@ -135,7 +135,6 @@ const ProfilePage = () => {
                   />
                 </AppFlexItem>
               </AppFlexContainer>
-              <AppDivider border size="large" />
             </AppFlexItem>
             <AppFlexItem flexGrow={1}>
               <Stats data={profilePageData?.data} />
