@@ -99,18 +99,22 @@ const NoAccessModal = () => {
             onClick={onClose}
             position="center"
           />
-          <AppButton
-            variant="success"
-            size="small"
-            text={t('common.buttons.register')}
-            onClick={onRegister}
-          />
-          <AppButton
-            variant="success"
-            size="small"
-            text={t('common.buttons.login')}
-            onClick={onLogin}
-          />
+          {accountStatus !== AccountStatus.CREATED ? (
+            <AppButton
+              variant="success"
+              size="small"
+              text={t('common.buttons.register')}
+              onClick={onRegister}
+            />
+          ) : null}
+          {accountStatus !== AccountStatus.CREATED ? (
+            <AppButton
+              variant="success"
+              size="small"
+              text={t('common.buttons.login')}
+              onClick={onLogin}
+            />
+          ) : null}
         </AppGroup>
       }
     />

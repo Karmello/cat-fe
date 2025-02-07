@@ -15,7 +15,14 @@ import './top-bar.scss'
 const TopBar = () => {
   const { pathname, search } = useLocation()
   const { navigateTo } = usePage()
-  const { authUser, setRedirectQuestionId, setAuthForm } = useAppContext()
+
+  const {
+    authUser,
+    setRedirectQuestionId,
+    setAuthForm,
+    showAppNotifications,
+    setShowAppNotifications,
+  } = useAppContext()
 
   const accountStatus = getAccountStatus(authUser)
 
@@ -24,6 +31,10 @@ const TopBar = () => {
       setRedirectQuestionId(search.split('=')[1])
     }
     return () => {
+      if (showAppNotifications) {
+        setShowAppNotifications(false)
+      }
+
       if (path === '/auth' && action) {
         setAuthForm(action as FormName)
       }

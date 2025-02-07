@@ -1,6 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { useLocation } from 'react-router-dom'
-import qs from 'qs'
 
 import { ApiUrlPath, X_AUTH_TOKEN, AppMsg, IActivity } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
@@ -14,22 +12,15 @@ type TError = {
 }
 
 export default () => {
-  const { search } = useLocation()
-
-  const { _id } = qs.parse(search.substring(1))
-
   const getUserActivity = async () => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(
-      ApiUrlPath.GetUserActivity + '?' + new URLSearchParams({ _id: String(_id) }),
-      {
-        headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
-        signal: abortController.signal,
-      }
-    )
+    const res = await fetch(ApiUrlPath.GetUserActivity, {
+      headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
+      signal: abortController.signal,
+    })
 
     abortController.clear()
 

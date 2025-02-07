@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { AccountStatus, Filter } from 'cat-shared/utils'
 import { Menu, Dropdown } from 'client/semantic-imports'
-import { AppHeader } from 'client/ui-building-blocks'
+import { AppHeader, AppNotifications } from 'client/ui-building-blocks'
+import { ActivityList } from 'client/components'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { removeLocalAuthUser, killUserSocket, killQuestionSocket } from 'client/services'
 import { FormName } from 'client/utils'
@@ -23,8 +24,14 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
   const { navigateTo } = usePage()
   const { closeAllModals } = useModalDialogContext()
 
-  const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState, authForm } =
-    useAppContext()
+  const {
+    setAuthUser,
+    setSettingsPageState,
+    setBrowseQuestionsPageState,
+    authForm,
+    showAppNotifications,
+    setShowAppNotifications,
+  } = useAppContext()
 
   const onLogoutClick = () => {
     killUserSocket()
@@ -40,79 +47,101 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
     }))
     setAuthUser(null)
     closeAllModals()
+    if (showAppNotifications) {
+      setShowAppNotifications(false)
+    }
     navigateTo({ path: '/auth' })
   }
 
+  const onNotificationsIconClick = e => {
+    e.stopPropagation()
+    setShowAppNotifications(!showAppNotifications)
+  }
+
   return (
-    <Menu.Menu position="right">
-      <Dropdown
-        simple
-        item
-        aria-label="account"
-        trigger={
-          <AppHeader text={t('rootPage.topBar.menu.label')} color="light" size="small" />
-        }
-      >
-        <Dropdown.Menu className={styles.menu}>
-          {accountStatus !== AccountStatus.UNKNOWN && (
-            <>
-              <Dropdown.Item
-                onClick={getOnClickHandler('/profile')}
-                active={pathname === '/profile'}
-              >
+    <>
+      <AppNotifications visible={showAppNotifications}>
+        <ActivityList />
+      </AppNotifications>
+      <Menu.Menu position="right">
+        {accountStatus !== AccountStatus.UNKNOWN ? (
+          <Menu.Item icon="bell" link onClick={onNotificationsIconClick} />
+        ) : null}
+        <Dropdown
+          simple
+          item
+          aria-label="account"
+          trigger={
+            <AppHeader
+              text={t('rootPage.topBar.menu.label')}
+              color="light"
+              size="small"
+            />
+          }
+        >
+          <Dropdown.Menu className={styles.menu}>
+            {accountStatus !== AccountStatus.UNKNOWN && (
+              <>
+                <Dropdown.Item
+                  onClick={getOnClickHandler('/profile')}
+                  active={pathname === '/profile'}
+                >
+                  <AppHeader
+                    text={t('rootPage.topBar.menu.items.profile')}
+                    color="light"
+                    size="small"
+                  />
+                </Dropdown.Item>
+                <Dropdown.Item
+                  onClick={getOnClickHandler('/settings')}
+                  active={pathname === '/settings'}
+                >
+                  <AppHeader
+                    text={t('rootPage.topBar.menu.items.settings')}
+                    color="light"
+                    size="small"
+                  />
+                </Dropdown.Item>
+              </>
+            )}
+            {accountStatus !== AccountStatus.UNKNOWN ? (
+              <Dropdown.Item onClick={onLogoutClick}>
                 <AppHeader
-                  text={t('rootPage.topBar.menu.items.profile')}
+                  text={t('rootPage.topBar.menu.items.logout')}
                   color="light"
                   size="small"
                 />
               </Dropdown.Item>
-              <Dropdown.Item
-                onClick={getOnClickHandler('/settings')}
-                active={pathname === '/settings'}
-              >
-                <AppHeader
-                  text={t('rootPage.topBar.menu.items.settings')}
-                  color="light"
-                  size="small"
-                />
-              </Dropdown.Item>
-            </>
-          )}
-          {accountStatus !== AccountStatus.UNKNOWN ? (
-            <Dropdown.Item onClick={onLogoutClick}>
-              <AppHeader
-                text={t('rootPage.topBar.menu.items.logout')}
-                color="light"
-                size="small"
-              />
-            </Dropdown.Item>
-          ) : (
-            <>
-              <Dropdown.Item
-                onClick={getOnClickHandler('/auth', FormName.AuthenticationForm)}
-                active={pathname === '/auth' && authForm === FormName.AuthenticationForm}
-              >
-                <AppHeader
-                  text={t('rootPage.topBar.menu.items.login')}
-                  color="light"
-                  size="small"
-                />
-              </Dropdown.Item>
-              <Dropdown.Item
-                onClick={getOnClickHandler('/auth', FormName.RegistrationForm)}
-                active={pathname === '/auth' && authForm === FormName.RegistrationForm}
-              >
-                <AppHeader
-                  text={t('rootPage.topBar.menu.items.register')}
-                  color="light"
-                  size="small"
-                />
-              </Dropdown.Item>
-            </>
-          )}
-        </Dropdown.Menu>
-      </Dropdown>
-    </Menu.Menu>
+            ) : (
+              <>
+                <Dropdown.Item
+                  onClick={getOnClickHandler('/auth', FormName.AuthenticationForm)}
+                  active={
+                    pathname === '/auth' && authForm === FormName.AuthenticationForm
+                  }
+                >
+                  <AppHeader
+                    text={t('rootPage.topBar.menu.items.login')}
+                    color="light"
+                    size="small"
+                  />
+                </Dropdown.Item>
+                <Dropdown.Item
+                  onClick={getOnClickHandler('/auth', FormName.RegistrationForm)}
+                  active={pathname === '/auth' && authForm === FormName.RegistrationForm}
+                >
+                  <AppHeader
+                    text={t('rootPage.topBar.menu.items.register')}
+                    color="light"
+                    size="small"
+                  />
+                </Dropdown.Item>
+              </>
+            )}
+          </Dropdown.Menu>
+        </Dropdown>
+      </Menu.Menu>
+    </>
   )
 }
 

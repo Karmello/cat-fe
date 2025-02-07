@@ -3,9 +3,7 @@
 .activityItem {
   display: flex;
   flex-flow: row nowrap;
-  align-items: center;
-  padding: 15px 20px 13px 20px;
-  border-radius: 5px;
+  padding: 10px 20px;
   cursor: pointer;
 }
 
@@ -16,12 +14,8 @@
 .textContent {
   width: 100%;
   display: flex;
-  align-items: center;
+  flex-flow: column nowrap;
   color: var(--text-color);
-}
-
-.textContent > div {
-  padding: 2px 20px;
 }
 
 @media only screen and (max-width: $breakpoint-2) {
@@ -39,11 +33,11 @@
 
 .linkColumn {
   flex: 4;
-  padding-right: 50px;
+  padding-right: 25px;
 }
 
 .iconContainer {
-  padding-right: 20px;
+  padding-right: 5px;
 
   i {
     position: relative;

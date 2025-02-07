@@ -28,24 +28,16 @@ import { usePage, useAppContext, useEnvContext } from 'client/hooks'
 
 import Badge from './Badge/badge'
 import Stats from './Stats/stats'
-import ActivityList from './ActivityList/activity-list'
 
 const ProfilePage = () => {
   const { t } = useTranslation()
   const { pathname, search } = useLocation()
+
   const { navigateTo } = usePage()
   const { awsBucketUrl } = useEnvContext()
-
   const { setSettingsPageState, authUser, setBrowseQuestionsPageState } = useAppContext()
 
-  const {
-    data: profilePageData,
-    refetch,
-    isSuccess,
-    isError,
-    isLoading,
-    isFetching,
-  } = useGetUser()
+  const { data: profilePageData, refetch, isError, isLoading, isFetching } = useGetUser()
 
   useEffect(() => {
     if (pathname === '/profile') {
@@ -154,7 +146,6 @@ const ProfilePage = () => {
         )}
       </AppLoader>
       <AppDivider size="large" />
-      {isSuccess && <ActivityList />}
     </AppSegment>
   )
 }

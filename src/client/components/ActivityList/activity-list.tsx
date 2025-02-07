@@ -1,14 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import keys from 'lodash/keys'
 
-import { ACTIVITY_LIST_MAX_ITEMS, IActivity } from 'cat-shared/utils'
+import { IActivity } from 'cat-shared/utils'
 import { useGetUserActivity } from 'client/api'
 import { humanizeFromToNow, getQuestionUrl } from 'client/services'
 
 import {
+  AppDivider,
   AppHeader,
   AppIcon,
-  AppList,
+  AppLoader,
   AppParagraph,
   IconName,
 } from 'client/ui-building-blocks'
@@ -27,7 +28,8 @@ const ActivityList = () => {
   const { data: activityData, isLoading, isFetching } = useGetUserActivity()
 
   const renderActivityItem = (item: IActivity, i: number) => {
-    const onQuestionLinkClick = () => {
+    const onQuestionLinkClick = e => {
+      e.stopPropagation()
       window.open(getQuestionUrl(item._id.toString()), '_blank')
     }
 
@@ -44,9 +46,6 @@ const ActivityList = () => {
 
     return (
       <div key={i} className={styles.activityItem} onClick={onQuestionLinkClick}>
-        <div className={styles.iconContainer}>
-          <AppIcon name={CONFIG[fieldName]} size="small" />
-        </div>
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
             <AppHeader text={item.text} />
@@ -55,20 +54,24 @@ const ActivityList = () => {
             <AppParagraph text={actionText} color="secondary" size="small" />
           </div>
         </div>
+        <div className={styles.iconContainer}>
+          <AppIcon name={CONFIG[fieldName]} size="small" variant="info" />
+        </div>
       </div>
     )
   }
 
   return (
-    <AppList
-      data={{ count: activityData?.data.length, data: activityData?.data }}
-      title={t('profilePage.activity.title')}
-      isLoading={isLoading}
-      isFetching={isFetching}
-      pageSize={ACTIVITY_LIST_MAX_ITEMS}
-    >
-      <>{activityData?.data?.map(renderActivityItem)}</>
-    </AppList>
+    <AppLoader size="mini" active={isLoading || isFetching}>
+      {activityData?.data?.length ? (
+        activityData.data.map(renderActivityItem)
+      ) : (
+        <>
+          <AppDivider size="small" />
+          <AppParagraph text="Empty" size="small" centered />
+        </>
+      )}
+    </AppLoader>
   )
 }
 

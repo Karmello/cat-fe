@@ -40,7 +40,7 @@ const AppSegment = (props: AppSegmentProps) => {
         centered && styles.centered
       )}
     >
-      {headerProps && (
+      {headerProps?.text && (
         <AppHeader marginBottom="medium" {...headerProps} dividing onClick={onClick} />
       )}
       {children}

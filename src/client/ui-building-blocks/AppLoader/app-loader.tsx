@@ -9,10 +9,11 @@ type AppLoaderProps = {
   children?: ReactNode
   active?: boolean
   absolute?: boolean
+  size?: 'small' | 'tiny' | 'mini'
 }
 
 const AppLoader = (props: AppLoaderProps) => {
-  const { children = null, active = true, absolute = false } = props
+  const { children = null, active = true, absolute = false, size = 'small' } = props
 
   return (
     <span className={absolute ? classes.absolute : undefined}>
@@ -20,7 +21,7 @@ const AppLoader = (props: AppLoaderProps) => {
         <Loader
           data-testid="app-loader"
           className={styles.appLoader}
-          size="small"
+          size={size}
           active
         />
       ) : (

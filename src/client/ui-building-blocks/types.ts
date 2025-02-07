@@ -3,6 +3,7 @@ export type IconName =
   | 'ANGLE_DOUBLE_RIGHT'
   | 'ANGLE_DOUBLE_UP'
   | 'ARROW_RIGHT'
+  | 'BELL'
   | 'BUG'
   | 'CHECK'
   | 'CHEVRON_LEFT'

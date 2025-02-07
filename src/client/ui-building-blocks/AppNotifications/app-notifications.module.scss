@@ -1,0 +1,16 @@
+.appNotifications {
+  z-index: 1;
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 400px;
+  max-width: 100%;
+  height: calc(100% - 50px);
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  overflow-y: scroll;
+
+  &:not(.visible) {
+    display: none;
+  }
+}

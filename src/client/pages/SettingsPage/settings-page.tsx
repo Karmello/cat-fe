@@ -73,6 +73,7 @@ const SettingsPage = () => {
         onClick: onTabSwitch(5),
         disabled:
           !accountConfirmed || authUser.config.payment?.type === AccountStatus.FREE,
+        hide: true,
       },
       {
         label: t('settingsPage.tabs.deactivation'),
@@ -103,6 +104,9 @@ const SettingsPage = () => {
         <AppFlexItem flexGrow={1}>
           <AppFlexContainer rowGap="5px" columnGap="5px">
             {menuItems.map((item, i) => {
+              if (item.hide) {
+                return null
+              }
               return (
                 <AppFlexItem key={i} flexGrow={1} flexBasis="30%" maxWidth="300px">
                   <AppButton

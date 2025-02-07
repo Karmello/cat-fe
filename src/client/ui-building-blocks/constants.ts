@@ -14,6 +14,7 @@ export const APP_ICONS = {
   ANGLE_DOUBLE_RIGHT: 'angle double right',
   ANGLE_DOUBLE_UP: 'angle double up',
   ARROW_RIGHT: 'arrow right',
+  BELL: 'bell',
   BUG: 'bug',
   CHECK: 'check',
   CHEVRON_LEFT: 'left chevron',
