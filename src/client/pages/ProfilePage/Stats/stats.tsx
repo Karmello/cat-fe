@@ -43,22 +43,23 @@ const Stats = ({ data }: TGetUserData) => {
       formatValue: (count: number) =>
         `${((count / data.count.questionsTotal) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
     },
-  ]
-
-  if (data.count.answers > 0) {
-    items.push({
+    {
+      count: data?.count.correctAnswers,
+      dictPath: 'profilePage.stats.correctAnswers',
+      formatValue: (count: number) => formatNumber(count),
+    },
+    {
       count: data?.count.correctAnswers,
       dictPath: 'profilePage.stats.correctness',
       formatValue: (count: number) =>
         `${((count / data.count.answers) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
-    })
-  }
-
-  items.push({
-    count: data?.count.questions,
-    dictPath: 'profilePage.stats.question',
-    formatValue: (count: number) => formatNumber(count),
-  })
+    },
+    {
+      count: data?.count.questions,
+      dictPath: 'profilePage.stats.question',
+      formatValue: (count: number) => formatNumber(count),
+    },
+  ]
 
   return (
     <>

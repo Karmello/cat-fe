@@ -28,7 +28,7 @@ export default {
       button: "Let's start !",
     },
     topUsers: {
-      header: 'Most active users',
+      header: 'Users with most correct answers',
     },
     topQuestions: {
       header: 'Most popular questions',

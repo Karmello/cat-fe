@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 
-import { IUser } from 'cat-shared/utils'
 import { useGetTopUsers } from 'client/api'
 import { UserAvatar } from 'client/components'
 import { useAppContext, usePage } from 'client/hooks'
@@ -19,9 +18,15 @@ const UsersList = () => {
   const { authUser } = useAppContext()
   const { data, isLoading, isFetching } = useGetTopUsers()
 
-  const renderItem = (user: IUser) => {
-    const _id = user._id.toString()
-
+  const renderItem = ({
+    _id,
+    username,
+    score,
+  }: {
+    _id: string
+    username: string
+    score: number
+  }) => {
     const onAvatarClick = () => {
       navigateTo({
         path: '/profile',
@@ -33,7 +38,7 @@ const UsersList = () => {
       <AppFlexItem key={_id}>
         <UserAvatar
           userId={_id}
-          popupContent={user.username}
+          popupContent={`${username} (${score})`}
           onClick={authUser ? onAvatarClick : undefined}
           rounded
         />

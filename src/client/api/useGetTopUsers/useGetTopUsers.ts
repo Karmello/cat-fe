@@ -1,13 +1,19 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLocation } from 'react-router-dom'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser, Filter, AppMsg } from 'cat-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, Filter, AppMsg } from 'cat-shared/utils'
 import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-type TData = {
+type TGetTopUsersData = {
   count: number
-  data: IUser[]
+  data: [
+    {
+      _id: string
+      username: string
+      score: number
+    },
+  ]
 }
 
 type TError = {
@@ -30,7 +36,7 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as TData
+      const body = (await res.json()) as TGetTopUsersData
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError
@@ -38,11 +44,15 @@ export default () => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetTopUsers, Filter.Top], getTopUsers, {
-    enabled: pathname === '/home',
-    keepPreviousData: true,
-    refetchInterval: TEN_MINUTES_IN_MS,
-    refetchIntervalInBackground: true,
-    staleTime: TEN_MINUTES_IN_MS,
-  })
+  return useQuery<TGetTopUsersData, TError>(
+    [ApiUrlPath.GetTopUsers, Filter.Top],
+    getTopUsers,
+    {
+      enabled: pathname === '/home',
+      keepPreviousData: true,
+      refetchInterval: TEN_MINUTES_IN_MS,
+      refetchIntervalInBackground: true,
+      staleTime: TEN_MINUTES_IN_MS,
+    }
+  )
 }
