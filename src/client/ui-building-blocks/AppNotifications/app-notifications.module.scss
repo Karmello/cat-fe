@@ -8,8 +8,7 @@
   width: 400px;
   max-width: 100%;
   height: calc(100% - 50px);
-  background-color: var(--bg-color);
-  border: 1px solid var(--border-color);
+  background-color: var(--header-footer-bg-color);
   overflow-y: scroll;
 
   &:not(.visible) {

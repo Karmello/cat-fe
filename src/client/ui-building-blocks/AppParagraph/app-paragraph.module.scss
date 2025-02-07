@@ -27,6 +27,10 @@
     color: var(--dark-text-color);
   }
 
+  &.success {
+    color: var(--success);
+  }
+
   &.error {
     color: var(--error);
   }

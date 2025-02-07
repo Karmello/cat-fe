@@ -4,8 +4,10 @@ import keys from 'lodash/keys'
 import { IActivity } from 'cat-shared/utils'
 import { useGetUserActivity } from 'client/api'
 import { humanizeFromToNow, getQuestionUrl } from 'client/services'
+import { useAppContext } from 'client/hooks'
 
 import {
+  AppButton,
   AppDivider,
   AppHeader,
   AppIcon,
@@ -25,7 +27,13 @@ const CONFIG = {
 const ActivityList = () => {
   const { t, i18n } = useTranslation()
 
+  const { setShowAppNotifications } = useAppContext()
+
   const { data: activityData, isLoading, isFetching } = useGetUserActivity()
+
+  const onCloseBtnClick = () => {
+    setShowAppNotifications(false)
+  }
 
   const renderActivityItem = (item: IActivity, i: number) => {
     const onQuestionLinkClick = e => {
@@ -48,7 +56,7 @@ const ActivityList = () => {
       <div key={i} className={styles.activityItem} onClick={onQuestionLinkClick}>
         <div className={styles.textContent}>
           <div className={styles.linkColumn}>
-            <AppHeader text={item.text} />
+            <AppHeader text={item.text} color="light" />
           </div>
           <div className={styles.actionColumn}>
             <AppParagraph text={actionText} color="secondary" size="small" />
@@ -64,11 +72,20 @@ const ActivityList = () => {
   return (
     <AppLoader size="mini" active={isLoading || isFetching}>
       {activityData?.data?.length ? (
-        activityData.data.map(renderActivityItem)
+        <>
+          {activityData.data.map(renderActivityItem)}
+          <AppDivider size="xsmall" />
+          <AppButton
+            text={t('common.buttons.close')}
+            position="center"
+            onClick={onCloseBtnClick}
+          />
+          <AppDivider size="xsmall" />
+        </>
       ) : (
         <>
           <AppDivider size="small" />
-          <AppParagraph text="Empty" size="small" centered />
+          <AppParagraph text="Empty" size="small" color="light" centered />
         </>
       )}
     </AppLoader>

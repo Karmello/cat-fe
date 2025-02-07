@@ -29,9 +29,18 @@ const AppNotifications = ({ children = null, visible = false }: Props) => {
   }, [showAppNotifications])
 
   return (
-    <div className={classNames(styles.appNotifications, visible && styles.visible)}>
+    <div
+      className={classNames(styles.appNotifications, visible && styles.visible)}
+      onClick={e => e.stopPropagation()}
+    >
       <AppDivider size="xxsmall" />
-      <AppHeader text="You activity" size="small" centered marginBottom="xxsmall" />
+      <AppHeader
+        text="You activity"
+        size="small"
+        centered
+        marginBottom="xxsmall"
+        color="light"
+      />
       <div>{visible ? children : null}</div>
     </div>
   )
