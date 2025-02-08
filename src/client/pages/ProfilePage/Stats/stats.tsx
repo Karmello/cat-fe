@@ -52,7 +52,7 @@ const Stats = ({ data }: TGetUserData) => {
       count: data?.count.correctAnswers,
       dictPath: 'profilePage.stats.correctness',
       formatValue: (count: number) =>
-        `${((count / data.count.answers) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
+        `${((count / data.count.answers || 0) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
     },
     {
       count: data?.count.questions,

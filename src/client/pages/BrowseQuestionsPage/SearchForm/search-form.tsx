@@ -179,8 +179,8 @@ const SearchForm = ({
       </AppGroup>
       <AppGroup fullWidth="mobile" alignment="verticalMobile">
         <AppButton
-          variant="info"
           id="search-form-submit-btn"
+          variant="info"
           text={t('common.buttons.search')}
           loading={isLoading}
         />

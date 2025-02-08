@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -72,19 +72,20 @@ const BrowseQuestionsPage = () => {
   const onPageChange = (pageNo: number) => {
     if (!isLoading && !isFetching) {
       setBrowseQuestionsPageState(state => ({ ...state, pageNo }))
-      refetch()
+      setTimeout(refetch)
     }
   }
 
   const first = (pageNo - 1) * READ_QUESTIONS_MAX + 1
   const last = (pageNo - 1) * READ_QUESTIONS_MAX + data?.data.length
 
-  const title =
-    isLoading || isFetching
+  const title = useMemo(() => {
+    return isLoading || isFetching
       ? t('browseQuestionsPage.list.pageNo', { pageNo })
-      : data?.data.length === 1
+      : data?.data.length <= 1
         ? t('browseQuestionsPage.list.totalOnePage', { pageNo, total: data?.count })
         : t('browseQuestionsPage.list.total', { pageNo, total: data?.count, first, last })
+  }, [isLoading, isFetching])
 
   return (
     <FormProvider {...form}>
