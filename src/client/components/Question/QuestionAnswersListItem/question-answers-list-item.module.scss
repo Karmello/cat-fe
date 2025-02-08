@@ -23,11 +23,11 @@
     cursor: pointer !important;
   }
 
-  &.tableHovered:hover {
-    @media (hover: hover) {
-      border: 2px solid var(--item-marked-border-color) !important;
-    }
-  }
+  // &.tableHovered:hover {
+  //   @media (hover: hover) {
+  //     border: 2px solid var(--item-marked-border-color) !important;
+  //   }
+  // }
 
   .background {
     position: absolute;

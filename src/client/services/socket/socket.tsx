@@ -85,11 +85,6 @@ export const startUserSocket = async (userId: string) => {
     removeLocalAuthUser()
     window.location.reload()
   })
-
-  userSocket.on(SocketEvent.Logout, () => {
-    removeLocalAuthUser()
-    window.location.reload()
-  })
 }
 
 export const startQuestionSocket = async (

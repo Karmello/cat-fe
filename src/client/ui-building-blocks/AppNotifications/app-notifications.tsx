@@ -10,10 +10,9 @@ import styles from './app-notifications.module.scss'
 
 type Props = {
   children: ReactNode
-  visible: boolean
 }
 
-const AppNotifications = ({ children = null, visible = false }: Props) => {
+const AppNotifications = ({ children = null }: Props) => {
   const { showAppNotifications, setShowAppNotifications } = useAppContext()
 
   useEffect(() => {
@@ -21,6 +20,11 @@ const AppNotifications = ({ children = null, visible = false }: Props) => {
       if (showAppNotifications) {
         setShowAppNotifications(false)
       }
+    }
+    if (showAppNotifications) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
     }
     document.addEventListener('click', listener)
     return () => {
@@ -30,7 +34,10 @@ const AppNotifications = ({ children = null, visible = false }: Props) => {
 
   return (
     <div
-      className={classNames(styles.appNotifications, visible && styles.visible)}
+      className={classNames(
+        styles.appNotifications,
+        showAppNotifications && styles.visible
+      )}
       onClick={e => e.stopPropagation()}
     >
       <AppDivider size="xxsmall" />
@@ -41,7 +48,7 @@ const AppNotifications = ({ children = null, visible = false }: Props) => {
         marginBottom="xxsmall"
         color="light"
       />
-      <div>{visible ? children : null}</div>
+      <div>{showAppNotifications ? children : null}</div>
     </div>
   )
 }

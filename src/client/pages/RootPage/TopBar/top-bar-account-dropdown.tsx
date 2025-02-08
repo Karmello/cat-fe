@@ -6,8 +6,8 @@ import { Menu, Dropdown } from 'client/semantic-imports'
 import { AppHeader, AppNotifications } from 'client/ui-building-blocks'
 import { ActivityList } from 'client/components'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
-import { removeLocalAuthUser, killUserSocket, killQuestionSocket } from 'client/services'
 import { FormName } from 'client/utils'
+import { removeLocalAuthUser, killUserSocket, killQuestionSocket } from 'client/services'
 
 import styles from './top-bar.module.scss'
 import './top-bar.scss'
@@ -60,7 +60,7 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
 
   return (
     <>
-      <AppNotifications visible={showAppNotifications}>
+      <AppNotifications>
         <ActivityList />
       </AppNotifications>
       <Menu.Menu position="right">

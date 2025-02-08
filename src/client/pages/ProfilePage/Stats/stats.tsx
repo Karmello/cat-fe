@@ -33,17 +33,6 @@ const Stat = ({
 const Stats = ({ data }: TGetUserData) => {
   const items = [
     {
-      count: data?.count.answers,
-      dictPath: 'profilePage.stats.answer',
-      formatValue: (count: number) => formatNumber(count),
-    },
-    {
-      count: data?.count.answers,
-      dictPath: 'profilePage.stats.allAnswer',
-      formatValue: (count: number) =>
-        `${((count / data.count.questionsTotal) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
-    },
-    {
       count: data?.count.correctAnswers,
       dictPath: 'profilePage.stats.correctAnswers',
       formatValue: (count: number) => formatNumber(count),
@@ -53,6 +42,17 @@ const Stats = ({ data }: TGetUserData) => {
       dictPath: 'profilePage.stats.correctness',
       formatValue: (count: number) =>
         `${((count / data.count.answers || 0) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
+    },
+    {
+      count: data?.count.answers,
+      dictPath: 'profilePage.stats.answer',
+      formatValue: (count: number) => formatNumber(count),
+    },
+    {
+      count: data?.count.answers,
+      dictPath: 'profilePage.stats.allAnswer',
+      formatValue: (count: number) =>
+        `${((count / data.count.questionsTotal) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
     },
     {
       count: data?.count.questions,

@@ -36,8 +36,9 @@ const App = () => {
       }))
       setAuthUser(null)
       closeAllModals()
-      navigate('/auth')
-      displaySnackBar(err.msg)
+      // navigate('/auth')
+      // displaySnackBar(err.msg)
+      window.location.reload()
     }
   }
 
