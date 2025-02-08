@@ -82,7 +82,9 @@ const BrowseQuestionsPage = () => {
   const title =
     isLoading || isFetching
       ? t('browseQuestionsPage.list.pageNo', { pageNo })
-      : t('browseQuestionsPage.list.total', { pageNo, total: data?.count, first, last })
+      : data?.data.length === 1
+        ? t('browseQuestionsPage.list.totalOnePage', { pageNo, total: data?.count })
+        : t('browseQuestionsPage.list.total', { pageNo, total: data?.count, first, last })
 
   return (
     <FormProvider {...form}>

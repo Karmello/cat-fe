@@ -29,6 +29,7 @@ export default {
     list: {
       pageNo: 'Page #{{ pageNo }}',
       total: 'Page #{{ pageNo }} ({{ first }} - {{ last }}, {{ total }} in total)',
+      totalOnePage: 'Page #{{ pageNo }} ({{ total }} in total)',
     },
     buttons: {
       createdBy: 'Created by {{ username }}',

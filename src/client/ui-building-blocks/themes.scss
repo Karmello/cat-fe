@@ -43,6 +43,7 @@ html[data-theme='light'] {
   --item-bg-color: #{$light-gray};
   --item-hover-bg-color: #{$yellow};
   --item-selected-bg-color: var(--light-bg-color);
+  --context-menu-hover-bg-color: black;
 
   // text
   --text-color: var(--dark-text-color);
@@ -64,6 +65,7 @@ html[data-theme='dark'] {
   --item-bg-color: #{$black};
   --item-hover-bg-color: black;
   --item-selected-bg-color: var(--light-bg-color);
+  --context-menu-hover-bg-color: #{$light-gray};
 
   // text
   --text-color: var(--light-text-color);

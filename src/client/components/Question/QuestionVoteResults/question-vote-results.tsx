@@ -1,7 +1,14 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'cat-shared/utils'
-import { AppDivider, AppHeader, AppMessageBox } from 'client/ui-building-blocks'
+
+import {
+  AppButton,
+  AppDivider,
+  AppHeader,
+  AppMessageBox,
+} from 'client/ui-building-blocks'
 
 import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-item'
 
@@ -11,6 +18,10 @@ type Props = {
 
 export const QuestionVoteResults = ({ question }: Props) => {
   const { t } = useTranslation()
+
+  const onReadMoreBtnClick = useCallback(() => {
+    window.open(`https://google.com/search?q=${question.text}`, '_blank')
+  }, [question.text])
 
   const totalVotesNum = question.options.reduce(
     (acc, current, i) => (acc += question.answeredStats?.all[i]),
@@ -47,6 +58,14 @@ export const QuestionVoteResults = ({ question }: Props) => {
           />
         }
         paragraphs={[question.explanation]}
+        buttonNode={
+          <AppButton
+            variant="outlined"
+            text="Read more"
+            position="center"
+            onClick={onReadMoreBtnClick}
+          />
+        }
       />
       <AppDivider />
       {statsData
