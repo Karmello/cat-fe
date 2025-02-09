@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { Filter } from 'cat-shared/utils'
-import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS } from 'client/utils'
+import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS, PAGES_CONFIG } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
-import { AppLoader, AppDimmer } from 'client/ui-building-blocks'
+import { AppLoader, AppDimmer, AppUiPreview } from 'client/ui-building-blocks'
 import { DataManager } from 'client/data-manager'
 import { NoAccessModal } from 'client/components'
 import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
@@ -40,10 +40,12 @@ import PageContainer from './PageContainer/page-container'
 
 import styles from './root-page.module.scss'
 
+const PATHS = Object.keys(PAGES_CONFIG)
+
 const RootPage = () => {
   const { t, i18n } = useTranslation()
   const { pathname, search } = useLocation()
-  const { navigateTo, checkQueryParams, PATHS } = usePage()
+  const { navigateTo, checkQueryParams } = usePage()
 
   const {
     isAppLoading,
@@ -131,6 +133,10 @@ const RootPage = () => {
   }, [pathname, showQuestionModal])
 
   useEffect(() => {
+    document.title = (PAGES_CONFIG[pathname] || PAGES_CONFIG['/']).title
+  }, [pathname])
+
+  useEffect(() => {
     const valid = checkQueryParams(pathname, search)
     if (valid) {
       const { _id, questionId } = qs.parse(search.substring(1))
@@ -164,14 +170,19 @@ const RootPage = () => {
     const displayDataManager =
       localAuthUser && localAuthUser.token && Boolean(localAuthUser.isAdmin)
 
+    const displayHeader = pathname !== '/ui'
+    const displayFooter = pathname !== '/ui' && pathname !== '/about'
+
     return (
       <>
         <AppDimmer />
         <NoAccessModal />
         <div className={styles.rootPage}>
-          <div>
-            <TopBar />
-          </div>
+          {displayHeader ? (
+            <div>
+              <TopBar />
+            </div>
+          ) : null}
           <div className={styles.mainContent}>
             <AuthInfo />
             <PageContainer>
@@ -189,11 +200,14 @@ const RootPage = () => {
                 {displayDataManager ? (
                   <Route path="/data" element={<DataManager />} />
                 ) : null}
+                {process.env.NODE_ENV === 'development' ? (
+                  <Route path="/ui" element={<AppUiPreview />} />
+                ) : null}
                 <Route path="/" element={null} />
               </Routes>
             </PageContainer>
           </div>
-          {pathname !== '/about' && <Footer />}
+          {displayFooter ? <Footer /> : null}
         </div>
       </>
     )

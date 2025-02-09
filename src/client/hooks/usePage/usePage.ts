@@ -9,19 +9,6 @@ type NavigateToArgs = {
   preventScroll?: boolean
 }
 
-const PATHS = [
-  '/',
-  '/auth',
-  '/home',
-  '/browse',
-  '/random',
-  '/create',
-  '/question',
-  '/profile',
-  '/settings',
-  '/about',
-]
-
 const ALLOWED_SEARCH_PARAMS = {
   _id: ['/profile', '/question', '/create'],
   questionId: ['/home', '/browse'],
@@ -83,6 +70,5 @@ export default () => {
     navigateTo,
     goToCleanRoute,
     checkQueryParams,
-    PATHS,
   }
 }

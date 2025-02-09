@@ -4,10 +4,10 @@
     <loc>https://cat-app.com/</loc>
   </url>
   <url>
-    <loc>https://cat-app.com/auth</loc>
+    <loc>https://cat-app.com/home</loc>
   </url>
   <url>
-    <loc>https://cat-app.com/home</loc>
+    <loc>https://cat-app.com/auth</loc>
   </url>
   <url>
     <loc>https://cat-app.com/random</loc>

@@ -85,7 +85,7 @@ const RegisterForm = () => {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
         setRedirectQuestionId(null)
       } else {
-        navigateTo({ path: '/profile?_id=' + data.user._id })
+        navigateTo({ path: '/profile', query: { _id: data.user._id.toString() } })
       }
     },
     onError: err => {

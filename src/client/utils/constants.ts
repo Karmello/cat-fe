@@ -24,3 +24,50 @@ export const DEFAULT_LANG = Lang.EN
 
 export const YES = 'yes'
 export const NO = 'no'
+
+export const PAGES_CONFIG = {
+  '/': {
+    path: '/',
+    title: APP_NAME,
+  },
+  '/auth': {
+    path: '/auth',
+    title: APP_NAME + ' - Authentication',
+  },
+  '/home': {
+    path: '/home',
+    title: APP_NAME + ' - Home Page',
+  },
+  '/browse': {
+    path: '/browse',
+    title: APP_NAME + ' - Question Browser',
+  },
+  '/random': {
+    path: '/random',
+    title: APP_NAME + ' - Randomizer',
+  },
+  '/create': {
+    path: '/create',
+    title: APP_NAME + ' - Create Question',
+  },
+  '/question': {
+    path: '/question',
+    title: APP_NAME + ' - Question',
+  },
+  '/profile': {
+    path: '/profile',
+    title: APP_NAME + ' - Profile',
+  },
+  '/settings': {
+    path: '/settings',
+    title: APP_NAME + ' - Settings',
+  },
+  '/about': {
+    path: '/about',
+    title: APP_NAME + ' - About',
+  },
+  '/ui': {
+    path: '/ui',
+    title: APP_NAME + ' - UI Building Blocks',
+  },
+}
