@@ -1,3 +1,4 @@
+import { ChangeEvent, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -6,9 +7,12 @@ import { useGetQuestionCategories } from 'client/api'
 
 type Props = {
   isLoading?: boolean
+  isDisabled?: boolean
+  includeAnyCategory?: boolean
+  onChange?: (e: ChangeEvent<HTMLInputElement>) => void
 }
 
-const QuestionCategorySelect = ({ isLoading = false }: Props) => {
+const QuestionCategorySelect = (props: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
@@ -22,12 +26,24 @@ const QuestionCategorySelect = ({ isLoading = false }: Props) => {
       onError: err => {
         if (err?.msg) {
           setError('category', {
-            message: err.msg.text,
+            message: t(`apiMsgs.${err.msg.code}`),
           })
         }
       },
     }
   )
+
+  const CATEGORY_OPTIONS = useMemo(() => {
+    if (!categories) {
+      return []
+    }
+    return props.includeAnyCategory
+      ? [
+          { key: 'any', value: 'any', text: 'Any' },
+          ...categories[i18n.language.toLowerCase()],
+        ]
+      : categories[i18n.language.toLowerCase()]
+  }, [categories])
 
   return (
     <Controller
@@ -40,11 +56,15 @@ const QuestionCategorySelect = ({ isLoading = false }: Props) => {
         return (
           <AppFormSelect
             value={value}
-            options={categories ? categories[i18n.language.toLowerCase()] : []}
-            label={t('createQuestionPage.fields.category.label')}
-            placeholder={t('createQuestionPage.fields.category.placeholder')}
-            disabled={isLoading || isFetchingCategories}
-            onChange={onChange}
+            options={CATEGORY_OPTIONS || []}
+            label={t('forms.questionCategory.label')}
+            placeholder={t('forms.questionCategory.placeholder')}
+            loading={props.isLoading || isFetchingCategories}
+            disabled={props.isDisabled}
+            onChange={e => {
+              props.onChange?.(e)
+              onChange(e)
+            }}
             error={String(errors.category?.message || '')}
           />
         )

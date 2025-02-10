@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 
 import { Filter, QUESTION_SEARCH_MAX_LENGTH } from 'cat-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
-import { useGetQuestionCategories } from 'client/api'
 import { useAppContext } from 'client/hooks'
+import { QuestionCategorySelect } from 'client/components'
 
 import {
   AppButton,
@@ -33,7 +33,7 @@ const SearchForm = ({
   onPageChange,
   onSubmitClick,
 }: Props) => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
 
   const { setBrowseQuestionsPageState } = useAppContext()
 
@@ -42,20 +42,7 @@ const SearchForm = ({
     handleSubmit,
     formState: { isDirty },
     setValue,
-    setError,
   } = useFormContext<BrowseQuestionsFormValues>()
-
-  const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
-    {
-      onError: err => {
-        if (err?.msg) {
-          setError('category', {
-            message: t(`apiMsgs.${err.msg.code}`),
-          })
-        }
-      },
-    }
-  )
 
   const onSearchClearClick = () => {
     setValue('search', '', { shouldDirty: true })
@@ -96,15 +83,6 @@ const SearchForm = ({
     ]
   }, [singleStatusOption, t])
 
-  const CATEGORY_OPTIONS = useMemo(() => {
-    return categories
-      ? [
-          { key: 'any', value: 'any', text: 'Any' },
-          ...categories[i18n.language.toLowerCase()],
-        ]
-      : []
-  }, [categories, i18n.language])
-
   return (
     <AppForm
       onSubmit={handleSubmit(data => {
@@ -137,22 +115,11 @@ const SearchForm = ({
               )
             }}
           />
-          <Controller
-            control={control}
-            name="category"
-            render={({ field: { value, onChange } }) => {
-              return (
-                <AppFormSelect
-                  label={t('browseQuestionsPage.fields.category.label')}
-                  value={value}
-                  options={CATEGORY_OPTIONS}
-                  disabled={isLoading || isFetchingCategories}
-                  onChange={e => {
-                    updatePageStateOnChange('category', e.target.value as string)
-                    onChange(e)
-                  }}
-                />
-              )
+          <QuestionCategorySelect
+            includeAnyCategory
+            isDisabled={isLoading}
+            onChange={e => {
+              updatePageStateOnChange('category', e.target.value as string)
             }}
           />
         </AppGroup>

@@ -12,6 +12,7 @@ type TError = {
 }
 
 type Args = {
+  getCategory?: () => string
   onSuccess?: (data: TGetRandomQuestionIdsData) => void
   onError?: (err: TError) => void
 }
@@ -22,7 +23,13 @@ export default (args: Args) => {
 
     const abortController = getAbortController(25)
 
-    const res = await fetch(ApiUrlPath.GetRandomQuestions, {
+    let url = ApiUrlPath.GetRandomQuestions as string
+    const category = args.getCategory?.()
+    if (category && category !== 'any') {
+      url += `?category=${category}`
+    }
+
+    const res = await fetch(url, {
       headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
       signal: abortController.signal,
     })

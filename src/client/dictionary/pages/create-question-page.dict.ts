@@ -15,10 +15,6 @@ export default {
       yourQuestion: 'Question',
       answerNumber: 'Option {{ n }}',
       numOfOptions: 'Number of options to choose from',
-      category: {
-        label: 'Category',
-        placeholder: 'select ...',
-      },
       correctOptions: {
         label: 'Correct options',
         placeholder1: 'select one option ...',

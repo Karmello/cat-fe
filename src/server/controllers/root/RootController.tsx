@@ -4,7 +4,7 @@ import ReactDOMServer from 'react-dom/server'
 import { createMemoryHistory } from 'history'
 import { StaticRouter } from 'react-router-dom/server'
 
-import App from 'client/app/App/app'
+import App from '../../../client/components/App/app'
 
 import {
   EnvContextProvider,

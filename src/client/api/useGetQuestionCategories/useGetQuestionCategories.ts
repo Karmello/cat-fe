@@ -46,9 +46,11 @@ const transformData = (body: TBody): TData => {
 export default ({ onError }: Args) => {
   const getQuestionCategories = async () => {
     const abortController = getAbortController(25)
+
     const res = await fetch(ApiUrlPath.GetQuestionCategories, {
       signal: abortController.signal,
     })
+
     abortController.clear()
 
     if (res.ok) {

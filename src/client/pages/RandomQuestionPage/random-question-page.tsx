@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next'
 import {
   AppButton,
   AppDivider,
-  AppForm,
-  AppGroup,
   AppParagraph,
   AppSegment,
+  AppFlexContainer,
+  AppFlexItem,
 } from 'client/ui-building-blocks'
 
 import { Question, QuestionCategorySelect } from 'client/components'
@@ -25,7 +25,11 @@ const RandomQuestionPage = () => {
 
   const { toggleSubmitQuestionModal } = useModalDialogContext()
 
-  const form = useForm()
+  const form = useForm({
+    defaultValues: {
+      category: 'any',
+    },
+  })
 
   const {
     data: randomIdsData,
@@ -33,6 +37,7 @@ const RandomQuestionPage = () => {
     isLoading: isLoadingRandomIds,
     isFetching: isFetchingRandomIds,
   } = useGetRandomQuestionsIds({
+    getCategory: () => form.getValues().category,
     onSuccess: data => {
       if (data.data.length) {
         setRandomQuestionIndex(0)
@@ -89,6 +94,10 @@ const RandomQuestionPage = () => {
     )
   }, [question, isQuestionBeingFetched, isQuestionBeingSubmitted])
 
+  const onCategoryChange = () => {
+    setTimeout(fetchRandomIds)
+  }
+
   return (
     <AppSegment
       maxWidth="medium"
@@ -109,20 +118,28 @@ const RandomQuestionPage = () => {
       }}
     >
       <FormProvider {...form}>
-        <AppGroup position="spaceBetween">
-          <QuestionCategorySelect />
-          <AppButton
-            data-testid="question-nav-next"
-            id="question-nav-next"
-            variant="outlined"
-            text={t('common.buttons.next')}
-            iconName="CHEVRON_RIGHT"
-            iconPosition="right"
-            onClick={onNextBtnClick}
-            disabled={isGettingIds || isQuestionBeingSubmitted}
-            loading={isQuestionBeingFetched}
-          />
-        </AppGroup>
+        <AppFlexContainer justifyContent="space-between" alignItems="flex-end">
+          <AppFlexItem>
+            <QuestionCategorySelect
+              includeAnyCategory
+              isDisabled={isGettingIds}
+              onChange={onCategoryChange}
+            />
+          </AppFlexItem>
+          <AppFlexItem>
+            <AppButton
+              data-testid="question-nav-next"
+              id="question-nav-next"
+              variant="outlined"
+              text={t('common.buttons.next')}
+              iconName="CHEVRON_RIGHT"
+              iconPosition="right"
+              onClick={onNextBtnClick}
+              disabled={isGettingIds || isQuestionBeingSubmitted}
+              loading={isQuestionBeingFetched}
+            />
+          </AppFlexItem>
+        </AppFlexContainer>
       </FormProvider>
       <AppDivider size="small" />
       {renderQuestion}

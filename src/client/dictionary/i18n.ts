@@ -20,6 +20,7 @@ import aboutPageDict from './pages/about-page.dict'
 
 // component dictionaries
 import appDict from './components/app.dict'
+import formsDict from './components/forms.dict'
 import questionDict from './components/question.dict'
 
 const resources = {
@@ -40,6 +41,7 @@ const resources = {
       aboutPage: aboutPageDict[Lang.EN],
       // components
       app: appDict[Lang.EN],
+      forms: formsDict[Lang.EN],
       question: questionDict[Lang.EN],
     },
   },

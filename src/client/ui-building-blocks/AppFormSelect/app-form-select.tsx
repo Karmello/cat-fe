@@ -19,6 +19,7 @@ type AppFormSelectProps = {
   error?: string
   position?: Position
   disabled?: boolean
+  loading?: boolean
 }
 
 const AppFormSelect = (props: AppFormSelectProps) => {
@@ -31,6 +32,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
     error = '',
     position = 'left',
     disabled = false,
+    loading = false,
   } = props
 
   return (
@@ -44,7 +46,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
     >
       <Form.Dropdown
         label={label && <AppFormFieldLabel label={label} error={error} />}
-        placeholder={placeholder}
+        placeholder={loading ? 'Loading ...' : placeholder}
         value={value}
         options={options}
         onChange={(e: ChangeEvent<HTMLInputElement>, data: DropdownProps) => {
@@ -52,7 +54,8 @@ const AppFormSelect = (props: AppFormSelectProps) => {
           onChange(e)
         }}
         selection
-        disabled={disabled}
+        disabled={disabled || loading}
+        loading={loading}
         selectOnBlur={false}
       />
     </div>
