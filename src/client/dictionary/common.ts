@@ -71,6 +71,7 @@ export default {
     info: {
       nothingToDisplay: 'Empty',
       loading: 'Loading ...',
+      noQuestionsFound: 'No questions found',
     },
     validation: {
       required: 'is required',

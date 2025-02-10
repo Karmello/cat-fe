@@ -89,15 +89,24 @@ const RandomQuestionPage = () => {
   }, [isSubmitQuestionFormDirty, randomQuestionIndex])
 
   const renderQuestion = useMemo(() => {
+    if (!isGettingIds && !randomIdsData?.data.length) {
+      return null
+    }
     return (
       <Question
         question={question}
-        isBeingFetched={isQuestionBeingFetched}
+        isBeingFetched={isQuestionBeingFetched || isGettingIds}
         isBeingSubmitted={isQuestionBeingSubmitted}
         handleQuestionSubmission={handleQuestionSubmission}
       />
     )
-  }, [question, isQuestionBeingFetched, isQuestionBeingSubmitted])
+  }, [
+    question,
+    isQuestionBeingFetched,
+    isQuestionBeingSubmitted,
+    isGettingIds,
+    randomIdsData,
+  ])
 
   const onCategoryChange = (e: ChangeEvent<HTMLInputElement>) => {
     setRandomizerCategory(e.target.value)
@@ -150,7 +159,9 @@ const RandomQuestionPage = () => {
               iconName="CHEVRON_RIGHT"
               iconPosition="right"
               onClick={onNextBtnClick}
-              disabled={isGettingIds || isQuestionBeingSubmitted}
+              disabled={
+                isGettingIds || isQuestionBeingSubmitted || !randomIdsData?.data.length
+              }
               loading={isQuestionBeingFetched}
             />
           </AppFlexItem>
@@ -162,15 +173,9 @@ const RandomQuestionPage = () => {
         <>
           <AppDivider size="small" />
           <AppParagraph
-            text={t('common.info.nothingToDisplay')}
+            text={t('common.info.noQuestionsFound')}
             centered
             marginBottom="xsmall"
-          />
-          <AppButton
-            text={t('common.buttons.refresh')}
-            onClick={fetchRandomIds}
-            position="center"
-            loading={isGettingIds}
           />
         </>
       )}

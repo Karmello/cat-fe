@@ -22,7 +22,7 @@ import {
 } from 'client/services'
 
 import { Filter } from 'cat-shared/utils'
-import { UserAvatar } from 'client/components'
+import { GenericError, UserAvatar } from 'client/components'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext, usePageStateContext } from 'client/hooks'
 
@@ -49,15 +49,16 @@ const ProfilePage = () => {
       refetch().then(res => {
         if (res.isError && res.error?.msg) {
           displaySnackBar(res.error.msg)
-          setTimeout(() => {
-            navigateTo({ path: '/home' })
-          })
         }
       })
     }
   }, [search])
 
   if (!authUser) return null
+
+  if (isError) {
+    return <GenericError />
+  }
 
   const contextMenuItems = []
 

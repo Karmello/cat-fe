@@ -3,25 +3,32 @@ import { useEffect, useState } from 'react'
 import { IQuestion } from 'cat-shared/utils'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useGetQuestion, useCreateAnswer } from 'client/api'
+import { displaySnackBar } from 'client/services'
 
 type ReturnObj = {
   question: IQuestion | null
   isQuestionBeingFetched: boolean
   isQuestionBeingSubmitted: boolean
+  isQuestionError: boolean
   handleQuestionSubmission: (formValues: QuestionSubmitFormValues) => void
 }
 
 export const useQuestion = (id: string): ReturnObj => {
   const [isQuestionBeingFetched, setIsQuestionBeingFetched] = useState<boolean>(false)
   const [isQuestionBeingSubmitted, setIsQuestionBeingSubmitted] = useState<boolean>(false)
+  const [isQuestionError, setIsQuestionError] = useState<boolean>(false)
 
   const { data, refetch: fetchQuestion } = useGetQuestion({ questionId: id })
   const { mutateAsync: createAnswer } = useCreateAnswer()
 
   useEffect(() => {
     const run = async () => {
+      setIsQuestionError(false)
       setIsQuestionBeingFetched(true)
-      await fetchQuestion()
+      const res = await fetchQuestion()
+      if (res.isError) {
+        handleFetchQuestionError(res.error)
+      }
       setIsQuestionBeingFetched(false)
     }
     if (id) {
@@ -34,14 +41,23 @@ export const useQuestion = (id: string): ReturnObj => {
   const handleQuestionSubmission = async (formValues: QuestionSubmitFormValues) => {
     setIsQuestionBeingSubmitted(true)
     await createAnswer({ questionId: id, formValues })
-    await fetchQuestion()
+    const res = await fetchQuestion()
+    if (res.isError) {
+      handleFetchQuestionError(res.error)
+    }
     setIsQuestionBeingSubmitted(false)
+  }
+
+  const handleFetchQuestionError = err => {
+    setIsQuestionError(true)
+    displaySnackBar(err.msg)
   }
 
   return {
     question,
     isQuestionBeingFetched,
     isQuestionBeingSubmitted,
+    isQuestionError,
     handleQuestionSubmission,
   }
 }

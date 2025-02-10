@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { AppMsgType, IQuestion } from 'cat-shared/utils'
@@ -18,6 +19,7 @@ export const QuestionContextMenu = ({
   pointing = 'top left',
 }: Props) => {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
 
   const { toggleReportQuestionModal, toggleDeleteQuestionModal } = useModalDialogContext()
 
@@ -43,7 +45,7 @@ export const QuestionContextMenu = ({
 
   if (authUser && question) {
     if (isAccountFull(accountStatus)) {
-      isDeletable = authUser._id === question.creatorId
+      isDeletable = authUser._id === question.creatorId && pathname === '/browse'
       isReportable = authUser._id !== question.creatorId
     }
   }

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { AppSegment } from 'client/ui-building-blocks'
-import { Question } from 'client/components'
+import { GenericError, Question } from 'client/components'
 import { QuestionContextMenu } from 'client/components/Question'
 import { useQuestion } from 'client/hooks'
 
@@ -18,6 +18,7 @@ const QuestionPage = () => {
     question,
     isQuestionBeingFetched,
     isQuestionBeingSubmitted,
+    isQuestionError,
     handleQuestionSubmission,
   } = useQuestion(_id)
 
@@ -31,6 +32,10 @@ const QuestionPage = () => {
       />
     )
   }, [question, isQuestionBeingFetched, isQuestionBeingSubmitted])
+
+  if (!_id || isQuestionError) {
+    return <GenericError />
+  }
 
   return (
     <AppSegment

@@ -1,4 +1,5 @@
 export { default as ActivityList } from './ActivityList/activity-list'
+export { default as GenericError } from './GenericError/generic-error'
 export { default as NoAccessModal } from './NoAccessModal/no-access-modal'
 export { default as Question } from './Question/question'
 export { default as QuestionModal } from './QuestionModal/question-modal'
