@@ -8,10 +8,13 @@ import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 export type TGetUserData = {
   data: {
     count: {
-      questions: number
-      answers: number
-      correctAnswers: number
       questionsTotal: number
+      questionsByUser: number
+      answersStats: {
+        category: string
+        count: number
+        correctCount: number
+      }[]
     }
     user: IUser
   }

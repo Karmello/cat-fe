@@ -9,19 +9,10 @@ import {
   AppSegment,
   AppFlexContainer,
   AppFlexItem,
-  AppButton,
   AppLoader,
 } from 'client/ui-building-blocks'
 
-import {
-  removeBlob,
-  getUserAvatarUrl,
-  displaySnackBar,
-  isAccountFull,
-  getAccountStatus,
-} from 'client/services'
-
-import { Filter } from 'cat-shared/utils'
+import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
 import { GenericError, UserAvatar } from 'client/components'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext, usePageStateContext } from 'client/hooks'
@@ -36,7 +27,7 @@ const ProfilePage = () => {
   const { navigateTo } = usePage()
   const { awsBucketUrl } = useEnvContext()
   const { authUser } = useAppContext()
-  const { setSettingsPageState, setBrowseQuestionsPageState } = usePageStateContext()
+  const { setSettingsPageState } = usePageStateContext()
 
   const { data: profilePageData, refetch, isError, isLoading, isFetching } = useGetUser()
 
@@ -80,22 +71,8 @@ const ProfilePage = () => {
     },
   })
 
-  const onUserQuestionsClick = () => {
-    setBrowseQuestionsPageState(() => ({
-      filter: Filter.Created,
-      category: 'any',
-      search: '',
-      pageNo: 1,
-    }))
-    navigateTo({ path: '/browse' })
-  }
-
   const isProfileUserAuthUser =
     authUser._id.toString() === profilePageData?.data.user._id.toString()
-
-  const accountStatus = getAccountStatus(authUser)
-
-  const displayGoToQuestionsButton = isProfileUserAuthUser && isAccountFull(accountStatus)
 
   return (
     <AppSegment
@@ -131,18 +108,10 @@ const ProfilePage = () => {
               </AppFlexContainer>
             </AppFlexItem>
             <AppFlexItem flexGrow={1}>
-              <Stats data={profilePageData?.data} />
-              {displayGoToQuestionsButton ? (
-                <>
-                  <AppDivider size="small" />
-                  <AppButton
-                    variant="success"
-                    text={t('profilePage.buttons.goToQuestions')}
-                    onClick={onUserQuestionsClick}
-                    position="center"
-                  />
-                </>
-              ) : null}
+              <Stats
+                data={profilePageData}
+                isProfileUserAuthUser={isProfileUserAuthUser}
+              />
             </AppFlexItem>
           </AppFlexContainer>
         )}

@@ -1,0 +1,10 @@
+.categoryStatRow {
+  border: var(--border-width-small) solid var(--border-color);
+  border-radius: var(--border-radius-small);
+}
+
+.categoryStatRowInner {
+  height: 35px;
+  background-color: var(--item-bg-color);
+  border-radius: var(--border-radius-small);
+}
