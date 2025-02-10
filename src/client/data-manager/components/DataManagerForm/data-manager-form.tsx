@@ -8,7 +8,7 @@ import {
   AppFlexItem,
 } from 'client/ui-building-blocks'
 
-import CategorySelect from 'client/pages/CreateQuestionPage/NewQuestionForm/fields/category-select'
+import { QuestionCategorySelect } from 'client/components'
 
 type Props = {
   isFetchingQuestionProposal: boolean
@@ -28,7 +28,7 @@ export const DataManagerForm = ({
         <AppFlexItem flexGrow={1}>
           <AppFlexContainer alignItems="flex-end" columnGap="10px" rowGap="20px">
             <AppFlexItem flexGrow={1}>
-              <CategorySelect isLoading={isFetchingQuestionProposal} />
+              <QuestionCategorySelect isLoading={isFetchingQuestionProposal} />
             </AppFlexItem>
             <AppFlexItem flexGrow={1}>
               <Controller

@@ -8,10 +8,10 @@ import { CreateQuestionFormValues } from 'client/utils'
 import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
 import { fixScrollPosition } from 'client/helpers'
 import { usePage } from 'client/hooks'
+import { QuestionCategorySelect } from 'client/components'
 
 import TypeSelect from './fields/type-select'
 import TextInput from './fields/text-input'
-import CategorySelect from './fields/category-select'
 import NumOfOptionsSlider from './fields/num-of-options-slider'
 import OptionInputs from './fields/option-inputs'
 import CorrectOptionsAutocomplete from './fields/correct-options-autocomplete'
@@ -55,7 +55,7 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
   return useMemo(() => {
     return (
       <AppForm>
-        <CategorySelect isLoading={isCreatingQuestion} />
+        <QuestionCategorySelect isLoading={isCreatingQuestion} />
         <TextInput isLoading={isCreatingQuestion} />
         <AppDivider size="medium" border />
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />

@@ -6,17 +6,21 @@ import { Lang } from 'cat-shared/utils'
 import commonDict from 'client/dictionary/common'
 import apiMsgsDict from 'client/dictionary/apiMsgs'
 import apiValidationErrors from 'client/dictionary/apiValidationErrors'
-import appDict from 'client/app/App/dict'
-import rootPageDict from 'client/pages/RootPage/dict'
-import authPageDict from 'client/pages/AuthPage/dict'
-import homePageDict from 'client/pages/HomePage/dict'
-import aboutPageDict from 'client/pages/AboutPage/dict'
-import browseQuestionsPageDict from 'client/pages/BrowseQuestionsPage/dict'
-import createQuestionPageDict from 'client/pages/CreateQuestionPage/dict'
-import profilePageDict from 'client/pages/ProfilePage/dict'
-import settingsPageDict from 'client/pages/SettingsPage/dict'
-import randomQuestionPageDict from 'client/pages/RandomQuestionPage/dict'
-import questionDict from 'client/components/Question/dict'
+
+// page dictionaries
+import rootPageDict from './pages/root-page.dict'
+import authPageDict from './pages/auth-page.dict'
+import homePageDict from './pages/home-page.dict'
+import randomQuestionPageDict from './pages/random-question-page.dict'
+import browseQuestionsPageDict from './pages/browse-questions-page.dict'
+import createQuestionPageDict from './pages/create-question-page.dict'
+import profilePageDict from './pages/profile-page.dict'
+import settingsPageDict from './pages/settings-page.dict'
+import aboutPageDict from './pages/about-page.dict'
+
+// component dictionaries
+import appDict from './components/app.dict'
+import questionDict from './components/question.dict'
 
 const resources = {
   [Lang.EN]: {
@@ -24,16 +28,18 @@ const resources = {
       common: commonDict[Lang.EN],
       apiMsgs: apiMsgsDict[Lang.EN],
       apiValidationErrors: apiValidationErrors[Lang.EN],
-      app: appDict[Lang.EN],
+      // pages
       rootPage: rootPageDict[Lang.EN],
       authPage: authPageDict[Lang.EN],
       homePage: homePageDict[Lang.EN],
-      aboutPage: aboutPageDict[Lang.EN],
+      randomQuestionPage: randomQuestionPageDict[Lang.EN],
       browseQuestionsPage: browseQuestionsPageDict[Lang.EN],
       createQuestionPage: createQuestionPageDict[Lang.EN],
       profilePage: profilePageDict[Lang.EN],
       settingsPage: settingsPageDict[Lang.EN],
-      randomQuestionPage: randomQuestionPageDict[Lang.EN],
+      aboutPage: aboutPageDict[Lang.EN],
+      // components
+      app: appDict[Lang.EN],
       question: questionDict[Lang.EN],
     },
   },

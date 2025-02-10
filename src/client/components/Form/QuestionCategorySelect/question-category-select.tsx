@@ -8,7 +8,7 @@ type Props = {
   isLoading?: boolean
 }
 
-const CategorySelect = ({ isLoading = false }: Props) => {
+const QuestionCategorySelect = ({ isLoading = false }: Props) => {
   const { t, i18n } = useTranslation()
 
   const {
@@ -53,4 +53,4 @@ const CategorySelect = ({ isLoading = false }: Props) => {
   )
 }
 
-export default CategorySelect
+export default QuestionCategorySelect

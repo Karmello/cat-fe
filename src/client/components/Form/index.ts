@@ -2,4 +2,5 @@ export { default as CountryAutocomplete } from './CountryAutocomplete/country-au
 export { default as DateOfBirthPicker } from './DateOfBirthPicker/date-of-birth-picker'
 export { default as NewEmailInput } from './NewEmailInput/new-email-input'
 export { default as NewUsernameInput } from './NewUsernameInput/new-username-input'
+export { default as QuestionCategorySelect } from './QuestionCategorySelect/question-category-select'
 export { default as SexCheckbox } from './SexCheckbox/sex-checkbox'

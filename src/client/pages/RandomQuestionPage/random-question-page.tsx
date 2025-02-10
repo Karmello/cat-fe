@@ -1,14 +1,17 @@
 import { useEffect, useCallback, useMemo } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import {
   AppButton,
   AppDivider,
+  AppForm,
+  AppGroup,
   AppParagraph,
   AppSegment,
 } from 'client/ui-building-blocks'
 
-import { Question } from 'client/components'
+import { Question, QuestionCategorySelect } from 'client/components'
 import { QuestionContextMenu } from 'client/components/Question'
 import { displaySnackBar } from 'client/services'
 import { useAppContext, useModalDialogContext, useQuestion } from 'client/hooks'
@@ -21,6 +24,8 @@ const RandomQuestionPage = () => {
     useAppContext()
 
   const { toggleSubmitQuestionModal } = useModalDialogContext()
+
+  const form = useForm()
 
   const {
     data: randomIdsData,
@@ -103,18 +108,22 @@ const RandomQuestionPage = () => {
         ),
       }}
     >
-      <AppButton
-        data-testid="question-nav-next"
-        id="question-nav-next"
-        variant="outlined"
-        text={t('common.buttons.next')}
-        position="right"
-        iconName="CHEVRON_RIGHT"
-        iconPosition="right"
-        onClick={onNextBtnClick}
-        disabled={isGettingIds || isQuestionBeingSubmitted}
-        loading={isQuestionBeingFetched}
-      />
+      <FormProvider {...form}>
+        <AppGroup position="spaceBetween">
+          <QuestionCategorySelect />
+          <AppButton
+            data-testid="question-nav-next"
+            id="question-nav-next"
+            variant="outlined"
+            text={t('common.buttons.next')}
+            iconName="CHEVRON_RIGHT"
+            iconPosition="right"
+            onClick={onNextBtnClick}
+            disabled={isGettingIds || isQuestionBeingSubmitted}
+            loading={isQuestionBeingFetched}
+          />
+        </AppGroup>
+      </FormProvider>
       <AppDivider size="small" />
       {renderQuestion}
       {randomIdsData && randomIdsData.data.length === 0 && !isGettingIds && (
