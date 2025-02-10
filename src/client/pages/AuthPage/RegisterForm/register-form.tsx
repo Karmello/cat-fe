@@ -52,6 +52,7 @@ const RegisterForm = () => {
     setRedirectQuestionId,
     redirectQuestionId,
     setAuthForm,
+    setRandomizerCategory,
   } = usePageStateContext()
 
   const form = useForm<RegisterFormValues, undefined, RegisterFormValues>({
@@ -80,6 +81,7 @@ const RegisterForm = () => {
 
       setAuthUser(data.user)
       startUserSocket(data.user._id.toString())
+      setRandomizerCategory('any')
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })

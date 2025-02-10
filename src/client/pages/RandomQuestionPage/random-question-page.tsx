@@ -1,4 +1,4 @@
-import { useEffect, useCallback, useMemo } from 'react'
+import { useEffect, useCallback, useMemo, ChangeEvent } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -20,14 +20,19 @@ import { useGetRandomQuestionsIds } from 'client/api'
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
 
-  const { randomQuestionIndex, setRandomQuestionIndex, isSubmitQuestionFormDirty } =
-    usePageStateContext()
+  const {
+    randomQuestionIndex,
+    setRandomQuestionIndex,
+    isSubmitQuestionFormDirty,
+    randomizerCategory,
+    setRandomizerCategory,
+  } = usePageStateContext()
 
   const { toggleSubmitQuestionModal } = useModalDialogContext()
 
   const form = useForm({
     defaultValues: {
-      category: 'any',
+      category: randomizerCategory,
     },
   })
 
@@ -94,7 +99,8 @@ const RandomQuestionPage = () => {
     )
   }, [question, isQuestionBeingFetched, isQuestionBeingSubmitted])
 
-  const onCategoryChange = () => {
+  const onCategoryChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setRandomizerCategory(e.target.value)
     setTimeout(fetchRandomIds)
   }
 

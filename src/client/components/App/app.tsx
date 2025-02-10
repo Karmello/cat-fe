@@ -10,7 +10,8 @@ import { AppSnackBar } from 'client/ui-building-blocks'
 
 const App = () => {
   const { setAuthUser } = useAppContext()
-  const { setSettingsPageState, setBrowseQuestionsPageState } = usePageStateContext()
+  const { setSettingsPageState, setBrowseQuestionsPageState, setRandomizerCategory } =
+    usePageStateContext()
   const { closeAllModals } = useModalDialogContext()
 
   const onSettled = (data, err) => {
@@ -30,6 +31,7 @@ const App = () => {
         pageNo: 1,
       }))
       setAuthUser(null)
+      setRandomizerCategory('any')
       closeAllModals()
       window.location.reload()
     }

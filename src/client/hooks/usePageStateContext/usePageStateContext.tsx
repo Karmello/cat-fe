@@ -20,6 +20,8 @@ type TPageStateContext = {
   ) => void
   isSubmitQuestionFormDirty: boolean
   setIsSubmitQuestionFormDirty: (isDirty: boolean) => void
+  randomizerCategory: string
+  setRandomizerCategory: (category: string) => void
 }
 
 const PageStateContext = createContext<TPageStateContext>({} as TPageStateContext)
@@ -59,6 +61,8 @@ export const PageStateContextProvider = ({ children }: Props) => {
   const [isSubmitQuestionFormDirty, setIsSubmitQuestionFormDirty] =
     useState<boolean>(false)
 
+  const [randomizerCategory, setRandomizerCategory] = useState<string>('any')
+
   return (
     <PageStateContext.Provider
       value={{
@@ -76,6 +80,8 @@ export const PageStateContextProvider = ({ children }: Props) => {
         setBrowseQuestionsPageState,
         isSubmitQuestionFormDirty,
         setIsSubmitQuestionFormDirty,
+        randomizerCategory,
+        setRandomizerCategory,
       }}
     >
       {children}

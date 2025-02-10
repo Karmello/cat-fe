@@ -29,6 +29,7 @@ const LoginForm = () => {
     redirectQuestionId,
     setRedirectQuestionId,
     setAuthForm,
+    setRandomizerCategory,
   } = usePageStateContext()
 
   const { navigateTo } = usePage()
@@ -47,6 +48,7 @@ const LoginForm = () => {
 
       setAuthUser(data.user)
       startUserSocket(data.user._id.toString())
+      setRandomizerCategory('any')
 
       if (redirectQuestionId) {
         navigateTo({ path: '/question', query: { _id: redirectQuestionId } })

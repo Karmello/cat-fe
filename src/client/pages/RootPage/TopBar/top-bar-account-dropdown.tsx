@@ -32,8 +32,12 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
 
   const { setAuthUser, showAppNotifications, setShowAppNotifications } = useAppContext()
 
-  const { setSettingsPageState, setBrowseQuestionsPageState, authForm } =
-    usePageStateContext()
+  const {
+    setSettingsPageState,
+    setBrowseQuestionsPageState,
+    authForm,
+    setRandomizerCategory,
+  } = usePageStateContext()
 
   const onLogoutClick = () => {
     killUserSocket()
@@ -48,6 +52,7 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
       pageNo: 1,
     }))
     setAuthUser(null)
+    setRandomizerCategory('any')
     closeAllModals()
     if (showAppNotifications) {
       setShowAppNotifications(false)
