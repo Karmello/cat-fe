@@ -5,9 +5,15 @@ import { AccountStatus, Filter } from 'cat-shared/utils'
 import { Menu, Dropdown } from 'client/semantic-imports'
 import { AppHeader, AppNotifications } from 'client/ui-building-blocks'
 import { ActivityList } from 'client/components'
-import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { FormName } from 'client/utils'
 import { removeLocalAuthUser, killUserSocket, killQuestionSocket } from 'client/services'
+
+import {
+  useAppContext,
+  useModalDialogContext,
+  usePage,
+  usePageStateContext,
+} from 'client/hooks'
 
 import styles from './top-bar.module.scss'
 import './top-bar.scss'
@@ -24,14 +30,10 @@ const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
   const { navigateTo } = usePage()
   const { closeAllModals } = useModalDialogContext()
 
-  const {
-    setAuthUser,
-    setSettingsPageState,
-    setBrowseQuestionsPageState,
-    authForm,
-    showAppNotifications,
-    setShowAppNotifications,
-  } = useAppContext()
+  const { setAuthUser, showAppNotifications, setShowAppNotifications } = useAppContext()
+
+  const { setSettingsPageState, setBrowseQuestionsPageState, authForm } =
+    usePageStateContext()
 
   const onLogoutClick = () => {
     killUserSocket()

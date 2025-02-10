@@ -12,7 +12,7 @@ import {
 
 import { AccountStatus } from 'cat-shared/utils'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, usePageStateContext } from 'client/hooks'
 
 import AppSettingsForm from './AppSettingsForm/app-settings-form'
 import UpdateUserDetailsForm from './UpdateUserDetailsForm/update-user-details-form'
@@ -25,11 +25,12 @@ const SettingsPage = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
 
+  const { authUser } = useAppContext()
+
   const {
-    authUser,
     settingsPageState: { tabNo },
     setSettingsPageState,
-  } = useAppContext()
+  } = usePageStateContext()
 
   const accountStatus = getAccountStatus(authUser)
 

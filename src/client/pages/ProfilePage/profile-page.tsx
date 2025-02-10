@@ -24,7 +24,7 @@ import {
 import { Filter } from 'cat-shared/utils'
 import { UserAvatar } from 'client/components'
 import { useGetUser } from 'client/api'
-import { usePage, useAppContext, useEnvContext } from 'client/hooks'
+import { usePage, useAppContext, useEnvContext, usePageStateContext } from 'client/hooks'
 
 import Badge from './Badge/badge'
 import Stats from './Stats/stats'
@@ -35,7 +35,8 @@ const ProfilePage = () => {
 
   const { navigateTo } = usePage()
   const { awsBucketUrl } = useEnvContext()
-  const { setSettingsPageState, authUser, setBrowseQuestionsPageState } = useAppContext()
+  const { authUser } = useAppContext()
+  const { setSettingsPageState, setBrowseQuestionsPageState } = usePageStateContext()
 
   const { data: profilePageData, refetch, isError, isLoading, isFetching } = useGetUser()
 

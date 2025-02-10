@@ -5,7 +5,7 @@ import { isEmpty } from 'lodash'
 import { Filter } from 'cat-shared/utils'
 import { useAuthenticateUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
-import { useAppContext, usePage } from 'client/hooks'
+import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 
 import {
@@ -22,13 +22,14 @@ import AppForm from 'client/ui-building-blocks/AppForm/app-form'
 const LoginForm = () => {
   const { t, i18n } = useTranslation()
 
+  const { setAuthUser } = useAppContext()
+
   const {
     setBrowseQuestionsPageState,
-    setAuthUser,
     redirectQuestionId,
     setRedirectQuestionId,
     setAuthForm,
-  } = useAppContext()
+  } = usePageStateContext()
 
   const { navigateTo } = usePage()
 

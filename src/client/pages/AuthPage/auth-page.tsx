@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { AppDivider, AppSegment, AppImage } from 'client/ui-building-blocks'
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
-import { useAppContext } from 'client/hooks'
+import { usePageStateContext } from 'client/hooks'
 
 import LoginForm from './LoginForm/login-form'
 import RegisterForm from './RegisterForm/register-form'
@@ -13,7 +13,7 @@ import RecoverPasswordForm from './RecoverPasswordForm/recover-password-form'
 const AuthPage = () => {
   const { t } = useTranslation()
 
-  const { authForm } = useAppContext()
+  const { authForm } = usePageStateContext()
 
   const APP_SEGMENT_CONFIG = useMemo(() => {
     return {

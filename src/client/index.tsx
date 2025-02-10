@@ -8,6 +8,7 @@ import App from './components/App/app'
 import {
   EnvContextProvider,
   AppContextProvider,
+  PageStateContextProvider,
   ModalDialogContextProvider,
 } from 'client/hooks'
 
@@ -45,9 +46,11 @@ const Node = () => (
       }
     >
       <AppContextProvider>
-        <ModalDialogContextProvider>
-          <App />
-        </ModalDialogContextProvider>
+        <PageStateContextProvider>
+          <ModalDialogContextProvider>
+            <App />
+          </ModalDialogContextProvider>
+        </PageStateContextProvider>
       </AppContextProvider>
     </EnvContextProvider>
   </BrowserRouter>

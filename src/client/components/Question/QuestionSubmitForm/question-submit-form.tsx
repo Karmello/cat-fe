@@ -9,7 +9,7 @@ import { IQuestion, QuestionType } from 'cat-shared/utils'
 import { Form } from 'client/semantic-imports'
 import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
 import { QuestionSubmitFormValues } from 'client/utils'
-import { useAppContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, useModalDialogContext, usePageStateContext } from 'client/hooks'
 
 import {
   getSubmitQuestionInitialValues,
@@ -34,8 +34,9 @@ export const QuestionSubmitForm = ({
 }: Props) => {
   const { t } = useTranslation()
 
-  const { authUser, isSubmitQuestionFormDirty, setIsSubmitQuestionFormDirty } =
-    useAppContext()
+  const { authUser } = useAppContext()
+  const { isSubmitQuestionFormDirty, setIsSubmitQuestionFormDirty } =
+    usePageStateContext()
   const { toggleNoAccessModal } = useModalDialogContext()
 
   const {

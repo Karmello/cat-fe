@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 
 import { IQuestion, READ_QUESTIONS_MAX } from 'cat-shared/utils'
 import { Direction } from 'client/utils'
-import { useAppContext, usePage } from 'client/hooks'
+import { usePage, usePageStateContext } from 'client/hooks'
 import { AppGroup, AppParagraph } from 'client/ui-building-blocks'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 import { QuestionContextMenu } from 'client/components/Question/QuestionContextMenu'
@@ -26,7 +26,7 @@ export const QuestionModalHeader = ({
   const [currentIndex, setCurrentIndex] = useState<number>(-1)
 
   const { navigateTo } = usePage()
-  const { browseQuestionsPageState } = useAppContext()
+  const { browseQuestionsPageState } = usePageStateContext()
   const { pageNo } = browseQuestionsPageState
 
   const questionId = question?._id?.toString() || null

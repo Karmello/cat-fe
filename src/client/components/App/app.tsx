@@ -5,13 +5,12 @@ import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { AppMsgCode, Filter } from 'cat-shared/utils'
 import { RootPage } from 'client/pages'
 import { getLocalAuthUser, removeLocalAuthUser } from 'client/services'
-import { useAppContext, useModalDialogContext } from 'client/hooks'
+import { useAppContext, usePageStateContext, useModalDialogContext } from 'client/hooks'
 import { AppSnackBar } from 'client/ui-building-blocks'
 
 const App = () => {
-  const { setAuthUser, setSettingsPageState, setBrowseQuestionsPageState } =
-    useAppContext()
-
+  const { setAuthUser } = useAppContext()
+  const { setSettingsPageState, setBrowseQuestionsPageState } = usePageStateContext()
   const { closeAllModals } = useModalDialogContext()
 
   const onSettled = (data, err) => {

@@ -6,7 +6,7 @@ import isEmpty from 'lodash/isEmpty'
 import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
 import { ValidationErrorCode } from 'cat-shared/utils'
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, usePageStateContext } from 'client/hooks'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
 
 import {
@@ -24,7 +24,8 @@ const RecoverPasswordForm = () => {
   const [apiErrors, setApiErrors] = useState(null)
 
   const { t } = useTranslation()
-  const { recoverPassToken, setRecoverPassToken, setAuthForm } = useAppContext()
+  const { recoverPassToken, setRecoverPassToken } = useAppContext()
+  const { setAuthForm } = usePageStateContext()
 
   const {
     mutateAsync: getRecoveryLink,

@@ -9,7 +9,13 @@ import { useAuthenticateUser } from 'client/api'
 import { AppLoader, AppDimmer, AppUiPreview } from 'client/ui-building-blocks'
 import { DataManager } from 'client/data-manager'
 import { NoAccessModal } from 'client/components'
-import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+
+import {
+  useAppContext,
+  usePageStateContext,
+  useModalDialogContext,
+  usePage,
+} from 'client/hooks'
 
 import {
   AuthPage,
@@ -47,16 +53,10 @@ const RootPage = () => {
   const { pathname, search } = useLocation()
   const { navigateTo, checkQueryParams } = usePage()
 
-  const {
-    isAppLoading,
-    setIsAppLoading,
-    recoverPassToken,
-    setBrowseQuestionsPageState,
-    setAuthUser,
-    authUser,
-    setListActiveQuestionId,
-  } = useAppContext()
+  const { isAppLoading, setIsAppLoading, recoverPassToken, setAuthUser, authUser } =
+    useAppContext()
 
+  const { setBrowseQuestionsPageState, setListActiveQuestionId } = usePageStateContext()
   const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
 
   const { mutateAsync: authenticate } = useAuthenticateUser({

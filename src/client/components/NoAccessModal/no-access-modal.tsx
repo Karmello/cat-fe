@@ -3,8 +3,14 @@ import { useTranslation } from 'react-i18next'
 
 import { AccountStatus } from 'cat-shared/utils'
 import { FormName } from 'client/utils'
-import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
 import { getAccountStatus, getAssetUrl } from 'client/services'
+
+import {
+  useAppContext,
+  useModalDialogContext,
+  usePage,
+  usePageStateContext,
+} from 'client/hooks'
 
 import {
   AppButton,
@@ -19,7 +25,8 @@ import {
 const NoAccessModal = () => {
   const { t } = useTranslation()
 
-  const { authUser, setAuthForm, setListActiveQuestionId } = useAppContext()
+  const { authUser } = useAppContext()
+  const { setAuthForm, setListActiveQuestionId } = usePageStateContext()
   const accountStatus = getAccountStatus(authUser)
 
   const { navigateTo } = usePage()

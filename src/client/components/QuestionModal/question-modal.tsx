@@ -5,7 +5,13 @@ import { useLocation } from 'react-router-dom'
 import { IQuestion } from 'cat-shared/utils'
 import { AppModalDialog, AppGroup, AppButton } from 'client/ui-building-blocks'
 import { Question } from 'client/components'
-import { useAppContext, usePage, useQuestion, useModalDialogContext } from 'client/hooks'
+
+import {
+  usePage,
+  useQuestion,
+  useModalDialogContext,
+  usePageStateContext,
+} from 'client/hooks'
 
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -28,7 +34,7 @@ const QuestionModal = ({
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
-  const { isSubmitQuestionFormDirty } = useAppContext()
+  const { isSubmitQuestionFormDirty } = usePageStateContext()
   const { navigateTo } = usePage()
   const { toggleQuestionModal, toggleSubmitQuestionModal } = useModalDialogContext()
 

@@ -14,14 +14,14 @@ import {
 import { Question, QuestionCategorySelect } from 'client/components'
 import { QuestionContextMenu } from 'client/components/Question'
 import { displaySnackBar } from 'client/services'
-import { useAppContext, useModalDialogContext, useQuestion } from 'client/hooks'
+import { useModalDialogContext, usePageStateContext, useQuestion } from 'client/hooks'
 import { useGetRandomQuestionsIds } from 'client/api'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation()
 
   const { randomQuestionIndex, setRandomQuestionIndex, isSubmitQuestionFormDirty } =
-    useAppContext()
+    usePageStateContext()
 
   const { toggleSubmitQuestionModal } = useModalDialogContext()
 

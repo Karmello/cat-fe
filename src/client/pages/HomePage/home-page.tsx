@@ -16,7 +16,12 @@ import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
 import { QuestionsList } from 'client/components'
 import { displaySnackBar, getAssetUrl } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
-import { useModalDialogContext, useAppContext, usePage } from 'client/hooks'
+import {
+  useModalDialogContext,
+  useAppContext,
+  usePage,
+  usePageStateContext,
+} from 'client/hooks'
 
 import Stats from './Stats/stats'
 import UsersList from './UsersList/users-list'
@@ -27,7 +32,8 @@ const HomePage = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
 
-  const { setBrowseQuestionsPageState, authUser } = useAppContext()
+  const { authUser } = useAppContext()
+  const { setBrowseQuestionsPageState } = usePageStateContext()
   const { showQuestionModal } = useModalDialogContext()
   const { navigateTo } = usePage()
 

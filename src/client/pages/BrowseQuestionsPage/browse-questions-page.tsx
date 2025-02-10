@@ -7,7 +7,7 @@ import { AppSegment } from 'client/ui-building-blocks'
 import { QuestionsList } from 'client/components'
 import { useGetQuestions } from 'client/api'
 import { BrowseQuestionsFormValues } from 'client/utils'
-import { useAppContext } from 'client/hooks'
+import { useAppContext, usePageStateContext } from 'client/hooks'
 import { displaySnackBar, isAccountFull, getAccountStatus } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
@@ -15,8 +15,8 @@ import SearchForm from './SearchForm/search-form'
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation()
 
-  const { setBrowseQuestionsPageState, browseQuestionsPageState, authUser } =
-    useAppContext()
+  const { authUser } = useAppContext()
+  const { setBrowseQuestionsPageState, browseQuestionsPageState } = usePageStateContext()
 
   const { filter, category, search, pageNo } = browseQuestionsPageState
 

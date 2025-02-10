@@ -2,7 +2,7 @@ import { useLocation } from 'react-router-dom'
 import classNames from 'classnames'
 
 import { Menu } from 'client/semantic-imports'
-import { useAppContext, usePage } from 'client/hooks'
+import { useAppContext, usePage, usePageStateContext } from 'client/hooks'
 import { getAccountStatus } from 'client/services'
 import { FormName } from 'client/utils'
 
@@ -14,15 +14,10 @@ import './top-bar.scss'
 
 const TopBar = () => {
   const { pathname, search } = useLocation()
-  const { navigateTo } = usePage()
 
-  const {
-    authUser,
-    setRedirectQuestionId,
-    setAuthForm,
-    showAppNotifications,
-    setShowAppNotifications,
-  } = useAppContext()
+  const { navigateTo } = usePage()
+  const { authUser, showAppNotifications, setShowAppNotifications } = useAppContext()
+  const { setRedirectQuestionId, setAuthForm } = usePageStateContext()
 
   const accountStatus = getAccountStatus(authUser)
 

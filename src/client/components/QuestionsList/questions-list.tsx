@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 import { AppList, AppFlexContainer, AppFlexItem } from 'client/ui-building-blocks'
 import { IQuestion } from 'cat-shared/utils'
 import { QuestionModal } from 'client/components'
-import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { useModalDialogContext, usePage, usePageStateContext } from 'client/hooks'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
 import QuestionListItem from './question-list-item'
@@ -32,7 +32,7 @@ const QuestionsList = ({
 
   const { navigateTo } = usePage()
 
-  const { listActiveQuestionId, setBrowseQuestionsPageState } = useAppContext()
+  const { listActiveQuestionId, setBrowseQuestionsPageState } = usePageStateContext()
 
   const { showQuestionModal, toggleQuestionModal, closeAllModals } =
     useModalDialogContext()

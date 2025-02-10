@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, Filter, AppMsg } from 'cat-shared/utils'
 import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
-import { useAppContext } from 'client/hooks'
+import { usePageStateContext } from 'client/hooks'
 
 export type TGetQuestionsData = {
   count: number
@@ -27,7 +27,7 @@ type ReqParams = {
 }
 
 export default (args: Args) => {
-  const { browseQuestionsPageState } = useAppContext()
+  const { browseQuestionsPageState } = usePageStateContext()
 
   const getParams = (): ReqParams => {
     const { filter, category, search, pageNo } = browseQuestionsPageState

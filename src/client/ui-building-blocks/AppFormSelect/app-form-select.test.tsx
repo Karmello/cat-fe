@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 
-import { AppContextProvider } from 'client/hooks'
+import { AppContextProvider, PageStateContextProvider } from 'client/hooks'
 
 import AppFormSelect from './app-form-select'
 
@@ -45,12 +45,14 @@ describe('UI building blocks / AppFormSelect', () => {
     const handleChange = jest.fn()
     render(
       <AppContextProvider>
-        <AppFormSelect
-          label="Select"
-          value="option1"
-          options={options}
-          onChange={handleChange}
-        />
+        <PageStateContextProvider>
+          <AppFormSelect
+            label="Select"
+            value="option1"
+            options={options}
+            onChange={handleChange}
+          />
+        </PageStateContextProvider>
       </AppContextProvider>
     )
     const select = screen.getByTestId('app-form-select')

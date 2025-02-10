@@ -3,14 +3,15 @@ import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { AppButton, AppDivider, AppParagraph } from 'client/ui-building-blocks'
-import { useAppContext, usePage } from 'client/hooks'
+import { useAppContext, usePage, usePageStateContext } from 'client/hooks'
 import { FormName } from 'client/utils'
 
 const AuthInfo = () => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
 
-  const { authUser, authForm, setAuthForm } = useAppContext()
+  const { authUser } = useAppContext()
+  const { authForm, setAuthForm } = usePageStateContext()
   const { navigateTo } = usePage()
 
   const onRegisterBtnClick = useCallback(() => {

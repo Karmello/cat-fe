@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Filter, QUESTION_SEARCH_MAX_LENGTH } from 'cat-shared/utils'
 import { BrowseQuestionsFormValues } from 'client/utils'
-import { useAppContext } from 'client/hooks'
+import { usePageStateContext } from 'client/hooks'
 import { QuestionCategorySelect } from 'client/components'
 
 import {
@@ -35,7 +35,7 @@ const SearchForm = ({
 }: Props) => {
   const { t } = useTranslation()
 
-  const { setBrowseQuestionsPageState } = useAppContext()
+  const { setBrowseQuestionsPageState } = usePageStateContext()
 
   const {
     control,

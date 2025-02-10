@@ -9,6 +9,7 @@ import App from '../../../client/components/App/app'
 import {
   EnvContextProvider,
   AppContextProvider,
+  PageStateContextProvider,
   ModalDialogContextProvider,
 } from 'client/hooks'
 
@@ -33,9 +34,11 @@ export default (req: Request, res: Response) => {
         fullAccountPaymentLink={env.FULL_ACCOUNT_PAYMENT_LINK}
       >
         <AppContextProvider>
-          <ModalDialogContextProvider>
-            <App />
-          </ModalDialogContextProvider>
+          <PageStateContextProvider>
+            <ModalDialogContextProvider>
+              <App />
+            </ModalDialogContextProvider>
+          </PageStateContextProvider>
         </AppContextProvider>
       </EnvContextProvider>
     </StaticRouter>

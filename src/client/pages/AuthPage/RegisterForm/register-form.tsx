@@ -6,7 +6,7 @@ import isEmpty from 'lodash/isEmpty'
 
 import { Filter, ValidationErrorCode } from 'cat-shared/utils'
 import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
-import { useEnvContext, useAppContext, usePage } from 'client/hooks'
+import { useEnvContext, useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { useRegisterUser } from 'client/api'
 
 import {
@@ -43,16 +43,16 @@ const RegisterForm = () => {
   const [apiErrors, setApiErrors] = useState(null)
   const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)
 
+  const { setAuthUser } = useAppContext()
+  const { recaptchaSiteKey } = useEnvContext()
+  const { navigateTo } = usePage()
+
   const {
     setBrowseQuestionsPageState,
-    setAuthUser,
     setRedirectQuestionId,
     redirectQuestionId,
     setAuthForm,
-  } = useAppContext()
-
-  const { recaptchaSiteKey } = useEnvContext()
-  const { navigateTo } = usePage()
+  } = usePageStateContext()
 
   const form = useForm<RegisterFormValues, undefined, RegisterFormValues>({
     mode: 'onChange',

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
-import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+import { useModalDialogContext, usePage, usePageStateContext } from 'client/hooks'
 
 import {
   AppButton,
@@ -24,7 +24,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
   const { pathname } = useLocation()
 
   const { navigateTo, goToCleanRoute } = usePage()
-  const { setListActiveQuestionId } = useAppContext()
+  const { setListActiveQuestionId } = usePageStateContext()
   const { showDeleteQuestionModal, toggleDeleteQuestionModal } = useModalDialogContext()
 
   const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
