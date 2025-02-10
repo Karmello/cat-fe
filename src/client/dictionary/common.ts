@@ -34,6 +34,7 @@ export default {
       createAnAccount: 'Create an account',
       answer: 'Answer',
       ok: 'OK',
+      nextQuestion: 'Next question',
     },
     errors: {
       somethingWentWrong: 'Something went wrong !',

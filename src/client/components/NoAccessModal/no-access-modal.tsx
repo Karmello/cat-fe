@@ -98,7 +98,7 @@ const NoAccessModal = () => {
         </>
       }
       Actions={
-        <AppGroup gapSize="xsmall">
+        <AppGroup gapSize="xxsmall">
           <AppButton
             variant="outlined"
             size="small"

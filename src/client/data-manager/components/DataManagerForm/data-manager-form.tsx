@@ -28,7 +28,7 @@ export const DataManagerForm = ({
         <AppFlexItem flexGrow={1}>
           <AppFlexContainer alignItems="flex-end" columnGap="10px" rowGap="20px">
             <AppFlexItem flexGrow={1}>
-              <QuestionCategorySelect isLoading={isFetchingQuestionProposal} />
+              <QuestionCategorySelect isDisabled={isFetchingQuestionProposal} />
             </AppFlexItem>
             <AppFlexItem flexGrow={1}>
               <Controller

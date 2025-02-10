@@ -124,20 +124,29 @@ const RandomQuestionPage = () => {
       }}
     >
       <FormProvider {...form}>
-        <AppFlexContainer justifyContent="space-between" alignItems="flex-end">
-          <AppFlexItem>
+        <AppFlexContainer
+          flexWrap="wrap"
+          justifyContent="space-between"
+          alignItems="flex-end"
+          rowGap="25px"
+          columnGap="10px"
+        >
+          <AppFlexItem flexGrow={1}>
             <QuestionCategorySelect
               includeAnyCategory
-              isDisabled={isGettingIds}
+              isDisabled={
+                isGettingIds || isQuestionBeingFetched || isQuestionBeingSubmitted
+              }
               onChange={onCategoryChange}
             />
           </AppFlexItem>
-          <AppFlexItem>
+          <AppFlexItem flexGrow={1}>
             <AppButton
               data-testid="question-nav-next"
               id="question-nav-next"
               variant="outlined"
-              text={t('common.buttons.next')}
+              position="right"
+              text={t('common.buttons.nextQuestion')}
               iconName="CHEVRON_RIGHT"
               iconPosition="right"
               onClick={onNextBtnClick}
