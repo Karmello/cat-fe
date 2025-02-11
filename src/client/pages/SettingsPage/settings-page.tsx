@@ -103,13 +103,18 @@ const SettingsPage = () => {
     >
       <AppFlexContainer rowGap="25px">
         <AppFlexItem flexGrow={1}>
-          <AppFlexContainer rowGap="5px" columnGap="5px">
+          <AppFlexContainer
+            flexWrap="nowrap"
+            rowGap="5px"
+            columnGap="5px"
+            verticalOnMobile
+          >
             {menuItems.map((item, i) => {
               if (item.hide) {
                 return null
               }
               return (
-                <AppFlexItem key={i} flexGrow={1} flexBasis="30%" maxWidth="300px">
+                <AppFlexItem key={i}>
                   <AppButton
                     variant={i + 1 === tabNo ? 'success' : 'outlined'}
                     text={item.label}
