@@ -42,7 +42,7 @@ const AppNotifications = ({ children = null }: Props) => {
     >
       <AppDivider size="xxsmall" />
       <AppHeader
-        text="You activity"
+        text="Your activity"
         size="small"
         centered
         marginBottom="xxsmall"
