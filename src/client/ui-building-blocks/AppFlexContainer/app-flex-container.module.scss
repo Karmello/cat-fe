@@ -2,6 +2,15 @@
 
 .appFlexContainer {
   display: flex;
+
+  @media only screen and (max-width: $breakpoint-1) {
+    &.verticalOnMobile {
+      flex-direction: column !important;
+      > * {
+        width: 100% !important;
+      }
+    }
+  }
 }
 
 .appFlexContainer.border {

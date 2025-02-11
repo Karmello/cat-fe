@@ -20,6 +20,7 @@ type Props = {
   rowGap?: string
   border?: boolean
   maxWidth?: string
+  verticalOnMobile?: boolean
 }
 
 const AppFlexContainer = ({
@@ -33,11 +34,16 @@ const AppFlexContainer = ({
   rowGap = '0px',
   border = false,
   maxWidth = 'initial',
+  verticalOnMobile = false,
 }: Props) => {
   return (
     <div
       data-testid={dataTestId}
-      className={classNames(styles.appFlexContainer, border && styles.border)}
+      className={classNames(
+        styles.appFlexContainer,
+        border && styles.border,
+        verticalOnMobile && styles.verticalOnMobile
+      )}
       style={{
         flexFlow,
         flexWrap,

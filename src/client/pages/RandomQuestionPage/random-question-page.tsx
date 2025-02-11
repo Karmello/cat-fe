@@ -108,10 +108,20 @@ const RandomQuestionPage = () => {
     randomIdsData,
   ])
 
-  const onCategoryChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setRandomizerCategory(e.target.value)
-    setTimeout(fetchRandomIds)
-  }
+  const renderCategorySelect = useMemo(() => {
+    const onCategoryChange = (e: ChangeEvent<HTMLInputElement>) => {
+      if (isQuestionBeingFetched) return
+      setRandomizerCategory(e.target.value)
+      setTimeout(fetchRandomIds)
+    }
+    return (
+      <QuestionCategorySelect
+        includeAnyCategory
+        isDisabled={isGettingIds || isQuestionBeingSubmitted}
+        onChange={onCategoryChange}
+      />
+    )
+  }, [isGettingIds, isQuestionBeingSubmitted])
 
   return (
     <AppSegment
@@ -134,22 +144,14 @@ const RandomQuestionPage = () => {
     >
       <FormProvider {...form}>
         <AppFlexContainer
-          flexWrap="wrap"
           justifyContent="space-between"
           alignItems="flex-end"
-          rowGap="25px"
+          rowGap="30px"
           columnGap="10px"
+          verticalOnMobile
         >
-          <AppFlexItem flexGrow={1}>
-            <QuestionCategorySelect
-              includeAnyCategory
-              isDisabled={
-                isGettingIds || isQuestionBeingFetched || isQuestionBeingSubmitted
-              }
-              onChange={onCategoryChange}
-            />
-          </AppFlexItem>
-          <AppFlexItem flexGrow={1}>
+          <AppFlexItem minWidth="225px">{renderCategorySelect}</AppFlexItem>
+          <AppFlexItem>
             <AppButton
               data-testid="question-nav-next"
               id="question-nav-next"
@@ -163,6 +165,7 @@ const RandomQuestionPage = () => {
                 isGettingIds || isQuestionBeingSubmitted || !randomIdsData?.data.length
               }
               loading={isQuestionBeingFetched}
+              fullWidth
             />
           </AppFlexItem>
         </AppFlexContainer>

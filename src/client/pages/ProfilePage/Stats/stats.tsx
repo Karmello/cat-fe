@@ -34,6 +34,8 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
 
   const { data: questionCategories } = useGetQuestionCategories({})
 
+  const { questionsTotal, questionsByUser, answersStats } = data?.data.count || {}
+
   const accountStatus = getAccountStatus(authUser)
 
   const onUserQuestionsClick = () => {
@@ -57,20 +59,20 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
     return obj
   }, [questionCategories])
 
-  const allAnswersCount = data?.data.count.answersStats
+  const allAnswersCount = answersStats
     .map(stat => stat.count)
     .reduce((prevCount, currentCount) => {
       return prevCount + currentCount
     }, 0)
 
-  const correctAnswersCount = data?.data.count.answersStats
+  const correctAnswersCount = answersStats
     .map(stat => stat.correctCount)
     .reduce((prevCount, currentCount) => {
       return prevCount + currentCount
     }, 0)
 
   const maxAnswersPerCategoryCount = Math.max(
-    ...(data?.data.count.answersStats.map(stat => stat.count) || [])
+    ...(answersStats.map(stat => stat.count) || [])
   )
 
   const items = [
@@ -99,21 +101,22 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
           count: allAnswersCount,
           dictPath: 'profilePage.stats.allAnswer',
           formatValue: (count: number) =>
-            `${((count / data.data.count.questionsTotal) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
+            `${((count / questionsTotal) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
         },
       ]
     )
   }
 
-  if (data?.data.count.questionsByUser > 0) {
+  if (questionsByUser > 0) {
     items.push({
-      count: data?.data.count.questionsByUser,
+      count: questionsByUser,
       dictPath: 'profilePage.stats.question',
       formatValue: (count: number) => formatNumber(count),
     })
   }
 
-  const displayGoToQuestionsButton = isProfileUserAuthUser && isAccountFull(accountStatus)
+  const displayGoToQuestionsButton =
+    questionsByUser && isProfileUserAuthUser && isAccountFull(accountStatus)
 
   const sortAnswerStats = (a, b) =>
     b.count - a.count ||
@@ -165,14 +168,12 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
           />
         </>
       ) : null}
-      {data.data.count.answersStats.length > 0 ? (
+      {answersStats.length > 0 ? (
         <>
           <AppDivider size="large" />
           <AppSegment headerProps={{ text: 'Results by categories' }}>
             <AppFlexContainer flexFlow="column" rowGap="7px">
-              {QUESTION_CATEGORIES
-                ? data.data.count.answersStats.sort(sortAnswerStats).map(Row)
-                : null}
+              {QUESTION_CATEGORIES ? answersStats.sort(sortAnswerStats).map(Row) : null}
             </AppFlexContainer>
           </AppSegment>
         </>

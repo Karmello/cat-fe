@@ -64,7 +64,7 @@ const Badge = ({ data }: TGetUserData) => {
         color="secondary"
       />
       <AppDivider size="xxsmall" />
-      <AppPopup text={countryLabel}>
+      <AppPopup text={countryLabel} position="top left">
         <AppImage src={src} />
       </AppPopup>
     </>
