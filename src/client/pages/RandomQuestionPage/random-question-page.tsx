@@ -81,12 +81,15 @@ const RandomQuestionPage = () => {
   } = useQuestion(questionId)
 
   const onNextBtnClick = useCallback(() => {
+    if (isQuestionBeingFetched) {
+      return
+    }
     if (!isSubmitQuestionFormDirty) {
       setRandomQuestionIndex(randomQuestionIndex + 1)
     } else {
       toggleSubmitQuestionModal(true)
     }
-  }, [isSubmitQuestionFormDirty, randomQuestionIndex])
+  }, [isQuestionBeingFetched, isSubmitQuestionFormDirty, randomQuestionIndex])
 
   const renderQuestion = useMemo(() => {
     if (!isGettingIds && !randomIdsData?.data.length) {

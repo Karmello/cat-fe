@@ -25,7 +25,7 @@ export default {
       },
       reportQuestion: {
         header: 'Report question',
-        description: 'What is the reason you are reporting this query ?',
+        description: 'What is the reason you are reporting this question ?',
         reasons: {
           [ReportReason.BadContent]: 'It has got an inappropriate content',
           [ReportReason.Duplicate]: 'It is a duplicate',

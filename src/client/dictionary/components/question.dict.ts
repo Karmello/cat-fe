@@ -10,10 +10,10 @@ export default {
     },
     contextMenu: {
       items: {
-        copyLink: 'Copy link',
-        openInNewTab: 'Open in new tab',
-        report: 'Report',
-        delete: 'Delete',
+        copyLink: 'Copy question link',
+        openInNewTab: 'Open question in a new tab',
+        report: 'Report question',
+        delete: 'Delete question',
       },
       msgs: {
         linkCopied: 'Link copied to clipboard',

@@ -171,7 +171,7 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
       {answersStats.length > 0 ? (
         <>
           <AppDivider size="large" />
-          <AppSegment headerProps={{ text: 'Results by categories' }}>
+          <AppSegment headerProps={{ text: 'Your results by category' }}>
             <AppFlexContainer flexFlow="column" rowGap="7px">
               {QUESTION_CATEGORIES ? answersStats.sort(sortAnswerStats).map(Row) : null}
             </AppFlexContainer>

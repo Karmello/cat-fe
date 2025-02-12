@@ -2,12 +2,18 @@ import { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { IQuestion, QuestionType } from 'cat-shared/utils'
+import { Filter, IQuestion, QuestionType } from 'cat-shared/utils'
 import { AppSegment } from 'client/ui-building-blocks'
 import { CreateQuestionFormValues } from 'client/utils'
 import { QuestionModal } from 'client/components'
 import { useCreateQuestion } from 'client/api'
-import { useAppContext, useModalDialogContext, usePage } from 'client/hooks'
+
+import {
+  useAppContext,
+  usePageStateContext,
+  useModalDialogContext,
+  usePage,
+} from 'client/hooks'
 
 import {
   displaySnackBar,
@@ -29,6 +35,7 @@ const CreateQuestionPage = () => {
   const [activeView, setActiveView] = useState<View>('FORM')
 
   const { navigateTo } = usePage()
+  const { setBrowseQuestionsPageState } = usePageStateContext()
   const { showQuestionModal, toggleNoAccessModal } = useModalDialogContext()
   const { authUser } = useAppContext()
 
@@ -64,7 +71,13 @@ const CreateQuestionPage = () => {
       const payload = createQuestionFormValuesToBody(values)
       return createQuestion(payload as IQuestion)
         .then(data => {
-          navigateTo({ path: '/create', query: { _id: data.question._id.toString() } })
+          setBrowseQuestionsPageState(state => ({
+            ...state,
+            filter: Filter.Created,
+            category: 'any',
+            search: '',
+          }))
+          navigateTo({ path: '/browse' })
           if (data?.msg) {
             displaySnackBar(data.msg)
           }

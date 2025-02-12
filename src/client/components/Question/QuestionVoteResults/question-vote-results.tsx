@@ -8,6 +8,7 @@ import {
   AppDivider,
   AppHeader,
   AppMessageBox,
+  AppSegment,
 } from 'client/ui-building-blocks'
 
 import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-item'
@@ -67,26 +68,35 @@ export const QuestionVoteResults = ({ question }: Props) => {
           />
         }
       />
-      <AppDivider />
-      {statsData
-        .sort((a, b) => b.votes - a.votes)
-        .map((item, i) => {
-          const votesCount = item.votes > 0 ? `${item.votes}x` : '-'
+      <AppDivider size="large" />
+      <AppSegment
+        headerProps={{
+          text: 'History of selected answers',
+          size: 'small',
+          marginBottom: 'small',
+        }}
+        disableHeaderOnClickScroll
+      >
+        {statsData
+          .sort((a, b) => b.votes - a.votes)
+          .map((item, i) => {
+            const votesCount = item.votes > 0 ? `${item.votes}x` : '-'
 
-          return (
-            <AnswersListItem
-              key={i}
-              last={i === statsData.length - 1}
-              marked={i < statsData.length && item.didAuthUserVote}
-              content={question.options[item.no - 1]}
-              count={{
-                item: votesCount,
-                percentage: statsData[i].percentage,
-                total: (totalVotesNum || 0) + 'x',
-              }}
-            />
-          )
-        })}
+            return (
+              <AnswersListItem
+                key={i}
+                last={i === statsData.length - 1}
+                marked={i < statsData.length && item.didAuthUserVote}
+                content={question.options[item.no - 1]}
+                count={{
+                  item: votesCount,
+                  percentage: statsData[i].percentage,
+                  total: (totalVotesNum || 0) + 'x',
+                }}
+              />
+            )
+          })}
+      </AppSegment>
     </>
   )
 }

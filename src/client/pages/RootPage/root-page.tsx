@@ -137,6 +137,13 @@ const RootPage = () => {
   }, [pathname])
 
   useEffect(() => {
+    const { questionId } = qs.parse(search.substring(1))
+    if (questionId) {
+      navigateTo({ path: pathname })
+    }
+  }, [pathname])
+
+  useEffect(() => {
     const valid = checkQueryParams(pathname, search)
     if (valid) {
       const { _id, questionId } = qs.parse(search.substring(1))

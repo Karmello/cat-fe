@@ -1,10 +1,9 @@
 import { MouseEvent, ReactNode } from 'react'
 import classNames from 'classnames'
 
-import { Size } from '../types'
-
 import AppHeader, { AppHeaderProps } from '../AppHeader/app-header'
 import AppDivider from '../AppDivider/app-divider'
+import { type Size } from '../types'
 
 import styles from './app-segment.module.scss'
 
@@ -14,6 +13,7 @@ type AppSegmentProps = {
   centered?: boolean
   marginBottom?: Size | boolean
   headerProps?: AppHeaderProps
+  disableHeaderOnClickScroll?: boolean
 }
 
 const AppSegment = (props: AppSegmentProps) => {
@@ -23,9 +23,13 @@ const AppSegment = (props: AppSegmentProps) => {
     centered = false,
     marginBottom = 'large',
     headerProps,
+    disableHeaderOnClickScroll = false,
   } = props
 
   const onClick = (e: MouseEvent<HTMLSpanElement>) => {
+    if (disableHeaderOnClickScroll) {
+      return
+    }
     window.scrollTo({
       top: window.scrollY + e.currentTarget.getBoundingClientRect().top - 10,
       behavior: 'smooth',

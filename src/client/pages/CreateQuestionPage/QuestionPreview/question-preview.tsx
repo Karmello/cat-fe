@@ -52,7 +52,7 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props)
     <>
       <Question question={question} previewMode />
       <AppDivider size="large" />
-      <AppGroup size="small" fullWidth="mobile" position="right">
+      <AppGroup size="small" fullWidth="mobile" position="right" gapSize="xxsmall">
         <AppButton
           variant="outlined"
           text={t('common.buttons.cancel')}
