@@ -2,14 +2,9 @@
   .progress {
     left: 0 !important;
     padding-left: 10px;
-    color: var(--dark-text-color) !important;
+    color: var(--text-color) !important;
     font-size: var(--font-small) !important;
     letter-spacing: 1px;
-  }
-
-  .ui.progress.success .bar,
-  .bar {
-    background-color: var(--success) !important;
   }
 
   .ui.progress .bar {
@@ -26,6 +21,20 @@
     .bar {
       background: transparent !important;
       width: 45px !important;
+    }
+  }
+
+  &.light {
+    .ui.progress.success .bar,
+    .bar {
+      background-color: var(--success) !important;
+    }
+  }
+
+  &.dark {
+    .ui.progress.success .bar,
+    .bar {
+      background-color: var(--info) !important;
     }
   }
 }

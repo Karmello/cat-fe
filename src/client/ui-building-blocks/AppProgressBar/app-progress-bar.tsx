@@ -1,6 +1,8 @@
 import classNames from 'classnames'
 
 import { Progress } from 'client/semantic-imports'
+import { getLocalLastUserConfig } from 'client/services'
+import { DEFAULT_THEME } from 'client/utils'
 
 import AppParagraph from '../AppParagraph/app-paragraph'
 
@@ -14,8 +16,16 @@ type Props = {
 }
 
 const AppProgressBar = ({ total = 0, value = 0, label = '', loading = false }: Props) => {
+  const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   return (
-    <div className={classNames('appProgressBar', value === 0 && 'noBackground')}>
+    <div
+      className={classNames(
+        'appProgressBar',
+        value === 0 && 'noBackground',
+        currentTheme
+      )}
+    >
       {label ? <AppParagraph size="small" text={label} marginBottom="xxsmall" /> : null}
       <Progress
         total={total}
