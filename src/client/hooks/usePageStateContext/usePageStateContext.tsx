@@ -53,7 +53,7 @@ export const PageStateContextProvider = ({ children }: Props) => {
   const [browseQuestionsPageState, setBrowseQuestionsPageState] =
     useState<BrowseQuestionsPageState>({
       pageNo: 1,
-      filter: Filter.NotAnswered,
+      filter: Filter.Answered,
       category: 'any',
       search: '',
     })

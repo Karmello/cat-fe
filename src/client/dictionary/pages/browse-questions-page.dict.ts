@@ -7,11 +7,9 @@ export default {
       filter: {
         label: 'Status',
         options: {
-          [Filter.All]: 'All',
-          [Filter.Created]: 'My questions',
+          [Filter.Created]: 'Created',
           [Filter.Answered]: 'Answered',
-          [Filter.NotAnswered]: 'Waiting',
-          [Filter.Followed]: 'My follows',
+          [Filter.Followed]: 'Followed',
         },
       },
       category: {

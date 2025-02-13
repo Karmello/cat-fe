@@ -25,18 +25,15 @@ const BrowseQuestionsPage = () => {
   const form = useForm<BrowseQuestionsFormValues>({
     mode: 'onChange',
     defaultValues: {
-      filter: Filter.NotAnswered,
+      filter: Filter.Answered,
       category: 'any',
       search: '',
     },
   })
 
-  const singleStatusOption = !(isAccountFull(accountStatus) && filter !== Filter.All)
+  const disableSearchForm = !isAccountFull(accountStatus)
 
   useEffect(() => {
-    if (singleStatusOption) {
-      setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.All }))
-    }
     form.reset({ filter, category, search }, { keepDefaultValues: true })
     return () => {
       setBrowseQuestionsPageState(state => ({ ...state, pageNo: 1 }))
@@ -61,8 +58,10 @@ const BrowseQuestionsPage = () => {
   })
 
   useLayoutEffect(() => {
-    refetch()
-  }, [refetch])
+    if (!disableSearchForm) {
+      refetch()
+    }
+  }, [refetch, disableSearchForm])
 
   const onSubmitClick = () => {
     setBrowseQuestionsPageState(state => ({ ...state, pageNo: 1 }))
@@ -99,16 +98,16 @@ const BrowseQuestionsPage = () => {
         <SearchForm
           activePage={pageNo}
           totalPages={Math.ceil(data?.count / READ_QUESTIONS_MAX) || 1}
-          isLoading={isLoading || isFetching}
+          isLoading={isFetching}
           onPageChange={onPageChange}
           onSubmitClick={onSubmitClick}
-          singleStatusOption={singleStatusOption}
+          disabled={disableSearchForm}
         />
       </AppSegment>
       <QuestionsList
         questionsData={data}
         title={title}
-        isLoading={isLoading}
+        isLoading={false}
         isFetching={isFetching}
         pageSize={READ_QUESTIONS_MAX}
         activePage={pageNo}

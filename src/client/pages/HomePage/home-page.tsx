@@ -57,7 +57,7 @@ const HomePage = () => {
     const onLatestSurveysClick = () => {
       setBrowseQuestionsPageState(state => ({
         ...state,
-        filter: authUser ? Filter.NotAnswered : Filter.All,
+        filter: Filter.Answered,
         category: 'any',
         search: '',
         pageNo: 1,

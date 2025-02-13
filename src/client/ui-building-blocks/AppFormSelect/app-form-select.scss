@@ -9,15 +9,17 @@
 
   .ui.selection.dropdown {
     width: 100%;
-    min-height: var(--ctrl-height-medium);
+    min-height: var(--ctrl-height-medium) !important;
+    height: var(--ctrl-height-medium) !important;
     background: var(--form-ctrl-bg-color);
     border: var(--border-width-medium) solid var(--border-color) !important;
     border-radius: var(--border-radius-small);
+    padding: 12.5px 30px 11px 14px;
 
     .text {
       font-size: var(--font-medium);
       font-weight: normal;
-      line-height: var(--form-ctrl-line-height);
+      line-height: var(--form-ctrl-line-height) !important;
       letter-spacing: var(--form-ctrl-letter-spacing);
       color: var(--dark-text-color);
     }

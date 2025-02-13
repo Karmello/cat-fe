@@ -4,6 +4,10 @@ import { ApiUrlPath, X_AUTH_TOKEN, AppMsg } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 export type TGetRandomQuestionIdsData = {
+  count: {
+    total: number
+    notAnsweredTotal: number
+  }
   data: string[]
 }
 

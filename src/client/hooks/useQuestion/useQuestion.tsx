@@ -10,7 +10,7 @@ type ReturnObj = {
   isQuestionBeingFetched: boolean
   isQuestionBeingSubmitted: boolean
   isQuestionError: boolean
-  handleQuestionSubmission: (formValues: QuestionSubmitFormValues) => void
+  handleQuestionSubmission: (formValues: QuestionSubmitFormValues) => Promise<unknown>
 }
 
 export const useQuestion = (id: string): ReturnObj => {
@@ -38,14 +38,24 @@ export const useQuestion = (id: string): ReturnObj => {
 
   const question = data?.data?.[0] || null
 
-  const handleQuestionSubmission = async (formValues: QuestionSubmitFormValues) => {
-    setIsQuestionBeingSubmitted(true)
-    await createAnswer({ questionId: id, formValues })
-    const res = await fetchQuestion()
-    if (res.isError) {
-      handleFetchQuestionError(res.error)
-    }
-    setIsQuestionBeingSubmitted(false)
+  const handleQuestionSubmission = (
+    formValues: QuestionSubmitFormValues
+  ): Promise<unknown> => {
+    return new Promise((resolve, reject) => {
+      const run = async () => {
+        setIsQuestionBeingSubmitted(true)
+        await createAnswer({ questionId: id, formValues })
+        const res = await fetchQuestion()
+        setIsQuestionBeingSubmitted(false)
+        if (res.isError) {
+          handleFetchQuestionError(res.error)
+          reject(res.error)
+        } else {
+          resolve(res)
+        }
+      }
+      run()
+    })
   }
 
   const handleFetchQuestionError = err => {

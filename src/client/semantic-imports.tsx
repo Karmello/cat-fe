@@ -15,6 +15,7 @@ export { default as Message } from 'semantic-ui-react/dist/commonjs/collections/
 export { default as Modal } from 'semantic-ui-react/dist/commonjs/modules/Modal/Modal'
 export { default as Placeholder } from 'semantic-ui-react/dist/commonjs/elements/Placeholder/Placeholder'
 export { default as Popup } from 'semantic-ui-react/dist/commonjs/modules/Popup/Popup'
+export { default as Progress } from 'semantic-ui-react/dist/commonjs/modules/Progress/Progress'
 export { default as Segment } from 'semantic-ui-react/dist/commonjs/elements/Segment/Segment'
 export { default as Statistic } from 'semantic-ui-react/dist/commonjs/views/Statistic/Statistic'
 export { default as Table } from 'semantic-ui-react/dist/commonjs/collections/Table/Table'

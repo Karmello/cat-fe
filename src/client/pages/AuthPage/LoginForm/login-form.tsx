@@ -43,7 +43,7 @@ const LoginForm = () => {
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
 
       if (data.user.config.confirmed) {
-        setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.NotAnswered }))
+        setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.Answered }))
       }
 
       setAuthUser(data.user)

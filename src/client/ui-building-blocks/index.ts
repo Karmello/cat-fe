@@ -28,6 +28,7 @@ export { default as AppNotifications } from './AppNotifications/app-notification
 export { default as AppParagraph } from './AppParagraph/app-paragraph'
 export { default as AppPlaceHolder } from './AppPlaceHolder/app-place-holder'
 export { default as AppPopup } from './AppPopup/app-popup'
+export { default as AppProgressBar } from './AppProgressBar/app-progress-bar'
 export { default as AppSegment } from './AppSegment/app-segment'
 export { default as AppSnackBar } from './AppSnackBar/app-snack-bar'
 export { default as AppTable } from './AppTable/app-table'

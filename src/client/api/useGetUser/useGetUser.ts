@@ -24,10 +24,14 @@ type TError = {
   msg: AppMsg
 }
 
-export default () => {
+type TArgs = {
+  userId: string
+}
+
+export default (args?: TArgs) => {
   const { search } = useLocation()
 
-  const { _id } = qs.parse(search.substring(1))
+  const _id = args?.userId || qs.parse(search.substring(1))._id
 
   const getUser = async () => {
     const token = getLocalAuthUser().token

@@ -44,6 +44,7 @@ html[data-theme='light'] {
   --item-hover-bg-color: #{$yellow};
   --item-selected-bg-color: var(--light-bg-color);
   --context-menu-hover-bg-color: black;
+  --progress-bar-bg-color: #{$light-gray};
 
   // text
   --text-color: var(--dark-text-color);
@@ -66,6 +67,7 @@ html[data-theme='dark'] {
   --item-hover-bg-color: black;
   --item-selected-bg-color: var(--light-bg-color);
   --context-menu-hover-bg-color: #{$light-gray};
+  --progress-bar-bg-color: #{$black};
 
   // text
   --text-color: var(--light-text-color);

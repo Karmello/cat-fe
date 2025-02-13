@@ -20,7 +20,7 @@ type Props = {
   activePage: number
   totalPages: number
   isLoading: boolean
-  singleStatusOption: boolean
+  disabled: boolean
   onPageChange: (pageNo: number) => void
   onSubmitClick: (data: BrowseQuestionsFormValues) => void
 }
@@ -29,7 +29,7 @@ const SearchForm = ({
   activePage,
   totalPages,
   isLoading = false,
-  singleStatusOption = false,
+  disabled = false,
   onPageChange,
   onSubmitClick,
 }: Props) => {
@@ -50,14 +50,12 @@ const SearchForm = ({
   }
 
   const onResetClick = () => {
-    setValue('filter', singleStatusOption ? Filter.All : Filter.NotAnswered, {
-      shouldDirty: true,
-    })
+    setValue('filter', Filter.Answered, { shouldDirty: true })
     setValue('category', 'any', { shouldDirty: true })
     setValue('search', '', { shouldDirty: true })
     setBrowseQuestionsPageState(state => ({
       ...state,
-      filter: Filter.NotAnswered,
+      filter: Filter.Answered,
       category: 'any',
       search: '',
     }))
@@ -72,16 +70,12 @@ const SearchForm = ({
 
   const FILTER_OPTIONS = useMemo(() => {
     const labels = t('browseQuestionsPage.fields.filter.options', { returnObjects: true })
-    if (singleStatusOption) {
-      return [{ value: Filter.All, text: labels[Filter.All] }]
-    }
     return [
-      { value: Filter.NotAnswered, text: labels[Filter.NotAnswered] },
       { value: Filter.Answered, text: labels[Filter.Answered] },
       { value: Filter.Created, text: labels[Filter.Created] },
       { value: Filter.Followed, text: labels[Filter.Followed] },
     ]
-  }, [singleStatusOption, t])
+  }, [t])
 
   return (
     <AppForm
@@ -110,14 +104,14 @@ const SearchForm = ({
                     updatePageStateOnChange('filter', e.target.value as string)
                     onChange(e)
                   }}
-                  disabled={isLoading || FILTER_OPTIONS.length === 1}
+                  disabled={disabled || isLoading || FILTER_OPTIONS.length === 1}
                 />
               )
             }}
           />
           <QuestionCategorySelect
             includeAnyCategory
-            isDisabled={isLoading}
+            isDisabled={disabled || isLoading}
             onChange={e => {
               updatePageStateOnChange('category', e.target.value as string)
             }}
@@ -138,7 +132,7 @@ const SearchForm = ({
                 placeholder={t('browseQuestionsPage.fields.search.placeholder')}
                 maxLength={QUESTION_SEARCH_MAX_LENGTH}
                 onClearText={onSearchClearClick}
-                disabled={isLoading}
+                disabled={disabled || isLoading}
               />
             )
           }}
@@ -150,6 +144,7 @@ const SearchForm = ({
           variant="info"
           text={t('common.buttons.search')}
           loading={isLoading}
+          disabled={disabled}
         />
         <AppButton
           variant="blank"
