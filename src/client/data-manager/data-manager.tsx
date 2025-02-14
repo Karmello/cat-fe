@@ -14,6 +14,8 @@ import {
   AppButton,
   AppTable,
   AppLoader,
+  AppFlexContainer,
+  AppFlexItem,
 } from 'client/ui-building-blocks'
 
 import {
@@ -102,6 +104,10 @@ export const DataManager = () => {
     })
   }
 
+  const onCheckBtnClick = (text: string) => () => {
+    window.open(`https://google.com/search?q=${text}`, '_blank')
+  }
+
   const mapValue = useCallback(
     (rowData: IQuestion, colName: string) => {
       const cellValue = rowData[colName]
@@ -125,7 +131,20 @@ export const DataManager = () => {
           </ul>
         )
       } else if (colName === TABLE_COLUMNS[6]) {
-        return <AcceptButton question={rowData} disabled={isFetchingQuestionProposal} />
+        return (
+          <AppFlexContainer justifyContent="center" rowGap="7px" columnGap="7px">
+            <AppFlexItem>
+              <AppButton
+                text="Check"
+                variant="outlined"
+                onClick={onCheckBtnClick(rowData.text)}
+              />
+            </AppFlexItem>
+            <AppFlexItem>
+              <AcceptButton question={rowData} disabled={isFetchingQuestionProposal} />
+            </AppFlexItem>
+          </AppFlexContainer>
+        )
       } else {
         return <>{cellValue}</>
       }
