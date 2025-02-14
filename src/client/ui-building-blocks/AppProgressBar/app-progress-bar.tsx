@@ -13,9 +13,18 @@ type Props = {
   value: number
   label?: string
   loading?: boolean
+  progress?: 'percent' | 'ratio'
+  indicating?: boolean
 }
 
-const AppProgressBar = ({ total = 0, value = 0, label = '', loading = false }: Props) => {
+const AppProgressBar = ({
+  total = 0,
+  value = 0,
+  label = '',
+  loading = false,
+  progress = 'ratio',
+  indicating,
+}: Props) => {
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
@@ -30,10 +39,11 @@ const AppProgressBar = ({ total = 0, value = 0, label = '', loading = false }: P
       <Progress
         total={total}
         value={value}
-        progress={loading ? false : 'ratio'}
-        indicating={total !== value}
+        progress={loading ? false : progress}
+        indicating={indicating !== undefined ? indicating : total !== value}
         success={total > 0 && total === value}
         size="large"
+        precision={progress === 'percent' ? 1 : undefined}
       />
     </div>
   )

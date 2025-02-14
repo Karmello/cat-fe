@@ -119,8 +119,8 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
     questionsByUser && isProfileUserAuthUser && isAccountFull(accountStatus)
 
   const sortAnswerStats = (a, b) =>
+    b.correctCount / b.count - a.correctCount / a.count ||
     b.count - a.count ||
-    b.correctCount - a.correctCount ||
     QUESTION_CATEGORIES[a.category].text.localeCompare(
       QUESTION_CATEGORIES[b.category].text
     )
@@ -137,10 +137,10 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
       <AppFlexItem>
         <AppParagraph
           size="small"
-          text={`${QUESTION_CATEGORIES[category].text} (${count} in total, ${correctCount} correct)`}
+          text={`${QUESTION_CATEGORIES[category].text} (${correctCount}/${count})`}
         />
       </AppFlexItem>
-      <AppFlexItem key={i} width={`calc(100% * (${count / maxAnswersPerCategoryCount}))`}>
+      <AppFlexItem key={i} width="100%">
         <CategoryStatRow count={count} correctCount={correctCount} />
         <AppDivider size="xsmall" />
       </AppFlexItem>
