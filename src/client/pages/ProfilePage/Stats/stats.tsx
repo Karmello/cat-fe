@@ -1,24 +1,20 @@
-import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
   AppFlexContainer,
   AppFlexItem,
   AppDivider,
-  AppParagraph,
-  AppSegment,
   AppButton,
-  AppProgressBar,
 } from 'client/ui-building-blocks'
 
 import { Filter } from 'cat-shared/utils'
-import { useGetQuestionCategories } from 'client/api'
 import { formatNumber } from 'client/helpers'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { type TGetUserData } from 'client/api/useGetUser/useGetUser'
 
 import Stat from './Stat/stat'
+import ResultsByCategory from './ResultsByCategory/results-by-category'
 
 type Props = {
   data: TGetUserData
@@ -26,13 +22,11 @@ type Props = {
 }
 
 const Stats = ({ data, isProfileUserAuthUser }: Props) => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
 
   const { authUser } = useAppContext()
   const { setBrowseQuestionsPageState } = usePageStateContext()
   const { navigateTo } = usePage()
-
-  const { data: questionCategories } = useGetQuestionCategories({})
 
   const { questionsTotal, questionsByUser, answersStats } = data?.data.count || {}
 
@@ -47,17 +41,6 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
     }))
     navigateTo({ path: '/browse' })
   }
-
-  const QUESTION_CATEGORIES = useMemo(() => {
-    if (!questionCategories) {
-      return null
-    }
-    const obj = {}
-    questionCategories[i18n.language.toLowerCase()].forEach(c => {
-      obj[c.key] = c
-    })
-    return obj
-  }, [questionCategories])
 
   const allAnswersCount = answersStats
     .map(stat => stat.count)
@@ -114,40 +97,6 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
   const displayGoToQuestionsButton =
     questionsByUser && isProfileUserAuthUser && isAccountFull(accountStatus)
 
-  const sortAnswerStats = (a, b) =>
-    b.correctCount / b.count - a.correctCount / a.count ||
-    b.count - a.count ||
-    QUESTION_CATEGORIES[a.category].text.localeCompare(
-      QUESTION_CATEGORIES[b.category].text
-    )
-
-  const Row = (
-    {
-      category,
-      count,
-      correctCount,
-    }: { category: string; count: number; correctCount: number },
-    i: number
-  ) => (
-    <>
-      <AppFlexItem>
-        <AppParagraph
-          size="small"
-          text={`${QUESTION_CATEGORIES[category].text} (${correctCount}/${count})`}
-        />
-      </AppFlexItem>
-      <AppFlexItem key={i} width="100%">
-        <AppProgressBar
-          total={count}
-          value={correctCount}
-          progress="percent"
-          indicating={false}
-        />
-        <AppDivider size="xsmall" />
-      </AppFlexItem>
-    </>
-  )
-
   return (
     <>
       <AppDivider border size="large" />
@@ -169,16 +118,7 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
           />
         </>
       ) : null}
-      {answersStats.length > 0 ? (
-        <>
-          <AppDivider size="large" />
-          <AppSegment headerProps={{ text: 'Your results by category' }}>
-            <AppFlexContainer flexFlow="column" rowGap="7px">
-              {QUESTION_CATEGORIES ? answersStats.sort(sortAnswerStats).map(Row) : null}
-            </AppFlexContainer>
-          </AppSegment>
-        </>
-      ) : null}
+      <ResultsByCategory getUserData={data} />
     </>
   )
 }

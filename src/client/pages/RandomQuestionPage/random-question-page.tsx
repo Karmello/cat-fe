@@ -62,6 +62,7 @@ const RandomQuestionPage = () => {
   )
 
   const onCategoryChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    window.scrollTo(0, 0)
     setRandomizerCategory(e.target.value)
     setTimeout(fetchRandomQuestion)
   }, [])

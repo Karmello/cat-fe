@@ -22,6 +22,7 @@ export const RandomizerSummary = ({ userId, categoryId }: Props) => {
   } = useGetUser({ userId })
 
   useEffect(() => {
+    window.scrollTo(0, 0)
     fetchUser()
   }, [])
 

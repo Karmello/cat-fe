@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
@@ -31,7 +31,7 @@ const ProfilePage = () => {
 
   const { data: profilePageData, refetch, isError, isLoading, isFetching } = useGetUser()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (pathname === '/profile') {
       const { _id } = qs.parse(search.substring(1))
       if (_id) {
