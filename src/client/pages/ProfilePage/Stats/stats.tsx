@@ -8,8 +8,10 @@ import {
   AppParagraph,
   AppSegment,
   AppButton,
+  AppProgressBar,
 } from 'client/ui-building-blocks'
 
+import { Filter } from 'cat-shared/utils'
 import { useGetQuestionCategories } from 'client/api'
 import { formatNumber } from 'client/helpers'
 import { getAccountStatus, isAccountFull } from 'client/services'
@@ -17,8 +19,6 @@ import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { type TGetUserData } from 'client/api/useGetUser/useGetUser'
 
 import Stat from './Stat/stat'
-import CategoryStatRow from './CategoryStatRow/category-stat-row'
-import { Filter } from 'cat-shared/utils'
 
 type Props = {
   data: TGetUserData
@@ -70,10 +70,6 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
     .reduce((prevCount, currentCount) => {
       return prevCount + currentCount
     }, 0)
-
-  const maxAnswersPerCategoryCount = Math.max(
-    ...(answersStats.map(stat => stat.count) || [])
-  )
 
   const items = [
     {
@@ -141,7 +137,12 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
         />
       </AppFlexItem>
       <AppFlexItem key={i} width="100%">
-        <CategoryStatRow count={count} correctCount={correctCount} />
+        <AppProgressBar
+          total={count}
+          value={correctCount}
+          progress="percent"
+          indicating={false}
+        />
         <AppDivider size="xsmall" />
       </AppFlexItem>
     </>
