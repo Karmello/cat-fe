@@ -1,12 +1,4 @@
 .appFormSelect {
-  &.minHeight {
-    .ui.selection.dropdown {
-      .menu {
-        min-height: 220px;
-      }
-    }
-  }
-
   .ui.selection.dropdown {
     width: 100%;
     min-height: var(--ctrl-height-medium) !important;
@@ -39,6 +31,7 @@
       border-left: var(--border-width-medium) solid var(--border-color) !important;
       border-right: var(--border-width-medium) solid var(--border-color) !important;
       border-bottom: var(--border-width-medium) solid var(--border-color) !important;
+      max-height: 220px !important;
     }
   }
 }

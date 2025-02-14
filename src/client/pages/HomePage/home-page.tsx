@@ -9,19 +9,19 @@ import {
   AppParagraph,
   AppFlexContainer,
   AppFlexItem,
-  AppGroup,
 } from 'client/ui-building-blocks'
 
-import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
-import { QuestionsList } from 'client/components'
-import { displaySnackBar, getAssetUrl } from 'client/services'
-import { useGetStats, useGetTopQuestions } from 'client/api'
 import {
   useModalDialogContext,
   useAppContext,
   usePage,
   usePageStateContext,
 } from 'client/hooks'
+
+import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
+import { QuestionsList } from 'client/components'
+import { displaySnackBar, getAssetUrl } from 'client/services'
+import { useGetStats, useGetTopQuestions } from 'client/api'
 
 import Stats from './Stats/stats'
 import UsersList from './UsersList/users-list'
@@ -54,17 +54,6 @@ const HomePage = () => {
   }, [showQuestionModal, queryClient])
 
   return useMemo(() => {
-    const onLatestSurveysClick = () => {
-      setBrowseQuestionsPageState(state => ({
-        ...state,
-        filter: Filter.Answered,
-        category: 'any',
-        search: '',
-        pageNo: 1,
-      }))
-      navigateTo({ path: '/browse' })
-    }
-
     const onStartAnsweringClick = () => {
       navigateTo({ path: '/random' })
     }
@@ -121,18 +110,11 @@ const HomePage = () => {
             <AppFlexContainer flexFlow="column" alignItems="center">
               <Stats stats={stats.data} />
               <AppDivider size="small" />
-              <AppGroup alignment="verticalMobile">
-                <AppButton
-                  variant="success"
-                  text={t('homePage.latestQuestions.button')}
-                  onClick={onLatestSurveysClick}
-                />
-                <AppButton
-                  variant="outlined"
-                  text={t('homePage.about.button')}
-                  onClick={onAboutClick}
-                />
-              </AppGroup>
+              <AppButton
+                variant="outlined"
+                text={t('homePage.about.button')}
+                onClick={onAboutClick}
+              />
             </AppFlexContainer>
           </AppFlexItem>
         </AppFlexContainer>
