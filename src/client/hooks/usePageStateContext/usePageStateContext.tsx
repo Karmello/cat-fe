@@ -8,8 +8,6 @@ type TPageStateContext = {
   setAuthForm: (form: FormName) => void
   listActiveQuestionId: string | null
   setListActiveQuestionId: (id: string | null) => void
-  randomQuestionIndex: number | null
-  setRandomQuestionIndex: (index: number | null) => void
   redirectQuestionId: string
   setRedirectQuestionId: (url: string) => void
   settingsPageState: SettingsPageState
@@ -44,7 +42,6 @@ type BrowseQuestionsPageState = {
 export const PageStateContextProvider = ({ children }: Props) => {
   const [authForm, setAuthForm] = useState<FormName>(FormName.AuthenticationForm)
   const [listActiveQuestionId, setListActiveQuestionId] = useState<string | null>(null)
-  const [randomQuestionIndex, setRandomQuestionIndex] = useState<number>(null)
   const [redirectQuestionId, setRedirectQuestionId] = useState<string | null>(null)
   const [settingsPageState, setSettingsPageState] = useState<SettingsPageState>({
     tabNo: 1,
@@ -70,8 +67,6 @@ export const PageStateContextProvider = ({ children }: Props) => {
         setAuthForm,
         listActiveQuestionId,
         setListActiveQuestionId,
-        randomQuestionIndex,
-        setRandomQuestionIndex,
         redirectQuestionId,
         setRedirectQuestionId,
         settingsPageState,

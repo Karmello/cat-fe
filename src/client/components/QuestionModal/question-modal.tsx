@@ -53,11 +53,13 @@ const QuestionModal = ({
   }, [open])
 
   const {
-    question: questionData,
+    data,
     isQuestionBeingFetched,
     isQuestionBeingSubmitted,
     handleQuestionSubmission,
   } = useQuestion(questionId)
+
+  const questionData = data?.data?.[0] || null
 
   const onClose = () => {
     toggleQuestionModal(false)
@@ -71,6 +73,7 @@ const QuestionModal = ({
       toggleSubmitQuestionModal(true)
     }
   }, [isSubmitQuestionFormDirty])
+
   const onNextClick = useCallback(() => {
     if (!isSubmitQuestionFormDirty) {
       document.getElementById('question-nav-next')?.click()
@@ -88,7 +91,13 @@ const QuestionModal = ({
         handleQuestionSubmission={handleQuestionSubmission}
       />
     )
-  }, [questionData, question, isQuestionBeingSubmitted, isQuestionBeingFetched])
+  }, [
+    questionData,
+    question,
+    isQuestionBeingSubmitted,
+    isQuestionBeingFetched,
+    handleQuestionSubmission,
+  ])
 
   const showNavBtns = questionsData?.count > 1
 

@@ -3,8 +3,10 @@ import { useQuery } from '@tanstack/react-query'
 import { ApiUrlPath, X_AUTH_TOKEN, IQuestion, AppMsg } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-export type TData = {
-  count: number
+export type TGetQuestionData = {
+  count: {
+    total: number
+  }
   data: IQuestion[]
 }
 
@@ -12,22 +14,16 @@ type TError = {
   msg: AppMsg
 }
 
-type Args = {
-  questionId: string
-}
-
-export default (args: Args) => {
+export default (id: string) => {
   const getQuestion = async () => {
     const token = getLocalAuthUser().token
 
     const abortController = getAbortController(25)
 
+    const url = `${ApiUrlPath.GetQuestion}?${new URLSearchParams({ _id: String(id) })}`
+
     const res = await fetch(
-      ApiUrlPath.GetQuestion +
-        '?' +
-        new URLSearchParams({
-          _id: String(args.questionId),
-        }),
+      url,
       {
         headers: { 'Content-Type': 'application/json', [X_AUTH_TOKEN]: token || '' },
         signal: abortController.signal,
@@ -38,7 +34,7 @@ export default (args: Args) => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as TData
+      const body = (await res.json()) as TGetQuestionData
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError
@@ -46,9 +42,9 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetQuestion, args.questionId], getQuestion, {
+  return useQuery<TGetQuestionData, TError>([ApiUrlPath.GetQuestion, id], getQuestion, {
     enabled: false,
-    cacheTime: 0,
     keepPreviousData: false,
+    cacheTime: 0,
   })
 }

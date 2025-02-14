@@ -10,7 +10,7 @@ export { default as useGetDeactivationLink } from './useGetDeactivationLink/useG
 export { default as useGetQuestion } from './useGetQuestion/useGetQuestion'
 export { default as useGetQuestionCategories } from './useGetQuestionCategories/useGetQuestionCategories'
 export { default as useGetQuestions } from './useGetQuestions/useGetQuestions'
-export { default as useGetRandomQuestionsIds } from './useGetRandomQuestionsIds/useGetRandomQuestionsIds'
+export { default as useGetRandomQuestion } from './useGetRandomQuestion/use-get-random-question'
 export { default as useGetRecoveryLink } from './useGetRecoveryLink/useGetRecoveryLink'
 export { default as useGetStats } from './useGetStats/useGetStats'
 export { default as useGetTopQuestions } from './useGetTopQuestions/useGetTopQuestions'

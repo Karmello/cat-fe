@@ -7,7 +7,7 @@ import { AppButton } from 'client/ui-building-blocks'
 import { useAppContext, usePage } from 'client/hooks'
 import { displaySnackBar } from 'client/services'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
-import { TData as TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
+import { type TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
 
 type Props = {
   question: IQuestion

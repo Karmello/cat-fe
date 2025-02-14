@@ -1,12 +1,11 @@
-import { useEffect, useCallback, useMemo, ChangeEvent } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
+import { useEffect, useCallback, ChangeEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import {
   AppButton,
   AppDivider,
-  AppParagraph,
   AppSegment,
   AppFlexContainer,
   AppFlexItem,
@@ -21,11 +20,10 @@ import {
 } from 'client/hooks'
 
 import { ApiUrlPath } from 'cat-shared/utils'
+import { useGetRandomQuestion } from 'client/api'
 import { Question, QuestionCategorySelect } from 'client/components'
 import { QuestionContextMenu } from 'client/components/Question'
-import { displaySnackBar } from 'client/services'
-import { useGetRandomQuestionsIds } from 'client/api'
-import { type TGetRandomQuestionIdsData } from 'client/api/useGetRandomQuestionsIds/useGetRandomQuestionsIds'
+import { type TGetRandomQuestionData } from 'client/api/useGetRandomQuestion/use-get-random-question'
 
 import { RandomizerSummary } from './RandomizerSummary/randomizer-summary'
 
@@ -33,13 +31,8 @@ const RandomQuestionPage = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
 
-  const {
-    randomQuestionIndex,
-    setRandomQuestionIndex,
-    isSubmitQuestionFormDirty,
-    randomizerCategory,
-    setRandomizerCategory,
-  } = usePageStateContext()
+  const { isSubmitQuestionFormDirty, randomizerCategory, setRandomizerCategory } =
+    usePageStateContext()
 
   const { authUser } = useAppContext()
   const { toggleSubmitQuestionModal } = useModalDialogContext()
@@ -51,109 +44,45 @@ const RandomQuestionPage = () => {
   })
 
   const {
-    data: randomIdsData,
-    refetch: fetchRandomIds,
-    isLoading: isLoadingRandomIds,
-    isFetching: isFetchingRandomIds,
-  } = useGetRandomQuestionsIds({
-    getCategory: () => form.getValues().category,
-    onSuccess: data => {
-      if (data.data.length) {
-        setRandomQuestionIndex(0)
-      }
-    },
-    onError: err => {
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
+    data: randomQuestionData,
+    refetch: fetchRandomQuestion,
+    isLoading: isRandomQuestionLoading,
+    isFetching: isRandomQuestionFetching,
+  } = useGetRandomQuestion(randomizerCategory)
 
   useEffect(() => {
-    setRandomQuestionIndex(null)
+    fetchRandomQuestion()
   }, [])
 
-  useEffect(() => {
-    if (
-      randomQuestionIndex === null ||
-      randomQuestionIndex > randomIdsData?.data.length - 1
-    ) {
-      fetchRandomIds()
-    }
-  }, [randomQuestionIndex])
+  const randomQuestion = randomQuestionData?.data?.[0] || null
 
-  const questionId =
-    randomQuestionIndex !== null ? randomIdsData?.data[randomQuestionIndex] : null
+  const { data, isQuestionBeingSubmitted, handleQuestionSubmission } = useQuestion(
+    randomQuestion?._id.toString(),
+    true
+  )
 
-  const isGettingIds = isLoadingRandomIds || isFetchingRandomIds
+  const onCategoryChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setRandomizerCategory(e.target.value)
+    setTimeout(fetchRandomQuestion)
+  }, [])
 
-  const {
-    question,
-    isQuestionBeingFetched,
-    isQuestionBeingSubmitted,
-    handleQuestionSubmission,
-  } = useQuestion(questionId)
+  const isRandomQuestionBeingFetched = isRandomQuestionLoading || isRandomQuestionFetching
 
   const onNextBtnClick = useCallback(() => {
-    if (isQuestionBeingFetched) {
+    if (isRandomQuestionBeingFetched) {
       return
     }
     if (!isSubmitQuestionFormDirty) {
-      setRandomQuestionIndex(randomQuestionIndex + 1)
+      fetchRandomQuestion()
     } else {
       toggleSubmitQuestionModal(true)
     }
-  }, [isQuestionBeingFetched, isSubmitQuestionFormDirty, randomQuestionIndex])
+  }, [isRandomQuestionBeingFetched, isSubmitQuestionFormDirty])
 
-  const renderQuestion = useMemo(() => {
-    if (!isGettingIds && !randomIdsData?.data.length) {
-      return null
-    }
-    return (
-      <Question
-        question={question}
-        isBeingFetched={isQuestionBeingFetched || isGettingIds}
-        isBeingSubmitted={isQuestionBeingSubmitted}
-        handleQuestionSubmission={formValues => {
-          handleQuestionSubmission(formValues).then(() => {
-            queryClient.setQueryData(
-              [ApiUrlPath.GetRandomQuestions],
-              (currentData: TGetRandomQuestionIdsData) => {
-                return {
-                  ...currentData,
-                  count: {
-                    ...currentData.count,
-                    notAnsweredTotal: currentData.count.notAnsweredTotal - 1,
-                  },
-                }
-              }
-            )
-          })
-        }}
-      />
-    )
-  }, [
-    question,
-    isQuestionBeingFetched,
-    isQuestionBeingSubmitted,
-    isGettingIds,
-    randomIdsData,
-  ])
+  const count = randomQuestionData?.count || null
+  const question = data?.data?.[0] || null
 
-  const renderCategorySelect = useMemo(() => {
-    const onCategoryChange = (e: ChangeEvent<HTMLInputElement>) => {
-      if (isQuestionBeingFetched) return
-      setRandomizerCategory(e.target.value)
-      setTimeout(fetchRandomIds)
-    }
-    return (
-      <QuestionCategorySelect
-        includeAnyCategory
-        isDisabled={isGettingIds || isQuestionBeingSubmitted}
-        onChange={onCategoryChange}
-      />
-    )
-  }, [isGettingIds, isQuestionBeingSubmitted])
+  const answeringDone = count?.total && !count?.notAnsweredTotal
 
   return (
     <AppSegment
@@ -166,14 +95,10 @@ const RandomQuestionPage = () => {
       }}
     >
       <AppProgressBar
-        total={randomIdsData?.count.total}
-        value={
-          randomIdsData
-            ? randomIdsData.count.total - randomIdsData.count.notAnsweredTotal
-            : 0
-        }
+        total={count?.total}
+        value={count ? count.total - count.notAnsweredTotal : 0}
         label="Answered / Total"
-        loading={!randomIdsData}
+        loading={!randomQuestionData}
       />
       <AppDivider size="small" />
       <FormProvider {...form}>
@@ -184,66 +109,77 @@ const RandomQuestionPage = () => {
           columnGap="10px"
           verticalOnMobile
         >
-          <AppFlexItem minWidth="225px">{renderCategorySelect}</AppFlexItem>
-          <AppFlexItem>
-            <AppButton
-              data-testid="question-nav-next"
-              id="question-nav-next"
-              variant="outlined"
-              position="right"
-              text={t('common.buttons.nextQuestion')}
-              iconName="CHEVRON_RIGHT"
-              iconPosition="right"
-              onClick={onNextBtnClick}
-              disabled={
-                isGettingIds || isQuestionBeingSubmitted || !randomIdsData?.data.length
-              }
-              loading={isQuestionBeingFetched}
-              fullWidth
+          <AppFlexItem minWidth="225px">
+            <QuestionCategorySelect
+              includeAnyCategory
+              isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
+              onChange={onCategoryChange}
             />
           </AppFlexItem>
+          {!answeringDone ? (
+            <AppFlexItem>
+              <AppButton
+                data-testid="question-nav-next"
+                id="question-nav-next"
+                variant="outlined"
+                position="right"
+                text={t('common.buttons.nextQuestion')}
+                iconName="CHEVRON_RIGHT"
+                iconPosition="right"
+                onClick={onNextBtnClick}
+                loading={isRandomQuestionBeingFetched}
+                disabled={isQuestionBeingSubmitted}
+                fullWidth
+              />
+            </AppFlexItem>
+          ) : null}
         </AppFlexContainer>
       </FormProvider>
       <AppDivider size="large" />
-      <AppSegment
-        headerProps={{
-          text: randomIdsData?.data.length ? t('question.header') : '',
-          iconProps: randomIdsData?.data.length ? { name: 'QUESTION_CIRCLE' } : undefined,
-          marginBottom: 'xsmall',
-          rightSlot: randomIdsData?.data.length ? (
-            <QuestionContextMenu
-              question={question}
-              isDisabled={
-                isGettingIds ||
-                isQuestionBeingFetched ||
-                isQuestionBeingSubmitted ||
-                !randomIdsData?.data.length
-              }
-              pointing="top right"
-            />
-          ) : null,
-        }}
-      >
-        {renderQuestion}
-        {randomIdsData &&
-          randomIdsData.data.length === 0 &&
-          !isGettingIds &&
-          (randomIdsData.count.total && !randomIdsData.count.notAnsweredTotal ? (
-            <RandomizerSummary
-              userId={authUser._id.toString()}
-              categoryId={form.getValues().category}
-            />
-          ) : (
-            <>
-              <AppDivider size="small" />
-              <AppParagraph
-                text={t('common.info.noQuestionsFound')}
-                centered
-                marginBottom="xsmall"
+      {!answeringDone ? (
+        <AppSegment
+          headerProps={{
+            text: t('question.header'),
+            iconProps: { name: 'QUESTION_CIRCLE' },
+            marginBottom: 'xsmall',
+            rightSlot: (
+              <QuestionContextMenu
+                question={randomQuestion}
+                isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
+                pointing="top right"
               />
-            </>
-          ))}
-      </AppSegment>
+            ),
+          }}
+        >
+          <Question
+            question={question || randomQuestion}
+            isBeingFetched={isRandomQuestionBeingFetched}
+            isBeingSubmitted={isQuestionBeingSubmitted}
+            handleQuestionSubmission={formValues => {
+              handleQuestionSubmission(formValues).then(() => {
+                queryClient.setQueryData(
+                  [ApiUrlPath.GetRandomQuestion, randomizerCategory],
+                  (currentData: TGetRandomQuestionData) => {
+                    if (!currentData) return undefined
+                    return {
+                      ...currentData,
+                      count: {
+                        ...currentData.count,
+                        notAnsweredTotal: currentData.count.notAnsweredTotal - 1,
+                      },
+                    }
+                  }
+                )
+              })
+            }}
+          />
+        </AppSegment>
+      ) : (
+        <RandomizerSummary
+          userId={authUser._id.toString()}
+          categoryId={form.getValues().category}
+        />
+      )}
     </AppSegment>
   )
 }

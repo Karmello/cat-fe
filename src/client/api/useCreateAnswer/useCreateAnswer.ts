@@ -5,7 +5,7 @@ import { ApiUrlPath, X_AUTH_TOKEN, AppMsg, IAnswer } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { QuestionSubmitFormValues } from 'client/utils'
 
-type TData = {
+export type TCreateAnswerData = {
   answer: IAnswer
 }
 
@@ -40,7 +40,7 @@ export default () => {
     abortController.clear()
 
     if (res.ok) {
-      const body = (await res.json()) as TData
+      const body = (await res.json()) as TCreateAnswerData
       return Promise.resolve(body)
     } else {
       const err = (await res.json()) as TError
@@ -48,5 +48,5 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(createAnswer)
+  return useMutation<TCreateAnswerData, TError, TVariables>(createAnswer)
 }

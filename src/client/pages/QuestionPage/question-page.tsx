@@ -15,12 +15,14 @@ const QuestionPage = () => {
   const _id = qs.parse(search.substring(1))._id as string
 
   const {
-    question,
+    data,
     isQuestionBeingFetched,
     isQuestionBeingSubmitted,
     isQuestionError,
     handleQuestionSubmission,
   } = useQuestion(_id)
+
+  const question = data?.data[0] || null
 
   const renderQuestion = useMemo(() => {
     return (
