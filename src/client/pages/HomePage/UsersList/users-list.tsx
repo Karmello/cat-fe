@@ -9,7 +9,6 @@ import {
 
 import { useGetTopUsers } from 'client/api'
 import { UserAvatar } from 'client/components'
-import { useAppContext } from 'client/hooks'
 
 type TRenderItemArgs = {
   _id: string
@@ -21,7 +20,6 @@ type TRenderItemArgs = {
 const UsersList = () => {
   const { t } = useTranslation()
 
-  const { authUser } = useAppContext()
   const { data, isLoading, isFetching } = useGetTopUsers('HOME')
 
   const renderItem = ({ _id, username, answeredCorrectCount }: TRenderItemArgs) => {
@@ -30,7 +28,7 @@ const UsersList = () => {
         <UserAvatar
           userId={_id}
           popupContent={`${username} (${answeredCorrectCount})`}
-          profileLink={authUser ? 'NAVIGATE' : undefined}
+          profileLink="NAVIGATE"
           rounded
         />
       </AppFlexItem>

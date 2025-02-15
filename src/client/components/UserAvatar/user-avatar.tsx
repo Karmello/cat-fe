@@ -1,6 +1,7 @@
+import { AccountStatus } from 'cat-shared/utils'
 import { AppBlobImage, AppPopup, Size } from 'client/ui-building-blocks'
-import { getUserAvatarUrl, getAssetUrl } from 'client/services'
-import { useEnvContext, usePage } from 'client/hooks'
+import { getUserAvatarUrl, getAssetUrl, getAccountStatus } from 'client/services'
+import { useAppContext, useEnvContext, usePage } from 'client/hooks'
 
 type Props = {
   userId: string
@@ -19,8 +20,11 @@ const UserAvatar = ({
   hideIfAdmin = false,
   profileLink,
 }: Props) => {
+  const { authUser } = useAppContext()
   const { awsBucketUrl, adminUserId } = useEnvContext()
   const { navigateTo } = usePage()
+
+  const accountStatus = getAccountStatus(authUser)
 
   if (hideIfAdmin && userId === adminUserId) {
     return null
@@ -44,7 +48,7 @@ const UserAvatar = ({
         rounded={rounded}
         src={getUserAvatarUrl(awsBucketUrl, userId)}
         defaultImg={getAssetUrl('avatar-default.png')}
-        onClick={onClick}
+        onClick={accountStatus !== AccountStatus.UNKNOWN ? onClick : undefined}
       />
     </AppPopup>
   )

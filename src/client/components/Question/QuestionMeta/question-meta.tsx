@@ -1,7 +1,5 @@
-import { AccountStatus, IQuestion } from 'cat-shared/utils'
+import { IQuestion } from 'cat-shared/utils'
 import { AppDivider, AppHeader } from 'client/ui-building-blocks'
-import { getAccountStatus } from 'client/services'
-import { useAppContext } from 'client/hooks'
 import { UserAvatar } from 'client/components'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -19,10 +17,6 @@ type Props = {
 }
 
 export const QuestionMeta = ({ question, questionsData }: Props) => {
-  const { authUser } = useAppContext()
-
-  const accountStatus = getAccountStatus(authUser)
-
   return (
     <div className={styles.questionMeta}>
       <div className={styles.flex}>
@@ -38,7 +32,7 @@ export const QuestionMeta = ({ question, questionsData }: Props) => {
         <div>
           <UserAvatar
             userId={question?.creatorId?.toString()}
-            profileLink={accountStatus !== AccountStatus.UNKNOWN ? 'NEW_TAB' : undefined}
+            profileLink="NEW_TAB"
             hideIfAdmin
           />
         </div>
