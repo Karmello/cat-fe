@@ -36,6 +36,8 @@ export default {
       average: 'Average',
       correctAnswers: 'Correct answers',
       correctAnswers_one: 'Correct answer',
+      yourAnswers: 'Your answers',
+      yourAnswers_one: 'Your answer',
       correct: 'Correct',
       wrong: 'Wrong',
     },

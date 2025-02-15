@@ -61,7 +61,9 @@ export const QuestionVoteResults = ({ question }: Props) => {
           />
         }
         paragraphs={[
-          `${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`,
+          `${t(fullyCorrect ? 'question.content.yourAnswers' : 'question.content.correctAnswers', { count: question.correctOptions.length })}:`,
+          ...question.correctOptions.map(i => `- ${question.options[i]}`),
+          '',
           question.explanation,
         ]}
         buttonNode={
