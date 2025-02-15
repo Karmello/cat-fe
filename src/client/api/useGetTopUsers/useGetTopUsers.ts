@@ -53,7 +53,7 @@ export default (destination: 'HOME' | 'BEST') => {
       keepPreviousData: true,
       refetchInterval: TEN_MINUTES_IN_MS,
       refetchIntervalInBackground: true,
-      staleTime: 0,
+      staleTime: pathname === '/home' ? TEN_MINUTES_IN_MS : 0,
     }
   )
 }
