@@ -6,7 +6,7 @@ import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
 export type TGetTopUsersData = {
-  questionsTotal: number
+  questionsCount: number
   data: [
     {
       _id: string

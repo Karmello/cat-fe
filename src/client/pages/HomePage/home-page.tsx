@@ -131,7 +131,7 @@ const HomePage = () => {
           position="center"
           onClick={onMoreUserStatsBtnClick}
         />
-        <AppDivider />
+        <AppDivider size="large" />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}

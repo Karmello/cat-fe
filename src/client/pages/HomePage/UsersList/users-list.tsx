@@ -52,6 +52,7 @@ const UsersList = () => {
       >
         <AppFlexContainer justifyContent="center" rowGap="15px" columnGap="15px">
           {data?.data
+            .filter(item => item.answeredCorrectCount)
             ?.sort((a, b) => b.answeredCorrectCount - a.answeredCorrectCount)
             .map(renderItem)}
         </AppFlexContainer>

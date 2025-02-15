@@ -1,6 +1,7 @@
 import { ChangeEvent, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { t } from 'i18next'
+import { ArrayElement } from 'mongodb'
 
 import {
   AppSegment,
@@ -16,7 +17,6 @@ import {
 import { UserAvatar } from 'client/components'
 import { useGetTopUsers } from 'client/api'
 import type { TGetTopUsersData } from 'client/api/useGetTopUsers/useGetTopUsers'
-import { ArrayElement } from 'mongodb'
 
 type UserStat = ArrayElement<TGetTopUsersData['data']>
 
@@ -70,8 +70,11 @@ const GET_SECONDARY_TEXT_METHODS = {
     t('bestOfTheBestPage.correctness', {
       percentage: `${((item.answeredCorrectCount / item.answeredCount || 0) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
     }),
-  [SelectOption.MOST_ANSWERS]: (item: UserStat) =>
-    t('bestOfTheBestPage.allAnswers', { count: item.answeredCount }),
+  [SelectOption.MOST_ANSWERS]: (item: UserStat, questionsCount: number) =>
+    t('bestOfTheBestPage.allAnswers', {
+      count: item.answeredCount,
+      percentage: `${((item.answeredCount / questionsCount || 0) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
+    }),
 }
 
 const INFO_TEXT = {
@@ -115,6 +118,8 @@ const BestOfTheBestPage = () => {
   const finalData =
     data?.data.filter(FILTER_METHODS[selectValue]).sort(SORT_METHODS[selectValue]) || []
 
+  console.log(data?.questionsCount)
+
   return (
     <AppSegment
       headerProps={{
@@ -129,7 +134,7 @@ const BestOfTheBestPage = () => {
     >
       <AppLoader active={isLoading || isFetching}>
         <AppFlexContainer justifyContent="flex-end" verticalOnMobile>
-          <AppFlexItem flexGrow={1} maxWidth="220px">
+          <AppFlexItem minWidth="220px">
             <AppFormSelect
               options={OPTIONS}
               value={selectValue}
@@ -144,7 +149,10 @@ const BestOfTheBestPage = () => {
             <Row
               key={i}
               {...item}
-              secondaryText={GET_SECONDARY_TEXT_METHODS[selectValue](item)}
+              secondaryText={GET_SECONDARY_TEXT_METHODS[selectValue](
+                item,
+                data?.questionsCount
+              )}
               renderBorder={i < finalData.length - 1}
             />
           ))}

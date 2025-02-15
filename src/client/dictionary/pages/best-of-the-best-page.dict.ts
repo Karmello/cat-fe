@@ -6,8 +6,8 @@ export default {
     correctAnswers_one: '{{ count }} correct answer',
     correctAnswers: '{{ count }} correct answers',
     correctness: '{{ percentage }} correctness',
-    allAnswers_one: '{{ count }} question answered',
-    allAnswers: '{{ count }} questions answered',
+    allAnswers_one: '{{ count }} question answered ({{ percentage }})',
+    allAnswers: '{{ count }} questions answered ({{ percentage }})',
     options: ['Most correct answers', 'Top correctness', 'Most answers'],
     info: [
       'Sorted by number of questions correctly answered by an individual user.',
