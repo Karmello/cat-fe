@@ -73,6 +73,16 @@ const TopBarMobile = ({ accountStatus, getOnClickHandler }: Props) => {
             >
               <AppHeader text={t('rootPage.topBar.creator')} color="light" size="small" />
             </Dropdown.Item>
+            <Dropdown.Item
+              onClick={getOnClickHandler('/best')}
+              active={pathname === '/best'}
+            >
+              <AppHeader
+                text={t('rootPage.topBar.bestOfTheBest')}
+                color="light"
+                size="small"
+              />
+            </Dropdown.Item>
             {localAuthUser.isAdmin === 'true' ? (
               <Dropdown.Item
                 onClick={getOnClickHandler('/data')}

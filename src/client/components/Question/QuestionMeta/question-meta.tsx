@@ -23,10 +23,6 @@ export const QuestionMeta = ({ question, questionsData }: Props) => {
 
   const accountStatus = getAccountStatus(authUser)
 
-  const onAvatarClick = () => {
-    window.open('/profile?_id=' + question.creatorId, '_blank')
-  }
-
   return (
     <div className={styles.questionMeta}>
       <div className={styles.flex}>
@@ -42,7 +38,7 @@ export const QuestionMeta = ({ question, questionsData }: Props) => {
         <div>
           <UserAvatar
             userId={question?.creatorId?.toString()}
-            onClick={accountStatus !== AccountStatus.UNKNOWN && onAvatarClick}
+            profileLink={accountStatus !== AccountStatus.UNKNOWN ? 'NEW_TAB' : undefined}
             hideIfAdmin
           />
         </div>

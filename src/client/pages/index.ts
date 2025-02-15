@@ -1,5 +1,6 @@
 export { default as AboutPage } from './AboutPage/about-page'
 export { default as AuthPage } from './AuthPage/auth-page'
+export { default as BestOfTheBestPage } from './BestOfTheBestPage/best-of-the-best-page'
 export { default as BrowseQuestionsPage } from './BrowseQuestionsPage/browse-questions-page'
 export { default as CreateQuestionPage } from './CreateQuestionPage/create-question-page'
 export { default as HomePage } from './HomePage/home-page'

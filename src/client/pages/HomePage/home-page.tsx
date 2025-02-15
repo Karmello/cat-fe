@@ -62,6 +62,10 @@ const HomePage = () => {
       navigateTo({ path: '/about' })
     }
 
+    const onMoreUserStatsBtnClick = () => {
+      navigateTo({ path: '/best' })
+    }
+
     return (
       <>
         <AppFlexContainer justifyContent="space-around" columnGap="50px">
@@ -120,6 +124,14 @@ const HomePage = () => {
         </AppFlexContainer>
         <AppDivider size="large" />
         <UsersList />
+        <AppDivider />
+        <AppButton
+          variant="outlined"
+          text="More user stats"
+          position="center"
+          onClick={onMoreUserStatsBtnClick}
+        />
+        <AppDivider />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}

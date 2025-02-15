@@ -129,15 +129,24 @@ const RandomQuestionPage = () => {
                 iconPosition="right"
                 onClick={onNextBtnClick}
                 loading={isRandomQuestionBeingFetched}
-                disabled={isQuestionBeingSubmitted}
+                disabled={isQuestionBeingSubmitted || count?.notAnsweredTotal < 2}
                 fullWidth
               />
             </AppFlexItem>
           ) : null}
         </AppFlexContainer>
       </FormProvider>
+      {answeringDone ? (
+        <>
+          <AppDivider />
+          <RandomizerSummary
+            userId={authUser._id.toString()}
+            categoryId={form.getValues().category}
+          />
+        </>
+      ) : null}
       <AppDivider size="large" />
-      {!answeringDone ? (
+      {question || randomQuestion ? (
         <AppSegment
           headerProps={{
             text: t('question.header'),
@@ -175,12 +184,7 @@ const RandomQuestionPage = () => {
             }}
           />
         </AppSegment>
-      ) : (
-        <RandomizerSummary
-          userId={authUser._id.toString()}
-          categoryId={form.getValues().category}
-        />
-      )}
+      ) : null}
     </AppSegment>
   )
 }

@@ -15,6 +15,7 @@ export default {
         },
       },
       creator: 'Creator',
+      bestOfTheBest: 'Best of the best',
       dataManager: 'Data manager',
       ui: 'UI',
       menu: {

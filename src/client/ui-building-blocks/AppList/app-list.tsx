@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next'
 
 import { AppButton, AppDivider, AppLoader, AppParagraph, AppSegment } from '..'
 
-import styles from './app-list.module.scss'
-
 type Props = {
   id?: string
   children: ReactNode
@@ -39,8 +37,11 @@ const AppList = ({
   const displayLoader = isLoading || isFetching
 
   return (
-    <div id={id} data-testid="app-list" className={styles.appList}>
-      <AppSegment headerProps={{ id: `${id}-header` || undefined, text: title }}>
+    <div id={id} data-testid="app-list">
+      <AppSegment
+        headerProps={{ id: `${id}-header` || undefined, text: title }}
+        marginBottom={false}
+      >
         <AppLoader active={displayLoader}>
           {children}
           {displayNoItemsInfo && (

@@ -31,7 +31,7 @@ $red: #d3545b;
   // border
   --light-border-color: #{$light-gray};
   --normal-border-color: #{$gray};
-  --dark-border-color: #{$dark-blue};
+  --dark-border-color: rgb(54, 54, 54);
 }
 
 html[data-theme='light'] {

@@ -5,13 +5,14 @@ import { ApiUrlPath, X_AUTH_TOKEN, Filter, AppMsg } from 'cat-shared/utils'
 import { TEN_MINUTES_IN_MS } from 'client/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 
-type TGetTopUsersData = {
-  count: number
+export type TGetTopUsersData = {
+  questionsTotal: number
   data: [
     {
       _id: string
       username: string
-      score: number
+      answeredCount: number
+      answeredCorrectCount: number
     },
   ]
 }
@@ -20,7 +21,7 @@ type TError = {
   msg: AppMsg
 }
 
-export default () => {
+export default (destination: 'HOME' | 'BEST') => {
   const { pathname } = useLocation()
 
   const getTopUsers = async () => {
@@ -45,14 +46,14 @@ export default () => {
   }
 
   return useQuery<TGetTopUsersData, TError>(
-    [ApiUrlPath.GetTopUsers, Filter.Top],
+    [ApiUrlPath.GetTopUsers, Filter.Top, destination],
     getTopUsers,
     {
-      enabled: pathname === '/home',
+      enabled: ['/home', '/best'].includes(pathname),
       keepPreviousData: true,
       refetchInterval: TEN_MINUTES_IN_MS,
       refetchIntervalInBackground: true,
-      staleTime: TEN_MINUTES_IN_MS,
+      staleTime: 0,
     }
   )
 }

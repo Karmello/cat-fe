@@ -8,7 +8,7 @@ describe('UI building blocks / AppDivider', () => {
     expect(appDivider).toBeInTheDocument()
     expect(appDivider).toHaveClass('appDivider')
     expect(appDivider).toHaveClass('medium')
-    expect(appDivider).not.toHaveClass('border')
+    expect(appDivider).not.toHaveClass('border_normal')
   })
 
   it('should render AppDivider component with custom size and border', () => {
@@ -17,6 +17,6 @@ describe('UI building blocks / AppDivider', () => {
     expect(appDivider).toBeInTheDocument()
     expect(appDivider).toHaveClass('appDivider')
     expect(appDivider).toHaveClass('small')
-    expect(appDivider).toHaveClass('border')
+    expect(appDivider).toHaveClass('border_normal')
   })
 })

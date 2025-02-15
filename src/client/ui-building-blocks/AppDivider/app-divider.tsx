@@ -1,21 +1,32 @@
 import classNames from 'classnames'
 
-import { Size, DEBUG_MODE } from '..'
+import { getLocalLastUserConfig } from 'client/services'
+import { DEFAULT_THEME } from 'client/utils'
+
+import { type Size, DEBUG_MODE } from '..'
 
 import styles from './app-divider.module.scss'
 
 export type AppDividerProps = {
   size?: Size
-  border?: boolean
+  border?: boolean | 'weak' | 'normal' | 'strong'
 }
 
 const AppDivider = (props: AppDividerProps) => {
+  const theme = getLocalLastUserConfig().theme || DEFAULT_THEME
+
   const { size = 'medium', border = false } = props
 
   const Base = () => (
     <div
       data-testid="app-divider"
-      className={classNames(styles.appDivider, styles[size], border && styles.border)}
+      className={classNames(
+        styles.appDivider,
+        styles[theme],
+        styles[size],
+        border &&
+          ((border === true && styles['border_normal']) || styles[`border_${border}`])
+      )}
     />
   )
 

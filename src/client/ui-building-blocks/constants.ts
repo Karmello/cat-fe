@@ -16,6 +16,7 @@ export const APP_ICONS = {
   ARROW_RIGHT: 'arrow right',
   BELL: 'bell',
   BUG: 'bug',
+  CHART_BAR: 'chart bar',
   CHECK: 'check',
   CHEVRON_LEFT: 'left chevron',
   CHEVRON_RIGHT: 'right chevron',

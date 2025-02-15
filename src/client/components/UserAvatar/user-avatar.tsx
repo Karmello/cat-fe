@@ -1,6 +1,6 @@
 import { AppBlobImage, AppPopup, Size } from 'client/ui-building-blocks'
 import { getUserAvatarUrl, getAssetUrl } from 'client/services'
-import { useEnvContext } from 'client/hooks'
+import { useEnvContext, usePage } from 'client/hooks'
 
 type Props = {
   userId: string
@@ -8,8 +8,7 @@ type Props = {
   rounded?: boolean
   popupContent?: string
   hideIfAdmin?: boolean
-  asProfileLink?: boolean
-  onClick?: () => void
+  profileLink?: 'NAVIGATE' | 'NEW_TAB'
 }
 
 const UserAvatar = ({
@@ -18,13 +17,24 @@ const UserAvatar = ({
   rounded = true,
   popupContent,
   hideIfAdmin = false,
-  asProfileLink = true,
-  onClick,
+  profileLink,
 }: Props) => {
   const { awsBucketUrl, adminUserId } = useEnvContext()
+  const { navigateTo } = usePage()
 
   if (hideIfAdmin && userId === adminUserId) {
     return null
+  }
+
+  const onClick = () => {
+    if (profileLink === 'NAVIGATE') {
+      navigateTo({
+        path: '/profile',
+        query: { _id: userId },
+      })
+    } else if (profileLink === 'NEW_TAB') {
+      window.open('/profile?_id=' + userId, '_blank')
+    }
   }
 
   return (
@@ -34,7 +44,7 @@ const UserAvatar = ({
         rounded={rounded}
         src={getUserAvatarUrl(awsBucketUrl, userId)}
         defaultImg={getAssetUrl('avatar-default.png')}
-        onClick={asProfileLink ? onClick : undefined}
+        onClick={onClick}
       />
     </AppPopup>
   )

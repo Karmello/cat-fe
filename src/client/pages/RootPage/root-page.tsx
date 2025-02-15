@@ -27,6 +27,7 @@ import {
   RandomQuestionPage,
   CreateQuestionPage,
   AboutPage,
+  BestOfTheBestPage,
 } from 'client/pages'
 
 import {
@@ -204,6 +205,7 @@ const RootPage = () => {
                 <Route path="/random" element={<RandomQuestionPage />} />
                 <Route path="/create" element={<CreateQuestionPage />} />
                 <Route path="/about" element={<AboutPage />} />
+                <Route path="/best" element={<BestOfTheBestPage />} />
                 {displayDataManager ? (
                   <Route path="/data" element={<DataManager />} />
                 ) : null}

@@ -5,6 +5,7 @@ export type IconName =
   | 'ARROW_RIGHT'
   | 'BELL'
   | 'BUG'
+  | 'CHART_BAR'
   | 'CHECK'
   | 'CHEVRON_LEFT'
   | 'CHEVRON_RIGHT'

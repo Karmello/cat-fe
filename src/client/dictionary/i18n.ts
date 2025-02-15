@@ -17,6 +17,7 @@ import createQuestionPageDict from './pages/create-question-page.dict'
 import profilePageDict from './pages/profile-page.dict'
 import settingsPageDict from './pages/settings-page.dict'
 import aboutPageDict from './pages/about-page.dict'
+import bestOfTheBestPageDict from './pages/best-of-the-best-page.dict'
 
 // component dictionaries
 import appDict from './components/app.dict'
@@ -39,6 +40,7 @@ const resources = {
       profilePage: profilePageDict[Lang.EN],
       settingsPage: settingsPageDict[Lang.EN],
       aboutPage: aboutPageDict[Lang.EN],
+      bestOfTheBestPage: bestOfTheBestPageDict[Lang.EN],
       // components
       app: appDict[Lang.EN],
       forms: formsDict[Lang.EN],

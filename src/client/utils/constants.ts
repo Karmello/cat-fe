@@ -66,6 +66,10 @@ export const PAGES_CONFIG = {
     path: '/about',
     title: APP_NAME + ' - About',
   },
+  '/best': {
+    path: '/best',
+    title: APP_NAME + ' - Best',
+  },
   '/ui': {
     path: '/ui',
     title: APP_NAME + ' - UI Building Blocks',

@@ -14,8 +14,34 @@
 
   border: var(--border-width-small) solid transparent !important;
 
-  &.border {
-    border: var(--border-width-small) solid var(--border-color) !important;
+  // color
+
+  &.light {
+    &.border_weak {
+      border: var(--border-width-small) solid var(--light-border-color) !important;
+    }
+
+    &.border_normal {
+      border: var(--border-width-small) solid var(--normal-border-color) !important;
+    }
+
+    &.border_strong {
+      border: var(--border-width-small) solid var(--dark-border-color) !important;
+    }
+  }
+
+  &.dark {
+    &.border_weak {
+      border: var(--border-width-small) solid var(--dark-border-color) !important;
+    }
+
+    &.border_normal {
+      border: var(--border-width-small) solid var(--normal-border-color) !important;
+    }
+
+    &.border_strong {
+      border: var(--border-width-small) solid var(--light-border-color) !important;
+    }
   }
 
   // size

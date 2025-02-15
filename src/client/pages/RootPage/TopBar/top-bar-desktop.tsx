@@ -48,6 +48,9 @@ const TopBarDesktop = ({ accountStatus, getOnClickHandler }: Props) => {
       <Menu.Item onClick={getOnClickHandler('/create')} active={pathname === '/create'}>
         <AppHeader text={t('rootPage.topBar.creator')} color="light" size="small" />
       </Menu.Item>
+      <Menu.Item onClick={getOnClickHandler('/best')} active={pathname === '/best'}>
+        <AppHeader text={t('rootPage.topBar.bestOfTheBest')} color="light" size="small" />
+      </Menu.Item>
       {localAuthUser.isAdmin === 'true' ? (
         <Menu.Item onClick={getOnClickHandler('/data')} active={pathname === '/data'}>
           <AppHeader text={t('rootPage.topBar.dataManager')} color="light" size="small" />
