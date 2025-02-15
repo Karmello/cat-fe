@@ -54,13 +54,11 @@ const Stats = ({ stats }: Props) => {
     return (
       <div data-testid="home-stats">
         <AppFlexContainer justifyContent="center" columnGap="50px" rowGap="25px">
-          {data
-            .sort((a, b) => b.countNum - a.countNum)
-            .map(({ count, label }, i) => (
-              <AppFlexItem key={i}>
-                <Stat count={count} label={label} />
-              </AppFlexItem>
-            ))}
+          {data.map(({ count, label }, i) => (
+            <AppFlexItem key={i}>
+              <Stat count={count} label={label} />
+            </AppFlexItem>
+          ))}
         </AppFlexContainer>
       </div>
     )
