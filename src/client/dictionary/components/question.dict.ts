@@ -36,6 +36,8 @@ export default {
       average: 'Average',
       correctAnswers: 'Correct answers',
       correctAnswers_one: 'Correct answer',
+      correct: 'Correct',
+      wrong: 'Wrong',
     },
     type: {
       [QuestionType.SingleChoice]: 'Single choice',

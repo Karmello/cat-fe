@@ -1,11 +1,10 @@
 import { ReactNode } from 'react'
 
-import styles from './app-flex-item.module.scss'
-
 type Props = {
   children: ReactNode | ReactNode[]
   flexGrow?: number
   flexBasis?: string
+  justifySelf?: 'auto' | 'stretch' | 'center' | 'start' | 'end'
   textAlign?: 'center' | 'left' | 'right'
   width?: string
   minWidth?: string
@@ -18,6 +17,7 @@ const AppFlexItem = ({
   children,
   flexGrow = 0,
   flexBasis = '',
+  justifySelf = 'auto',
   textAlign = 'left',
   width = 'initial',
   minWidth = 'initial',
@@ -27,10 +27,10 @@ const AppFlexItem = ({
 }: Props) => {
   return (
     <div
-      className={styles.appFlexItem}
       style={{
         flexGrow,
         flexBasis,
+        justifySelf,
         textAlign,
         width,
         minWidth,

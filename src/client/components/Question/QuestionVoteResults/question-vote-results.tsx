@@ -50,15 +50,20 @@ export const QuestionVoteResults = ({ question }: Props) => {
       <AppMessageBox
         headerNode={
           <AppHeader
-            text={`${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`}
+            text={
+              fullyCorrect ? t('question.content.correct') : t('question.content.wrong')
+            }
             iconProps={{
-              name: fullyCorrect ? 'THUMBS_UP' : 'THUMBS_DOWN',
+              name: fullyCorrect ? 'SMILE' : 'FROWN',
               size: 'xlarge',
               variant: fullyCorrect ? 'success' : 'error',
             }}
           />
         }
-        paragraphs={[question.explanation]}
+        paragraphs={[
+          `${t('question.content.correctAnswers', { count: question.correctOptions.length })}: ${question.correctOptions.map(i => question.options[i]).join(', ')}`,
+          question.explanation,
+        ]}
         buttonNode={
           <AppButton
             variant="outlined"
