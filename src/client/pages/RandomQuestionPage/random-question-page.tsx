@@ -181,7 +181,7 @@ const RandomQuestionPage = () => {
             }}
           >
             {renderQuestion}
-            {question && !isRandomQuestionBeingFetched ? (
+            {question && !isRandomQuestionBeingFetched && !answeringDone ? (
               <AppFlexContainer verticalOnMobile justifyContent="flex-end">
                 <AppFlexItem>
                   <AppDivider size="small" />
@@ -193,7 +193,6 @@ const RandomQuestionPage = () => {
                     iconName="CHEVRON_RIGHT"
                     iconPosition="right"
                     onClick={onNextBtnClick}
-                    disabled={isQuestionBeingSubmitted || answeringDone}
                     fullWidth
                   />
                 </AppFlexItem>
