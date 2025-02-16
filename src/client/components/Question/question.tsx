@@ -70,8 +70,7 @@ const Question = ({
         <div>
           <AppDivider size="xsmall" />
           <QuestionMeta question={question} />
-          <AppDivider size="medium" />
-          <AppDivider size="small" />
+          <AppDivider size="xsmall" />
           <AppLoader active={areResultsBeingLoaded}>
             {hasBeenAnswered ? (
               <QuestionVoteResults question={question} />

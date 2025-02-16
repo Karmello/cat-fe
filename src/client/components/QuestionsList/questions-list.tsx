@@ -66,8 +66,9 @@ const QuestionsList = ({
       <AppFlexItem
         key={item._id.toString()}
         flexGrow={1}
-        flexBasis="30%"
-        minWidth="300px"
+        flexBasis="calc(100% / 3 - 15px)"
+        minWidth="275px"
+        maxWidth="550px"
       >
         <QuestionListItem
           key={item._id.toString()}
@@ -93,7 +94,7 @@ const QuestionsList = ({
         activePage={activePage}
         onPageChange={onPageChange}
       >
-        <AppFlexContainer rowGap="15px" columnGap="15px">
+        <AppFlexContainer justifyContent="center" rowGap="15px" columnGap="15px">
           {questionsData.data?.map(renderItem)}
         </AppFlexContainer>
       </AppList>

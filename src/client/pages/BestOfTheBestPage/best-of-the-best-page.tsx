@@ -133,7 +133,7 @@ const BestOfTheBestPage = () => {
       centered
     >
       <AppLoader active={isLoading || isFetching}>
-        <AppFlexContainer justifyContent="flex-end" verticalOnMobile>
+        <AppFlexContainer verticalOnMobile>
           <AppFlexItem minWidth="220px">
             <AppFormSelect
               options={OPTIONS}

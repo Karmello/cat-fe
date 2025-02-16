@@ -1,4 +1,4 @@
-import { useEffect, useCallback, ChangeEvent } from 'react'
+import { useEffect, useCallback, ChangeEvent, useMemo } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -62,9 +62,14 @@ const RandomQuestionPage = () => {
   )
 
   const onCategoryChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
-    window.scrollTo(0, 0)
     setRandomizerCategory(e.target.value)
-    setTimeout(fetchRandomQuestion)
+    setTimeout(() => {
+      fetchRandomQuestion().then(() => {
+        setTimeout(() => {
+          document.getElementById('randomizer-question-header')?.click()
+        }, 350)
+      })
+    })
   }, [])
 
   const isRandomQuestionBeingFetched = isRandomQuestionLoading || isRandomQuestionFetching
@@ -74,7 +79,9 @@ const RandomQuestionPage = () => {
       return
     }
     if (!isSubmitQuestionFormDirty) {
-      fetchRandomQuestion()
+      fetchRandomQuestion().then(() => {
+        document.getElementById('randomizer-question-header')?.click()
+      })
     } else {
       toggleSubmitQuestionModal(true)
     }
@@ -84,6 +91,40 @@ const RandomQuestionPage = () => {
   const question = data?.data?.[0] || null
 
   const answeringDone = count?.total && !count?.notAnsweredTotal
+
+  const renderQuestion = useMemo(() => {
+    return (
+      <Question
+        question={question || randomQuestion}
+        isBeingFetched={isRandomQuestionBeingFetched}
+        isBeingSubmitted={isQuestionBeingSubmitted}
+        handleQuestionSubmission={formValues => {
+          handleQuestionSubmission(formValues).then(() => {
+            document.getElementById('randomizer-question-header')?.click()
+            queryClient.setQueryData(
+              [ApiUrlPath.GetRandomQuestion, randomizerCategory],
+              (currentData: TGetRandomQuestionData) => {
+                if (!currentData) return undefined
+                return {
+                  ...currentData,
+                  count: {
+                    ...currentData.count,
+                    notAnsweredTotal: currentData.count.notAnsweredTotal - 1,
+                  },
+                }
+              }
+            )
+          })
+        }}
+      />
+    )
+  }, [
+    question,
+    randomQuestion,
+    isRandomQuestionBeingFetched,
+    isQuestionBeingSubmitted,
+    randomizerCategory,
+  ])
 
   return (
     <AppSegment
@@ -95,21 +136,8 @@ const RandomQuestionPage = () => {
         marginBottom: 'xsmall',
       }}
     >
-      <AppProgressBar
-        total={count?.total}
-        value={count ? count.total - count.notAnsweredTotal : 0}
-        label="Answered / Total"
-        loading={!randomQuestionData}
-      />
-      <AppDivider size="small" />
       <FormProvider {...form}>
-        <AppFlexContainer
-          justifyContent="space-between"
-          alignItems="flex-end"
-          rowGap="30px"
-          columnGap="10px"
-          verticalOnMobile
-        >
+        <AppFlexContainer verticalOnMobile>
           <AppFlexItem minWidth="225px">
             <QuestionCategorySelect
               includeAnyCategory
@@ -117,25 +145,15 @@ const RandomQuestionPage = () => {
               onChange={onCategoryChange}
             />
           </AppFlexItem>
-          {!answeringDone ? (
-            <AppFlexItem>
-              <AppButton
-                data-testid="question-nav-next"
-                id="question-nav-next"
-                variant="outlined"
-                position="right"
-                text={t('common.buttons.nextQuestion')}
-                iconName="CHEVRON_RIGHT"
-                iconPosition="right"
-                onClick={onNextBtnClick}
-                loading={isRandomQuestionBeingFetched}
-                disabled={isQuestionBeingSubmitted || count?.notAnsweredTotal < 2}
-                fullWidth
-              />
-            </AppFlexItem>
-          ) : null}
         </AppFlexContainer>
       </FormProvider>
+      <AppDivider size="small" />
+      <AppProgressBar
+        total={count?.total}
+        value={count ? count.total - count.notAnsweredTotal : 0}
+        label="Answered / Total"
+        loading={!randomQuestionData}
+      />
       {answeringDone ? (
         <>
           <AppDivider />
@@ -149,6 +167,7 @@ const RandomQuestionPage = () => {
       {question || randomQuestion ? (
         <AppSegment
           headerProps={{
+            id: 'randomizer-question-header',
             text: t('question.header'),
             iconProps: { name: 'QUESTION_CIRCLE' },
             marginBottom: 'xsmall',
@@ -161,28 +180,26 @@ const RandomQuestionPage = () => {
             ),
           }}
         >
-          <Question
-            question={question || randomQuestion}
-            isBeingFetched={isRandomQuestionBeingFetched}
-            isBeingSubmitted={isQuestionBeingSubmitted}
-            handleQuestionSubmission={formValues => {
-              handleQuestionSubmission(formValues).then(() => {
-                queryClient.setQueryData(
-                  [ApiUrlPath.GetRandomQuestion, randomizerCategory],
-                  (currentData: TGetRandomQuestionData) => {
-                    if (!currentData) return undefined
-                    return {
-                      ...currentData,
-                      count: {
-                        ...currentData.count,
-                        notAnsweredTotal: currentData.count.notAnsweredTotal - 1,
-                      },
-                    }
-                  }
-                )
-              })
-            }}
-          />
+          {!answeringDone ? (
+            <AppFlexContainer verticalOnMobile justifyContent="flex-end">
+              <AppFlexItem>
+                <AppButton
+                  data-testid="question-nav-next"
+                  id="question-nav-next"
+                  variant="outlined"
+                  text={t('common.buttons.nextQuestion')}
+                  iconName="CHEVRON_RIGHT"
+                  iconPosition="right"
+                  onClick={onNextBtnClick}
+                  loading={isRandomQuestionBeingFetched}
+                  disabled={isQuestionBeingSubmitted || count?.notAnsweredTotal < 2}
+                  fullWidth
+                />
+                <AppDivider size="xxsmall" />
+              </AppFlexItem>
+            </AppFlexContainer>
+          ) : null}
+          {renderQuestion}
         </AppSegment>
       ) : null}
     </AppSegment>

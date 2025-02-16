@@ -144,7 +144,7 @@ export const QuestionSubmitForm = ({
       {!previewMode && (
         <>
           <AppDivider size="small" />
-          <AppGroup fullWidth="mobile" position="center" alignment="verticalMobile">
+          <AppGroup fullWidth="mobile" position="center">
             <AppButton
               variant="info"
               text={t('common.buttons.answer')}
