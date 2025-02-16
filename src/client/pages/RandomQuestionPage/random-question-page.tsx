@@ -163,24 +163,24 @@ const RandomQuestionPage = () => {
           />
         </>
       ) : null}
-      <AppDivider size="large" />
-      {question || randomQuestion ? (
-        <AppSegment
-          headerProps={{
-            id: 'randomizer-question-header',
-            text: t('question.header'),
-            iconProps: { name: 'QUESTION_CIRCLE' },
-            marginBottom: 'xsmall',
-            rightSlot: (
-              <QuestionContextMenu
-                question={randomQuestion}
-                isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
-                pointing="top right"
-              />
-            ),
-          }}
-        >
-          {!answeringDone ? (
+      {!answeringDone || (!isRandomQuestionBeingFetched && randomQuestion) ? (
+        <>
+          <AppDivider size="large" />
+          <AppSegment
+            headerProps={{
+              id: 'randomizer-question-header',
+              text: t('question.header'),
+              iconProps: { name: 'QUESTION_CIRCLE' },
+              marginBottom: 'xsmall',
+              rightSlot: (
+                <QuestionContextMenu
+                  question={randomQuestion}
+                  isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
+                  pointing="top right"
+                />
+              ),
+            }}
+          >
             <AppFlexContainer verticalOnMobile justifyContent="flex-end">
               <AppFlexItem>
                 <AppButton
@@ -192,15 +192,15 @@ const RandomQuestionPage = () => {
                   iconPosition="right"
                   onClick={onNextBtnClick}
                   loading={isRandomQuestionBeingFetched}
-                  disabled={isQuestionBeingSubmitted || count?.notAnsweredTotal < 2}
+                  disabled={isQuestionBeingSubmitted || answeringDone}
                   fullWidth
                 />
                 <AppDivider size="xxsmall" />
               </AppFlexItem>
             </AppFlexContainer>
-          ) : null}
-          {renderQuestion}
-        </AppSegment>
+            {renderQuestion}
+          </AppSegment>
+        </>
       ) : null}
     </AppSegment>
   )
