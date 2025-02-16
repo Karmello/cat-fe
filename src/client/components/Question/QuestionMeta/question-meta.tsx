@@ -37,7 +37,7 @@ export const QuestionMeta = ({ question, questionsData }: Props) => {
           />
         </div>
       </div>
-      <AppDivider size="medium" />
+      <AppDivider size="small" />
       <AppHeader text={question.text} size="large" />
       <AppDivider size="xsmall" />
       <QuestionMetaBtns question={question} />

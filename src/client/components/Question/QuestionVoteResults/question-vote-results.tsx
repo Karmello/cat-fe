@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'cat-shared/utils'
@@ -6,6 +6,8 @@ import { IQuestion } from 'cat-shared/utils'
 import {
   AppButton,
   AppDivider,
+  AppFlexContainer,
+  AppFlexItem,
   AppHeader,
   AppMessageBox,
   AppSegment,
@@ -20,9 +22,15 @@ type Props = {
 export const QuestionVoteResults = ({ question }: Props) => {
   const { t } = useTranslation()
 
+  const [displayStats, toggleDisplayStats] = useState<boolean>(false)
+
   const onReadMoreBtnClick = useCallback(() => {
     window.open(`https://google.com/search?q=${question.text}`, '_blank')
   }, [question.text])
+
+  const onToggleStatsBtnClick = useCallback(() => {
+    toggleDisplayStats(!displayStats)
+  }, [displayStats])
 
   const totalVotesNum = question.options.reduce(
     (acc, current, i) => (acc += question.answeredStats?.all[i]),
@@ -67,43 +75,62 @@ export const QuestionVoteResults = ({ question }: Props) => {
           question.explanation,
         ]}
         buttonNode={
-          <AppButton
-            variant="outlined"
-            text="Read more"
-            position="center"
-            onClick={onReadMoreBtnClick}
-          />
+          <AppFlexContainer justifyContent="center" rowGap="7px" columnGap="7px">
+            <AppFlexItem>
+              <AppButton
+                variant={displayStats ? 'info' : 'outlined'}
+                text={displayStats ? 'Hide stats' : 'Show stats'}
+                position="center"
+                onClick={onToggleStatsBtnClick}
+              />
+            </AppFlexItem>
+            <AppFlexItem>
+              <AppButton
+                variant="outlined"
+                text="Read more"
+                iconName="SHARE_SQUARE"
+                iconPosition="right"
+                position="center"
+                onClick={onReadMoreBtnClick}
+              />
+            </AppFlexItem>
+          </AppFlexContainer>
         }
       />
-      <AppDivider size="large" />
-      <AppSegment
-        headerProps={{
-          text: 'History of selected answers',
-          size: 'small',
-          marginBottom: 'small',
-        }}
-        disableHeaderOnClickScroll
-      >
-        {statsData
-          .sort((a, b) => b.votes - a.votes)
-          .map((item, i) => {
-            const votesCount = item.votes > 0 ? `${item.votes}x` : '-'
+      {displayStats ? (
+        <>
+          <AppDivider />
+          <AppSegment
+            headerProps={{
+              text: 'History of selected answers',
+              size: 'small',
+              marginBottom: 'small',
+            }}
+            disableHeaderOnClickScroll
+            marginBottom="small"
+          >
+            {statsData
+              .sort((a, b) => b.votes - a.votes)
+              .map((item, i) => {
+                const votesCount = item.votes > 0 ? `${item.votes}x` : '-'
 
-            return (
-              <AnswersListItem
-                key={i}
-                last={i === statsData.length - 1}
-                marked={i < statsData.length && item.didAuthUserVote}
-                content={question.options[item.no - 1]}
-                count={{
-                  item: votesCount,
-                  percentage: statsData[i].percentage,
-                  total: (totalVotesNum || 0) + 'x',
-                }}
-              />
-            )
-          })}
-      </AppSegment>
+                return (
+                  <AnswersListItem
+                    key={i}
+                    last={i === statsData.length - 1}
+                    marked={i < statsData.length && item.didAuthUserVote}
+                    content={question.options[item.no - 1]}
+                    count={{
+                      item: votesCount,
+                      percentage: statsData[i].percentage,
+                      total: (totalVotesNum || 0) + 'x',
+                    }}
+                  />
+                )
+              })}
+          </AppSegment>
+        </>
+      ) : null}
     </>
   )
 }

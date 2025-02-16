@@ -79,9 +79,8 @@ const RandomQuestionPage = () => {
       return
     }
     if (!isSubmitQuestionFormDirty) {
-      fetchRandomQuestion().then(() => {
-        document.getElementById('randomizer-question-header')?.click()
-      })
+      document.getElementById('randomizer-question-header')?.click()
+      fetchRandomQuestion()
     } else {
       toggleSubmitQuestionModal(true)
     }
@@ -136,6 +135,13 @@ const RandomQuestionPage = () => {
         marginBottom: 'xsmall',
       }}
     >
+      <AppProgressBar
+        total={count?.total}
+        value={count ? count.total - count.notAnsweredTotal : 0}
+        label="Answered / Total"
+        loading={!randomQuestionData}
+      />
+      <AppDivider size="xxsmall" />
       <FormProvider {...form}>
         <AppFlexContainer verticalOnMobile>
           <AppFlexItem minWidth="225px">
@@ -147,13 +153,6 @@ const RandomQuestionPage = () => {
           </AppFlexItem>
         </AppFlexContainer>
       </FormProvider>
-      <AppDivider size="small" />
-      <AppProgressBar
-        total={count?.total}
-        value={count ? count.total - count.notAnsweredTotal : 0}
-        label="Answered / Total"
-        loading={!randomQuestionData}
-      />
       {answeringDone ? (
         <>
           <AppDivider />
@@ -165,7 +164,7 @@ const RandomQuestionPage = () => {
       ) : null}
       {!answeringDone || (!isRandomQuestionBeingFetched && randomQuestion) ? (
         <>
-          <AppDivider size="large" />
+          <AppDivider size="medium" />
           <AppSegment
             headerProps={{
               id: 'randomizer-question-header',
@@ -181,24 +180,25 @@ const RandomQuestionPage = () => {
               ),
             }}
           >
-            <AppFlexContainer verticalOnMobile justifyContent="flex-end">
-              <AppFlexItem>
-                <AppButton
-                  data-testid="question-nav-next"
-                  id="question-nav-next"
-                  variant="outlined"
-                  text={t('common.buttons.nextQuestion')}
-                  iconName="CHEVRON_RIGHT"
-                  iconPosition="right"
-                  onClick={onNextBtnClick}
-                  loading={isRandomQuestionBeingFetched}
-                  disabled={isQuestionBeingSubmitted || answeringDone}
-                  fullWidth
-                />
-                <AppDivider size="xxsmall" />
-              </AppFlexItem>
-            </AppFlexContainer>
             {renderQuestion}
+            {question && !isRandomQuestionBeingFetched ? (
+              <AppFlexContainer verticalOnMobile justifyContent="flex-end">
+                <AppFlexItem>
+                  <AppDivider size="small" />
+                  <AppButton
+                    data-testid="question-nav-next"
+                    id="question-nav-next"
+                    variant="success"
+                    text={t('common.buttons.nextQuestion')}
+                    iconName="CHEVRON_RIGHT"
+                    iconPosition="right"
+                    onClick={onNextBtnClick}
+                    disabled={isQuestionBeingSubmitted || answeringDone}
+                    fullWidth
+                  />
+                </AppFlexItem>
+              </AppFlexContainer>
+            ) : null}
           </AppSegment>
         </>
       ) : null}

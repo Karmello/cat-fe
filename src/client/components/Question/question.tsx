@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { ReactNode, useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
@@ -55,7 +55,7 @@ const Question = ({
       <>
         <AppDivider size="xsmall" />
         <QuestionMeta question={question} />
-        <AppDivider size="small" />
+        <AppDivider size="xsmall" />
         <QuestionSubmitForm question={question} previewMode />
       </>
     )
