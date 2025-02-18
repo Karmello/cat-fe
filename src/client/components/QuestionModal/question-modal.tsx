@@ -126,14 +126,12 @@ const QuestionModal = ({
             variant="outlined"
             text={t('common.buttons.close')}
             onClick={onClose}
-            size="small"
           />
           {showNavBtns ? (
             <AppButton
               variant="success"
               text={t('common.buttons.prev')}
               onClick={onPrevClick}
-              size="small"
               disabled={
                 questionsData?.data.findIndex(q => q._id.toString() === questionId) === 0
               }
@@ -144,7 +142,6 @@ const QuestionModal = ({
               variant="success"
               text={t('common.buttons.next')}
               onClick={onNextClick}
-              size="small"
               disabled={
                 questionsData?.data.findIndex(q => q._id.toString() === questionId) ===
                 questionsData?.data.length - 1

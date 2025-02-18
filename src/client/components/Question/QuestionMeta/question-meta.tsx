@@ -35,11 +35,7 @@ export const QuestionMeta = ({
           ) : null}
         </div>
         <div>
-          <UserAvatar
-            userId={question?.creatorId?.toString()}
-            profileLink="NEW_TAB"
-            hideIfAdmin
-          />
+          <UserAvatar userId={question?.creatorId?.toString()} profileLink="NEW_TAB" />
         </div>
       </div>
       <AppDivider size="small" />
