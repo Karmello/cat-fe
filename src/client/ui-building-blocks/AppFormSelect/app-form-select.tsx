@@ -41,7 +41,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
       className={classNames('appFormSelect', classes[position])}
     >
       <Form.Dropdown
-        label={label && <AppFormFieldLabel label={label} error={error} />}
+        label={label ? <AppFormFieldLabel label={label} error={error} /> : undefined}
         placeholder={loading ? 'Loading ...' : placeholder}
         value={value}
         options={options}

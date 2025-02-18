@@ -2,13 +2,13 @@
 
 .appButton {
   margin: 0 !important;
-  padding: 0 var(--btn-h-padding) !important;
   border-radius: var(--border-radius-small) !important;
 
   // size
 
   &.small {
-    height: var(--ctrl-height-small) !important;
+    height: var(--btn-height-small) !important;
+    padding: 0 var(--btn-h-padding-small) !important;
 
     .content {
       .text {
@@ -18,20 +18,38 @@
         padding: 0 20px 0 0 !important;
       }
       .iconRight i {
-        padding: 0 0 0 10px !important;
+        padding: 0 0 0 7px !important;
       }
     }
   }
 
   &.medium {
-    height: var(--ctrl-height-medium) !important;
+    height: var(--btn-height-medium) !important;
+    padding: 0 var(--btn-h-padding-medium) !important;
 
     .content {
       .text {
-        font-size: var(--font-medium) !important;
+        font-size: var(--font-small) !important;
       }
       .iconLeft i {
-        padding: 0 28px 0 0 !important;
+        padding: 0 27px 0 0 !important;
+      }
+      .iconRight i {
+        padding: 0 0 0 10px !important;
+      }
+    }
+  }
+
+  &.large {
+    height: var(--btn-height-large) !important;
+    padding: 0 var(--btn-h-padding-large) !important;
+
+    .content {
+      .text {
+        font-size: var(--font-large) !important;
+      }
+      .iconLeft i {
+        padding: 0 35px 0 0 !important;
       }
       .iconRight i {
         padding: 0 0 0 10px !important;

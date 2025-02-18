@@ -117,7 +117,7 @@ const RecoverPasswordForm = () => {
             isLoading={isLoading}
             getRecoveryLinkSuccess={getRecoveryLinkSuccess}
           />
-          <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
+          <AppGroup fullWidth="mobile" alignment="verticalMobile">
             <AppButton
               variant="info"
               text={
@@ -148,7 +148,6 @@ const RecoverPasswordForm = () => {
       <AppDivider border size="large" />
       <AppButton
         variant="success"
-        size="small"
         text={t('common.buttons.back')}
         disabled={isLoading}
         onClick={onCloseClick}

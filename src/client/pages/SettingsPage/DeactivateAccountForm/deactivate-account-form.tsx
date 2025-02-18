@@ -50,8 +50,8 @@ const DeactivateAccounForm = () => {
       <DeleteAccountModal onClose={onClose} />
       <AppSegment centered maxWidth="medium">
         <AppMessageBox paragraphs={[t('settingsPage.deactivation.info')]} />
-        <AppDivider size="large" />
-        <AppSegment maxWidth="xxsmall" centered>
+        <AppDivider />
+        <AppSegment maxWidth="xsmall" centered>
           <Form onSubmit={onSubmit}>
             <Controller
               control={control}
@@ -69,13 +69,13 @@ const DeactivateAccounForm = () => {
                 )
               }}
             />
-            <AppDivider size="small" />
+            <AppDivider size="xsmall" />
             <AppButton
               variant="error"
               type="submit"
               text={t('common.buttons.deactivate')}
               disabled={!isDirty || Boolean(errors?.deactivate)}
-              fullWidth
+              position="center"
             />
           </Form>
         </AppSegment>

@@ -168,28 +168,24 @@ const SearchForm = ({
         <AppGroup gapSize="xxsmall">
           <AppButton
             variant="success"
-            size="small"
             iconName="ANGLE_DOUBLE_LEFT"
             onClick={() => onPageChange(1)}
             disabled={isLoading || activePage === 1}
           />
           <AppButton
             variant="success"
-            size="small"
             iconName="CHEVRON_LEFT"
             onClick={() => onPageChange(activePage - 1)}
             disabled={isLoading || activePage === 1}
           />
           <AppButton
             variant="success"
-            size="small"
             iconName="CHEVRON_RIGHT"
             onClick={() => onPageChange(activePage + 1)}
             disabled={isLoading || activePage === totalPages}
           />
           <AppButton
             variant="success"
-            size="small"
             iconName="ANGLE_DOUBLE_RIGHT"
             onClick={() => onPageChange(totalPages)}
             disabled={isLoading || activePage === totalPages}

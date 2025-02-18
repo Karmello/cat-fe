@@ -14,8 +14,6 @@ $avatar-size: 300px;
 
   --avatar-size: #{$avatar-size};
 
-  --btn-h-padding: 17px;
-
   // font
   --font-xsmall: 0.5rem;
   --font-small: 0.9rem;
@@ -41,9 +39,9 @@ $avatar-size: 300px;
   --border-radius-medium: 0.5rem;
 
   // icon
-  --icon-size-small: 0.85rem;
-  --icon-size-medium: 1.25rem;
-  --icon-size-large: 1.65rem;
+  --icon-size-small: 0.8rem;
+  --icon-size-medium: 1rem;
+  --icon-size-large: 1.5rem;
   --icon-size-xlarge: 2.5rem;
 
   // gaps
@@ -58,6 +56,16 @@ $avatar-size: 300px;
   // control height
   --ctrl-height-small: 37px;
   --ctrl-height-medium: 47px;
+
+  // btn height
+  --btn-height-small: 27px;
+  --btn-height-medium: 37px;
+  --btn-height-large: 47px;
+
+  // btn horizontal padding
+  --btn-h-padding-small: 10px;
+  --btn-h-padding-medium: 17px;
+  --btn-h-padding-large: 28px;
 
   // form
   --form-ctrl-line-height: 18px;

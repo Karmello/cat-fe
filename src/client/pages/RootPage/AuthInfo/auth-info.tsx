@@ -28,7 +28,6 @@ const AuthInfo = () => {
             variant="outlined"
             text={t('rootPage.topBar.dontHaveAnAccount')}
             position="center"
-            size="small"
             onClick={onRegisterBtnClick}
           />
           <AppDivider size="medium" />

@@ -204,7 +204,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
           <AppGroup fullWidth gapSize="xsmall" alignment="verticalMobile">
             <AppButton
               variant="info"
-              size="small"
               text={t('settingsPage.buttons.upload')}
               onClick={onUploadClick}
               disabled={disabled}
@@ -212,14 +211,12 @@ const UploadAvatarForm = ({ userId }: Props) => {
             />
             <AppButton
               variant="blank"
-              size="small"
               text={t('common.buttons.reset')}
               disabled={disabled}
               onClick={onResetClick}
             />
             <AppButton
               variant="blank"
-              size="small"
               text={t('common.buttons.cancel')}
               disabled={disabled}
               onClick={onCancelClick}

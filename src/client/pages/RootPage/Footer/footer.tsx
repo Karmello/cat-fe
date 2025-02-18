@@ -57,7 +57,6 @@ const Footer = () => {
             variant="success"
             text={t('common.buttons.more')}
             position="center"
-            size="small"
             onClick={onAboutMoreClick}
           />
         </AppFlexItem>
@@ -87,7 +86,6 @@ const Footer = () => {
               variant="info"
               text={t('rootPage.footer.section3.fbBtn')}
               position="center"
-              size="small"
               iconName="SHARE_SQUARE"
               iconPosition="right"
               href={FB_FUN_PAGE}
@@ -96,7 +94,6 @@ const Footer = () => {
               variant="info"
               text={APP_EMAIL}
               position="center"
-              size="small"
               href={'mailto:' + APP_EMAIL}
             />
           </AppGroup>

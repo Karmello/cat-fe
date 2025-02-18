@@ -57,7 +57,6 @@ const AppList = ({
               <AppButton
                 variant="outlined"
                 iconName="ANGLE_DOUBLE_UP"
-                size="small"
                 position="center"
                 onClick={scrollToTop}
                 dataTestId="scroll-top-btn"

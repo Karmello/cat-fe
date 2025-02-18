@@ -99,7 +99,7 @@ const LoginForm = () => {
         <AppForm onSubmit={onSubmit}>
           <UsernameInput isLoading={isAuthenticating} />
           <PasswordInput isLoading={isAuthenticating} />
-          <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
+          <AppGroup fullWidth="mobile" alignment="verticalMobile">
             <AppButton
               variant="info"
               text={t('common.buttons.login')}
@@ -124,7 +124,6 @@ const LoginForm = () => {
         disabled={isAuthenticating}
         onClick={onForgotPasswordClick}
         position="center"
-        size="small"
       />
     </>
   )

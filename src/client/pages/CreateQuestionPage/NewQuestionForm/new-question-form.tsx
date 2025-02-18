@@ -65,7 +65,7 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
         <CorrectOptionsAutocomplete isLoading={isCreatingQuestion} />
         <ExplanationTextArea isLoading={isCreatingQuestion} />
         <AppDivider size="medium" border />
-        <AppGroup size="small" fullWidth="mobile" position="right">
+        <AppGroup fullWidth="mobile" position="right">
           <AppButton
             variant="outlined"
             text={t('common.buttons.cancel')}

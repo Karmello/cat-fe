@@ -11,7 +11,7 @@ import classes from '../classes.module.scss'
 type AppButtonProps = {
   variant?: ButtonVariant
   text?: string
-  size?: Extract<Size, 'small' | 'medium'>
+  size?: Extract<Size, 'small' | 'medium' | 'large'>
   iconName?: IconName
   href?: string
   hrefTarget?: HTMLAttributeAnchorTarget
@@ -34,7 +34,7 @@ const AppButton = (props: AppButtonProps) => {
   const {
     variant = 'success',
     text,
-    size = 'small',
+    size = 'medium',
     iconName,
     href,
     hrefTarget = '_blank',

@@ -160,7 +160,7 @@ const RegisterForm = () => {
               onChange={onRecaptchaChange}
             />
           </div>
-          <AppGroup size="small" fullWidth="mobile" alignment="verticalMobile">
+          <AppGroup fullWidth="mobile" alignment="verticalMobile">
             <AppButton
               variant="info"
               text={t('common.buttons.createAnAccount')}
@@ -190,7 +190,6 @@ const RegisterForm = () => {
         text={t('authPage.register.login')}
         onClick={onLoginClick}
         position="center"
-        size="small"
       />
     </>
   )

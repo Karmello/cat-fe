@@ -32,6 +32,7 @@ const ButtonPreview = () => {
         <AppGroup>
           <AppButton text="Small" size="small" />
           <AppButton text="Medium" size="medium" variant="info" />
+          <AppButton text="Large" size="large" variant="error" />
         </AppGroup>
         <AppDivider />
         <AppButton text="Full width" fullWidth variant="warning" />
@@ -46,6 +47,7 @@ const ButtonPreview = () => {
         <AppGroup>
           <AppButton text="Small" size="small" iconName="CHECK" />
           <AppButton text="Medium" size="medium" iconName="CHECK" />
+          <AppButton text="Large" size="large" iconName="CHECK" />
         </AppGroup>
         <AppDivider />
         <AppGroup>
@@ -60,6 +62,13 @@ const ButtonPreview = () => {
             variant="dark"
             text="Medium"
             size="medium"
+            iconName="CLOSE"
+            iconPosition="right"
+          />
+          <AppButton
+            variant="dark"
+            text="Large"
+            size="large"
             iconName="CLOSE"
             iconPosition="right"
           />
