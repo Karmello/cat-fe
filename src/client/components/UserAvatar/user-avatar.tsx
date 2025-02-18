@@ -48,7 +48,11 @@ const UserAvatar = ({
         rounded={rounded}
         src={getUserAvatarUrl(awsBucketUrl, userId)}
         defaultImg={getAssetUrl('avatar-default.png')}
-        onClick={accountStatus !== AccountStatus.UNKNOWN ? onClick : undefined}
+        onClick={
+          accountStatus !== AccountStatus.UNKNOWN && userId !== adminUserId
+            ? onClick
+            : undefined
+        }
       />
     </AppPopup>
   )
