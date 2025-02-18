@@ -10,6 +10,7 @@ import {
   AppFlexContainer,
   AppFlexItem,
   AppProgressBar,
+  AppLoader,
 } from 'client/ui-building-blocks'
 
 import {
@@ -63,13 +64,7 @@ const RandomQuestionPage = () => {
 
   const onCategoryChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     setRandomizerCategory(e.target.value)
-    setTimeout(() => {
-      fetchRandomQuestion().then(() => {
-        setTimeout(() => {
-          document.getElementById('randomizer-question-header')?.click()
-        }, 350)
-      })
-    })
+    setTimeout(fetchRandomQuestion)
   }, [])
 
   const isRandomQuestionBeingFetched = isRandomQuestionLoading || isRandomQuestionFetching
@@ -79,7 +74,6 @@ const RandomQuestionPage = () => {
       return
     }
     if (!isSubmitQuestionFormDirty) {
-      document.getElementById('randomizer-question-header')?.click()
       fetchRandomQuestion()
     } else {
       toggleSubmitQuestionModal(true)
@@ -89,17 +83,13 @@ const RandomQuestionPage = () => {
   const count = randomQuestionData?.count || null
   const question = data?.data?.[0] || null
 
-  const answeringDone = count?.total && !count?.notAnsweredTotal
-
   const renderQuestion = useMemo(() => {
     return (
       <Question
         question={question || randomQuestion}
-        isBeingFetched={isRandomQuestionBeingFetched}
         isBeingSubmitted={isQuestionBeingSubmitted}
         handleQuestionSubmission={formValues => {
           handleQuestionSubmission(formValues).then(() => {
-            document.getElementById('randomizer-question-header')?.click()
             queryClient.setQueryData(
               [ApiUrlPath.GetRandomQuestion, randomizerCategory],
               (currentData: TGetRandomQuestionData) => {
@@ -117,17 +107,9 @@ const RandomQuestionPage = () => {
         }}
       />
     )
-  }, [
-    question,
-    randomQuestion,
-    isRandomQuestionBeingFetched,
-    isQuestionBeingSubmitted,
-    randomizerCategory,
-  ])
+  }, [question, randomQuestion, isQuestionBeingSubmitted, randomizerCategory])
 
-  const displayQuestionSegment =
-    randomQuestionData?.data.length &&
-    (!answeringDone || (!isRandomQuestionBeingFetched && randomQuestion))
+  const answeringDone = count?.total && !count?.notAnsweredTotal
 
   return (
     <AppSegment
@@ -154,61 +136,67 @@ const RandomQuestionPage = () => {
               isDisabled={
                 isRandomQuestionBeingFetched ||
                 isQuestionBeingSubmitted ||
-                !randomQuestionData?.data.length
+                !randomQuestionData?.count.total
               }
               onChange={onCategoryChange}
             />
           </AppFlexItem>
         </AppFlexContainer>
       </FormProvider>
-      {answeringDone ? (
-        <>
-          <AppDivider />
-          <RandomizerSummary
-            userId={authUser._id.toString()}
-            categoryId={form.getValues().category}
-          />
-        </>
-      ) : null}
-      {displayQuestionSegment ? (
-        <>
-          <AppDivider size="medium" />
-          <AppSegment
-            headerProps={{
-              id: 'randomizer-question-header',
-              text: t('question.header'),
-              iconProps: { name: 'QUESTION_CIRCLE' },
-              marginBottom: 'xsmall',
-              rightSlot: (
-                <QuestionContextMenu
-                  question={randomQuestion}
-                  isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
-                  pointing="top right"
-                />
-              ),
-            }}
-          >
-            {renderQuestion}
-            {question && !isRandomQuestionBeingFetched && !answeringDone ? (
-              <AppFlexContainer verticalOnMobile justifyContent="flex-end">
-                <AppFlexItem>
-                  <AppDivider size="small" />
-                  <AppButton
-                    data-testid="question-nav-next"
-                    id="question-nav-next"
-                    variant="success"
-                    text={t('common.buttons.nextQuestion')}
-                    iconName="CHEVRON_RIGHT"
-                    iconPosition="right"
-                    onClick={onNextBtnClick}
-                    fullWidth
+      <AppDivider />
+      <AppSegment
+        headerProps={
+          !answeringDone
+            ? {
+                id: 'randomizer-question-header',
+                text: t('question.header'),
+                iconProps: { name: 'QUESTION_CIRCLE' },
+                marginBottom: 'xsmall',
+                rightSlot: (
+                  <QuestionContextMenu
+                    question={randomQuestion}
+                    isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
+                    pointing="top right"
                   />
-                </AppFlexItem>
-              </AppFlexContainer>
-            ) : null}
-          </AppSegment>
-        </>
-      ) : null}
+                ),
+              }
+            : null
+        }
+      >
+        <AppLoader active={isRandomQuestionBeingFetched}>
+          {answeringDone ? (
+            <>
+              <RandomizerSummary
+                userId={authUser._id.toString()}
+                categoryId={form.getValues().category}
+              />
+              <AppDivider />
+            </>
+          ) : null}
+          {randomQuestion ? (
+            <>
+              {renderQuestion}
+              {question && !answeringDone ? (
+                <AppFlexContainer verticalOnMobile justifyContent="flex-end">
+                  <AppFlexItem>
+                    <AppDivider size="small" />
+                    <AppButton
+                      data-testid="question-nav-next"
+                      id="question-nav-next"
+                      variant="success"
+                      text={t('common.buttons.nextQuestion')}
+                      iconName="CHEVRON_RIGHT"
+                      iconPosition="right"
+                      onClick={onNextBtnClick}
+                      fullWidth
+                    />
+                  </AppFlexItem>
+                </AppFlexContainer>
+              ) : null}
+            </>
+          ) : null}
+        </AppLoader>
+      </AppSegment>
     </AppSegment>
   )
 }

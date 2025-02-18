@@ -14,9 +14,14 @@ import styles from './question-meta.module.scss'
 type Props = {
   question: IQuestion
   questionsData?: TGetQuestionsData
+  areResultsBeingLoaded?: boolean
 }
 
-export const QuestionMeta = ({ question, questionsData }: Props) => {
+export const QuestionMeta = ({
+  question,
+  questionsData,
+  areResultsBeingLoaded = false,
+}: Props) => {
   return (
     <div className={styles.questionMeta}>
       <div className={styles.flex}>
@@ -40,7 +45,7 @@ export const QuestionMeta = ({ question, questionsData }: Props) => {
       <AppDivider size="small" />
       <AppHeader text={question.text} size="large" />
       <AppDivider size="xsmall" />
-      <QuestionMetaBtns question={question} />
+      <QuestionMetaBtns question={question} disabled={areResultsBeingLoaded} />
     </div>
   )
 }

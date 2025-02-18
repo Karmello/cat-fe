@@ -6,7 +6,6 @@ import { usePageStateContext } from 'client/hooks'
 
 import {
   AppButton,
-  AppDivider,
   AppHeader,
   AppMessageBox,
   AppSegment,
@@ -52,7 +51,6 @@ export const QuestionVoteResults = ({ question }: Props) => {
     <>
       {showQuestionVoteStats ? (
         <>
-          <AppDivider size="small" />
           <AppSegment
             headerProps={{
               text: 'History of selected answers',
@@ -84,7 +82,6 @@ export const QuestionVoteResults = ({ question }: Props) => {
           </AppSegment>
         </>
       ) : null}
-      <AppDivider size="small" />
       <AppMessageBox
         headerNode={
           <AppHeader

@@ -12,9 +12,10 @@ import { type TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
 
 type Props = {
   question: IQuestion
+  disabled: boolean
 }
 
-export const QuestionMetaBtns = ({ question }: Props) => {
+export const QuestionMetaBtns = ({ question, disabled = false }: Props) => {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
@@ -84,10 +85,6 @@ export const QuestionMetaBtns = ({ question }: Props) => {
     toggleQuestionVoteStats(!showQuestionVoteStats)
   }, [showQuestionVoteStats])
 
-  if (question.isRequestorFollowing === undefined) {
-    return null
-  }
-
   return (
     <AppFlexContainer rowGap="7px" columnGap="7px">
       {isFollowable && (
@@ -101,7 +98,7 @@ export const QuestionMetaBtns = ({ question }: Props) => {
             iconName={question?.isRequestorFollowing ? 'CHECK' : undefined}
             iconPosition="right"
             loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-            disabled={!question}
+            disabled={disabled || !question?.answeredStats}
             onClick={onFollowBtnClick}
             variant={question?.isRequestorFollowing ? 'success' : 'outlined'}
           />
@@ -114,6 +111,7 @@ export const QuestionMetaBtns = ({ question }: Props) => {
           iconName={showQuestionVoteStats ? 'CHECK' : undefined}
           iconPosition="right"
           onClick={onToggleStatsBtnClick}
+          disabled={disabled || !question?.answeredStats}
         />
       </AppFlexItem>
     </AppFlexContainer>

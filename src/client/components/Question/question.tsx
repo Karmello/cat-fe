@@ -69,8 +69,11 @@ const Question = ({
       <AppLoader active={!questionId || isBeingFetched}>
         <div>
           <AppDivider size="xsmall" />
-          <QuestionMeta question={question} />
-          <AppDivider size="xsmall" />
+          <QuestionMeta
+            question={question}
+            areResultsBeingLoaded={areResultsBeingLoaded}
+          />
+          <AppDivider size="small" />
           <AppLoader active={areResultsBeingLoaded}>
             {hasBeenAnswered ? (
               <QuestionVoteResults question={question} />

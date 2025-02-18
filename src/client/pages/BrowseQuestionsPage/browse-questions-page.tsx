@@ -46,9 +46,6 @@ const BrowseQuestionsPage = () => {
       if (!data?.data?.length) {
         setBrowseQuestionsPageState(state => ({ ...state, pageNo: 1 }))
       }
-      setTimeout(() => {
-        document.getElementById('questions-list-header').click()
-      }, 250)
     },
     onError: err => {
       if (err?.msg) {
