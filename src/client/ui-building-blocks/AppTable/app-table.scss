@@ -1,0 +1,28 @@
+.appTable {
+  .ui.table,
+  .ui.table thead th,
+  .ui.table tfoot th {
+    background: var(--item-bg-color);
+    color: var(--text-color);
+  }
+
+  .ui.table {
+    border: none;
+  }
+
+  .ui.celled.table tr td {
+    border: none;
+  }
+
+  .ui.table:not(.unstackable) tr {
+    box-shadow: none !important;
+  }
+
+  .ui.table tr td {
+    border: none;
+  }
+
+  .ui.table tfoot th {
+    border: none;
+  }
+}

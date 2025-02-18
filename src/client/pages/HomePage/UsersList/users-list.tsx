@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import {
+  AppButton,
   AppDivider,
   AppFlexContainer,
   AppFlexItem,
@@ -9,6 +10,7 @@ import {
 
 import { useGetTopUsers } from 'client/api'
 import { UserAvatar } from 'client/components'
+import { usePage } from 'client/hooks'
 
 type TRenderItemArgs = {
   _id: string
@@ -19,6 +21,8 @@ type TRenderItemArgs = {
 
 const UsersList = () => {
   const { t } = useTranslation()
+
+  const { navigateTo } = usePage()
 
   const { data, isLoading, isFetching } = useGetTopUsers('HOME')
 
@@ -35,8 +39,8 @@ const UsersList = () => {
     )
   }
 
-  if (data?.data.length <= 1) {
-    return null
+  const onMoreUserStatsBtnClick = () => {
+    navigateTo({ path: '/best' })
   }
 
   return (
@@ -55,6 +59,17 @@ const UsersList = () => {
             .map(renderItem)}
         </AppFlexContainer>
       </AppList>
+      {data?.data.length ? (
+        <>
+          <AppDivider />
+          <AppButton
+            variant="outlined"
+            text="More user stats"
+            position="center"
+            onClick={onMoreUserStatsBtnClick}
+          />
+        </>
+      ) : null}
     </>
   )
 }

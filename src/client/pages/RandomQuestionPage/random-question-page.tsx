@@ -125,6 +125,10 @@ const RandomQuestionPage = () => {
     randomizerCategory,
   ])
 
+  const displayQuestionSegment =
+    randomQuestionData?.data.length &&
+    (!answeringDone || (!isRandomQuestionBeingFetched && randomQuestion))
+
   return (
     <AppSegment
       maxWidth="medium"
@@ -147,7 +151,11 @@ const RandomQuestionPage = () => {
           <AppFlexItem minWidth="225px">
             <QuestionCategorySelect
               includeAnyCategory
-              isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
+              isDisabled={
+                isRandomQuestionBeingFetched ||
+                isQuestionBeingSubmitted ||
+                !randomQuestionData?.data.length
+              }
               onChange={onCategoryChange}
             />
           </AppFlexItem>
@@ -162,7 +170,7 @@ const RandomQuestionPage = () => {
           />
         </>
       ) : null}
-      {!answeringDone || (!isRandomQuestionBeingFetched && randomQuestion) ? (
+      {displayQuestionSegment ? (
         <>
           <AppDivider size="medium" />
           <AppSegment

@@ -1,13 +1,12 @@
-import { useState, useCallback } from 'react'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'cat-shared/utils'
+import { usePageStateContext } from 'client/hooks'
 
 import {
   AppButton,
   AppDivider,
-  AppFlexContainer,
-  AppFlexItem,
   AppHeader,
   AppMessageBox,
   AppSegment,
@@ -22,15 +21,11 @@ type Props = {
 export const QuestionVoteResults = ({ question }: Props) => {
   const { t } = useTranslation()
 
-  const [displayStats, toggleDisplayStats] = useState<boolean>(false)
+  const { showQuestionVoteStats } = usePageStateContext()
 
   const onReadMoreBtnClick = useCallback(() => {
     window.open(`https://google.com/search?q=${question.text}`, '_blank')
   }, [question.text])
-
-  const onToggleStatsBtnClick = useCallback(() => {
-    toggleDisplayStats(!displayStats)
-  }, [displayStats])
 
   const totalVotesNum = question.options.reduce(
     (acc, current, i) => (acc += question.answeredStats?.all[i]),
@@ -55,51 +50,9 @@ export const QuestionVoteResults = ({ question }: Props) => {
 
   return (
     <>
-      <AppMessageBox
-        headerNode={
-          <AppHeader
-            text={
-              fullyCorrect ? t('question.content.correct') : t('question.content.wrong')
-            }
-            iconProps={{
-              name: fullyCorrect ? 'SMILE' : 'FROWN',
-              size: 'xlarge',
-              variant: fullyCorrect ? 'success' : 'error',
-            }}
-          />
-        }
-        paragraphs={[
-          `${t(fullyCorrect ? 'question.content.yourAnswers' : 'question.content.correctAnswers', { count: question.correctOptions.length })}:`,
-          ...question.correctOptions.map(i => `- ${question.options[i]}`),
-          '',
-          question.explanation,
-        ]}
-        buttonNode={
-          <AppFlexContainer justifyContent="center" rowGap="7px" columnGap="7px">
-            <AppFlexItem>
-              <AppButton
-                variant={displayStats ? 'info' : 'outlined'}
-                text={displayStats ? 'Hide stats' : 'Show stats'}
-                position="center"
-                onClick={onToggleStatsBtnClick}
-              />
-            </AppFlexItem>
-            <AppFlexItem>
-              <AppButton
-                variant="outlined"
-                text="Read more"
-                iconName="SHARE_SQUARE"
-                iconPosition="right"
-                position="center"
-                onClick={onReadMoreBtnClick}
-              />
-            </AppFlexItem>
-          </AppFlexContainer>
-        }
-      />
-      {displayStats ? (
+      {showQuestionVoteStats ? (
         <>
-          <AppDivider />
+          <AppDivider size="small" />
           <AppSegment
             headerProps={{
               text: 'History of selected answers',
@@ -131,6 +84,37 @@ export const QuestionVoteResults = ({ question }: Props) => {
           </AppSegment>
         </>
       ) : null}
+      <AppDivider size="small" />
+      <AppMessageBox
+        headerNode={
+          <AppHeader
+            text={
+              fullyCorrect ? t('question.content.correct') : t('question.content.wrong')
+            }
+            iconProps={{
+              name: fullyCorrect ? 'SMILE' : 'FROWN',
+              size: 'xlarge',
+              variant: fullyCorrect ? 'success' : 'error',
+            }}
+          />
+        }
+        paragraphs={[
+          `${t(fullyCorrect ? 'question.content.yourAnswers' : 'question.content.correctAnswers', { count: question.correctOptions.length })}:`,
+          ...question.correctOptions.map(i => `- ${question.options[i]}`),
+          '',
+          question.explanation,
+        ]}
+        buttonNode={
+          <AppButton
+            variant="outlined"
+            text="Read more"
+            iconName="SHARE_SQUARE"
+            iconPosition="right"
+            position="center"
+            onClick={onReadMoreBtnClick}
+          />
+        }
+      />
     </>
   )
 }

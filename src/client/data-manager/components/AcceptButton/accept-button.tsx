@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useFormContext } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, IQuestion } from 'cat-shared/utils'
@@ -20,11 +21,16 @@ export const AcceptButton = ({ question, disabled }: Props) => {
   const { mutateAsync: createQuestion } = useCreateQuestion()
   const { mutateAsync: deleteProposedQuestions } = useDeleteProposedQuestions()
 
+  const { getValues } = useFormContext()
+
   const questionId = question._id.toString()
 
   const onAcceptBtnClick = async () => {
     setLoading(true)
-    await createQuestion(question)
+    await createQuestion({
+      ...question,
+      category: getValues().category,
+    })
     await deleteProposedQuestions({ questionIds: [questionId] })
 
     queryClient.setQueryData(

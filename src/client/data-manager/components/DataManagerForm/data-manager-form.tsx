@@ -6,6 +6,7 @@ import {
   AppFormInput,
   AppFlexContainer,
   AppFlexItem,
+  AppForm,
 } from 'client/ui-building-blocks'
 
 import { QuestionCategorySelect } from 'client/components'
@@ -22,8 +23,7 @@ export const DataManagerForm = ({
   const { control } = useFormContext()
 
   return (
-    <>
-      <AppDivider size="xsmall" />
+    <AppForm onSubmit={onGenerateQuestionBtnClick}>
       <AppFlexContainer alignItems="flex-end" rowGap="30px">
         <AppFlexItem flexGrow={1}>
           <AppFlexContainer alignItems="flex-end" columnGap="10px" rowGap="20px">
@@ -52,16 +52,16 @@ export const DataManagerForm = ({
         </AppFlexItem>
         <AppFlexItem flexGrow={3}>
           <AppButton
+            type="submit"
             variant="info"
             text="Generate question"
             position="right"
             loading={isFetchingQuestionProposal}
             disabled={isFetchingQuestionProposal}
-            onClick={onGenerateQuestionBtnClick}
           />
         </AppFlexItem>
       </AppFlexContainer>
-      <AppDivider />
-    </>
+      <AppDivider size="small" />
+    </AppForm>
   )
 }

@@ -118,8 +118,6 @@ const BestOfTheBestPage = () => {
   const finalData =
     data?.data.filter(FILTER_METHODS[selectValue]).sort(SORT_METHODS[selectValue]) || []
 
-  console.log(data?.questionsCount)
-
   return (
     <AppSegment
       headerProps={{
@@ -139,24 +137,29 @@ const BestOfTheBestPage = () => {
               options={OPTIONS}
               value={selectValue}
               onChange={onSelectChange}
+              disabled={!data?.data.length}
             />
           </AppFlexItem>
         </AppFlexContainer>
-        <AppDivider />
-        <AppParagraph text={INFO_TEXT[selectValue]} marginBottom="medium" />
-        <AppFlexContainer flexFlow="column" rowGap="20px">
-          {finalData.map((item, i) => (
-            <Row
-              key={i}
-              {...item}
-              secondaryText={GET_SECONDARY_TEXT_METHODS[selectValue](
-                item,
-                data?.questionsCount
-              )}
-              renderBorder={i < finalData.length - 1}
-            />
-          ))}
-        </AppFlexContainer>
+        {data?.data.length ? (
+          <>
+            <AppDivider />
+            <AppParagraph text={INFO_TEXT[selectValue]} marginBottom="medium" />
+            <AppFlexContainer flexFlow="column" rowGap="20px">
+              {finalData.map((item, i) => (
+                <Row
+                  key={i}
+                  {...item}
+                  secondaryText={GET_SECONDARY_TEXT_METHODS[selectValue](
+                    item,
+                    data?.questionsCount
+                  )}
+                  renderBorder={i < finalData.length - 1}
+                />
+              ))}
+            </AppFlexContainer>
+          </>
+        ) : null}
       </AppLoader>
     </AppSegment>
   )

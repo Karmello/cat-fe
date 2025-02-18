@@ -70,8 +70,11 @@ export const PAGES_CONFIG = {
     path: '/best',
     title: APP_NAME + ' - Best',
   },
-  '/ui': {
+}
+
+if (process.env.NODE_ENV === 'development') {
+  PAGES_CONFIG['/ui'] = {
     path: '/ui',
     title: APP_NAME + ' - UI Building Blocks',
-  },
+  }
 }

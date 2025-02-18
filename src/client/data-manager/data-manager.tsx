@@ -3,6 +3,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, IQuestion } from 'cat-shared/utils'
+import { getRandNum } from 'cat-shared/helpers'
 import { useGetQuestionCategories } from 'client/api'
 import { displaySomethingWentWrongError } from 'client/services'
 import { usePage } from 'client/hooks'
@@ -43,14 +44,15 @@ export const DataManager = () => {
 
   const { navigateTo } = usePage()
 
+  const { data: questionCategories } = useGetQuestionCategories({})
+
   const formContext = useForm({
     defaultValues: {
-      category: '67853c6f182c98ed8158532d',
+      category:
+        questionCategories.en[getRandNum(0, questionCategories.en.length - 1)].key,
       subject: '',
     },
   })
-
-  const { data: questionCategories } = useGetQuestionCategories({})
 
   const {
     isLoading: isLoadingProposedQuestions,
@@ -113,7 +115,15 @@ export const DataManager = () => {
       const cellValue = rowData[colName]
 
       if (colName === TABLE_COLUMNS[1]) {
-        return <>{questionCategories.en.find(item => item.key === cellValue).text}</>
+        return (
+          <>
+            {
+              questionCategories.en.find(
+                item => item.key === formContext.getValues('category')
+              ).text
+            }
+          </>
+        )
       } else if (colName === TABLE_COLUMNS[3]) {
         return (
           <ul style={{ paddingLeft: '15px' }}>
@@ -187,7 +197,7 @@ export const DataManager = () => {
       <AppSegment
         headerProps={{
           text: `Proposed questions (${proposedQuestions?.count || 0})`,
-          marginBottom: 'xsmall',
+          marginBottom: 'small',
         }}
       >
         <FormProvider {...formContext}>
@@ -195,17 +205,17 @@ export const DataManager = () => {
             isFetchingQuestionProposal={isFetchingQuestionProposal}
             onGenerateQuestionBtnClick={onGenerateQuestionBtnClick}
           />
+          <AppLoader active={isLoadingProposedQuestions || isFetchingProposedQuestions}>
+            <AppTable
+              columns={TABLE_COLUMNS}
+              rows={proposedQuestions?.data || []}
+              mapValue={mapValue}
+              Footer={proposedQuestions?.data.length > 0 ? Footer : null}
+              showRowNo
+              hideHeader
+            />
+          </AppLoader>
         </FormProvider>
-        <AppDivider size="small" />
-        <AppLoader active={isLoadingProposedQuestions || isFetchingProposedQuestions}>
-          <AppTable
-            columns={TABLE_COLUMNS}
-            rows={proposedQuestions?.data || []}
-            mapValue={mapValue}
-            Footer={proposedQuestions?.data.length > 0 ? Footer : null}
-            showRowNo
-          />
-        </AppLoader>
       </AppSegment>
     </AppSegment>
   )

@@ -1,10 +1,11 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiUrlPath, IQuestion } from 'cat-shared/utils'
-import { AppButton } from 'client/ui-building-blocks'
-import { useAppContext, usePage } from 'client/hooks'
+import { AppButton, AppFlexContainer, AppFlexItem } from 'client/ui-building-blocks'
+import { useAppContext, usePage, usePageStateContext } from 'client/hooks'
 import { displaySnackBar } from 'client/services'
 import { useFollowQuestion, useUnfollowQuestion } from 'client/api'
 import { type TGetQuestionData } from 'client/api/useGetQuestion/useGetQuestion'
@@ -20,6 +21,7 @@ export const QuestionMetaBtns = ({ question }: Props) => {
 
   const { navigateTo } = usePage()
   const { authUser } = useAppContext()
+  const { showQuestionVoteStats, toggleQuestionVoteStats } = usePageStateContext()
 
   const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
     useFollowQuestion()
@@ -78,28 +80,42 @@ export const QuestionMetaBtns = ({ question }: Props) => {
   const isFollowable =
     authUser && authUser.config?.confirmed && authUser._id !== question?.creatorId
 
+  const onToggleStatsBtnClick = useCallback(() => {
+    toggleQuestionVoteStats(!showQuestionVoteStats)
+  }, [showQuestionVoteStats])
+
   if (question.isRequestorFollowing === undefined) {
     return null
   }
 
   return (
-    <>
+    <AppFlexContainer rowGap="7px" columnGap="7px">
       {isFollowable && (
-        <AppButton
-          text={
-            question?.isRequestorFollowing
-              ? t('question.buttons.unfollow')
-              : t('question.buttons.follow')
-          }
-          iconName={question?.isRequestorFollowing ? 'CHECK' : undefined}
-          iconPosition={question?.isRequestorFollowing ? 'right' : 'left'}
-          loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
-          disabled={!question}
-          onClick={onFollowBtnClick}
-          size="small"
-          variant={question?.isRequestorFollowing ? 'success' : 'outlined'}
-        />
+        <AppFlexItem>
+          <AppButton
+            text={
+              question?.isRequestorFollowing
+                ? t('question.buttons.unfollow')
+                : t('question.buttons.follow')
+            }
+            iconName={question?.isRequestorFollowing ? 'CHECK' : undefined}
+            iconPosition="right"
+            loading={isLoadingFollowQuestion || isLoadingUnfollowQuestion}
+            disabled={!question}
+            onClick={onFollowBtnClick}
+            variant={question?.isRequestorFollowing ? 'success' : 'outlined'}
+          />
+        </AppFlexItem>
       )}
-    </>
+      <AppFlexItem>
+        <AppButton
+          variant={showQuestionVoteStats ? 'success' : 'outlined'}
+          text="Toggle details"
+          iconName={showQuestionVoteStats ? 'CHECK' : undefined}
+          iconPosition="right"
+          onClick={onToggleStatsBtnClick}
+        />
+      </AppFlexItem>
+    </AppFlexContainer>
   )
 }

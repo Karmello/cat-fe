@@ -19,6 +19,7 @@ const QuestionCategorySelect = (props: Props) => {
     control,
     formState: { errors },
     setError,
+    resetField,
   } = useFormContext()
 
   const { isFetching: isFetchingCategories, data: categories } = useGetQuestionCategories(
@@ -62,6 +63,7 @@ const QuestionCategorySelect = (props: Props) => {
             loading={props.isLoading || isFetchingCategories}
             disabled={props.isDisabled}
             onChange={e => {
+              resetField('subject')
               props.onChange?.(e)
               onChange(e)
             }}
