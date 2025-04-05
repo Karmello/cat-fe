@@ -54,17 +54,15 @@ const DeleteAccountModal = ({ onClose }: Props) => {
       }
       Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
       Actions={
-        <AppGroup position="center">
+        <AppGroup position="center" gapSize="xxsmall">
           <AppButton
             variant="error"
-            size="small"
             text={t('common.buttons.proceed')}
             loading={isFetching}
             onClick={onProceedClick}
           />
           <AppButton
             variant="outlined"
-            size="small"
             text={t('common.buttons.cancel')}
             disabled={isFetching}
             onClick={onClose}

@@ -131,10 +131,9 @@ const ReportQuestionModal = ({ questionId }: Props) => {
         </>
       }
       Actions={
-        <AppGroup position="center">
+        <AppGroup position="center" gapSize="xxsmall">
           <AppButton
             variant="error"
-            size="small"
             text={t('common.buttons.report')}
             loading={isCreatingReport}
             disabled={Boolean(errors.reasons) || !isDirty}
@@ -143,7 +142,6 @@ const ReportQuestionModal = ({ questionId }: Props) => {
           />
           <AppButton
             variant="outlined"
-            size="small"
             text={t('common.buttons.cancel')}
             disabled={isCreatingReport}
             onClick={onClose}

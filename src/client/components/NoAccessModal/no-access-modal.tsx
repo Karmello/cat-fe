@@ -101,7 +101,6 @@ const NoAccessModal = () => {
         <AppGroup gapSize="xxsmall">
           <AppButton
             variant="outlined"
-            size="small"
             text={t('common.buttons.close')}
             onClick={onClose}
             position="center"
@@ -109,7 +108,6 @@ const NoAccessModal = () => {
           {accountStatus !== AccountStatus.CREATED ? (
             <AppButton
               variant="success"
-              size="small"
               text={t('common.buttons.register')}
               onClick={onRegister}
             />
@@ -117,7 +115,6 @@ const NoAccessModal = () => {
           {accountStatus !== AccountStatus.CREATED ? (
             <AppButton
               variant="success"
-              size="small"
               text={t('common.buttons.login')}
               onClick={onLogin}
             />

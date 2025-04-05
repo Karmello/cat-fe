@@ -86,7 +86,7 @@ export const QuestionMetaBtns = ({ question, disabled = false }: Props) => {
   }, [showQuestionVoteStats])
 
   return (
-    <AppFlexContainer rowGap="7px" columnGap="7px">
+    <AppFlexContainer rowGap="5px" columnGap="5px">
       {isFollowable && (
         <AppFlexItem>
           <AppButton
