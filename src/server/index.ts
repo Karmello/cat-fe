@@ -82,7 +82,7 @@ app.get('/info', InfoController)
 
 app.get('/', RootController)
 app.use(express.static('build/client'))
-app.get('/*splat', RootController)
+app.get('*splat', RootController)
 
 if (NODE_ENV !== 'test') {
   const onStarted = () => {
