@@ -5,7 +5,8 @@ import helmet from 'helmet'
 
 import { RootController, InfoController } from './controllers'
 
-const { NODE_ENV, SERVER_PORT, API_URL, API_PATH, RECAPTCHA_SITE_KEY } = process.env
+const { NODE_ENV, SERVER_PORT, API_URL, API_PATH, RECAPTCHA_SITE_KEY, LOCAL_ENV } =
+  process.env
 
 const PORT = SERVER_PORT || process.env.PORT
 
@@ -14,7 +15,7 @@ const app = express()
 if (NODE_ENV === 'production') {
   app.enable('trust proxy')
   app.use((req, res, next) => {
-    if (req.secure) {
+    if (req.secure || LOCAL_ENV === 'true') {
       next()
     } else {
       res.redirect('https://' + req.hostname + req.url)
@@ -68,7 +69,7 @@ app.use(
 )
 
 if (NODE_ENV === 'production') {
-  app.get('*.js', (req, res, next) => {
+  app.get(/.*[a-z]\.js$/, (req, res, next) => {
     if (req.header('Accept-Encoding').includes('br')) {
       req.url = req.url + '.br'
       res.set('Content-Encoding', 'br')
@@ -82,7 +83,7 @@ app.get('/info', InfoController)
 
 app.get('/', RootController)
 app.use(express.static('build/client'))
-app.get('*splat', RootController)
+app.get(/(.*)/, RootController)
 
 if (NODE_ENV !== 'test') {
   const onStarted = () => {

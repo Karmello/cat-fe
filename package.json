@@ -11,7 +11,7 @@
     "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
     "start-dev": "yarn dev-server & yarn dev-client",
     "start": "cross-env NODE_ENV=production node build/server.js",
-    "start-local-prod": "cross-env SERVER_PORT=10100 NODE_ENV=production node build/server.js",
+    "start-local-prod": "cross-env SERVER_PORT=10100 NODE_ENV=production LOCAL_ENV=true node build/server.js",
     "build-server": "webpack --config webpack/webpack.server.config",
     "build-client": "rimraf build/client && cross-env NODE_ENV=production webpack --config webpack/webpack.client.config",
     "build": "yarn build-server && yarn build-client",
