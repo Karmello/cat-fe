@@ -92,7 +92,7 @@
     "ignore-styles": "^5.0.1",
     "jest-environment-jsdom": "^29.7.0",
     "jest-fetch-mock": "^3.0.3",
-    "less": "^4.2.0",
+    "less": "^4.3.0",
     "less-loader": "^12.2.0",
     "node-polyfill-webpack-plugin": "^4.1.0",
     "nodemon": "^3.1.9",
