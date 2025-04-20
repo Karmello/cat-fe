@@ -18,6 +18,7 @@
 - server - `Node.js`, `Express`
 
 ## Dependencies
+
 - `CAT Shared` repository
 
 ## React components hierarchy
@@ -31,8 +32,3 @@ A --> B3[ProfilePage]
 A --> B4[AboutPage]
 A --> B5[...]
 ```
-## UI building blocks
-
-All components inside `/src/client/ui-building-blocks` are wrappers around `Semantic UI React`. These components create a layer, which functions as a bridge between page components or other high level components and the current UI framework. This way it's possible to manage all UI related code inside a single folder and it'd be relatively easy to completely replace UI framework for another one. When doing so, the only place where changes would have to be introduced would be inside a building block component. Its location, name and interface (props) would stay untouched. New logic would just have to be aligned with the existing interface. That's all.
-
-- [localhost:3100/ui](http://localhost:3100/ui)
