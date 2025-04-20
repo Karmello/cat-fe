@@ -8499,10 +8499,10 @@ rsuite-table@^5.19.1:
     lodash "^4.17.21"
     react-is "^17.0.2"
 
-rsuite@^5.79.1:
-  version "5.79.1"
-  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.79.1.tgz#2be7e2d5818996c2823436a5c843cbcb734e52d3"
-  integrity sha512-XvBa0ZaWMuiPC6X9vrO8AwcS36r2R41BavCZ/Sv8WuL6xwovvs1Gs/3QM5c5+ZU9j506EZXfoJTzY4jyTSpMpw==
+rsuite@^5.80.0:
+  version "5.80.0"
+  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.80.0.tgz#1be912e806ad04aa18309c58575a73242619486a"
+  integrity sha512-rJ7PzHdEFiIensx3xl3hX64qto2zS69B8KAH75/ZVwJTVK1os9d8yJ7jSQtuDM+X9brMpvKZlPmJg1tVYWjBdA==
   dependencies:
     "@babel/runtime" "^7.20.1"
     "@juggle/resize-observer" "^3.4.0"
@@ -8518,7 +8518,7 @@ rsuite@^5.79.1:
     react-use-set "^1.0.0"
     react-window "^1.8.8"
     rsuite-table "^5.19.1"
-    schema-typed "^2.4.1"
+    schema-typed "^2.4.2"
 
 run-applescript@^7.0.0:
   version "7.0.0"
@@ -8631,10 +8631,10 @@ scheduler@^0.23.2:
   dependencies:
     loose-envify "^1.1.0"
 
-schema-typed@^2.4.1:
-  version "2.4.1"
-  resolved "https://registry.yarnpkg.com/schema-typed/-/schema-typed-2.4.1.tgz#ed92ea5ec3c66b815485ebdc276c8b14b204b0ba"
-  integrity sha512-0GL4a9OUhBCjE7rXnmUOscEyISW0TImzagKwbIxs4d5E2AldiqjFb+7Ah8lm9aBiHKQ/bdxTDtE/3QOUVDDmFA==
+schema-typed@^2.4.2:
+  version "2.4.2"
+  resolved "https://registry.yarnpkg.com/schema-typed/-/schema-typed-2.4.2.tgz#942e5582857431d837ebd048cbd91e32f5070c6e"
+  integrity sha512-4eYZiheiPps+I7JEKrhm/S8OIPncXqY0lKQbvI/Agn9QMJUQ3cgfFZ2spy4Ta9Qr3xLYB3/qj4wGbsNcVwEO/w==
   dependencies:
     lodash "^4.17.21"
 
