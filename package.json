@@ -25,6 +25,7 @@
     "test-ci": "cross-env NODE_ENV=test API_PATH=/api jest --silent",
     "cov": "cross-env NODE_ENV=test jest --watchAll --coverage -u",
     "clone-shared": "git clone https://$PAT@github.com/Karmello/cat-shared.git src/ext/cat-shared",
+    "clone-bb": "git clone https://$PAT@github.com/Karmello/ui-bb.git src/ext/ui-bb",
     "prepare": "husky install"
   },
   "dependencies": {
