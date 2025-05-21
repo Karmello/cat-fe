@@ -1,28 +1,26 @@
-import { useState } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import isEmpty from 'lodash/isEmpty'
 
-import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
-import { ValidationErrorCode } from 'cat-shared/utils'
+import {
+  EMAIL_MAX_LENGTH,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  ValidationErrorCode,
+} from 'cat-shared/utils'
+
+import { Button, Divider, FlexContainer, Form, FormFields, FormField } from 'ui-bb-client'
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext, usePageStateContext } from 'client/hooks'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
 
 import {
-  parseApiErrors,
   startRecoverEmailSocket,
   killRecoverEmailSocket,
   displaySnackBar,
   displayFormValidationError,
 } from 'client/services'
 
-import EmailInput from './fields/email-input'
-import NewPasswordInput from './fields/new-password-input'
-
 const RecoverPasswordForm = () => {
-  const [apiErrors, setApiErrors] = useState(null)
-
   const { t } = useTranslation('cat')
   const { recoverPassToken, setRecoverPassToken } = useAppContext()
   const { setAuthForm } = usePageStateContext()
@@ -55,25 +53,6 @@ const RecoverPasswordForm = () => {
     })
   }
 
-  const form = useForm<RecoverPasswordFormValues, undefined, RecoverPasswordFormValues>({
-    mode: 'onChange',
-    defaultValues: {
-      email: '',
-      newPassword: '',
-    },
-  })
-
-  const {
-    handleSubmit,
-    reset,
-    formState: { isDirty, errors },
-  } = form
-
-  const onClearClick = () => {
-    reset()
-    setApiErrors(null)
-  }
-
   const onCloseClick = () => {
     killRecoverEmailSocket()
     setRecoverPassToken('')
@@ -83,78 +62,113 @@ const RecoverPasswordForm = () => {
 
   const handleApiError = err => {
     if (err?.valErr) {
-      setApiErrors(parseApiErrors(err?.valErr))
-      if (err.valErr) {
-        Object.keys(err.valErr).forEach(fieldName => {
-          displayFormValidationError(
-            fieldName,
-            null,
-            err.valErr[fieldName].message as ValidationErrorCode
-          )
-        })
-      }
+      Object.keys(err.valErr).forEach(fieldName => {
+        displayFormValidationError(
+          fieldName,
+          null,
+          err.valErr[fieldName].message as ValidationErrorCode
+        )
+      })
     }
   }
 
-  const isLoading = isGettingRecoveryLink || isRecoveringPassword
-
   return (
-    <>
-      <FormProvider {...form}>
-        <AppForm
-          onSubmit={handleSubmit(data => {
-            return !recoverPassToken
-              ? handleGetRecoveryLink(data).catch(handleApiError)
-              : handleRecoverPassword(data).catch(handleApiError)
-          })}
-        >
-          <EmailInput
-            getRecoveryLinkSuccess={getRecoveryLinkSuccess}
-            apiErrors={apiErrors}
-            isLoading={isLoading}
-          />
-          <NewPasswordInput
-            isLoading={isLoading}
-            getRecoveryLinkSuccess={getRecoveryLinkSuccess}
-          />
-          <AppGroup fullWidth="mobile" alignment="verticalMobile">
-            <AppButton
-              variant="info"
-              text={
-                recoverPassToken
+    <Form
+      config={{ defaultValues: { email: '', newPassword: '' } }}
+      handleSubmit={form => {
+        const data = form.getValues() as RecoverPasswordFormValues
+        !recoverPassToken
+          ? handleGetRecoveryLink(data).catch(handleApiError)
+          : handleRecoverPassword(data).catch(handleApiError)
+      }}
+      loading={isGettingRecoveryLink || isRecoveringPassword}
+    >
+      {({
+        formContext: {
+          reset,
+          formState: { isDirty, errors },
+        },
+        loading,
+      }) => {
+        const isNewPasswordFieldDisabled =
+          loading || !recoverPassToken || !getRecoveryLinkSuccess
+
+        return (
+          <>
+            <FormFields>
+              <FormField
+                name="email"
+                label={t('common.email.label')}
+                inputProps={{
+                  width: '100%',
+                  placeholder: t('common.email.placeholder'),
+                  maxLength: EMAIL_MAX_LENGTH,
+                }}
+                validation={{ required: true, type: 'email' }}
+                disabled={loading || getRecoveryLinkSuccess}
+              />
+              <FormField
+                name="newPassword"
+                label={t('common.password.newPassword')}
+                inputProps={{
+                  width: '100%',
+                  placeholder: `${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`,
+                  maxLength: PASSWORD_MAX_LENGTH,
+                }}
+                validation={
+                  !isNewPasswordFieldDisabled
+                    ? {
+                        required: true,
+                        minLength: PASSWORD_MIN_LENGTH,
+                        maxLength: PASSWORD_MAX_LENGTH,
+                      }
+                    : undefined
+                }
+                disabled={isNewPasswordFieldDisabled}
+              />
+            </FormFields>
+            <Divider size="l" micro hidden />
+            <FlexContainer rowGapSize="xs" columnGapSize="xs" verticalOnMobile>
+              <Button
+                color="info"
+                loading={loading}
+                disabled={
+                  !isDirty ||
+                  !isEmpty(errors) ||
+                  (!recoverPassToken && getRecoveryLinkSuccess)
+                }
+                type="submit"
+              >
+                {recoverPassToken
                   ? t('common.buttons.update')
-                  : t('common.buttons.recover')
-              }
-              loading={isLoading}
-              disabled={
-                !isDirty ||
-                !isEmpty(errors) ||
-                (!recoverPassToken && getRecoveryLinkSuccess)
-              }
-              type="submit"
-            />
-            <AppButton
-              variant="blank"
-              text={t('common.buttons.clear')}
-              onClick={onClearClick}
-              disabled={
-                isLoading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
-              }
-              type="reset"
-            />
-          </AppGroup>
-        </AppForm>
-      </FormProvider>
-      <AppDivider border size="large" />
-      <AppButton
-        variant="success"
-        text={t('common.buttons.back')}
-        disabled={isLoading}
-        onClick={onCloseClick}
-        iconName="CHEVRON_LEFT"
-        position="center"
-      />
-    </>
+                  : t('common.buttons.recover')}
+              </Button>
+              <Button
+                simple
+                onClick={() => reset()}
+                disabled={
+                  loading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
+                }
+                type="reset"
+              >
+                {t('common.buttons.clear')}
+              </Button>
+            </FlexContainer>
+            <Divider size="s" hidden />
+            <Divider size="s" />
+            <Button
+              color="transparent"
+              size="s"
+              disabled={loading}
+              onClick={onCloseClick}
+              icon={{ position: 'left', iconProps: { name: 'CHEVRON_LEFT' } }}
+            >
+              {t('common.buttons.back')}
+            </Button>
+          </>
+        )
+      }}
+    </Form>
   )
 }
 

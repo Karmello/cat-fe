@@ -96,7 +96,7 @@ const LoginForm = () => {
                 <Button color="info" type="submit" loading={loading}>
                   {t('common.buttons.login')}
                 </Button>
-                <Button color="transparent" disabled={loading} onClick={() => reset()}>
+                <Button simple disabled={loading} onClick={() => reset()}>
                   {t('common.buttons.clear')}
                 </Button>
               </FlexContainer>
