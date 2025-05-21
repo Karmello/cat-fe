@@ -12,6 +12,8 @@ import {
   ModalDialogContextProvider,
 } from 'client/hooks'
 
+import { useUIBuildingBlocks } from 'ui-bb-client'
+
 import './dictionary/i18n'
 
 import 'semantic-ui-css/semantic.min.css'
