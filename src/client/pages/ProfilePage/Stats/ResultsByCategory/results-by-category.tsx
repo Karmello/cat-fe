@@ -20,7 +20,7 @@ type Props = {
 }
 
 const ResultsByCategory = ({ getUserData }: Props) => {
-  const { i18n } = useTranslation()
+  const { i18n } = useTranslation('cat')
 
   const [resultsType, setResultsType] = useState<'top' | 'popular'>('popular')
 

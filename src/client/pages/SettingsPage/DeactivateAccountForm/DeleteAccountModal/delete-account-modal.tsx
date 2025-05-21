@@ -16,7 +16,7 @@ type Props = {
 }
 
 const DeleteAccountModal = ({ onClose }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { showDeleteAccountModal } = useModalDialogContext()
 

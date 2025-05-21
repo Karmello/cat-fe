@@ -22,7 +22,7 @@ import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 import Payment from './Payment/payment'
 
 const SettingsPage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()

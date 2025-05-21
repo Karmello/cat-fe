@@ -17,7 +17,7 @@ import {
 import styles from './footer.module.scss'
 
 const Footer = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { navigateTo } = usePage()
   const { donationPaymentLink } = useEnvContext()
 

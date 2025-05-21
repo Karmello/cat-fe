@@ -16,7 +16,7 @@ import { useModalDialogContext } from 'client/hooks'
 import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
 
 const DeactivateAccounForm = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const queryClient = useQueryClient()
 

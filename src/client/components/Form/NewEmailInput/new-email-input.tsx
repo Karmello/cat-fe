@@ -12,7 +12,7 @@ type Props = {
 }
 
 const NewEmailInput = ({ isLoading, apiErrors }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const {
     control,

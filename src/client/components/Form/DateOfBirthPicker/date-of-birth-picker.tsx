@@ -9,7 +9,7 @@ type Props = {
 }
 
 const DateOfBirthPicker = ({ isLoading }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const {
     control,

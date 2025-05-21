@@ -30,7 +30,7 @@ const AppList = ({
   noItemsMsg,
   pageSize,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const displayNoItemsInfo = !isLoading && !isFetching && !data.data.length
   const displayScrollTopBtn = pageSize !== undefined && data?.data?.length >= pageSize / 2

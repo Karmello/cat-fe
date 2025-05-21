@@ -20,7 +20,7 @@ import {
 } from 'client/services'
 
 const Badge = ({ data }: TGetUserData) => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const { data: countries } = useGetCountries({})
   const { authUser } = useAppContext()

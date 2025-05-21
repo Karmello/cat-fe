@@ -23,7 +23,7 @@ import {
 } from 'client/ui-building-blocks'
 
 const NoAccessModal = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { authUser } = useAppContext()
   const { setAuthForm, setListActiveQuestionId } = usePageStateContext()

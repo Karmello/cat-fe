@@ -13,7 +13,7 @@ type Props = {
 }
 
 const QuestionCategorySelect = (props: Props) => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const {
     control,

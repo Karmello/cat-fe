@@ -32,7 +32,7 @@ export const QuestionSubmitForm = ({
   isBeingSubmitted = false,
   handleQuestionSubmission,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { authUser } = useAppContext()
   const { isSubmitQuestionFormDirty, setIsSubmitQuestionFormDirty } =

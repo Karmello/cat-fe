@@ -12,7 +12,7 @@ type Props = {
 }
 
 const NumOfOptionsSlider = ({ step, min, max }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { control, watch, resetField } = useFormContext()
 

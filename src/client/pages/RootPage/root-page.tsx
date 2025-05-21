@@ -50,7 +50,7 @@ import styles from './root-page.module.scss'
 const PATHS = Object.keys(PAGES_CONFIG)
 
 const RootPage = () => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
   const { pathname, search } = useLocation()
   const { navigateTo, checkQueryParams } = usePage()
 

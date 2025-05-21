@@ -12,7 +12,7 @@ type Props = {
 }
 
 const NewPasswordInput = ({ isLoading, getRecoveryLinkSuccess }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { recoverPassToken } = useAppContext()
 

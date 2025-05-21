@@ -13,7 +13,7 @@ type Props = {
 }
 
 const ExplanationTextArea = ({ isLoading }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const {
     control,

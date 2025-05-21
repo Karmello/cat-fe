@@ -13,7 +13,7 @@ import { displaySnackBar, isAccountFull, getAccountStatus } from 'client/service
 import SearchForm from './SearchForm/search-form'
 
 const BrowseQuestionsPage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { authUser } = useAppContext()
   const { setBrowseQuestionsPageState, browseQuestionsPageState } = usePageStateContext()

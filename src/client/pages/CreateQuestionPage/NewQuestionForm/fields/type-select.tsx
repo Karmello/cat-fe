@@ -7,7 +7,7 @@ import { QuestionType } from 'cat-shared/utils'
 import { AppFormSelect } from 'client/ui-building-blocks'
 
 const TypeSelect = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { control } = useFormContext()
 

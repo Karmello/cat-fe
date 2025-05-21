@@ -14,7 +14,7 @@ import {
 } from 'client/ui-building-blocks'
 
 const AccountActivationMsg = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { authUser } = useAppContext()
 
   const accountStatus = getAccountStatus(authUser)

@@ -3,6 +3,7 @@ import 'regenerator-runtime/runtime.js'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
+import { UIBuildingBlocksProvider } from 'ui-bb-client'
 import App from './components/App/app'
 
 import {
@@ -12,15 +13,7 @@ import {
   ModalDialogContextProvider,
 } from 'client/hooks'
 
-import { useUIBuildingBlocks } from 'ui-bb-client'
-
 import './dictionary/i18n'
-
-import 'semantic-ui-css/semantic.min.css'
-import 'react-semantic-ui-datepickers/dist/react-semantic-ui-datepickers.css'
-import 'react-toastify/dist/ReactToastify.css'
-import 'rsuite/Slider/styles/index.less'
-import './styles/index.scss'
 
 let env = {
   ADMIN_USER_ID: '',
@@ -50,7 +43,9 @@ const Node = () => (
       <AppContextProvider>
         <PageStateContextProvider>
           <ModalDialogContextProvider>
-            <App />
+            <UIBuildingBlocksProvider>
+              <App />
+            </UIBuildingBlocksProvider>
           </ModalDialogContextProvider>
         </PageStateContextProvider>
       </AppContextProvider>

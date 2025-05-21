@@ -25,7 +25,7 @@ type Props = {
 }
 
 const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { navigateTo } = usePage()
 

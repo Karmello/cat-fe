@@ -11,6 +11,8 @@ import {
   AppFlexItem,
 } from 'client/ui-building-blocks'
 
+import { Stats } from 'ui-bb-client'
+
 import {
   useModalDialogContext,
   useAppContext,
@@ -23,13 +25,12 @@ import { QuestionsList } from 'client/components'
 import { displaySnackBar, getAssetUrl } from 'client/services'
 import { useGetStats, useGetTopQuestions } from 'client/api'
 
-import Stats from './Stats/stats'
 import UsersList from './UsersList/users-list'
 
 const API_PATH = process.env.API_PATH
 
 const HomePage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const queryClient = useQueryClient()
 
   const { authUser } = useAppContext()
@@ -108,7 +109,28 @@ const HomePage = () => {
             </AppFlexContainer>
             <AppDivider border size="large" />
             <AppFlexContainer flexFlow="column" alignItems="center">
-              <Stats stats={stats.data} />
+              <Stats
+                data={[
+                  {
+                    label: t('homePage.stats.user', {
+                      count: stats.data?.count.users || 0,
+                    }),
+                    value: stats.data?.count.users.toString(),
+                  },
+                  {
+                    label: t('homePage.stats.question', {
+                      count: stats.data?.count.questions || 0,
+                    }),
+                    value: stats.data?.count.questions.toString(),
+                  },
+                  {
+                    label: t('homePage.stats.answer', {
+                      count: stats.data?.count.answers || 0,
+                    }),
+                    value: stats.data?.count.answers.toString(),
+                  },
+                ]}
+              />
               <AppDivider size="small" />
               <AppButton
                 variant="outlined"

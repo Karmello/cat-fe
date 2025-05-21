@@ -24,7 +24,7 @@ type Section = {
 }
 
 const AboutPage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { navigateTo } = usePage()
 

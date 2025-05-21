@@ -31,7 +31,7 @@ const QuestionModal = ({
   open,
   loading = false,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname } = useLocation()
 
   const { isSubmitQuestionFormDirty } = usePageStateContext()

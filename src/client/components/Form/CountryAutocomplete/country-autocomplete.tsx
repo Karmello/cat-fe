@@ -10,7 +10,7 @@ type Props = {
 }
 
 const CountryAutocomplete = ({ isLoading }: Props) => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const {
     control,

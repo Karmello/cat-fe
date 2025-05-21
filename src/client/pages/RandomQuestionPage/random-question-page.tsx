@@ -29,7 +29,7 @@ import { type TGetRandomQuestionData } from 'client/api/useGetRandomQuestion/use
 import { RandomizerSummary } from './RandomizerSummary/randomizer-summary'
 
 const RandomQuestionPage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const queryClient = useQueryClient()
 
   const { isSubmitQuestionFormDirty, randomizerCategory, setRandomizerCategory } =

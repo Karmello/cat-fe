@@ -9,7 +9,7 @@ import { QuestionContextMenu } from 'client/components/Question'
 import { useQuestion } from 'client/hooks'
 
 const QuestionPage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { search } = useLocation()
 
   const _id = qs.parse(search.substring(1))._id as string

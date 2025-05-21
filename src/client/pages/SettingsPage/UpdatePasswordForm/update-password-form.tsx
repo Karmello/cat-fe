@@ -11,7 +11,7 @@ import CurrentPasswordInput from './fields/current-password-input'
 import NewPasswordInput from './fields/new-password-input'
 
 const UpdatePasswordForm = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const [apiErrors, setApiErrors] = useState(null)
 

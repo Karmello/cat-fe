@@ -25,7 +25,7 @@ const CONFIG = {
 } as Record<string, IconName>
 
 const ActivityList = () => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const { setShowAppNotifications } = useAppContext()
 

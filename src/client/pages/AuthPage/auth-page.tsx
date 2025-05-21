@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AppDivider, AppSegment, AppImage } from 'client/ui-building-blocks'
+import { Divider, Image, Section } from 'ui-bb-client'
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePageStateContext } from 'client/hooks'
@@ -11,48 +11,47 @@ import RegisterForm from './RegisterForm/register-form'
 import RecoverPasswordForm from './RecoverPasswordForm/recover-password-form'
 
 const AuthPage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { authForm } = usePageStateContext()
 
-  const APP_SEGMENT_CONFIG = useMemo(() => {
-    return {
+  const APP_SEGMENT_CONFIG = useMemo(
+    () => ({
       [FormName.AuthenticationForm]: {
-        text: t('authPage.login.header'),
-        iconProps: { name: 'USER_CIRCLE' },
+        title: t('authPage.login.header'),
+        iconName: 'USER_CIRCLE',
       },
       [FormName.RegistrationForm]: {
-        text: t('authPage.register.header'),
-        iconProps: { name: 'USER_PLUS' },
-        marginBottom: 'small',
+        title: t('authPage.register.header'),
+        iconName: 'USER_PLUS',
       },
       [FormName.RecoverPasswordForm]: {
-        text: t('authPage.recover.header'),
-        iconProps: { name: 'UNLOCK' },
+        title: t('authPage.recover.header'),
+        iconName: 'UNLOCK',
       },
-    }
-  }, [t])
+    }),
+    [t]
+  )
 
   return (
-    <AppSegment maxWidth="small" centered headerProps={APP_SEGMENT_CONFIG[authForm]}>
+    <Section {...APP_SEGMENT_CONFIG[authForm]}>
       {authForm !== FormName.RegistrationForm && (
         <>
-          <AppImage
+          <Divider hidden size="xs" />
+          <Image
             src={getAssetUrl('cat-bot-small.jpg')}
             width="250px"
             height="250px"
             alt="logo"
-            centered
-            rounded
+            style={{ borderRadius: '50%', margin: '0 auto' }}
           />
-          <AppDivider />
-          <AppDivider />
+          <Divider hidden size="l" />
         </>
       )}
       {authForm == FormName.AuthenticationForm && <LoginForm />}
       {authForm === FormName.RegistrationForm && <RegisterForm />}
       {authForm === FormName.RecoverPasswordForm && <RecoverPasswordForm />}
-    </AppSegment>
+    </Section>
   )
 }
 

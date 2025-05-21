@@ -9,7 +9,7 @@ type Props = {
 }
 
 const TextInput = ({ isLoading }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const {
     control,

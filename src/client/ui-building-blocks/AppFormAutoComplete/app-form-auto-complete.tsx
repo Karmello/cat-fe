@@ -22,7 +22,7 @@ type AppFormAutoCompleteProps = {
 }
 
 const AppFormAutoComplete = (props: AppFormAutoCompleteProps) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const {
     label,

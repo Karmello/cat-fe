@@ -18,7 +18,7 @@ import {
 } from 'client/components'
 
 const UpdateUserDetailsForm = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { authUser, setAuthUser } = useAppContext()
 
   const { email, username, dateOfBirth, country, sex } = authUser

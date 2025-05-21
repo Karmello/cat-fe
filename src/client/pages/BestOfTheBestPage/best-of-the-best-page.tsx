@@ -103,7 +103,7 @@ const Row = ({ _id, username, secondaryText, renderBorder }: RowProps) => {
 }
 
 const BestOfTheBestPage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const [selectValue, setSelectValue] = useState<SelectOption>(
     SelectOption.MOST_CORRECT_ANSWERS

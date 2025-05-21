@@ -21,7 +21,7 @@ import Badge from './Badge/badge'
 import Stats from './Stats/stats'
 
 const ProfilePage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname, search } = useLocation()
 
   const { navigateTo } = usePage()

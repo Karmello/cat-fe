@@ -16,7 +16,7 @@ type Props = {
 }
 
 const TopBarDesktop = ({ accountStatus, getOnClickHandler }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname } = useLocation()
 
   const localAuthUser = getLocalAuthUser()

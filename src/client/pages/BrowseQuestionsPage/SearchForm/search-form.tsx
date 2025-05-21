@@ -33,7 +33,7 @@ const SearchForm = ({
   onPageChange,
   onSubmitClick,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { setBrowseQuestionsPageState } = usePageStateContext()
 

@@ -23,7 +23,7 @@ import NewPasswordInput from './fields/new-password-input'
 const RecoverPasswordForm = () => {
   const [apiErrors, setApiErrors] = useState(null)
 
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { recoverPassToken, setRecoverPassToken } = useAppContext()
   const { setAuthForm } = usePageStateContext()
 

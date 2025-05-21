@@ -20,7 +20,7 @@ type Props = {
 
 const DeleteQuestionModal = ({ questionId }: Props) => {
   const queryClient = useQueryClient()
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname } = useLocation()
 
   const { navigateTo, goToCleanRoute } = usePage()

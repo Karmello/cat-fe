@@ -20,7 +20,7 @@ type TRenderItemArgs = {
 }
 
 const UsersList = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { navigateTo } = usePage()
 

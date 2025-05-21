@@ -10,7 +10,7 @@ type Props = {
 }
 
 const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const {
     control,

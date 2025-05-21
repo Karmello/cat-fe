@@ -11,7 +11,7 @@ type Props = {
 }
 
 export const QuestionMetaChips = ({ question }: Props) => {
-  const { i18n, t } = useTranslation()
+  const { i18n, t } = useTranslation('cat')
 
   const { data: questionCategories } = useGetQuestionCategories({})
 

@@ -20,7 +20,7 @@ type AppDatePickerProps = {
 }
 
 const AppDatePicker = (props: AppDatePickerProps) => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const { label, minDate, value, onChange, disabled, error } = props
 

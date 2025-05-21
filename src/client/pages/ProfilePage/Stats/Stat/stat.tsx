@@ -11,7 +11,7 @@ const Stat = ({
   value: string
   dictPath: string
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   return (
     <div>

@@ -24,7 +24,7 @@ type Props = {
 }
 
 const TopBarAccountDropdown = ({ accountStatus, getOnClickHandler }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname } = useLocation()
 
   const { navigateTo } = usePage()

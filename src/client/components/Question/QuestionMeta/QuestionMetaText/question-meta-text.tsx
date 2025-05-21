@@ -11,7 +11,7 @@ type Props = {
 }
 
 export const QuestionMetaText = ({ question, questionsData }: Props) => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const submittedTimes =
     question?.submittedTimes ||

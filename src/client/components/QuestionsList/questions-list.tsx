@@ -27,7 +27,7 @@ const QuestionsList = ({
   title,
   activePage,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname } = useLocation()
 
   const { navigateTo } = usePage()

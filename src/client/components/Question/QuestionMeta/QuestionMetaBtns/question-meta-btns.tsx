@@ -16,7 +16,7 @@ type Props = {
 }
 
 export const QuestionMetaBtns = ({ question, disabled = false }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 

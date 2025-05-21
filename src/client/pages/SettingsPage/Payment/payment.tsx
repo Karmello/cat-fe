@@ -6,7 +6,7 @@ import { useAppContext, useEnvContext } from 'client/hooks'
 import { AppButton, AppDivider, AppImage, AppSegment } from 'client/ui-building-blocks'
 
 const Payment = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { fullAccountPaymentLink } = useEnvContext()
   const { authUser } = useAppContext()
 

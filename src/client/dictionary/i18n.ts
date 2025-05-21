@@ -49,12 +49,18 @@ const resources = {
   },
 }
 
-i18next.use(initReactI18next).init({
-  resources,
-  lng: Lang.EN,
-  interpolation: {
-    escapeValue: false,
-  },
-})
+if (!i18next.isInitialized && !i18next.isInitializing) {
+  i18next.use(initReactI18next).init({
+    resources,
+    lng: Lang.EN,
+    interpolation: {
+      escapeValue: false,
+    },
+  })
+} else {
+  i18next
+    .use(initReactI18next)
+    .addResourceBundle(Lang.EN, 'cat', resources[Lang.EN].translation)
+}
 
 export default i18next

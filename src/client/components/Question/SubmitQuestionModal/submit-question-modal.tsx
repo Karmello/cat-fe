@@ -12,7 +12,7 @@ import {
 
 const SubmitQuestionModal = () => {
   const queryClient = useQueryClient()
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { showSubmitQuestionModal, toggleSubmitQuestionModal } = useModalDialogContext()
 

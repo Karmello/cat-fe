@@ -18,7 +18,7 @@ type Props = {
 }
 
 export const QuestionVoteResults = ({ question }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { showQuestionVoteStats } = usePageStateContext()
 

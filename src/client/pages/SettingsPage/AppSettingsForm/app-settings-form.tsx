@@ -19,7 +19,7 @@ import {
 type FormValues = { theme: Theme; lang: Lang }
 
 const AppSettingsForm = () => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
   const { authUser } = useAppContext()
 
   const localUserConfig = getLocalUserConfig(authUser._id.toString())

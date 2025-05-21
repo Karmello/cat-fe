@@ -1,26 +1,14 @@
-import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { isEmpty } from 'lodash'
 
-import { Filter } from 'cat-shared/utils'
-import { useAuthenticateUser } from 'client/api'
+import { Filter, PASSWORD_MAX_LENGTH, USERNAME_MAX_LENGTH } from 'cat-shared/utils'
+import { Form, FormFields, FormField, FlexContainer, Button, Divider } from 'ui-bb-client'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
 import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
-import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
-
-import {
-  DEFAULT_LANG,
-  DEFAULT_THEME,
-  FormName,
-  AuthenticationFormValues,
-} from 'client/utils'
-
-import UsernameInput from './fields/username-input'
-import PasswordInput from './fields/password-input'
-import AppForm from 'client/ui-building-blocks/AppForm/app-form'
+import { useAuthenticateUser } from 'client/api'
+import { DEFAULT_LANG, DEFAULT_THEME, FormName } from 'client/utils'
 
 const LoginForm = () => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const { setAuthUser } = useAppContext()
 
@@ -64,22 +52,8 @@ const LoginForm = () => {
     },
   })
 
-  const form = useForm<AuthenticationFormValues>({
-    mode: 'onChange',
-    defaultValues: {
-      username: '',
-      password: '',
-    },
-  })
-
-  const {
-    handleSubmit,
-    reset,
-    formState: { errors, isDirty },
-  } = form
-
-  const onClearClick = () => {
-    reset()
+  const onSubmit = ({ getValues }) => {
+    authenticate({ credentials: getValues() }).catch(() => null)
   }
 
   const onForgotPasswordClick = () => {
@@ -87,44 +61,61 @@ const LoginForm = () => {
     window.scrollTo(0, 0)
   }
 
-  const onSubmit = handleSubmit(async data => {
-    return authenticate({
-      credentials: data,
-    }).catch(() => null)
-  })
-
   return (
     <>
-      <FormProvider {...form}>
-        <AppForm onSubmit={onSubmit}>
-          <UsernameInput isLoading={isAuthenticating} />
-          <PasswordInput isLoading={isAuthenticating} />
-          <AppGroup fullWidth="mobile" alignment="verticalMobile">
-            <AppButton
-              variant="info"
-              text={t('common.buttons.login')}
-              type="submit"
-              loading={isAuthenticating}
-              disabled={!isDirty || !isEmpty(errors)}
-            />
-            <AppButton
-              variant="blank"
-              text={t('common.buttons.clear')}
-              type="reset"
-              disabled={isAuthenticating || (!isDirty && isEmpty(errors))}
-              onClick={onClearClick}
-            />
-          </AppGroup>
-        </AppForm>
-      </FormProvider>
-      <AppDivider border size="large" />
-      <AppButton
-        variant="warning"
-        text={t('authPage.login.forgotPassword')}
-        disabled={isAuthenticating}
-        onClick={onForgotPasswordClick}
-        position="center"
-      />
+      <Form
+        config={{ defaultValues: { username: '', password: '' } }}
+        handleSubmit={onSubmit}
+        loading={isAuthenticating}
+      >
+        {({ formContext: { reset }, loading }) => {
+          return (
+            <>
+              <FormFields>
+                <FormField
+                  name="username"
+                  label={t('common.username.label')}
+                  inputProps={{ width: '100%', maxLength: USERNAME_MAX_LENGTH }}
+                  disabled={loading}
+                  validation={{ required: true }}
+                />
+                <FormField
+                  name="password"
+                  label={t('common.password.password')}
+                  inputProps={{
+                    width: '100%',
+                    type: 'password',
+                    maxLength: PASSWORD_MAX_LENGTH,
+                  }}
+                  disabled={loading}
+                  validation={{ required: true }}
+                />
+              </FormFields>
+              <Divider size="l" micro hidden />
+              <FlexContainer rowGapSize="xs" columnGapSize="xs" verticalOnMobile>
+                <Button color="info" type="submit" loading={loading}>
+                  {t('common.buttons.login')}
+                </Button>
+                <Button color="transparent" disabled={loading} onClick={() => reset()}>
+                  {t('common.buttons.clear')}
+                </Button>
+              </FlexContainer>
+            </>
+          )
+        }}
+      </Form>
+      <Divider size="s" hidden />
+      <Divider size="s" />
+      <FlexContainer style={{ justifyContent: 'center' }}>
+        <Button
+          size="s"
+          color="warning"
+          disabled={isAuthenticating}
+          onClick={onForgotPasswordClick}
+        >
+          {t('authPage.login.forgotPassword')}
+        </Button>
+      </FlexContainer>
     </>
   )
 }

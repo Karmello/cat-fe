@@ -37,7 +37,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
   const [isLoading, setLoading] = useState<boolean>(false)
 
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { awsBucketUrl } = useEnvContext()
 
   const { mutateAsync: updateUserAvatar } = useUpdateUserAvatar()

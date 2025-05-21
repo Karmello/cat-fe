@@ -30,7 +30,7 @@ import { fixScrollPosition } from 'client/helpers'
 export type View = 'FORM' | 'PREVIEW'
 
 const CreateQuestionPage = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const [activeView, setActiveView] = useState<View>('FORM')
 

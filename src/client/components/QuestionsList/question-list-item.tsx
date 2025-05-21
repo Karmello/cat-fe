@@ -17,7 +17,7 @@ type Props = {
 }
 
 const QuestionListItem = (props: Props) => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const [displayCreatedAtInfo, setDisplayCreatedAtInfo] = useState<boolean>(true)
 

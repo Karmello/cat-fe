@@ -15,7 +15,7 @@ import {
 } from 'client/ui-building-blocks'
 
 const FormPreview = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const {
     control,

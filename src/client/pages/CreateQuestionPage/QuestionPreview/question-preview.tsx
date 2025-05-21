@@ -17,7 +17,7 @@ type Props = {
 }
 
 const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { authUser } = useAppContext()
   const { navigateTo } = usePage()

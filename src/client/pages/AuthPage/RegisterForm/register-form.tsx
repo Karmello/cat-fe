@@ -38,7 +38,7 @@ import PasswordInput from './fields/password-input'
 import styles from './register-form.module.scss'
 
 const RegisterForm = () => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation('cat')
 
   const [apiErrors, setApiErrors] = useState(null)
   const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)

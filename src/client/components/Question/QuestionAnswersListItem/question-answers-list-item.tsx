@@ -36,7 +36,7 @@ const QuestionAnswersListItem = ({
   count,
   onClick,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const onItemClick = () => {
     if (disabled) return

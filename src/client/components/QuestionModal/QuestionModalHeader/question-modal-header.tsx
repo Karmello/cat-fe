@@ -20,7 +20,7 @@ export const QuestionModalHeader = ({
   question = null,
   isDisabled = false,
 }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname } = useLocation()
 
   const [currentIndex, setCurrentIndex] = useState<number>(-1)

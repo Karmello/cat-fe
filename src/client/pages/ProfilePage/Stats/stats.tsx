@@ -22,7 +22,7 @@ type Props = {
 }
 
 const Stats = ({ data, isProfileUserAuthUser }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
 
   const { authUser } = useAppContext()
   const { setBrowseQuestionsPageState } = usePageStateContext()

@@ -29,7 +29,7 @@ type FormValues = {
 }
 
 const ReportQuestionModal = ({ questionId }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const queryClient = useQueryClient()
 
   const { showReportQuestionModal, toggleReportQuestionModal, toggleQuestionModal } =

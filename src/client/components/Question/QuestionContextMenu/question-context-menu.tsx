@@ -18,7 +18,7 @@ export const QuestionContextMenu = ({
   isDisabled,
   pointing = 'top left',
 }: Props) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cat')
   const { pathname } = useLocation()
 
   const { toggleReportQuestionModal, toggleDeleteQuestionModal } = useModalDialogContext()
