@@ -35,19 +35,15 @@ const AuthPage = () => {
 
   return (
     <Section {...APP_SEGMENT_CONFIG[authForm]}>
-      {authForm !== FormName.RegistrationForm && (
-        <>
-          <Divider hidden size="xs" />
-          <Image
-            src={getAssetUrl('cat-bot-small.jpg')}
-            width="250px"
-            height="250px"
-            alt="logo"
-            style={{ borderRadius: '50%', margin: '0 auto' }}
-          />
-          <Divider hidden size="l" />
-        </>
-      )}
+      <Divider hidden size="xs" />
+      <Image
+        src={getAssetUrl('cat-bot-small.jpg')}
+        width="250px"
+        height="250px"
+        alt="logo"
+        style={{ borderRadius: '50%', margin: '0 auto' }}
+      />
+      <Divider hidden size="l" />
       {authForm == FormName.AuthenticationForm && <LoginForm />}
       {authForm === FormName.RegistrationForm && <RegisterForm />}
       {authForm === FormName.RecoverPasswordForm && <RecoverPasswordForm />}

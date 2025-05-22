@@ -178,44 +178,37 @@ const RootPage = () => {
     const displayDataManager =
       localAuthUser && localAuthUser.token && Boolean(localAuthUser.isAdmin)
 
-    const displayHeader = pathname !== '/ui'
-    const displayFooter = pathname !== '/ui' && pathname !== '/about'
+    const displayFooter = pathname !== '/about'
 
     return (
       <>
         <AppDimmer />
         <NoAccessModal />
         <div className={styles.rootPage}>
-          {displayHeader ? (
-            <div>
-              <TopBar />
+          <TopBar>
+            <div className={styles.mainContent}>
+              <AuthInfo />
+              <PageContainer>
+                <AccountActivationMsg />
+                <Routes>
+                  <Route path="/auth" element={<AuthPage />} />
+                  <Route path="/profile" element={<ProfilePage />} />
+                  <Route path="/settings" element={<SettingsPage />} />
+                  <Route path="/question" element={<QuestionPage />} />
+                  <Route path="/home" element={<HomePage />} />
+                  <Route path="/browse" element={<BrowseQuestionsPage />} />
+                  <Route path="/random" element={<RandomQuestionPage />} />
+                  <Route path="/create" element={<CreateQuestionPage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/best" element={<BestOfTheBestPage />} />
+                  {displayDataManager ? (
+                    <Route path="/data" element={<DataManager />} />
+                  ) : null}
+                  <Route path="/" element={null} />
+                </Routes>
+              </PageContainer>
             </div>
-          ) : null}
-          <div className={styles.mainContent}>
-            <AuthInfo />
-            <PageContainer>
-              <AccountActivationMsg />
-              <Routes>
-                <Route path="/auth" element={<AuthPage />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/settings" element={<SettingsPage />} />
-                <Route path="/question" element={<QuestionPage />} />
-                <Route path="/home" element={<HomePage />} />
-                <Route path="/browse" element={<BrowseQuestionsPage />} />
-                <Route path="/random" element={<RandomQuestionPage />} />
-                <Route path="/create" element={<CreateQuestionPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/best" element={<BestOfTheBestPage />} />
-                {displayDataManager ? (
-                  <Route path="/data" element={<DataManager />} />
-                ) : null}
-                {process.env.NODE_ENV === 'development' ? (
-                  <Route path="/ui" element={<AppUiPreview />} />
-                ) : null}
-                <Route path="/" element={null} />
-              </Routes>
-            </PageContainer>
-          </div>
+          </TopBar>
           {displayFooter ? <Footer /> : null}
         </div>
       </>

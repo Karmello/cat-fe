@@ -1,13 +1,32 @@
 import { useState } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
-import isEmpty from 'lodash/isEmpty'
 
-import { Filter, ValidationErrorCode } from 'cat-shared/utils'
-import { DEFAULT_THEME, FormName, RegisterFormValues } from 'client/utils'
+import {
+  Button,
+  Divider,
+  FlexContainer,
+  Form,
+  FormFields,
+  FormField,
+  MessageBox,
+  Paragraph,
+} from 'ui-bb-client'
+
+import {
+  Filter,
+  Sex,
+  EMAIL_MAX_LENGTH,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+  ValidationErrorCode,
+} from 'cat-shared/utils'
+
+import { DEFAULT_THEME, FormName } from 'client/utils'
 import { useEnvContext, useAppContext, usePageStateContext, usePage } from 'client/hooks'
-import { useRegisterUser } from 'client/api'
+import { useGetCountries, useRegisterUser } from 'client/api'
 
 import {
   getLocalLastUserConfig,
@@ -15,25 +34,6 @@ import {
   startUserSocket,
   displayFormValidationError,
 } from 'client/services'
-
-import {
-  AppButton,
-  AppDivider,
-  AppForm,
-  AppGroup,
-  AppMessageBox,
-  AppParagraph,
-} from 'client/ui-building-blocks'
-
-import {
-  NewEmailInput,
-  NewUsernameInput,
-  DateOfBirthPicker,
-  CountryAutocomplete,
-  SexCheckbox,
-} from 'client/components'
-
-import PasswordInput from './fields/password-input'
 
 import styles from './register-form.module.scss'
 
@@ -55,23 +55,16 @@ const RegisterForm = () => {
     setRandomizerCategory,
   } = usePageStateContext()
 
-  const form = useForm<RegisterFormValues, undefined, RegisterFormValues>({
-    mode: 'onChange',
-    defaultValues: {
-      email: '',
-      username: '',
-      password: '',
-      dateOfBirth: null,
-      country: '',
-      sex: '',
-    },
+  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
+    // onError: err => {
+    //   if (err?.msg) {
+    //     setError('country', {
+    //       message: t(`apiMsgs.${err.msg.code}`),
+    //     })
+    //     displaySnackBar(err.msg)
+    //   }
+    // },
   })
-
-  const {
-    handleSubmit,
-    reset,
-    formState: { isDirty, errors },
-  } = form
 
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
     onSuccess: data => {
@@ -103,11 +96,6 @@ const RegisterForm = () => {
     },
   })
 
-  const onClearClick = () => {
-    reset()
-    setApiErrors(null)
-  }
-
   const onLoginClick = () => {
     setAuthForm(FormName.AuthenticationForm)
     window.scrollTo(0, 0)
@@ -117,80 +105,192 @@ const RegisterForm = () => {
     setRecaptchaSelected(!recaptchaSelected)
   }
 
-  const onSubmit = handleSubmit(
-    data => {
-      return register({
-        ...data,
-        dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
-      }).catch(err => {
-        if (err?.valErr) {
-          setApiErrors(parseApiErrors(err.valErr))
-        }
-      })
-    },
-    errors => {
-      if (errors) {
-        Object.keys(errors).forEach(fieldName => {
-          displayFormValidationError(fieldName, errors[fieldName].message)
-        })
+  // const handleSubmit = handleSubmit(
+  //   data => {
+  //     return register({
+  //       ...data,
+  //       dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
+  //     }).catch(err => {
+  //       if (err?.valErr) {
+  //         setApiErrors(parseApiErrors(err.valErr))
+  //       }
+  //     })
+  //   },
+  //   errors => {
+  //     if (errors) {
+  //       Object.keys(errors).forEach(fieldName => {
+  //         displayFormValidationError(fieldName, errors[fieldName].message)
+  //       })
+  //     }
+  //   }
+  // )
+
+  const handleSubmit = form => {
+    const values = form.getValues()
+    return register({
+      ...values,
+      dateOfBirth: new Date(values.dateOfBirth).toISOString().split('T')[0],
+    }).catch(err => {
+      if (err?.valErr) {
+        setApiErrors(parseApiErrors(err.valErr))
       }
-    }
-  )
+    })
+  }
 
   const currentTheme = getLocalLastUserConfig().theme || DEFAULT_THEME
 
   return (
     <>
-      <AppMessageBox paragraphs={[t('authPage.register.info.description')]} />
-      <AppDivider />
-      <FormProvider {...form}>
-        <AppForm onSubmit={onSubmit}>
-          <NewEmailInput isLoading={isRegistering} apiErrors={apiErrors} />
-          <NewUsernameInput isLoading={isRegistering} apiErrors={apiErrors} />
-          <PasswordInput isLoading={isRegistering} />
-          <DateOfBirthPicker isLoading={isRegistering} />
-          <CountryAutocomplete isLoading={isRegistering} />
-          <SexCheckbox isLoading={isRegistering} />
-          <AppDivider border />
-          <div className={styles.recaptchaContainer}>
-            <ReCAPTCHA
-              sitekey={recaptchaSiteKey}
-              theme={currentTheme}
-              hl={i18n.language}
-              onChange={onRecaptchaChange}
-            />
-          </div>
-          <AppGroup fullWidth="mobile" alignment="verticalMobile">
-            <AppButton
-              variant="info"
-              text={t('common.buttons.createAnAccount')}
-              onClick={onSubmit}
-              loading={isRegistering}
-              disabled={!recaptchaSelected}
-            />
-            <AppButton
-              variant="blank"
-              type="reset"
-              text={t('common.buttons.clear')}
-              onClick={onClearClick}
-              disabled={isRegistering || (!isDirty && isEmpty(errors))}
-            />
-          </AppGroup>
-        </AppForm>
-      </FormProvider>
-      <AppDivider border size="large" />
-      <AppParagraph
-        text={t('authPage.register.alreadyHaveAnAccount')}
-        centered
-        size="small"
-        marginBottom="xsmall"
-      />
-      <AppButton
-        variant="success"
-        text={t('authPage.register.login')}
-        onClick={onLoginClick}
-        position="center"
-      />
+      <MessageBox color="transparent">
+        {t('authPage.register.info.description')}
+      </MessageBox>
+      <Divider hidden />
+      <Form
+        config={{
+          defaultValues: {
+            email: '',
+            username: '',
+            password: '',
+            dateOfBirth: { year: '', month: '', day: '' },
+            country: '',
+            sex: '',
+          },
+        }}
+        handleSubmit={handleSubmit}
+        loading={isRegistering}
+      >
+        {({ formContext: { reset }, loading }) => {
+          const onClearClick = () => {
+            reset()
+            setApiErrors(null)
+          }
+
+          return (
+            <>
+              <FormFields>
+                <FormField
+                  name="email"
+                  label={t('common.email.label')}
+                  info={t('authPage.register.email.info')}
+                  inputProps={{
+                    width: '100%',
+                    placeholder: t('common.email.placeholder'),
+                  }}
+                  validation={{
+                    required: true,
+                    type: 'email',
+                    maxLength: EMAIL_MAX_LENGTH,
+                  }}
+                  disabled={loading}
+                />
+                <FormField
+                  name="username"
+                  label={t('common.username.label')}
+                  inputProps={{
+                    width: '100%',
+                    placeholder: `${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`,
+                  }}
+                  validation={{
+                    required: true,
+                    type: 'username',
+                    minLength: USERNAME_MIN_LENGTH,
+                    maxLength: USERNAME_MAX_LENGTH,
+                  }}
+                  disabled={loading}
+                />
+                <FormField
+                  name="password"
+                  label={t('common.password.password')}
+                  info={t('authPage.register.password.info')}
+                  inputProps={{
+                    width: '100%',
+                    type: 'password',
+                    placeholder: `${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`,
+                    autoComplete: 'new-password',
+                  }}
+                  validation={{
+                    required: true,
+                    type: 'password',
+                    minLength: PASSWORD_MIN_LENGTH,
+                    maxLength: PASSWORD_MAX_LENGTH,
+                  }}
+                  disabled={loading}
+                />
+                <FormField
+                  name="dateOfBirth"
+                  label={t('common.dateOfBirth.label')}
+                  datePickerProps={{
+                    width: '100%',
+                  }}
+                  validation={{
+                    required: true,
+                  }}
+                  disabled={loading}
+                />
+                <FormField
+                  name="country"
+                  label={t('common.country.label')}
+                  autoCompleteProps={{
+                    width: '100%',
+                    options: countries ? countries[i18n.language.toLowerCase()] : [],
+                  }}
+                  validation={{
+                    required: true,
+                  }}
+                  disabled={isLoadingCountries || loading}
+                />
+                <FormField
+                  name="sex"
+                  label={t('common.sex.label')}
+                  checkBoxGroupProps={{
+                    options: [
+                      { value: Sex.Female, text: t('common.sex.female') },
+                      { value: Sex.Male, text: t('common.sex.male') },
+                    ],
+                  }}
+                  validation={{
+                    required: true,
+                  }}
+                  disabled={loading}
+                />
+                {/* <div className={styles.recaptchaContainer}>
+                  <ReCAPTCHA
+                    sitekey={recaptchaSiteKey}
+                    theme={currentTheme}
+                    hl={i18n.language}
+                    onChange={onRecaptchaChange}
+                  />
+                </div> */}
+              </FormFields>
+              <Divider size="l" micro hidden />
+              <FlexContainer rowGapSize="xs" columnGapSize="xs" verticalOnMobile>
+                <Button
+                  color="info"
+                  type="submit"
+                  loading={isRegistering}
+                  // disabled={!recaptchaSelected}
+                >
+                  {t('common.buttons.createAnAccount')}
+                </Button>
+                <Button simple onClick={onClearClick} disabled={isRegistering}>
+                  {t('common.buttons.clear')}
+                </Button>
+              </FlexContainer>
+            </>
+          )
+        }}
+      </Form>
+      <Divider size="s" hidden />
+      <Divider size="s" />
+      <Paragraph size="s" style={{ textAlign: 'center' }}>
+        {t('authPage.register.alreadyHaveAnAccount')}
+      </Paragraph>
+      <Divider hidden size="xs" />
+      <FlexContainer style={{ justifyContent: 'center' }}>
+        <Button color="info" onClick={onLoginClick}>
+          {t('authPage.register.login')}
+        </Button>
+      </FlexContainer>
     </>
   )
 }
