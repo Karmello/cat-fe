@@ -34,7 +34,11 @@ const AuthPage = () => {
   )
 
   return (
-    <Section {...APP_SEGMENT_CONFIG[authForm]} scrollIntoView>
+    <Section
+      {...APP_SEGMENT_CONFIG[authForm]}
+      scrollIntoView
+      style={{ maxWidth: '450px', margin: '0 auto' }}
+    >
       <Divider hidden size="xs" />
       <Image
         src={getAssetUrl('cat-bot-small.jpg')}

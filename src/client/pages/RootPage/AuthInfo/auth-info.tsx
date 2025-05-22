@@ -33,7 +33,7 @@ const AuthInfo = () => {
       ) : null}
       {authUser ? (
         <>
-          <Divider size="xs" hidden />
+          <Divider micro size="m" hidden />
           <Paragraph size="s" style={{ textAlign: 'center' }}>
             {t('rootPage.topBar.loggedInAs') + ' ' + authUser.username}
           </Paragraph>

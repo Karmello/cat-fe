@@ -7,7 +7,6 @@ import { AppFormFieldLabel } from 'client/ui-building-blocks'
 
 import { Position } from '../types'
 
-import classes from '../classes.module.scss'
 import './app-form-select.scss'
 
 type AppFormSelectProps = {
@@ -36,10 +35,7 @@ const AppFormSelect = (props: AppFormSelectProps) => {
   } = props
 
   return (
-    <div
-      data-testid="app-form-select"
-      className={classNames('appFormSelect', classes[position])}
-    >
+    <div data-testid="app-form-select" className={classNames('appFormSelect')}>
       <Form.Dropdown
         label={label ? <AppFormFieldLabel label={label} error={error} /> : undefined}
         placeholder={loading ? 'Loading ...' : placeholder}

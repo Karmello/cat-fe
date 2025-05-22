@@ -1,5 +1,3 @@
-@use '../mixins.scss' as *;
-
 .appButton {
   margin: 0 !important;
   border-radius: var(--border-radius-small) !important;
@@ -68,35 +66,5 @@
 
   &.textPosition_right {
     text-align: right !important;
-  }
-
-  // variant
-
-  &.success {
-    @include success;
-  }
-
-  &.info {
-    @include info;
-  }
-
-  &.warning {
-    @include warning;
-  }
-
-  &.error {
-    @include error;
-  }
-
-  &.outlined {
-    @include outlined;
-  }
-
-  &.blank {
-    @include blank;
-  }
-
-  &.dark {
-    @include dark;
   }
 }

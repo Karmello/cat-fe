@@ -6,7 +6,6 @@ import { Button } from 'client/semantic-imports'
 import { IconName, Size, ButtonVariant, ButtonType, Position, AppIcon } from '..'
 
 import styles from './app-button.module.scss'
-import classes from '../classes.module.scss'
 
 type AppButtonProps = {
   variant?: ButtonVariant
@@ -62,14 +61,13 @@ const AppButton = (props: AppButtonProps) => {
   }
 
   const Btn = () => (
-    <div className={classes[position]}>
+    <div>
       <Button
         className={classNames(
           styles.appButton,
           styles[variant],
           styles[size],
-          styles[`textPosition_${textPosition}`],
-          classes[position]
+          styles[`textPosition_${textPosition}`]
         )}
         fluid={fullWidth}
         data-testid={dataTestId}

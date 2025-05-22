@@ -4,7 +4,6 @@ import { Label } from 'client/semantic-imports'
 import { AppIcon, IconName, ButtonVariant } from 'client/ui-building-blocks'
 
 import styles from './app-chip.module.scss'
-import classes from '../classes.module.scss'
 
 type AppChipProps = {
   text?: string
@@ -26,7 +25,7 @@ const AppChip = (props: AppChipProps) => {
   return (
     <Label
       data-testid="app-chip"
-      className={classNames(styles.appChip, styles[variant], centered && classes.center)}
+      className={classNames(styles.appChip, styles[variant])}
       content={
         <div className={styles.content}>
           {text ? <div>{text}</div> : null}
