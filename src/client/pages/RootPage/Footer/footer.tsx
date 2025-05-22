@@ -1,20 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
+import { Image, Paragraph, Button, Divider, Footer as UIBBFooter } from 'ui-bb-client'
+
 import { APP_EMAIL, FB_FUN_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
-
-import {
-  AppButton,
-  AppParagraph,
-  AppHeader,
-  AppImage,
-  AppGroup,
-  AppFlexContainer,
-  AppFlexItem,
-} from 'client/ui-building-blocks'
-
-import styles from './footer.module.scss'
 
 const Footer = () => {
   const { t } = useTranslation('cat')
@@ -25,111 +15,65 @@ const Footer = () => {
     navigateTo({ path: '/about' })
   }
 
-  const onDonationMoreClick = () => {
-    window.open(donationPaymentLink, '_blank')
-  }
-
   return (
-    <div data-testid="footer" className={styles.footer}>
-      <AppFlexContainer flexWrap="wrap" border>
-        <AppFlexItem
-          flexGrow={1}
-          flexBasis="33.3%"
-          minWidth="300px"
-          minHeight="275px"
-          padding="25px"
-        >
-          <AppHeader
-            text={t('rootPage.footer.section1.header')}
-            centered
-            color="light"
-            size="small"
-            decoration="underlined"
-            marginBottom="xsmall"
-          />
-          <AppParagraph
-            text={t('rootPage.footer.section1.content')}
-            color="light"
-            size="small"
-            marginBottom="small"
-          />
-          <AppButton
-            variant="success"
-            text={t('common.buttons.more')}
-            position="center"
-            onClick={onAboutMoreClick}
-          />
-        </AppFlexItem>
-        <AppFlexItem
-          flexGrow={1}
-          flexBasis="33.3%"
-          minWidth="300px"
-          minHeight="275px"
-          padding="25px"
-        >
-          <AppHeader
-            text={t('rootPage.footer.section2.header')}
-            centered
-            decoration="underlined"
-            color="light"
-            size="small"
-            marginBottom="xsmall"
-          />
-          <AppParagraph
-            text={t('rootPage.footer.section2.content')}
-            color="light"
-            size="small"
-            marginBottom="small"
-          />
-          <AppGroup alignment="vertical" position="center" gapSize="medium">
-            <AppButton
-              variant="info"
-              text={t('rootPage.footer.section3.fbBtn')}
-              position="center"
-              iconName="SHARE_SQUARE"
-              iconPosition="right"
-              href={FB_FUN_PAGE}
-            />
-            <AppButton
-              variant="info"
-              text={APP_EMAIL}
-              position="center"
-              href={'mailto:' + APP_EMAIL}
-            />
-          </AppGroup>
-        </AppFlexItem>
-        <AppFlexItem
-          flexGrow={1}
-          flexBasis="33.3%"
-          minWidth="300px"
-          minHeight="275px"
-          padding="25px"
-        >
-          <AppHeader
-            text={t('rootPage.footer.section3.header')}
-            centered
-            decoration="underlined"
-            color="light"
-            size="small"
-            marginBottom="xsmall"
-          />
-          <AppParagraph
-            text={t('rootPage.footer.section3.content')}
-            color="light"
-            size="small"
-            marginBottom="small"
-          />
-          <AppImage
-            src={getAssetUrl('stripe-logo.png')}
-            width="225px"
-            height="58px"
-            alt="stripe-logo"
-            onClick={onDonationMoreClick}
-            centered
-          />
-        </AppFlexItem>
-      </AppFlexContainer>
-    </div>
+    <UIBBFooter
+      sections={[
+        {
+          heading: t('rootPage.footer.section1.header'),
+          content: (
+            <>
+              <Paragraph size="s">{t('rootPage.footer.section1.content')}</Paragraph>
+              <Divider hidden micro size="xxl" />
+              <Button size="s" onClick={onAboutMoreClick}>
+                {t('common.buttons.more')}
+              </Button>
+            </>
+          ),
+        },
+        {
+          heading: t('rootPage.footer.section2.header'),
+          content: (
+            <>
+              <Paragraph size="s">{t('rootPage.footer.section2.content')}</Paragraph>
+              <Divider hidden micro size="xxl" />
+              <Button
+                size="s"
+                color="info"
+                icon={{ position: 'right', iconProps: { name: 'SHARE_SQUARE' } }}
+                onClick={() => window.open(FB_FUN_PAGE, '_blank')}
+              >
+                {t('rootPage.footer.section3.fbBtn')}
+              </Button>
+              <Divider hidden micro />
+              <Button
+                size="s"
+                color="info"
+                onClick={() => window.open('mailto:' + APP_EMAIL, '_blank')}
+              >
+                {APP_EMAIL}
+              </Button>
+            </>
+          ),
+        },
+        {
+          heading: t('rootPage.footer.section3.header'),
+          content: (
+            <>
+              <Paragraph size="s">{t('rootPage.footer.section3.content')}</Paragraph>
+              <Divider hidden micro size="xxl" />
+              <Image
+                src={getAssetUrl('stripe-logo.png')}
+                width="200"
+                height="50px"
+                alt="stripe-logo"
+                onClick={() => window.open(donationPaymentLink, '_blank')}
+                style={{ margin: '0 auto', borderRadius: '5%', cursor: 'pointer' }}
+              />
+            </>
+          ),
+        },
+      ]}
+    />
   )
 }
 
