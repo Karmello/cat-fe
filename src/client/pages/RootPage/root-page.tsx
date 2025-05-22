@@ -3,10 +3,11 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
+import { Loader } from 'ui-bb-client'
 import { Filter } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS, PAGES_CONFIG } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
-import { AppLoader, AppDimmer, AppUiPreview } from 'client/ui-building-blocks'
+import { AppDimmer } from 'client/ui-building-blocks'
 import { DataManager } from 'client/data-manager'
 import { NoAccessModal } from 'client/components'
 
@@ -162,7 +163,11 @@ const RootPage = () => {
 
   return useMemo(() => {
     if (isAppLoading) {
-      return <AppLoader absolute />
+      return (
+        <Loader size="l" verticallyCentered>
+          <div style={{ height: '100vh' }} />
+        </Loader>
+      )
     }
 
     if (['/', '/auth'].includes(pathname) && authUser) {

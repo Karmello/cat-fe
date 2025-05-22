@@ -20,7 +20,7 @@ const AuthInfo = () => {
   }, [setAuthForm, navigateTo])
 
   return (
-    <div style={{ height: '100px', border: '1px solid transparent' }}>
+    <div style={{ height: '125px', border: '1px solid transparent' }}>
       {!authUser && (pathname !== '/auth' || authForm !== FormName.RegistrationForm) ? (
         <>
           <Divider size="xs" hidden />
@@ -29,7 +29,6 @@ const AuthInfo = () => {
               {t('rootPage.topBar.dontHaveAnAccount')}
             </Button>
           </FlexContainer>
-          <Divider size="s" hidden />
         </>
       ) : null}
       {authUser ? (
