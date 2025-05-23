@@ -1,16 +1,16 @@
-import { useLayoutEffect } from 'react'
+import { useCallback, useLayoutEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import {
-  AppContextMenu,
-  AppDivider,
-  AppSegment,
-  AppFlexContainer,
-  AppFlexItem,
-  AppLoader,
-} from 'client/ui-building-blocks'
+  ContextMenu,
+  Section,
+  Loader,
+  FlexContainer,
+  FlexItem,
+  Divider,
+} from 'ui-bb-client'
 
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
 import { GenericError, UserAvatar } from 'client/components'
@@ -45,79 +45,76 @@ const ProfilePage = () => {
     }
   }, [search])
 
-  if (!authUser) return null
+  const CONTEXT_MENU_OPTIONS = useMemo(() => {
+    const options = []
+    if (authUser.config.confirmed) {
+      options.push({
+        value: 'avatar_update',
+        text: t('profilePage.contextMenu.changeAvatar'),
+      })
+    }
+    options.push({
+      value: 'user_details_update',
+      text: t('profilePage.contextMenu.updatePersonalDetails'),
+    })
+    return options
+  }, [])
+
+  const handleContextMenuClick = useCallback((value: string) => {
+    if (value === 'avatar_update') {
+      setSettingsPageState({ tabNo: 4 })
+      navigateTo({ path: '/settings' })
+    } else if (value === 'user_details_update') {
+      setSettingsPageState({ tabNo: 2 })
+      navigateTo({ path: '/settings' })
+    }
+  }, [])
+
+  const isProfileUserAuthUser =
+    authUser._id.toString() === profilePageData?.data.user._id.toString()
 
   if (isError) {
     return <GenericError />
   }
 
-  const contextMenuItems = []
-
-  if (authUser.config.confirmed) {
-    contextMenuItems.push({
-      label: t('profilePage.contextMenu.changeAvatar'),
-      onClick: () => {
-        setSettingsPageState({ tabNo: 4 })
-        navigateTo({ path: '/settings' })
-      },
-    })
-  }
-
-  contextMenuItems.push({
-    label: t('profilePage.contextMenu.updatePersonalDetails'),
-    onClick: () => {
-      setSettingsPageState({ tabNo: 2 })
-      navigateTo({ path: '/settings' })
-    },
-  })
-
-  const isProfileUserAuthUser =
-    authUser._id.toString() === profilePageData?.data.user._id.toString()
-
   return (
-    <AppSegment
-      headerProps={{
-        text: t('profilePage.header'),
-        iconProps: {
-          name: 'USER',
-        },
-        rightSlot: isProfileUserAuthUser ? (
-          <AppContextMenu items={contextMenuItems} pointing="top right" />
-        ) : null,
-      }}
-    >
-      <AppLoader active={isLoading || isFetching}>
-        {!isError && (
-          <AppFlexContainer
-            flexFlow="column"
-            justifyContent="space-evenly"
-            alignItems="center"
-            columnGap="50px"
-          >
-            <AppFlexItem>
-              <AppFlexContainer justifyContent="space-between" columnGap="150px">
-                <AppFlexItem>
-                  <Badge data={profilePageData?.data} />
-                </AppFlexItem>
-                <AppFlexItem flexGrow={1}>
-                  <UserAvatar
-                    userId={profilePageData?.data?.user._id.toString()}
-                    size="large"
-                  />
-                </AppFlexItem>
-              </AppFlexContainer>
-            </AppFlexItem>
-            <AppFlexItem flexGrow={1}>
-              <Stats
-                data={profilePageData}
-                isProfileUserAuthUser={isProfileUserAuthUser}
-              />
-            </AppFlexItem>
-          </AppFlexContainer>
-        )}
-      </AppLoader>
-      <AppDivider size="large" />
-    </AppSegment>
+    <Loader active={isLoading || isFetching} verticallyCentered>
+      <Section
+        title={t('profilePage.header')}
+        iconName="USER"
+        scrollIntoView
+        RightSlot={
+          isProfileUserAuthUser ? (
+            <ContextMenu
+              options={CONTEXT_MENU_OPTIONS}
+              onChange={handleContextMenuClick}
+              width="165px"
+              placeholder={t('profilePage.contextMenu.placeholder')}
+            />
+          ) : null
+        }
+      >
+        <Divider hidden size="xs" />
+        <Badge data={profilePageData?.data} />
+        <Divider hidden size="s" />
+        <FlexContainer
+          rowGapSize="xxl"
+          columnGapSize="xxl"
+          style={{ justifyContent: 'space-around' }}
+        >
+          <FlexItem>
+            <UserAvatar
+              userId={profilePageData?.data?.user._id.toString()}
+              size="large"
+            />
+            <Divider hidden size="s" />
+          </FlexItem>
+          <FlexItem>
+            <Stats data={profilePageData} isProfileUserAuthUser={isProfileUserAuthUser} />
+          </FlexItem>
+        </FlexContainer>
+      </Section>
+    </Loader>
   )
 }
 

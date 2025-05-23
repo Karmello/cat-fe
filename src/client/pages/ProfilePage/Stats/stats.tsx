@@ -1,19 +1,19 @@
+import { useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
-  AppFlexContainer,
-  AppFlexItem,
-  AppDivider,
-  AppButton,
-} from 'client/ui-building-blocks'
+  Stats as UIBBStats,
+  Button,
+  FlexContainer,
+  Divider,
+  FlexItem,
+} from 'ui-bb-client'
 
 import { Filter } from 'cat-shared/utils'
-import { formatNumber } from 'client/helpers'
 import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { type TGetUserData } from 'client/api/useGetUser/useGetUser'
 
-import Stat from './Stat/stat'
 import ResultsByCategory from './ResultsByCategory/results-by-category'
 
 type Props = {
@@ -28,11 +28,15 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
   const { setBrowseQuestionsPageState } = usePageStateContext()
   const { navigateTo } = usePage()
 
-  const { questionsTotal, questionsByUser, answersStats } = data?.data.count || {}
+  const {
+    questionsTotal = 0,
+    questionsByUser = 0,
+    answersStats = [],
+  } = data?.data?.count || {}
 
   const accountStatus = getAccountStatus(authUser)
 
-  const onUserQuestionsClick = () => {
+  const onUserQuestionsClick = useCallback(() => {
     setBrowseQuestionsPageState(() => ({
       filter: Filter.Created,
       category: 'any',
@@ -40,86 +44,74 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
       pageNo: 1,
     }))
     navigateTo({ path: '/browse' })
-  }
+  }, [])
 
-  const allAnswersCount = answersStats
-    .map(stat => stat.count)
-    .reduce((prevCount, currentCount) => {
-      return prevCount + currentCount
-    }, 0)
+  const STATS_DATA = useMemo(() => {
+    const allAnswersCount = answersStats
+      .map(stat => stat.count)
+      .reduce((prevCount, currentCount) => {
+        return prevCount + currentCount
+      }, 0)
 
-  const correctAnswersCount = answersStats
-    .map(stat => stat.correctCount)
-    .reduce((prevCount, currentCount) => {
-      return prevCount + currentCount
-    }, 0)
+    const correctAnswersCount = answersStats
+      .map(stat => stat.correctCount)
+      .reduce((prevCount, currentCount) => {
+        return prevCount + currentCount
+      }, 0)
 
-  const items = [
-    {
-      count: allAnswersCount,
-      dictPath: 'profilePage.stats.answer',
-      formatValue: (count: number) => formatNumber(count),
-    },
-  ]
-
-  if (allAnswersCount > 0) {
-    items.push(
-      ...[
-        {
-          count: correctAnswersCount,
-          dictPath: 'profilePage.stats.correctAnswers',
-          formatValue: (count: number) => formatNumber(count),
-        },
-        {
-          count: correctAnswersCount,
-          dictPath: 'profilePage.stats.correctness',
-          formatValue: (count: number) =>
-            `${((count / allAnswersCount || 0) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
-        },
-        {
-          count: allAnswersCount,
-          dictPath: 'profilePage.stats.allAnswer',
-          formatValue: (count: number) =>
-            `${((count / questionsTotal) * 100).toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`,
-        },
-      ]
-    )
-  }
-
-  if (questionsByUser > 0) {
-    items.push({
-      count: questionsByUser,
-      dictPath: 'profilePage.stats.question',
-      formatValue: (count: number) => formatNumber(count),
-    })
-  }
+    const data = [
+      {
+        value: allAnswersCount.toString(),
+        label: t('profilePage.stats.answer', { count: allAnswersCount }),
+        asPercentage: false,
+      },
+    ]
+    if (allAnswersCount > 0) {
+      data.push({
+        value: correctAnswersCount.toString(),
+        label: t('profilePage.stats.correctAnswers', { count: correctAnswersCount }),
+        asPercentage: false,
+      })
+      data.push({
+        value: (correctAnswersCount / allAnswersCount).toString(),
+        label: t('profilePage.stats.correctness'),
+        asPercentage: true,
+      })
+      data.push({
+        value: (allAnswersCount / questionsTotal).toString(),
+        label: t('profilePage.stats.allAnswer'),
+        asPercentage: true,
+      })
+    }
+    if (questionsByUser > 0) {
+      data.push({
+        value: questionsByUser.toString(),
+        label: t('profilePage.stats.question', { count: questionsByUser }),
+        asPercentage: false,
+      })
+    }
+    return data
+  }, [data])
 
   const displayGoToQuestionsButton =
     questionsByUser && isProfileUserAuthUser && isAccountFull(accountStatus)
 
   return (
-    <>
-      <AppDivider border size="large" />
-      <AppFlexContainer justifyContent="center" columnGap="50px" rowGap="25px">
-        {items.map(({ count, dictPath, formatValue }, i) => (
-          <AppFlexItem key={i}>
-            <Stat count={count} value={formatValue(count)} dictPath={dictPath} />
-          </AppFlexItem>
-        ))}
-      </AppFlexContainer>
+    <FlexContainer style={{ flexDirection: 'column' }}>
+      <FlexItem>
+        <UIBBStats data={STATS_DATA} />
+      </FlexItem>
       {displayGoToQuestionsButton ? (
-        <>
-          <AppDivider size="medium" />
-          <AppButton
-            variant="success"
-            text={t('profilePage.buttons.goToQuestions')}
-            onClick={onUserQuestionsClick}
-            position="center"
-          />
-        </>
+        <FlexItem style={{ textAlign: 'center' }}>
+          <Divider hidden size="s" />
+          <Button size="s" color="success" onClick={onUserQuestionsClick}>
+            {t('profilePage.buttons.goToQuestions')}
+          </Button>
+          <Divider hidden size="s" />
+        </FlexItem>
       ) : null}
-      <ResultsByCategory getUserData={data} />
-    </>
+      {/* <ResultsByCategory getUserData={data} /> */}
+    </FlexContainer>
   )
 }
 

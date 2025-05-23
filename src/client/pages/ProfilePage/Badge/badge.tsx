@@ -1,16 +1,14 @@
 import { useTranslation } from 'react-i18next'
 
-import { useAppContext } from 'client/hooks'
-import { useGetCountries } from 'client/api'
-import { TGetUserData } from 'client/api/useGetUser/useGetUser'
-
 import {
-  AppDivider,
-  AppHeader,
-  AppImage,
-  AppParagraph,
-  AppPopup,
-} from 'client/ui-building-blocks'
+  Divider,
+  FlexContainer,
+  Heading,
+  Icon,
+  Image,
+  Paragraph,
+  Popup,
+} from 'ui-bb-client'
 
 import {
   humanizeFromToNow,
@@ -18,6 +16,10 @@ import {
   getCountryFlagUrl,
   getAccountStatus,
 } from 'client/services'
+
+import { useAppContext } from 'client/hooks'
+import { useGetCountries } from 'client/api'
+import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 
 const Badge = ({ data }: TGetUserData) => {
   const { t, i18n } = useTranslation('cat')
@@ -30,7 +32,7 @@ const Badge = ({ data }: TGetUserData) => {
   const countryLabel =
     data &&
     countries?.[i18n.language.toLowerCase()].find(
-      item => item.value === data.user.country
+      (item: { value: string }) => item.value === data.user.country
     ).text
 
   const src = getCountryFlagUrl(data?.user)
@@ -44,29 +46,24 @@ const Badge = ({ data }: TGetUserData) => {
 
   return (
     <>
-      <AppHeader
-        text={data?.user.username}
-        size="xlarge"
-        iconProps={
-          displayEmailConfirmedIcon
-            ? {
-                name: 'CHECK',
-                popupText: t('profilePage.badge.emailStatus.confirmed'),
-                position: 'right',
-                size: 'large',
-              }
-            : null
-        }
-      />
-      <AppParagraph
-        text={timePassed ? t('profilePage.badge.userSinceInfo', { timePassed }) : ''}
-        size="small"
-        color="secondary"
-      />
-      <AppDivider size="xxsmall" />
-      <AppPopup text={countryLabel} position="top left">
-        <AppImage src={src} height="48px" />
-      </AppPopup>
+      <FlexContainer
+        columnGapSize="m"
+        style={{ alignItems: 'flex-end', flexWrap: 'nowrap' }}
+      >
+        <Heading size="xl">{data?.user.username}</Heading>
+        <Popup text={countryLabel} position="top left">
+          <Image src={src} height="30px" />
+        </Popup>
+        {displayEmailConfirmedIcon ? (
+          <Popup text={t('profilePage.badge.emailStatus.confirmed')}>
+            <Icon name="CHECK" size="xl" />
+          </Popup>
+        ) : null}
+      </FlexContainer>
+      <Divider hidden micro size="s" />
+      <Paragraph size="s">
+        {t('profilePage.badge.userSinceInfo', { timePassed })}
+      </Paragraph>
     </>
   )
 }

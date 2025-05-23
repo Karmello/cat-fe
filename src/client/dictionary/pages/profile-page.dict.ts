@@ -19,11 +19,13 @@ export default {
       correctness: 'correctness',
       allAnswer: 'of all questions answered',
       correctAnswers: 'correct answers',
+      correctAnswers_one: 'correct answer',
     },
     buttons: {
       goToQuestions: 'See your questions',
     },
     contextMenu: {
+      placeholder: 'Actions',
       changeAvatar: 'Change avatar',
       updatePersonalDetails: 'Update personal details',
     },
