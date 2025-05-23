@@ -88,7 +88,7 @@ const ProfilePage = () => {
             <ContextMenu
               options={CONTEXT_MENU_OPTIONS}
               onChange={handleContextMenuClick}
-              width="165px"
+              width="115px"
               placeholder={t('profilePage.contextMenu.placeholder')}
             />
           ) : null

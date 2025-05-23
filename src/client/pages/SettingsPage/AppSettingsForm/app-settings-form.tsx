@@ -1,45 +1,17 @@
-/* eslint-disable @typescript-eslint/no-extra-semi */
 import { useMemo } from 'react'
-import { useForm, Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { Form, FormFields, FormField, Button, FlexContainer } from 'ui-bb-client'
 import { Lang } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
-
-import {
-  AppButton,
-  AppForm,
-  AppFormSelect,
-  AppGroup,
-  AppSegment,
-} from 'client/ui-building-blocks'
-
-type FormValues = { theme: Theme; lang: Lang }
 
 const AppSettingsForm = () => {
   const { t, i18n } = useTranslation('cat')
   const { authUser } = useAppContext()
 
   const localUserConfig = getLocalUserConfig(authUser._id.toString())
-
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { isDirty },
-  } = useForm<FormValues>({
-    mode: 'onChange',
-    defaultValues: {
-      theme: (localUserConfig?.theme || DEFAULT_THEME) as Theme,
-      lang: localUserConfig?.lang || DEFAULT_LANG,
-    },
-  })
-
-  const onResetClick = () => {
-    reset()
-  }
 
   const themeOptions = useMemo(() => {
     return [
@@ -67,7 +39,11 @@ const AppSettingsForm = () => {
     ]
   }, [t])
 
-  const onSubmit = handleSubmit(({ theme, lang }: FormValues) => {
+  const handleSubmit = form => {
+    const { reset, getValues } = form
+
+    const { theme, lang } = getValues()
+
     reset({
       theme,
       lang,
@@ -76,56 +52,62 @@ const AppSettingsForm = () => {
     html.dataset.theme = theme
     i18n.changeLanguage(lang)
     setLocalUserConfig(authUser._id.toString(), lang, theme)
-  })
+  }
 
   return (
-    <AppSegment maxWidth="xsmall" centered>
-      <AppForm onSubmit={onSubmit}>
-        <Controller
-          control={control}
-          name="lang"
-          render={({ field: { value, onChange } }) => {
-            return (
-              <AppFormSelect
+    <Form
+      config={{
+        defaultValues: {
+          theme: (localUserConfig?.theme || DEFAULT_THEME) as Theme,
+          lang: localUserConfig?.lang || DEFAULT_LANG,
+        },
+      }}
+      handleSubmit={handleSubmit}
+      style={{ maxWidth: '250px', margin: '0 auto' }}
+    >
+      {({
+        formContext: {
+          reset,
+          formState: { isDirty },
+        },
+      }) => {
+        const onResetClick = () => {
+          reset()
+        }
+
+        return (
+          <>
+            <FormFields>
+              <FormField
+                name="lang"
                 label={t('settingsPage.appSettings.fields.lang.label')}
-                value={value}
-                options={langOptions}
-                onChange={onChange}
+                selectProps={{
+                  options: langOptions,
+                  width: '100%',
+                }}
                 disabled
               />
-            )
-          }}
-        />
-        <Controller
-          control={control}
-          name="theme"
-          render={({ field: { value, onChange } }) => {
-            return (
-              <AppFormSelect
+              <FormField
+                name="theme"
                 label={t('settingsPage.appSettings.fields.theme.label')}
-                value={value}
-                options={themeOptions}
-                onChange={onChange}
+                selectProps={{
+                  options: themeOptions,
+                  width: '100%',
+                }}
               />
-            )
-          }}
-        />
-        <AppGroup fullWidth="mobile" alignment="verticalMobile">
-          <AppButton
-            variant="info"
-            text={t('common.buttons.save')}
-            type="submit"
-            disabled={!isDirty}
-          />
-          <AppButton
-            variant="blank"
-            text={t('common.buttons.reset')}
-            disabled={!isDirty}
-            onClick={onResetClick}
-          />
-        </AppGroup>
-      </AppForm>
-    </AppSegment>
+            </FormFields>
+            <FlexContainer verticalOnMobile>
+              <Button color="info" type="submit" disabled={!isDirty}>
+                {t('common.buttons.save')}
+              </Button>
+              <Button simple disabled={!isDirty} onClick={onResetClick}>
+                {t('common.buttons.reset')}
+              </Button>
+            </FlexContainer>
+          </>
+        )
+      }}
+    </Form>
   )
 }
 

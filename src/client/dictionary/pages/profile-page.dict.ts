@@ -27,7 +27,7 @@ export default {
     contextMenu: {
       placeholder: 'Actions',
       changeAvatar: 'Change avatar',
-      updatePersonalDetails: 'Update personal details',
+      updatePersonalDetails: 'Update details',
     },
     activity: {
       title: 'Latest activity',

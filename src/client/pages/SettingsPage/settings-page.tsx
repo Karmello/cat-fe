@@ -2,14 +2,7 @@ import { useMemo, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import {
-  AppSegment,
-  AppFlexContainer,
-  AppFlexItem,
-  AppButton,
-  AppDivider,
-} from 'client/ui-building-blocks'
-
+import { Section, HorizontalContainer, Button, Divider } from 'ui-bb-client'
 import { AccountStatus } from 'cat-shared/utils'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext, usePageStateContext } from 'client/hooks'
@@ -91,48 +84,31 @@ const SettingsPage = () => {
   if (!authUser) return null
 
   return (
-    <AppSegment
-      headerProps={{
-        text: t('settingsPage.header'),
-        iconProps: {
-          name: 'SETTING',
-        },
-      }}
-      maxWidth="medium"
-      centered
-    >
-      <AppFlexContainer rowGap="25px">
-        <AppFlexItem flexGrow={1}>
-          <AppFlexContainer rowGap="5px" columnGap="5px">
-            {menuItems.map((item, i) => {
-              if (item.hide) {
-                return null
-              }
-              return (
-                <AppFlexItem key={i} flexGrow={1} maxWidth="150px">
-                  <AppButton
-                    variant={i + 1 === tabNo ? 'success' : 'outlined'}
-                    text={item.label}
-                    fullWidth
-                    disabled={item.disabled}
-                    onClick={item.onClick}
-                  />
-                </AppFlexItem>
-              )
-            })}
-          </AppFlexContainer>
-          <AppDivider border size="large" />
-        </AppFlexItem>
-        <AppFlexItem minWidth="100%">
-          {tabNo === 1 ? <AppSettingsForm /> : null}
-          {tabNo === 2 ? <UpdateUserDetailsForm /> : null}
-          {tabNo === 3 ? <UpdatePasswordForm /> : null}
-          {tabNo === 4 ? <UploadAvatarForm userId={authUser._id.toString()} /> : null}
-          {tabNo === 5 ? <Payment /> : null}
-          {tabNo === 6 ? <DeactivateAccounForm /> : null}
-        </AppFlexItem>
-      </AppFlexContainer>
-    </AppSegment>
+    <Section title={t('settingsPage.header')} iconName="SETTING" scrollIntoView>
+      <HorizontalContainer>
+        {menuItems
+          .filter(item => !item.hide)
+          .map((item, i) => {
+            return (
+              <Button
+                key={i}
+                selected={i + 1 === tabNo}
+                disabled={item.disabled}
+                onClick={item.onClick}
+              >
+                {item.label}
+              </Button>
+            )
+          })}
+      </HorizontalContainer>
+      <Divider hidden />
+      {tabNo === 1 ? <AppSettingsForm /> : null}
+      {tabNo === 2 ? <UpdateUserDetailsForm /> : null}
+      {tabNo === 3 ? <UpdatePasswordForm /> : null}
+      {tabNo === 4 ? <UploadAvatarForm userId={authUser._id.toString()} /> : null}
+      {tabNo === 5 ? <Payment /> : null}
+      {tabNo === 6 ? <DeactivateAccounForm /> : null}
+    </Section>
   )
 }
 
