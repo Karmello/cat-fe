@@ -1,5 +1,5 @@
 import { Request, Response } from 'express'
-import format from 'date-fns/format'
+import { format } from 'date-fns'
 import { DATE_TIME_FORMAT } from 'cat-shared/utils'
 
 export default (req: Request, res: Response) => {

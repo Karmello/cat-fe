@@ -7,7 +7,6 @@ import { Loader } from 'ui-bb-client'
 import { Filter } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS, PAGES_CONFIG } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
-import { AppDimmer } from 'client/ui-building-blocks'
 import { DataManager } from 'client/data-manager'
 import { NoAccessModal } from 'client/components'
 
@@ -187,7 +186,6 @@ const RootPage = () => {
 
     return (
       <>
-        <AppDimmer />
         <NoAccessModal />
         <div className={styles.rootPage}>
           <TopBar>

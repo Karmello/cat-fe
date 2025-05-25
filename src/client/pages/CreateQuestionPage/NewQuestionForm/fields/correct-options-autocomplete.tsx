@@ -3,7 +3,7 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { QuestionType } from 'cat-shared/utils'
-import { AppFormAutoComplete, AppFormSelect } from 'client/ui-building-blocks'
+import { AppFormSelect } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -48,19 +48,19 @@ const CorrectOptionsAutocomplete = ({ isLoading }: Props) => {
             />
           )
         } else {
-          return (
-            <AppFormAutoComplete
-              value={value}
-              options={OPTIONS || []}
-              label={t('createQuestionPage.fields.correctOptions.label')}
-              placeholder={t('createQuestionPage.fields.correctOptions.placeholder2')}
-              disabled={isLoading}
-              onChange={onChange}
-              multiple
-              search={false}
-              error={String(errors.correctOptions?.message || '')}
-            />
-          )
+          // return (
+          //   <AppFormAutoComplete
+          //     value={value}
+          //     options={OPTIONS || []}
+          //     label={t('createQuestionPage.fields.correctOptions.label')}
+          //     placeholder={t('createQuestionPage.fields.correctOptions.placeholder2')}
+          //     disabled={isLoading}
+          //     onChange={onChange}
+          //     multiple
+          //     search={false}
+          //     error={String(errors.correctOptions?.message || '')}
+          //   />
+          // )
         }
       }}
     />
