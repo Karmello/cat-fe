@@ -40,7 +40,7 @@ module.exports = {
       import: 'src/client/api/index.ts',
       dependOn: ['services'],
     },
-    externals: 'src/ext/cat-shared/source/index.ts',
+    externals: ['src/ext/cat-shared/source/index.ts', 'src/ext/ui-bb/source/index.ts'],
     pages: {
       import: 'src/client/pages/index.ts',
       dependOn: ['externals', 'dictionary', 'uiBuildingBlocks', 'components'],
