@@ -133,8 +133,7 @@ module.exports = {
     rules: [
       {
         test: /\.css$/,
-        include:
-          /[/\\]node_modules[/\\](semantic-ui-css|react-semantic-ui-datepickers|react-toastify)[/\\]/,
+        include: /[/\\]node_modules[/\\](semantic-ui-css|react-toastify)[/\\]/,
         use: [
           {
             loader: 'style-loader',
