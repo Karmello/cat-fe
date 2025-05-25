@@ -6,14 +6,6 @@ import { displaySnackBar } from 'client/services'
 import { useDeleteQuestion } from 'client/api'
 import { useModalDialogContext, usePage, usePageStateContext } from 'client/hooks'
 
-import {
-  AppButton,
-  AppGroup,
-  AppHeader,
-  AppModalDialog,
-  AppParagraph,
-} from 'client/ui-building-blocks'
-
 type Props = {
   questionId: string
 }
@@ -63,37 +55,39 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
     }
   }
 
-  return (
-    <AppModalDialog
-      size="tiny"
-      open={showDeleteQuestionModal}
-      onClose={onCloseClick}
-      Header={
-        <AppHeader
-          text={t('app.modals.deleteQuestion.header')}
-          iconProps={{ name: 'CLOSE', variant: 'error' }}
-          dividing
-        />
-      }
-      Content={<AppParagraph text={t('app.modals.deleteQuestion.description')} />}
-      Actions={
-        <AppGroup position="center" gapSize="xxsmall">
-          <AppButton
-            variant="error"
-            text={t('common.buttons.delete')}
-            loading={isDeleting}
-            onClick={onDelete}
-          />
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.cancel')}
-            disabled={isDeleting}
-            onClick={onCloseClick}
-          />
-        </AppGroup>
-      }
-    />
-  )
+  return null
+
+  // return (
+  //   <AppModalDialog
+  //     size="tiny"
+  //     open={showDeleteQuestionModal}
+  //     onClose={onCloseClick}
+  //     Header={
+  //       <AppHeader
+  //         text={t('app.modals.deleteQuestion.header')}
+  //         iconProps={{ name: 'CLOSE', variant: 'error' }}
+  //         dividing
+  //       />
+  //     }
+  //     Content={<AppParagraph text={t('app.modals.deleteQuestion.description')} />}
+  //     Actions={
+  //       <AppGroup position="center" gapSize="xxsmall">
+  //         <AppButton
+  //           variant="error"
+  //           text={t('common.buttons.delete')}
+  //           loading={isDeleting}
+  //           onClick={onDelete}
+  //         />
+  //         <AppButton
+  //           variant="outlined"
+  //           text={t('common.buttons.cancel')}
+  //           disabled={isDeleting}
+  //           onClick={onCloseClick}
+  //         />
+  //       </AppGroup>
+  //     }
+  //   />
+  // )
 }
 
 export default DeleteQuestionModal

@@ -1,5 +1,5 @@
 import { AccountStatus } from 'cat-shared/utils'
-import { AppBlobImage, AppPopup, Size } from 'client/ui-building-blocks'
+import { AppBlobImage, Size } from 'client/ui-building-blocks'
 import { getUserAvatarUrl, getAssetUrl, getAccountStatus } from 'client/services'
 import { useAppContext, useEnvContext, usePage } from 'client/hooks'
 
@@ -42,19 +42,17 @@ const UserAvatar = ({
   }
 
   return (
-    <AppPopup text={popupContent}>
-      <AppBlobImage
-        size={size}
-        rounded={rounded}
-        src={getUserAvatarUrl(awsBucketUrl, userId)}
-        defaultImg={getAssetUrl('avatar-default.png')}
-        onClick={
-          accountStatus !== AccountStatus.UNKNOWN && userId !== adminUserId
-            ? onClick
-            : undefined
-        }
-      />
-    </AppPopup>
+    <AppBlobImage
+      size={size}
+      rounded={rounded}
+      src={getUserAvatarUrl(awsBucketUrl, userId)}
+      defaultImg={getAssetUrl('avatar-default.png')}
+      onClick={
+        accountStatus !== AccountStatus.UNKNOWN && userId !== adminUserId
+          ? onClick
+          : undefined
+      }
+    />
   )
 }
 

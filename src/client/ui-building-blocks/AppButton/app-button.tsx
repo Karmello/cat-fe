@@ -1,8 +1,6 @@
 import { HTMLAttributeAnchorTarget } from 'react'
 import classNames from 'classnames'
 
-import { Button } from 'client/semantic-imports'
-
 import { IconName, Size, ButtonVariant, ButtonType, Position, AppIcon } from '..'
 
 import styles from './app-button.module.scss'
@@ -60,37 +58,7 @@ const AppButton = (props: AppButtonProps) => {
     )
   }
 
-  const Btn = () => (
-    <div>
-      <Button
-        className={classNames(
-          styles.appButton,
-          styles[variant],
-          styles[size],
-          styles[`textPosition_${textPosition}`]
-        )}
-        fluid={fullWidth}
-        data-testid={dataTestId}
-        aria-label={ariaLabel}
-        tabIndex={tabIndex}
-        {...rest}
-      >
-        <span className={styles.content}>
-          {iconName && iconPosition === 'left' && (
-            <span className={classNames(text && styles.iconLeft)}>
-              <Icon />
-            </span>
-          )}
-          {text && <span className={styles.text}>{text}</span>}
-          {iconName && iconPosition === 'right' && (
-            <span className={classNames(text && styles.iconRight)}>
-              <Icon />
-            </span>
-          )}
-        </span>
-      </Button>
-    </div>
-  )
+  const Btn = () => <div>null</div>
 
   if (href) {
     return (

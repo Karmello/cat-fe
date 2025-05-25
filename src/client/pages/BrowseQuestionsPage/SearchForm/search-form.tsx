@@ -7,13 +7,7 @@ import { BrowseQuestionsFormValues } from 'client/utils'
 import { usePageStateContext } from 'client/hooks'
 import { QuestionCategorySelect } from 'client/components'
 
-import {
-  AppButton,
-  AppGroup,
-  AppFormInput,
-  AppForm,
-  AppFormSelect,
-} from 'client/ui-building-blocks'
+import { AppButton, AppGroup, AppFormInput, AppForm } from 'client/ui-building-blocks'
 
 type Props = {
   activePage: number
@@ -95,16 +89,17 @@ const SearchForm = ({
             name="filter"
             render={({ field: { value, onChange } }) => {
               return (
-                <AppFormSelect
-                  label={t('browseQuestionsPage.fields.filter.label')}
-                  value={value}
-                  options={FILTER_OPTIONS}
-                  onChange={e => {
-                    updatePageStateOnChange('filter', e.target.value as string)
-                    onChange(e)
-                  }}
-                  disabled={disabled || isLoading || FILTER_OPTIONS.length === 1}
-                />
+                // <AppFormSelect
+                //   label={t('browseQuestionsPage.fields.filter.label')}
+                //   value={value}
+                //   options={FILTER_OPTIONS}
+                //   onChange={e => {
+                //     updatePageStateOnChange('filter', e.target.value as string)
+                //     onChange(e)
+                //   }}
+                //   disabled={disabled || isLoading || FILTER_OPTIONS.length === 1}
+                // />
+                null
               )
             }}
           />
@@ -153,7 +148,7 @@ const SearchForm = ({
           disabled={!isDirty || isLoading}
         />
       </AppGroup>
-      <AppGroup fullWidth="mobile" alignment="verticalMobile" gapSize="small">
+      {/* <AppGroup fullWidth="mobile" alignment="verticalMobile" gapSize="small">
         <AppFormSelect
           options={Array.from({ length: totalPages }).map((value, index) => ({
             value: String(index + 1),
@@ -189,7 +184,7 @@ const SearchForm = ({
             disabled={isLoading || activePage === totalPages}
           />
         </AppGroup>
-      </AppGroup>
+      </AppGroup> */}
     </AppForm>
   )
 }

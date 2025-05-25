@@ -10,7 +10,6 @@ import {
   AppButton,
   AppHeader,
   AppIcon,
-  AppLoader,
   AppParagraph,
   IconName,
 } from 'client/ui-building-blocks'
@@ -69,7 +68,7 @@ const ActivityList = () => {
   }
 
   return (
-    <AppLoader size="mini" active={isLoading || isFetching}>
+    <>
       {activityData?.data?.length ? (
         <>
           {activityData.data.map(renderActivityItem)}
@@ -84,7 +83,7 @@ const ActivityList = () => {
           <AppParagraph text="Empty" size="small" color="light" centered />
         </>
       )}
-    </AppLoader>
+    </>
   )
 }
 

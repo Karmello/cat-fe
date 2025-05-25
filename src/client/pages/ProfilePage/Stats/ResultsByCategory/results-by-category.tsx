@@ -1,18 +1,13 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import {
-  AppFlexContainer,
-  AppFlexItem,
-  AppParagraph,
-  AppProgressBar,
-} from 'client/ui-building-blocks'
+import { Section } from 'ui-bb-client'
+import { AppFlexContainer, AppFlexItem, AppParagraph } from 'client/ui-building-blocks'
 
 import { useGetQuestionCategories } from 'client/api'
 import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 
 import ResultsTypeSelect from '../ResultsTypeSelect/results-type-select'
-import { Section } from 'ui-bb-client'
 
 type Props = {
   getUserData: TGetUserData
@@ -69,14 +64,14 @@ const ResultsByCategory = ({ getUserData }: Props) => {
           text={`${QUESTION_CATEGORIES[category].text} (${correctCount}/${count})`}
         />
       </AppFlexItem>
-      <AppFlexItem key={i} width="100%">
+      {/* <AppFlexItem key={i} width="100%">
         <AppProgressBar
           total={count}
           value={correctCount}
           progress="percent"
           indicating={false}
         />
-      </AppFlexItem>
+      </AppFlexItem> */}
     </>
   )
 
@@ -84,18 +79,14 @@ const ResultsByCategory = ({ getUserData }: Props) => {
 
   if (QUESTION_CATEGORIES && answersStats.length > 0) {
     return (
-      <>
-        <Section title="Your results by category">
-          <ResultsTypeSelect value={resultsType} onChange={onResultsTypeChange} />
-          <AppFlexContainer flexFlow="column" rowGap="7px">
-            {answersStats
-              .sort(
-                resultsType === 'top' ? sortAnswerStatsByTop : sortAnswerStatsByPopular
-              )
-              .map(Row)}
-          </AppFlexContainer>
-        </Section>
-      </>
+      <Section title="Your results by category">
+        <ResultsTypeSelect value={resultsType} onChange={onResultsTypeChange} />
+        <AppFlexContainer flexFlow="column" rowGap="7px">
+          {answersStats
+            .sort(resultsType === 'top' ? sortAnswerStatsByTop : sortAnswerStatsByPopular)
+            .map(Row)}
+        </AppFlexContainer>
+      </Section>
     )
   }
 

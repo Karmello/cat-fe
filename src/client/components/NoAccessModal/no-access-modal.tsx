@@ -12,15 +12,6 @@ import {
   usePageStateContext,
 } from 'client/hooks'
 
-import {
-  AppButton,
-  AppGroup,
-  AppHeader,
-  AppImage,
-  AppModalDialog,
-  AppParagraph,
-} from 'client/ui-building-blocks'
-
 const NoAccessModal = () => {
   const { t } = useTranslation('cat')
 
@@ -67,57 +58,59 @@ const NoAccessModal = () => {
     navigateTo({ path: '/auth' })
   }
 
-  return (
-    <AppModalDialog
-      size="tiny"
-      open={showNoAccessModal}
-      onClose={onClose}
-      Header={
-        <AppHeader
-          text={t('app.modals.noAccess.header')}
-          iconProps={{ name: 'LOCK', variant: 'info' }}
-          dividing
-        />
-      }
-      Content={
-        <>
-          <AppImage
-            src={getAssetUrl('cat-bot-small.jpg')}
-            width="250px"
-            height="250px"
-            centered
-            rounded
-            alt="logo"
-          />
-          <AppParagraph text={MSG_TEXT[accountStatus]} />
-        </>
-      }
-      Actions={
-        <AppGroup gapSize="xxsmall">
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.close')}
-            onClick={onClose}
-            position="center"
-          />
-          {accountStatus !== AccountStatus.CREATED ? (
-            <AppButton
-              variant="success"
-              text={t('common.buttons.register')}
-              onClick={onRegister}
-            />
-          ) : null}
-          {accountStatus !== AccountStatus.CREATED ? (
-            <AppButton
-              variant="success"
-              text={t('common.buttons.login')}
-              onClick={onLogin}
-            />
-          ) : null}
-        </AppGroup>
-      }
-    />
-  )
+  return null
+
+  // return (
+  //   <AppModalDialog
+  //     size="tiny"
+  //     open={showNoAccessModal}
+  //     onClose={onClose}
+  //     Header={
+  //       <AppHeader
+  //         text={t('app.modals.noAccess.header')}
+  //         iconProps={{ name: 'LOCK', variant: 'info' }}
+  //         dividing
+  //       />
+  //     }
+  //     Content={
+  //       <>
+  //         <AppImage
+  //           src={getAssetUrl('cat-bot-small.jpg')}
+  //           width="250px"
+  //           height="250px"
+  //           centered
+  //           rounded
+  //           alt="logo"
+  //         />
+  //         <AppParagraph text={MSG_TEXT[accountStatus]} />
+  //       </>
+  //     }
+  //     Actions={
+  //       <AppGroup gapSize="xxsmall">
+  //         <AppButton
+  //           variant="outlined"
+  //           text={t('common.buttons.close')}
+  //           onClick={onClose}
+  //           position="center"
+  //         />
+  //         {accountStatus !== AccountStatus.CREATED ? (
+  //           <AppButton
+  //             variant="success"
+  //             text={t('common.buttons.register')}
+  //             onClick={onRegister}
+  //           />
+  //         ) : null}
+  //         {accountStatus !== AccountStatus.CREATED ? (
+  //           <AppButton
+  //             variant="success"
+  //             text={t('common.buttons.login')}
+  //             onClick={onLogin}
+  //           />
+  //         ) : null}
+  //       </AppGroup>
+  //     }
+  //   />
+  // )
 }
 
 export default NoAccessModal

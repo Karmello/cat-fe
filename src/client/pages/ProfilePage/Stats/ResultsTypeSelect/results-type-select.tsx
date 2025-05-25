@@ -1,6 +1,6 @@
 import { ChangeEvent } from 'react'
 
-import { AppFlexContainer, AppFlexItem, AppFormSelect } from 'client/ui-building-blocks'
+import { AppFlexContainer, AppFlexItem } from 'client/ui-building-blocks'
 
 const OPTIONS = [
   {
@@ -22,7 +22,8 @@ const ResultsTypeSelect = ({ value, onChange }: Props) => {
   return (
     <AppFlexContainer justifyContent="flex-end" verticalOnMobile>
       <AppFlexItem>
-        <AppFormSelect options={OPTIONS} value={value} onChange={onChange} />
+        {/* <AppFormSelect options={OPTIONS} value={value} onChange={onChange} /> */}
+        null
       </AppFlexItem>
     </AppFlexContainer>
   )

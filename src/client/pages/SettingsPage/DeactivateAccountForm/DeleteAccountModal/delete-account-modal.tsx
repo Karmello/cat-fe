@@ -3,14 +3,6 @@ import { displaySnackBar } from 'client/services'
 import { useGetDeactivationLink } from 'client/api'
 import { useModalDialogContext } from 'client/hooks'
 
-import {
-  AppButton,
-  AppGroup,
-  AppHeader,
-  AppModalDialog,
-  AppParagraph,
-} from 'client/ui-building-blocks'
-
 type Props = {
   onClose: () => void
 }
@@ -39,37 +31,39 @@ const DeleteAccountModal = ({ onClose }: Props) => {
     getDeactivationLink()
   }
 
-  return (
-    <AppModalDialog
-      size="tiny"
-      open={showDeleteAccountModal}
-      onClose={onClose}
-      Header={
-        <AppHeader
-          text={t('app.modals.deleteAccount.header')}
-          iconProps={{ name: 'WARNING_SIGN', variant: 'error' }}
-          dividing
-        />
-      }
-      Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
-      Actions={
-        <AppGroup position="center" gapSize="xxsmall">
-          <AppButton
-            variant="error"
-            text={t('common.buttons.proceed')}
-            loading={isFetching}
-            onClick={onProceedClick}
-          />
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.cancel')}
-            disabled={isFetching}
-            onClick={onClose}
-          />
-        </AppGroup>
-      }
-    />
-  )
+  return null
+
+  // return (
+  //   <AppModalDialog
+  //     size="tiny"
+  //     open={showDeleteAccountModal}
+  //     onClose={onClose}
+  //     Header={
+  //       <AppHeader
+  //         text={t('app.modals.deleteAccount.header')}
+  //         iconProps={{ name: 'WARNING_SIGN', variant: 'error' }}
+  //         dividing
+  //       />
+  //     }
+  //     Content={<AppParagraph text={t('app.modals.deleteAccount.content')} />}
+  //     Actions={
+  //       <AppGroup position="center" gapSize="xxsmall">
+  //         <AppButton
+  //           variant="error"
+  //           text={t('common.buttons.proceed')}
+  //           loading={isFetching}
+  //           onClick={onProceedClick}
+  //         />
+  //         <AppButton
+  //           variant="outlined"
+  //           text={t('common.buttons.cancel')}
+  //           disabled={isFetching}
+  //           onClick={onClose}
+  //         />
+  //       </AppGroup>
+  //     }
+  //   />
+  // )
 }
 
 export default DeleteAccountModal

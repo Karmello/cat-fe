@@ -1,8 +1,6 @@
 import classNames from 'classnames'
 
-import { Icon, SemanticICONS } from 'client/semantic-imports'
-
-import { IconName, APP_ICONS, Size, AppPopup, IconVariant } from '..'
+import { IconName, Size, IconVariant } from '..'
 
 import styles from './app-icon.module.scss'
 
@@ -29,30 +27,12 @@ const AppIcon = (props: AppIconProps) => {
     onClick = null,
   } = props
 
-  const IconComponent = () => (
-    <Icon
-      data-testid="app-icon"
-      className={classNames(
-        styles.appIcon,
-        styles[variant],
-        styles[size],
-        disabled && styles.disabled,
-        pointer && !disabled && styles.pointer
-      )}
-      name={APP_ICONS[name] as SemanticICONS}
-      onClick={!disabled ? onClick : null}
-      inverted={inverted}
-    />
-  )
+  const IconComponent = () => null
 
   if (!popupText) {
     return <IconComponent />
   } else {
-    return (
-      <AppPopup text={popupText}>
-        <IconComponent />
-      </AppPopup>
-    )
+    return <IconComponent />
   }
 }
 

@@ -3,7 +3,6 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'cat-shared/utils'
-import { AppLoader } from 'client/ui-building-blocks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
@@ -64,29 +63,22 @@ const Question = ({
       authUser && question && question?.answeredStats?.byRequestor.length > 0
 
     return (
-      <AppLoader active={!questionId || isBeingFetched}>
-        <div>
-          <QuestionMeta
+      <div>
+        <QuestionMeta question={question} areResultsBeingLoaded={areResultsBeingLoaded} />
+        {hasBeenAnswered ? (
+          <QuestionVoteResults question={question} />
+        ) : (
+          <QuestionSubmitForm
             question={question}
-            areResultsBeingLoaded={areResultsBeingLoaded}
+            previewMode={previewMode}
+            isBeingSubmitted={isBeingSubmitted}
+            handleQuestionSubmission={handleQuestionSubmission}
           />
-          <AppLoader active={areResultsBeingLoaded}>
-            {hasBeenAnswered ? (
-              <QuestionVoteResults question={question} />
-            ) : (
-              <QuestionSubmitForm
-                question={question}
-                previewMode={previewMode}
-                isBeingSubmitted={isBeingSubmitted}
-                handleQuestionSubmission={handleQuestionSubmission}
-              />
-            )}
-          </AppLoader>
-          <ReportQuestionModal questionId={questionId} />
-          <DeleteQuestionModal questionId={questionId} />
-          <SubmitQuestionModal />
-        </div>
-      </AppLoader>
+        )}
+        <ReportQuestionModal questionId={questionId} />
+        <DeleteQuestionModal questionId={questionId} />
+        <SubmitQuestionModal />
+      </div>
     )
   }
 }

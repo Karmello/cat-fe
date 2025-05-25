@@ -4,7 +4,6 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { QuestionType } from 'cat-shared/utils'
-import { AppFormSelect } from 'client/ui-building-blocks'
 
 const TypeSelect = () => {
   const { t } = useTranslation('cat')
@@ -30,12 +29,13 @@ const TypeSelect = () => {
       name="type"
       render={({ field: { value, onChange } }) => {
         return (
-          <AppFormSelect
-            label={t('createQuestionPage.fields.type.label')}
-            value={value}
-            options={options}
-            onChange={onChange}
-          />
+          // <AppFormSelect
+          //   label={t('createQuestionPage.fields.type.label')}
+          //   value={value}
+          //   options={options}
+          //   onChange={onChange}
+          // />
+          null
         )
       }}
     />

@@ -2,7 +2,6 @@ import { ChangeEvent, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { AppFormSelect } from 'client/ui-building-blocks'
 import { useGetQuestionCategories } from 'client/api'
 
 type Props = {
@@ -55,20 +54,21 @@ const QuestionCategorySelect = (props: Props) => {
       }}
       render={({ field: { value, onChange } }) => {
         return (
-          <AppFormSelect
-            value={value}
-            options={CATEGORY_OPTIONS || []}
-            label={t('forms.questionCategory.label')}
-            placeholder={t('forms.questionCategory.placeholder')}
-            loading={props.isLoading || isFetchingCategories}
-            disabled={props.isDisabled}
-            onChange={e => {
-              resetField('subject')
-              props.onChange?.(e)
-              onChange(e)
-            }}
-            error={String(errors.category?.message || '')}
-          />
+          // <AppFormSelect
+          //   value={value}
+          //   options={CATEGORY_OPTIONS || []}
+          //   label={t('forms.questionCategory.label')}
+          //   placeholder={t('forms.questionCategory.placeholder')}
+          //   loading={props.isLoading || isFetchingCategories}
+          //   disabled={props.isDisabled}
+          //   onChange={e => {
+          //     resetField('subject')
+          //     props.onChange?.(e)
+          //     onChange(e)
+          //   }}
+          //   error={String(errors.category?.message || '')}
+          // />
+          null
         )
       }}
     />

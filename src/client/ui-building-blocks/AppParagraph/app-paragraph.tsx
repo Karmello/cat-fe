@@ -1,7 +1,6 @@
 import classNames from 'classnames'
 
 import { Theme } from 'client/utils'
-import { AppPlaceHolder } from 'client/ui-building-blocks'
 
 import { TextColor, TextDecoration, Size } from '..'
 
@@ -61,17 +60,15 @@ const AppParagraph = (props: AppParagraphProps) => {
 
   return (
     <>
-      <AppPlaceHolder loading={loading} theme={theme}>
-        {!isHeader ? (
-          <p className={elementClasses} {...elementProps}>
-            {elementContent}
-          </p>
-        ) : (
-          <h1 className={elementClasses} {...elementProps}>
-            {elementContent}
-          </h1>
-        )}
-      </AppPlaceHolder>
+      {!isHeader ? (
+        <p className={elementClasses} {...elementProps}>
+          {elementContent}
+        </p>
+      ) : (
+        <h1 className={elementClasses} {...elementProps}>
+          {elementContent}
+        </h1>
+      )}
     </>
   )
 }

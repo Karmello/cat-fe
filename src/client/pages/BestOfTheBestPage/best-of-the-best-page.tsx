@@ -4,12 +4,10 @@ import { t } from 'i18next'
 import { ArrayElement } from 'mongodb'
 
 import {
-  AppLoader,
   AppFlexContainer,
   AppFlexItem,
   AppHeader,
   AppParagraph,
-  AppFormSelect,
 } from 'client/ui-building-blocks'
 
 import { Section } from 'ui-bb-client'
@@ -119,36 +117,34 @@ const BestOfTheBestPage = () => {
 
   return (
     <Section title={t('bestOfTheBestPage.pageHeaderText')} iconName="CHART_BAR">
-      <AppLoader active={isLoading || isFetching}>
-        <AppFlexContainer verticalOnMobile>
-          <AppFlexItem minWidth="220px">
-            <AppFormSelect
-              options={OPTIONS}
-              value={selectValue}
-              onChange={onSelectChange}
-              disabled={!data?.data.length}
-            />
-          </AppFlexItem>
-        </AppFlexContainer>
-        {data?.data.length ? (
-          <>
-            <AppParagraph text={INFO_TEXT[selectValue]} marginBottom="medium" />
-            <AppFlexContainer flexFlow="column" rowGap="20px">
-              {finalData.map((item, i) => (
-                <Row
-                  key={i}
-                  {...item}
-                  secondaryText={GET_SECONDARY_TEXT_METHODS[selectValue](
-                    item,
-                    data?.questionsCount
-                  )}
-                  renderBorder={i < finalData.length - 1}
-                />
-              ))}
-            </AppFlexContainer>
-          </>
-        ) : null}
-      </AppLoader>
+      {/* <AppFlexContainer verticalOnMobile>
+        <AppFlexItem minWidth="220px">
+          <AppFormSelect
+            options={OPTIONS}
+            value={selectValue}
+            onChange={onSelectChange}
+            disabled={!data?.data.length}
+          />
+        </AppFlexItem>
+      </AppFlexContainer> */}
+      {data?.data.length ? (
+        <>
+          <AppParagraph text={INFO_TEXT[selectValue]} marginBottom="medium" />
+          <AppFlexContainer flexFlow="column" rowGap="20px">
+            {finalData.map((item, i) => (
+              <Row
+                key={i}
+                {...item}
+                secondaryText={GET_SECONDARY_TEXT_METHODS[selectValue](
+                  item,
+                  data?.questionsCount
+                )}
+                renderBorder={i < finalData.length - 1}
+              />
+            ))}
+          </AppFlexContainer>
+        </>
+      ) : null}
     </Section>
   )
 }

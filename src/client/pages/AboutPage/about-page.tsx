@@ -38,43 +38,45 @@ const AboutPage = () => {
           centered
           alt="logo"
         />
-        {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
-          (section: Section, i: number) => {
-            return (
-              <div key={i}>
-                <Section title={section.header} iconName={section.icon}>
-                  {section.content.map(({ text, button }, i) => (
-                    <>
-                      <AppParagraph
-                        key={i}
-                        text={text}
-                        size="small"
-                        marginBottom="xsmall"
-                      />
-                      {button ? (
-                        <>
-                          <AppButton
-                            variant={button.variant || 'success'}
-                            text={button.label}
-                            onClick={
-                              !button.target
-                                ? () => {
-                                    navigateTo({ path: button.href })
-                                  }
-                                : undefined
-                            }
-                            href={button.target ? button.href : undefined}
-                            hrefTarget={button.target}
-                          />
-                        </>
-                      ) : null}
-                    </>
-                  ))}
-                </Section>
-              </div>
-            )
-          }
-        )}
+        <>
+          {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
+            (section: Section, i: number) => {
+              return (
+                <div key={i}>
+                  <Section title={section.header} iconName={section.icon}>
+                    {section.content.map(({ text, button }, i) => (
+                      <>
+                        <AppParagraph
+                          key={i}
+                          text={text}
+                          size="small"
+                          marginBottom="xsmall"
+                        />
+                        {button ? (
+                          <>
+                            <AppButton
+                              variant={button.variant || 'success'}
+                              text={button.label}
+                              onClick={
+                                !button.target
+                                  ? () => {
+                                      navigateTo({ path: button.href })
+                                    }
+                                  : undefined
+                              }
+                              href={button.target ? button.href : undefined}
+                              hrefTarget={button.target}
+                            />
+                          </>
+                        ) : null}
+                      </>
+                    ))}
+                  </Section>
+                </div>
+              )
+            }
+          )}
+        </>
       </Section>
       <AppParagraph text="Can Answer That ? © 2025" centered size="small" />
     </div>

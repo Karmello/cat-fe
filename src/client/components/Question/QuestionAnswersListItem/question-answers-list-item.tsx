@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
-import { Form } from 'client/semantic-imports'
 import { AppChip, AppHeader, AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './question-answers-list-item.module.scss'
@@ -61,7 +60,7 @@ const QuestionAnswersListItem = ({
         <div className={styles.cellsContainer}>
           {checkBox && (
             <div className={styles.leftCell}>
-              <Form.Checkbox
+              {/* <Form.Checkbox
                 className={styles.checkBox}
                 disabled={disabled}
                 {...checkBox}
@@ -69,7 +68,7 @@ const QuestionAnswersListItem = ({
                   e.stopPropagation()
                   onItemClick?.()
                 }}
-              />
+              /> */}
             </div>
           )}
           <div className={styles.contentCell}>

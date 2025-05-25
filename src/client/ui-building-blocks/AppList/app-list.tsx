@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AppButton, AppLoader, AppParagraph } from '..'
+import { AppButton, AppParagraph } from '..'
 import { Section } from 'ui-bb-client'
 
 type Props = {
@@ -40,7 +40,7 @@ const AppList = ({
   return (
     <div id={id} data-testid="app-list">
       <Section title={title}>
-        <AppLoader active={displayLoader}>
+        <>
           {children}
           {displayNoItemsInfo && (
             <AppParagraph
@@ -61,7 +61,7 @@ const AppList = ({
               />
             </>
           )}
-        </AppLoader>
+        </>
       </Section>
     </div>
   )

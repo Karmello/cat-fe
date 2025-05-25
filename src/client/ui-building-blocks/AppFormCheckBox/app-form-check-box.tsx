@@ -1,6 +1,3 @@
-import { Form } from 'client/semantic-imports'
-import { AppParagraph } from 'client/ui-building-blocks'
-
 import styles from './app-form-check-box.module.scss'
 import './app-form-check-box.scss'
 
@@ -29,7 +26,7 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
 
         return (
           <>
-            <Form.Checkbox
+            {/* <Form.Checkbox
               className={styles.appFormCheckBox}
               key={value}
               label={
@@ -48,7 +45,7 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
               checked={currentValues.includes(value)}
               disabled={disabled}
               onChange={handleChange}
-            />
+            /> */}
           </>
         )
       })}

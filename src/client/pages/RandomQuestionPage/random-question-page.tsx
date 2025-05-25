@@ -4,20 +4,13 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import {
-  AppButton,
-  AppFlexContainer,
-  AppFlexItem,
-  AppProgressBar,
-  AppLoader,
-} from 'client/ui-building-blocks'
-
-import {
   useAppContext,
   useModalDialogContext,
   usePageStateContext,
   useQuestion,
 } from 'client/hooks'
 
+import { Section } from 'ui-bb-client'
 import { ApiUrlPath } from 'cat-shared/utils'
 import { useGetRandomQuestion } from 'client/api'
 import { Question, QuestionCategorySelect } from 'client/components'
@@ -25,7 +18,6 @@ import { QuestionContextMenu } from 'client/components/Question'
 import { type TGetRandomQuestionData } from 'client/api/useGetRandomQuestion/use-get-random-question'
 
 import { RandomizerSummary } from './RandomizerSummary/randomizer-summary'
-import { Section } from 'ui-bb-client'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation('cat')
@@ -110,74 +102,76 @@ const RandomQuestionPage = () => {
 
   const answeringDone = count?.total && !count?.notAnsweredTotal
 
-  return (
-    <Section title={t('randomQuestionPage.header')} iconName="RANDOM">
-      <AppProgressBar
-        total={count?.total}
-        value={count ? count.total - count.notAnsweredTotal : 0}
-        label="Answered / Total"
-        loading={!randomQuestionData}
-      />
-      <FormProvider {...form}>
-        <AppFlexContainer verticalOnMobile>
-          <AppFlexItem minWidth="225px">
-            <QuestionCategorySelect
-              includeAnyCategory
-              isDisabled={
-                isRandomQuestionBeingFetched ||
-                isQuestionBeingSubmitted ||
-                !randomQuestionData?.count.total
-              }
-              onChange={onCategoryChange}
-            />
-          </AppFlexItem>
-        </AppFlexContainer>
-      </FormProvider>
-      <Section
-        title={t('question.header')}
-        iconName="QUESTION_CIRCLE"
-        RightSlot={
-          <QuestionContextMenu
-            question={randomQuestion}
-            isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
-            pointing="top right"
-          />
-        }
-      >
-        <AppLoader active={isRandomQuestionBeingFetched}>
-          {answeringDone ? (
-            <>
-              <RandomizerSummary
-                userId={authUser._id.toString()}
-                categoryId={form.getValues().category}
-              />
-            </>
-          ) : null}
-          {randomQuestion ? (
-            <>
-              {renderQuestion}
-              {question && !answeringDone ? (
-                <AppFlexContainer verticalOnMobile justifyContent="flex-end">
-                  <AppFlexItem>
-                    <AppButton
-                      data-testid="question-nav-next"
-                      id="question-nav-next"
-                      variant="success"
-                      text={t('common.buttons.nextQuestion')}
-                      iconName="CHEVRON_RIGHT"
-                      iconPosition="right"
-                      onClick={onNextBtnClick}
-                      fullWidth
-                    />
-                  </AppFlexItem>
-                </AppFlexContainer>
-              ) : null}
-            </>
-          ) : null}
-        </AppLoader>
-      </Section>
-    </Section>
-  )
+  return null
+
+  // return (
+  //   <Section title={t('randomQuestionPage.header')} iconName="RANDOM">
+  //     <AppProgressBar
+  //       total={count?.total}
+  //       value={count ? count.total - count.notAnsweredTotal : 0}
+  //       label="Answered / Total"
+  //       loading={!randomQuestionData}
+  //     />
+  //     <FormProvider {...form}>
+  //       <AppFlexContainer verticalOnMobile>
+  //         <AppFlexItem minWidth="225px">
+  //           <QuestionCategorySelect
+  //             includeAnyCategory
+  //             isDisabled={
+  //               isRandomQuestionBeingFetched ||
+  //               isQuestionBeingSubmitted ||
+  //               !randomQuestionData?.count.total
+  //             }
+  //             onChange={onCategoryChange}
+  //           />
+  //         </AppFlexItem>
+  //       </AppFlexContainer>
+  //     </FormProvider>
+  //     <Section
+  //       title={t('question.header')}
+  //       iconName="QUESTION_CIRCLE"
+  //       RightSlot={
+  //         <QuestionContextMenu
+  //           question={randomQuestion}
+  //           isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
+  //           pointing="top right"
+  //         />
+  //       }
+  //     >
+  //       <AppLoader active={isRandomQuestionBeingFetched}>
+  //         {answeringDone ? (
+  //           <>
+  //             <RandomizerSummary
+  //               userId={authUser._id.toString()}
+  //               categoryId={form.getValues().category}
+  //             />
+  //           </>
+  //         ) : null}
+  //         {randomQuestion ? (
+  //           <>
+  //             {renderQuestion}
+  //             {question && !answeringDone ? (
+  //               <AppFlexContainer verticalOnMobile justifyContent="flex-end">
+  //                 <AppFlexItem>
+  //                   <AppButton
+  //                     data-testid="question-nav-next"
+  //                     id="question-nav-next"
+  //                     variant="success"
+  //                     text={t('common.buttons.nextQuestion')}
+  //                     iconName="CHEVRON_RIGHT"
+  //                     iconPosition="right"
+  //                     onClick={onNextBtnClick}
+  //                     fullWidth
+  //                   />
+  //                 </AppFlexItem>
+  //               </AppFlexContainer>
+  //             ) : null}
+  //           </>
+  //         ) : null}
+  //       </AppLoader>
+  //     </Section>
+  //   </Section>
+  // )
 }
 
 export default RandomQuestionPage

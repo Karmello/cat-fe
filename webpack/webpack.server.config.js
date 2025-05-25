@@ -28,16 +28,19 @@ module.exports = {
       {
         test: /\.(ts|tsx)$/,
         include: path.resolve(__dirname, '../src'),
+        exclude: [/node_modules/],
         loader: 'ts-loader',
       },
       {
         test: /\.(js|jsx)$/,
         include: path.resolve(__dirname, '../src'),
+        exclude: [/node_modules/],
         loader: 'babel-loader',
       },
       {
         test: /\.(scss|css|png)$/,
         include: path.resolve(__dirname, '../src'),
+        exclude: [/node_modules/],
         loader: 'ignore-loader',
       },
     ],

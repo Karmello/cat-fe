@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
 import { IQuestion } from 'cat-shared/utils'
-import { AppModalDialog, AppGroup, AppButton } from 'client/ui-building-blocks'
 import { Question } from 'client/components'
 
 import {
@@ -101,57 +100,59 @@ const QuestionModal = ({
 
   const showNavBtns = questionsData?.count > 1
 
-  return (
-    <AppModalDialog
-      open={open}
-      loading={isFirstTimeOpened || loading}
-      size="small"
-      onClose={onClose}
-      Header={
-        <QuestionModalHeader
-          questionsData={questionsData}
-          question={{ ...questionData, ...question }}
-          isDisabled={isQuestionBeingFetched || isQuestionBeingSubmitted}
-        />
-      }
-      Content={renderQuestion}
-      Actions={
-        <AppGroup
-          fullWidth="mobile"
-          alignment="horizontal"
-          position="right"
-          gapSize="xxsmall"
-        >
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.close')}
-            onClick={onClose}
-          />
-          {showNavBtns ? (
-            <AppButton
-              variant="success"
-              text={t('common.buttons.prev')}
-              onClick={onPrevClick}
-              disabled={
-                questionsData?.data.findIndex(q => q._id.toString() === questionId) === 0
-              }
-            />
-          ) : null}
-          {showNavBtns ? (
-            <AppButton
-              variant="success"
-              text={t('common.buttons.next')}
-              onClick={onNextClick}
-              disabled={
-                questionsData?.data.findIndex(q => q._id.toString() === questionId) ===
-                questionsData?.data.length - 1
-              }
-            />
-          ) : null}
-        </AppGroup>
-      }
-    />
-  )
+  return null
+
+  // return (
+  //   <AppModalDialog
+  //     open={open}
+  //     loading={isFirstTimeOpened || loading}
+  //     size="small"
+  //     onClose={onClose}
+  //     Header={
+  //       <QuestionModalHeader
+  //         questionsData={questionsData}
+  //         question={{ ...questionData, ...question }}
+  //         isDisabled={isQuestionBeingFetched || isQuestionBeingSubmitted}
+  //       />
+  //     }
+  //     Content={renderQuestion}
+  //     Actions={
+  //       <AppGroup
+  //         fullWidth="mobile"
+  //         alignment="horizontal"
+  //         position="right"
+  //         gapSize="xxsmall"
+  //       >
+  //         <AppButton
+  //           variant="outlined"
+  //           text={t('common.buttons.close')}
+  //           onClick={onClose}
+  //         />
+  //         {showNavBtns ? (
+  //           <AppButton
+  //             variant="success"
+  //             text={t('common.buttons.prev')}
+  //             onClick={onPrevClick}
+  //             disabled={
+  //               questionsData?.data.findIndex(q => q._id.toString() === questionId) === 0
+  //             }
+  //           />
+  //         ) : null}
+  //         {showNavBtns ? (
+  //           <AppButton
+  //             variant="success"
+  //             text={t('common.buttons.next')}
+  //             onClick={onNextClick}
+  //             disabled={
+  //               questionsData?.data.findIndex(q => q._id.toString() === questionId) ===
+  //               questionsData?.data.length - 1
+  //             }
+  //           />
+  //         ) : null}
+  //       </AppGroup>
+  //     }
+  //   />
+  // )
 }
 
 export default QuestionModal

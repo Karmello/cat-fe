@@ -6,7 +6,6 @@ import values from 'lodash/values'
 import times from 'lodash/times'
 
 import { IQuestion, QuestionType } from 'cat-shared/utils'
-import { Form } from 'client/semantic-imports'
 import { AppButton, AppGroup } from 'client/ui-building-blocks'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext, usePageStateContext } from 'client/hooks'
@@ -88,7 +87,7 @@ export const QuestionSubmitForm = ({
   const selectedAnswersCount = values(votes).filter(selected => selected).length
 
   return (
-    <Form
+    <div
       onSubmit={handleSubmit(data => {
         return onSubmit(data)
       })}
@@ -164,6 +163,6 @@ export const QuestionSubmitForm = ({
           </AppGroup>
         </>
       )}
-    </Form>
+    </div>
   )
 }

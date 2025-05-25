@@ -5,7 +5,6 @@ import {
   AppFlexContainer,
   AppFlexItem,
   AppHeader,
-  AppLoader,
   AppMessageBox,
 } from 'client/ui-building-blocks'
 
@@ -67,39 +66,37 @@ export const RandomizerSummary = ({ userId, categoryId }: Props) => {
   }, [])
 
   return (
-    <AppLoader active={isLoaderActive}>
-      <AppMessageBox
-        headerNode={
-          <AppHeader
-            text={text}
-            iconProps={{
-              name: 'CHECK',
-              size: 'xlarge',
-              variant: 'success',
-            }}
-          />
-        }
-        buttonNode={
-          <AppFlexContainer justifyContent="center" rowGap="7px" columnGap="7px">
-            <AppFlexItem>
-              <AppButton
-                text="History"
-                onClick={onHistoryBtnClick}
-                variant="outlined"
-                position="center"
-              />
-            </AppFlexItem>
-            <AppFlexItem>
-              <AppButton
-                text="More stats"
-                onClick={onMoreStatsBtnClick}
-                variant="outlined"
-                position="center"
-              />
-            </AppFlexItem>
-          </AppFlexContainer>
-        }
-      />
-    </AppLoader>
+    <AppMessageBox
+      headerNode={
+        <AppHeader
+          text={text}
+          iconProps={{
+            name: 'CHECK',
+            size: 'xlarge',
+            variant: 'success',
+          }}
+        />
+      }
+      buttonNode={
+        <AppFlexContainer justifyContent="center" rowGap="7px" columnGap="7px">
+          <AppFlexItem>
+            <AppButton
+              text="History"
+              onClick={onHistoryBtnClick}
+              variant="outlined"
+              position="center"
+            />
+          </AppFlexItem>
+          <AppFlexItem>
+            <AppButton
+              text="More stats"
+              onClick={onMoreStatsBtnClick}
+              variant="outlined"
+              position="center"
+            />
+          </AppFlexItem>
+        </AppFlexContainer>
+      }
+    />
   )
 }

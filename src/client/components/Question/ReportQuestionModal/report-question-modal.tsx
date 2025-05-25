@@ -8,16 +8,6 @@ import { ReportReason } from 'cat-shared/utils'
 import { displaySnackBar } from 'client/services'
 import { useCreateReport } from 'client/api'
 import { useModalDialogContext } from 'client/hooks'
-import { Form } from 'client/semantic-imports'
-
-import {
-  AppButton,
-  AppGroup,
-  AppHeader,
-  AppModalDialog,
-  AppParagraph,
-  AppFormCheckBox,
-} from 'client/ui-building-blocks'
 
 type Props = {
   questionId: string
@@ -90,64 +80,66 @@ const ReportQuestionModal = ({ questionId }: Props) => {
     })[k],
   }))
 
-  return (
-    <AppModalDialog
-      size="tiny"
-      open={showReportQuestionModal}
-      Header={
-        <AppHeader
-          text={t('app.modals.reportQuestion.header')}
-          iconProps={{ name: 'BUG' }}
-          dividing
-        />
-      }
-      Content={
-        <>
-          <AppParagraph text={t('app.modals.reportQuestion.description')} />
-          <Form>
-            <Controller
-              control={control}
-              name="reasons"
-              rules={{
-                required: true,
-              }}
-              render={({ field: { value: reasons, onChange } }) => {
-                return (
-                  <AppFormCheckBox
-                    currentValues={reasons}
-                    options={options}
-                    onChange={newCurrentValues => {
-                      onChange({ target: { value: newCurrentValues } })
-                    }}
-                    disabled={isCreatingReport}
-                  />
-                )
-              }}
-            />
-          </Form>
-        </>
-      }
-      Actions={
-        <AppGroup position="center" gapSize="xxsmall">
-          <AppButton
-            variant="error"
-            text={t('common.buttons.report')}
-            loading={isCreatingReport}
-            disabled={Boolean(errors.reasons) || !isDirty}
-            onClick={onReportClick}
-            type="submit"
-          />
-          <AppButton
-            variant="outlined"
-            text={t('common.buttons.cancel')}
-            disabled={isCreatingReport}
-            onClick={onClose}
-          />
-        </AppGroup>
-      }
-      onClose={onClose}
-    />
-  )
+  return null
+
+  // return (
+  //   <AppModalDialog
+  //     size="tiny"
+  //     open={showReportQuestionModal}
+  //     Header={
+  //       <AppHeader
+  //         text={t('app.modals.reportQuestion.header')}
+  //         iconProps={{ name: 'BUG' }}
+  //         dividing
+  //       />
+  //     }
+  //     Content={
+  //       <>
+  //         <AppParagraph text={t('app.modals.reportQuestion.description')} />
+  //         <Form>
+  //           <Controller
+  //             control={control}
+  //             name="reasons"
+  //             rules={{
+  //               required: true,
+  //             }}
+  //             render={({ field: { value: reasons, onChange } }) => {
+  //               return (
+  //                 <AppFormCheckBox
+  //                   currentValues={reasons}
+  //                   options={options}
+  //                   onChange={newCurrentValues => {
+  //                     onChange({ target: { value: newCurrentValues } })
+  //                   }}
+  //                   disabled={isCreatingReport}
+  //                 />
+  //               )
+  //             }}
+  //           />
+  //         </Form>
+  //       </>
+  //     }
+  //     Actions={
+  //       <AppGroup position="center" gapSize="xxsmall">
+  //         <AppButton
+  //           variant="error"
+  //           text={t('common.buttons.report')}
+  //           loading={isCreatingReport}
+  //           disabled={Boolean(errors.reasons) || !isDirty}
+  //           onClick={onReportClick}
+  //           type="submit"
+  //         />
+  //         <AppButton
+  //           variant="outlined"
+  //           text={t('common.buttons.cancel')}
+  //           disabled={isCreatingReport}
+  //           onClick={onClose}
+  //         />
+  //       </AppGroup>
+  //     }
+  //     onClose={onClose}
+  //   />
+  // )
 }
 
 export default ReportQuestionModal

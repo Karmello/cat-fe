@@ -1,9 +1,5 @@
 import { ChangeEvent } from 'react'
-import { TextAreaProps } from 'semantic-ui-react'
 import classNames from 'classnames'
-
-import { Form } from 'client/semantic-imports'
-import { AppFormFieldLabel } from 'client/ui-building-blocks'
 
 import styles from './app-form-text-area.module.scss'
 
@@ -19,7 +15,7 @@ type AppFormTextAreaProps = {
   disabled?: boolean
   error?: string
   value: string
-  onChange: (e: ChangeEvent<HTMLTextAreaElement>, data: TextAreaProps) => void
+  onChange: (e: ChangeEvent<HTMLTextAreaElement>, data) => void
 }
 
 const AppFormTextArea = (props: AppFormTextAreaProps) => {
@@ -46,18 +42,7 @@ const AppFormTextArea = (props: AppFormTextAreaProps) => {
         resizable && styles['resizable']
       )}
     >
-      <Form.TextArea
-        id={id}
-        placeholder={placeholder}
-        rows={rows}
-        maxLength={maxLength}
-        autoComplete={autoComplete}
-        spellCheck={spellCheck}
-        disabled={disabled}
-        label={<AppFormFieldLabel label={label} error={error} />}
-        value={value}
-        onChange={onChange}
-      />
+      null
     </div>
   )
 }

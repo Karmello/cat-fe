@@ -53,7 +53,6 @@ module.exports = {
       import: 'src/client/components/index.ts',
       dependOn: ['dictionary', 'services', 'uiBuildingBlocks', 'api'],
     },
-    semantic: 'src/client/semantic-imports.tsx',
   },
   output: {
     path: path.resolve(__dirname, '../build/client'),

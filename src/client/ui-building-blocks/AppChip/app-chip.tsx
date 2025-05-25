@@ -1,6 +1,5 @@
 import classNames from 'classnames'
 
-import { Label } from 'client/semantic-imports'
 import { AppIcon, IconName, ButtonVariant } from 'client/ui-building-blocks'
 
 import styles from './app-chip.module.scss'
@@ -23,23 +22,17 @@ const AppChip = (props: AppChipProps) => {
   } = props
 
   return (
-    <Label
-      data-testid="app-chip"
-      className={classNames(styles.appChip, styles[variant])}
-      content={
-        <div className={styles.content}>
-          {text ? <div>{text}</div> : null}
-          {iconName && (
-            <AppIcon
-              name={iconName}
-              size="small"
-              onClick={onIconClick}
-              pointer={Boolean(onIconClick)}
-            />
-          )}
-        </div>
-      }
-    />
+    <div className={styles.content}>
+      {text ? <div>{text}</div> : null}
+      {iconName && (
+        <AppIcon
+          name={iconName}
+          size="small"
+          onClick={onIconClick}
+          pointer={Boolean(onIconClick)}
+        />
+      )}
+    </div>
   )
 }
 
