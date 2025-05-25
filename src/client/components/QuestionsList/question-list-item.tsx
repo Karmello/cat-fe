@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'cat-shared/utils'
-import { AppChip, AppDivider, AppHeader, AppParagraph } from 'client/ui-building-blocks'
+import { AppChip, AppHeader, AppParagraph } from 'client/ui-building-blocks'
 import { UserAvatar } from 'client/components'
 import { humanizeFromToNow } from 'client/services'
 import { useGetQuestionCategories } from 'client/api'
@@ -47,7 +47,6 @@ const QuestionListItem = (props: Props) => {
                     ).text
                   }
                 />
-                <AppDivider size="xsmall" />
               </>
             ) : null}
             <AppHeader data-testid="title" text={item.text} />

@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { STRIPE_HOME_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { useAppContext, useEnvContext } from 'client/hooks'
-import { AppButton, AppDivider, AppImage, AppSegment } from 'client/ui-building-blocks'
+import { AppButton, AppImage } from 'client/ui-building-blocks'
+import { Section } from 'ui-bb-client'
 
 const Payment = () => {
   const { t } = useTranslation('cat')
@@ -19,7 +20,7 @@ const Payment = () => {
   }
 
   return (
-    <AppSegment centered>
+    <Section title="abc">
       <a rel="noreferrer" href={STRIPE_HOME_PAGE} target="_blank">
         <AppImage
           src={getAssetUrl('stripe-logo.png')}
@@ -28,7 +29,6 @@ const Payment = () => {
           centered
         />
       </a>
-      <AppDivider size="large" />
       <AppButton
         variant="outlined"
         text={
@@ -42,7 +42,7 @@ const Payment = () => {
         }
         position="center"
       />
-    </AppSegment>
+    </Section>
   )
 }
 

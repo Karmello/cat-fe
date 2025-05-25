@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { AppButton, AppForm, AppGroup, AppSegment } from 'client/ui-building-blocks'
+import { AppButton, AppForm, AppGroup } from 'client/ui-building-blocks'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useUpdatePassword } from 'client/api'
 import { UpdatePasswordFormValues } from 'client/utils'
 
 import CurrentPasswordInput from './fields/current-password-input'
 import NewPasswordInput from './fields/new-password-input'
+import { Section } from 'ui-bb-client'
 
 const UpdatePasswordForm = () => {
   const { t } = useTranslation('cat')
@@ -68,7 +69,7 @@ const UpdatePasswordForm = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment centered maxWidth="small">
+      <Section title="abc">
         <AppForm onSubmit={onSubmit}>
           <CurrentPasswordInput isLoading={isUpdatingPassword} />
           <NewPasswordInput isLoading={isUpdatingPassword} />
@@ -91,7 +92,7 @@ const UpdatePasswordForm = () => {
             />
           </AppGroup>
         </AppForm>
-      </AppSegment>
+      </Section>
     </FormProvider>
   )
 }

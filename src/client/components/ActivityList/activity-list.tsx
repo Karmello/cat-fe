@@ -8,7 +8,6 @@ import { useAppContext } from 'client/hooks'
 
 import {
   AppButton,
-  AppDivider,
   AppHeader,
   AppIcon,
   AppLoader,
@@ -74,17 +73,14 @@ const ActivityList = () => {
       {activityData?.data?.length ? (
         <>
           {activityData.data.map(renderActivityItem)}
-          <AppDivider size="xsmall" />
           <AppButton
             text={t('common.buttons.close')}
             position="center"
             onClick={onCloseBtnClick}
           />
-          <AppDivider size="xsmall" />
         </>
       ) : (
         <>
-          <AppDivider size="small" />
           <AppParagraph text="Empty" size="small" color="light" centered />
         </>
       )}

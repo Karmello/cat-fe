@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 
 import { Theme } from 'client/utils'
-import { AppDivider, AppPlaceHolder } from 'client/ui-building-blocks'
+import { AppPlaceHolder } from 'client/ui-building-blocks'
 
 import { TextColor, TextDecoration, Size } from '..'
 
@@ -72,9 +72,6 @@ const AppParagraph = (props: AppParagraphProps) => {
           </h1>
         )}
       </AppPlaceHolder>
-      {marginBottom && (
-        <AppDivider size={marginBottom === true ? 'small' : marginBottom} />
-      )}
     </>
   )
 }

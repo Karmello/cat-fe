@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 
 import {
   AppButton,
-  AppDivider,
   AppFlexContainer,
   AppFlexItem,
   AppList,
@@ -45,7 +44,6 @@ const UsersList = () => {
 
   return (
     <>
-      <AppDivider size="large" />
       <AppList
         data={{ count: data?.data.length || 0, data: data?.data || [] }}
         title={t('homePage.topUsers.header')}
@@ -61,7 +59,6 @@ const UsersList = () => {
       </AppList>
       {data?.data.length ? (
         <>
-          <AppDivider />
           <AppButton
             variant="outlined"
             text="More user stats"

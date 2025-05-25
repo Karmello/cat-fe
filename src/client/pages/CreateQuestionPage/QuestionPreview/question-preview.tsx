@@ -3,7 +3,7 @@ import { useFormContext } from 'react-hook-form'
 import values from 'lodash/values'
 
 import { IQuestion } from 'cat-shared/utils'
-import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
+import { AppButton, AppGroup } from 'client/ui-building-blocks'
 import { Question } from 'client/components'
 import { useAppContext, usePage } from 'client/hooks'
 import { fixScrollPosition } from 'client/helpers'
@@ -51,7 +51,6 @@ const QuestionPreview = ({ isCreatingQuestion, setActiveView, onSubmit }: Props)
   return (
     <>
       <Question question={question} previewMode />
-      <AppDivider size="large" />
       <AppGroup fullWidth="mobile" position="right" gapSize="xxsmall">
         <AppButton
           variant="outlined"

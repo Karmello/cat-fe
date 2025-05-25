@@ -9,17 +9,6 @@ import { displaySomethingWentWrongError } from 'client/services'
 import { usePage } from 'client/hooks'
 
 import {
-  AppDivider,
-  AppParagraph,
-  AppSegment,
-  AppButton,
-  AppTable,
-  AppLoader,
-  AppFlexContainer,
-  AppFlexItem,
-} from 'client/ui-building-blocks'
-
-import {
   TGetProposedQuestionsData,
   useDeleteProposedQuestions,
   useGetProposedQuestions,
@@ -141,20 +130,21 @@ export const DataManager = () => {
           </ul>
         )
       } else if (colName === TABLE_COLUMNS[6]) {
-        return (
-          <AppFlexContainer justifyContent="center" rowGap="7px" columnGap="7px">
-            <AppFlexItem>
-              <AppButton
-                text="Check"
-                variant="outlined"
-                onClick={onCheckBtnClick(rowData.text)}
-              />
-            </AppFlexItem>
-            <AppFlexItem>
-              <AcceptButton question={rowData} disabled={isFetchingQuestionProposal} />
-            </AppFlexItem>
-          </AppFlexContainer>
-        )
+        return null
+        // return (
+        //   <AppFlexContainer justifyContent="center" rowGap="7px" columnGap="7px">
+        //     <AppFlexItem>
+        //       <AppButton
+        //         text="Check"
+        //         variant="outlined"
+        //         onClick={onCheckBtnClick(rowData.text)}
+        //       />
+        //     </AppFlexItem>
+        //     <AppFlexItem>
+        //       <AcceptButton question={rowData} disabled={isFetchingQuestionProposal} />
+        //     </AppFlexItem>
+        //   </AppFlexContainer>
+        // )
       } else {
         return <>{cellValue}</>
       }
@@ -162,61 +152,62 @@ export const DataManager = () => {
     [questionCategories, isFetchingQuestionProposal]
   )
 
-  const Footer = (
-    <AppButton
-      variant="error"
-      text="Reject all"
-      loading={isDeletingProposedQuestions}
-      disabled={isFetchingQuestionProposal}
-      onClick={onRejectAllBtnClick}
-    />
-  )
+  const Footer = null
+  // <AppButton
+  //   variant="error"
+  //   text="Reject all"
+  //   loading={isDeletingProposedQuestions}
+  //   disabled={isFetchingQuestionProposal}
+  //   onClick={onRejectAllBtnClick}
+  // />
 
-  return (
-    <AppSegment
-      headerProps={{
-        text: 'Data Manager',
-        iconProps: {
-          name: 'DATABASE',
-        },
-        size: 'large',
-        marginBottom: 'small',
-      }}
-      centered
-    >
-      <AppParagraph
-        text="A place for managing all application data, especially for handling questions creation process."
-        marginBottom="xsmall"
-      />
-      <AppButton
-        text="Back to app"
-        iconName="ANGLE_DOUBLE_LEFT"
-        onClick={onBackToAppBtnClick}
-      />
-      <AppDivider />
-      <AppSegment
-        headerProps={{
-          text: `Proposed questions (${proposedQuestions?.count || 0})`,
-          marginBottom: 'small',
-        }}
-      >
-        <FormProvider {...formContext}>
-          <DataManagerForm
-            isFetchingQuestionProposal={isFetchingQuestionProposal}
-            onGenerateQuestionBtnClick={onGenerateQuestionBtnClick}
-          />
-          <AppLoader active={isLoadingProposedQuestions || isFetchingProposedQuestions}>
-            <AppTable
-              columns={TABLE_COLUMNS}
-              rows={proposedQuestions?.data || []}
-              mapValue={mapValue}
-              Footer={proposedQuestions?.data.length > 0 ? Footer : null}
-              showRowNo
-              hideHeader
-            />
-          </AppLoader>
-        </FormProvider>
-      </AppSegment>
-    </AppSegment>
-  )
+  return null
+
+  // return (
+  //   <AppSegment
+  //     headerProps={{
+  //       text: 'Data Manager',
+  //       iconProps: {
+  //         name: 'DATABASE',
+  //       },
+  //       size: 'large',
+  //       marginBottom: 'small',
+  //     }}
+  //     centered
+  //   >
+  //     <AppParagraph
+  //       text="A place for managing all application data, especially for handling questions creation process."
+  //       marginBottom="xsmall"
+  //     />
+  //     <AppButton
+  //       text="Back to app"
+  //       iconName="ANGLE_DOUBLE_LEFT"
+  //       onClick={onBackToAppBtnClick}
+  //     />
+  //     <AppDivider />
+  //     <AppSegment
+  //       headerProps={{
+  //         text: `Proposed questions (${proposedQuestions?.count || 0})`,
+  //         marginBottom: 'small',
+  //       }}
+  //     >
+  //       <FormProvider {...formContext}>
+  //         <DataManagerForm
+  //           isFetchingQuestionProposal={isFetchingQuestionProposal}
+  //           onGenerateQuestionBtnClick={onGenerateQuestionBtnClick}
+  //         />
+  //         <AppLoader active={isLoadingProposedQuestions || isFetchingProposedQuestions}>
+  //           <AppTable
+  //             columns={TABLE_COLUMNS}
+  //             rows={proposedQuestions?.data || []}
+  //             mapValue={mapValue}
+  //             Footer={proposedQuestions?.data.length > 0 ? Footer : null}
+  //             showRowNo
+  //             hideHeader
+  //           />
+  //         </AppLoader>
+  //       </FormProvider>
+  //     </AppSegment>
+  //   </AppSegment>
+  // )
 }

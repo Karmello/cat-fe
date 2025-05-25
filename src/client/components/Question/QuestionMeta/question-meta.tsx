@@ -1,5 +1,5 @@
 import { IQuestion } from 'cat-shared/utils'
-import { AppDivider, AppHeader } from 'client/ui-building-blocks'
+import { AppHeader } from 'client/ui-building-blocks'
 import { UserAvatar } from 'client/components'
 import { type TGetQuestionsData } from 'client/api/useGetQuestions/useGetQuestions'
 
@@ -29,7 +29,6 @@ export const QuestionMeta = ({
           <QuestionMetaChips question={question} />
           {question && question._id ? (
             <>
-              <AppDivider size="xxsmall" />
               <QuestionMetaText question={question} questionsData={questionsData} />
             </>
           ) : null}
@@ -38,9 +37,7 @@ export const QuestionMeta = ({
           <UserAvatar userId={question?.creatorId?.toString()} profileLink="NEW_TAB" />
         </div>
       </div>
-      <AppDivider size="small" />
       <AppHeader text={question.text} size="large" />
-      <AppDivider size="xsmall" />
       <QuestionMetaBtns question={question} disabled={areResultsBeingLoaded} />
     </div>
   )

@@ -5,13 +5,8 @@ import { displaySnackBar, getAccountStatus } from 'client/services'
 import { isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
-import {
-  AppMessageBox,
-  AppDivider,
-  AppButton,
-  AppSegment,
-  AppHeader,
-} from 'client/ui-building-blocks'
+import { AppMessageBox, AppButton, AppHeader } from 'client/ui-building-blocks'
+import { Section } from 'ui-bb-client'
 
 const AccountActivationMsg = () => {
   const { t } = useTranslation('cat')
@@ -39,7 +34,7 @@ const AccountActivationMsg = () => {
   if (!authUser || isAccountConfirmed(accountStatus)) return null
 
   return (
-    <AppSegment maxWidth="large" centered>
+    <Section title="abc">
       <AppMessageBox
         headerNode={
           <AppHeader
@@ -58,8 +53,7 @@ const AccountActivationMsg = () => {
           />
         }
       />
-      <AppDivider size="large" />
-    </AppSegment>
+    </Section>
   )
 }
 

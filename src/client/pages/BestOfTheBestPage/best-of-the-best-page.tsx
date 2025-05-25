@@ -4,15 +4,15 @@ import { t } from 'i18next'
 import { ArrayElement } from 'mongodb'
 
 import {
-  AppSegment,
   AppLoader,
   AppFlexContainer,
   AppFlexItem,
   AppHeader,
   AppParagraph,
   AppFormSelect,
-  AppDivider,
 } from 'client/ui-building-blocks'
+
+import { Section } from 'ui-bb-client'
 
 import { UserAvatar } from 'client/components'
 import { useGetTopUsers } from 'client/api'
@@ -97,7 +97,6 @@ const Row = ({ _id, username, secondaryText, renderBorder }: RowProps) => {
           <AppParagraph text={secondaryText} color="secondary" />
         </AppFlexItem>
       </AppFlexContainer>
-      {renderBorder ? <AppDivider border="weak" size="small" /> : null}
     </AppFlexItem>
   )
 }
@@ -119,17 +118,7 @@ const BestOfTheBestPage = () => {
     data?.data.filter(FILTER_METHODS[selectValue]).sort(SORT_METHODS[selectValue]) || []
 
   return (
-    <AppSegment
-      headerProps={{
-        text: t('bestOfTheBestPage.pageHeaderText'),
-        iconProps: {
-          name: 'CHART_BAR',
-        },
-        marginBottom: 'xsmall',
-      }}
-      maxWidth="medium"
-      centered
-    >
+    <Section title={t('bestOfTheBestPage.pageHeaderText')} iconName="CHART_BAR">
       <AppLoader active={isLoading || isFetching}>
         <AppFlexContainer verticalOnMobile>
           <AppFlexItem minWidth="220px">
@@ -143,7 +132,6 @@ const BestOfTheBestPage = () => {
         </AppFlexContainer>
         {data?.data.length ? (
           <>
-            <AppDivider />
             <AppParagraph text={INFO_TEXT[selectValue]} marginBottom="medium" />
             <AppFlexContainer flexFlow="column" rowGap="20px">
               {finalData.map((item, i) => (
@@ -161,7 +149,7 @@ const BestOfTheBestPage = () => {
           </>
         ) : null}
       </AppLoader>
-    </AppSegment>
+    </Section>
   )
 }
 

@@ -2,7 +2,6 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import {
   AppButton,
-  AppDivider,
   AppFormInput,
   AppFlexContainer,
   AppFlexItem,
@@ -61,7 +60,7 @@ export const DataManagerForm = ({
           />
         </AppFlexItem>
       </AppFlexContainer>
-      <AppDivider size="small" />
+      {null}
     </AppForm>
   )
 }

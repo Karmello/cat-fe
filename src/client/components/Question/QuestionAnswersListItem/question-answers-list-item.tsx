@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
-import { AppChip, AppDivider, AppHeader, AppParagraph } from 'client/ui-building-blocks'
+import { AppChip, AppHeader, AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './question-answers-list-item.module.scss'
 
@@ -78,15 +78,12 @@ const QuestionAnswersListItem = ({
         </div>
         {count?.percentage ? (
           <div>
-            <AppDivider size="xsmall" />
             <AppChip text={`${count.item} (${count.percentage}%)`} />
           </div>
         ) : null}
       </div>
-      <AppDivider size="xxsmall" />
       {count && last ? (
         <>
-          <AppDivider size="xxsmall" />
           <div className={classNames(styles.table, styles.summary)}>
             <div className={styles.cellsContainer}>
               <div className={styles.contentCell}>

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import times from 'lodash/times'
 
 import { ANSWER_INPUT_MAX_LENGTH } from 'cat-shared/utils'
-import { AppDivider, AppFormInput } from 'client/ui-building-blocks'
+import { AppFormInput } from 'client/ui-building-blocks'
 
 type Props = {
   isLoading: boolean
@@ -41,7 +41,6 @@ const OptionInputs = ({ isLoading }: Props) => {
                 disabled={isLoading}
                 error={String(errors?.options?.[i + 1]?.message || '')}
               />
-              <AppDivider size="small" />
             </>
           )
         }}

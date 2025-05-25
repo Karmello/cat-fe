@@ -7,7 +7,7 @@ import times from 'lodash/times'
 
 import { IQuestion, QuestionType } from 'cat-shared/utils'
 import { Form } from 'client/semantic-imports'
-import { AppButton, AppDivider, AppGroup } from 'client/ui-building-blocks'
+import { AppButton, AppGroup } from 'client/ui-building-blocks'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext, useModalDialogContext, usePageStateContext } from 'client/hooks'
 
@@ -143,7 +143,6 @@ export const QuestionSubmitForm = ({
       />
       {!previewMode && (
         <>
-          <AppDivider size="small" />
           <AppGroup fullWidth="mobile" position="center">
             <AppButton
               variant="info"
@@ -163,7 +162,6 @@ export const QuestionSubmitForm = ({
               id="submit-form-reset-btn"
             />
           </AppGroup>
-          <AppDivider size="large" />
         </>
       )}
     </Form>

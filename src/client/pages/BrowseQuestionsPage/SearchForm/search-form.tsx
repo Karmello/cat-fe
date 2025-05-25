@@ -13,7 +13,6 @@ import {
   AppFormInput,
   AppForm,
   AppFormSelect,
-  AppDivider,
 } from 'client/ui-building-blocks'
 
 type Props = {
@@ -154,7 +153,6 @@ const SearchForm = ({
           disabled={!isDirty || isLoading}
         />
       </AppGroup>
-      <AppDivider border size="xxsmall" />
       <AppGroup fullWidth="mobile" alignment="verticalMobile" gapSize="small">
         <AppFormSelect
           options={Array.from({ length: totalPages }).map((value, index) => ({

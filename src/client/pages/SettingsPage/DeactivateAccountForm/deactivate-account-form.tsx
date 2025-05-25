@@ -2,18 +2,13 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
 
-import {
-  AppButton,
-  AppDivider,
-  AppFormCheckBox,
-  AppMessageBox,
-  AppSegment,
-} from 'client/ui-building-blocks'
+import { AppButton, AppFormCheckBox, AppMessageBox } from 'client/ui-building-blocks'
 
 import { Form } from 'client/semantic-imports'
 import { useModalDialogContext } from 'client/hooks'
 
 import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
+import { Section } from 'ui-bb-client'
 
 const DeactivateAccounForm = () => {
   const { t } = useTranslation('cat')
@@ -48,10 +43,9 @@ const DeactivateAccounForm = () => {
   return (
     <>
       <DeleteAccountModal onClose={onClose} />
-      <AppSegment centered maxWidth="medium">
+      <Section title="abc">
         <AppMessageBox paragraphs={[t('settingsPage.deactivation.info')]} />
-        <AppDivider />
-        <AppSegment maxWidth="xsmall" centered>
+        <Section title="abc">
           <Form onSubmit={onSubmit}>
             <Controller
               control={control}
@@ -69,7 +63,6 @@ const DeactivateAccounForm = () => {
                 )
               }}
             />
-            <AppDivider size="xsmall" />
             <AppButton
               variant="error"
               type="submit"
@@ -78,8 +71,8 @@ const DeactivateAccounForm = () => {
               position="center"
             />
           </Form>
-        </AppSegment>
-      </AppSegment>
+        </Section>
+      </Section>
     </>
   )
 }

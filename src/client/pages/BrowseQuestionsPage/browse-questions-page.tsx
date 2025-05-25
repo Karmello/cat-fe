@@ -3,7 +3,6 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, READ_QUESTIONS_MAX } from 'cat-shared/utils'
-import { AppSegment } from 'client/ui-building-blocks'
 import { QuestionsList } from 'client/components'
 import { useGetQuestions } from 'client/api'
 import { BrowseQuestionsFormValues } from 'client/utils'
@@ -11,6 +10,7 @@ import { useAppContext, usePageStateContext } from 'client/hooks'
 import { displaySnackBar, isAccountFull, getAccountStatus } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
+import { Section } from 'ui-bb-client'
 
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation('cat')
@@ -85,13 +85,7 @@ const BrowseQuestionsPage = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment
-        headerProps={{
-          text: t('browseQuestionsPage.header'),
-          iconProps: { name: 'SEARCH' },
-        }}
-        marginBottom="medium"
-      >
+      <Section title={t('browseQuestionsPage.header')} iconName="SEARCH">
         <SearchForm
           activePage={pageNo}
           totalPages={Math.ceil(data?.count / READ_QUESTIONS_MAX) || 1}
@@ -100,7 +94,7 @@ const BrowseQuestionsPage = () => {
           onSubmitClick={onSubmitClick}
           disabled={disableSearchForm}
         />
-      </AppSegment>
+      </Section>
       <QuestionsList
         questionsData={data}
         title={title}

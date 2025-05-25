@@ -4,7 +4,6 @@ import classNames from 'classnames'
 import { useAppContext } from 'client/hooks'
 
 import AppHeader from '../AppHeader/app-header'
-import AppDivider from '../AppDivider/app-divider'
 
 import styles from './app-notifications.module.scss'
 
@@ -40,7 +39,6 @@ const AppNotifications = ({ children = null }: Props) => {
       )}
       onClick={e => e.stopPropagation()}
     >
-      <AppDivider size="xxsmall" />
       <AppHeader
         text="Your activity"
         size="small"

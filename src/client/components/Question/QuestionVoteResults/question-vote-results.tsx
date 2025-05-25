@@ -3,15 +3,10 @@ import { useTranslation } from 'react-i18next'
 
 import { IQuestion } from 'cat-shared/utils'
 import { usePageStateContext } from 'client/hooks'
-
-import {
-  AppButton,
-  AppHeader,
-  AppMessageBox,
-  AppSegment,
-} from 'client/ui-building-blocks'
+import { AppButton, AppHeader, AppMessageBox } from 'client/ui-building-blocks'
 
 import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-item'
+import { Section } from 'ui-bb-client'
 
 type Props = {
   question: IQuestion
@@ -51,15 +46,7 @@ export const QuestionVoteResults = ({ question }: Props) => {
     <>
       {showQuestionVoteStats ? (
         <>
-          <AppSegment
-            headerProps={{
-              text: 'History of selected answers',
-              size: 'small',
-              marginBottom: 'small',
-            }}
-            disableHeaderOnClickScroll
-            marginBottom="small"
-          >
+          <Section title={'History of selected answers'}>
             {statsData
               .sort((a, b) => b.votes - a.votes)
               .map((item, i) => {
@@ -79,7 +66,7 @@ export const QuestionVoteResults = ({ question }: Props) => {
                   />
                 )
               })}
-          </AppSegment>
+          </Section>
         </>
       ) : null}
       <AppMessageBox

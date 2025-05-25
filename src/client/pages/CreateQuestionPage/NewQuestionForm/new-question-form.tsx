@@ -5,7 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 
 import { MAX_NUM_OF_QUESTION_OPTIONS } from 'cat-shared/utils'
 import { CreateQuestionFormValues } from 'client/utils'
-import { AppButton, AppDivider, AppForm, AppGroup } from 'client/ui-building-blocks'
+import { AppButton, AppForm, AppGroup } from 'client/ui-building-blocks'
 import { fixScrollPosition } from 'client/helpers'
 import { usePage } from 'client/hooks'
 import { QuestionCategorySelect } from 'client/components'
@@ -57,14 +57,11 @@ const NewQuestionForm = ({ isCreatingQuestion, setActiveView }: Props) => {
       <AppForm>
         <QuestionCategorySelect isLoading={isCreatingQuestion} />
         <TextInput isLoading={isCreatingQuestion} />
-        <AppDivider size="medium" border />
         <NumOfOptionsSlider step={1} min={2} max={MAX_NUM_OF_QUESTION_OPTIONS} />
         <OptionInputs isLoading={isCreatingQuestion} defaultValue={2} />
-        <AppDivider size="medium" border />
         <TypeSelect />
         <CorrectOptionsAutocomplete isLoading={isCreatingQuestion} />
         <ExplanationTextArea isLoading={isCreatingQuestion} />
-        <AppDivider size="medium" border />
         <AppGroup fullWidth="mobile" position="right">
           <AppButton
             variant="outlined"

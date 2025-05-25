@@ -3,10 +3,10 @@ import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
-import { AppSegment } from 'client/ui-building-blocks'
 import { GenericError, Question } from 'client/components'
 import { QuestionContextMenu } from 'client/components/Question'
 import { useQuestion } from 'client/hooks'
+import { Section } from 'ui-bb-client'
 
 const QuestionPage = () => {
   const { t } = useTranslation('cat')
@@ -40,24 +40,19 @@ const QuestionPage = () => {
   }
 
   return (
-    <AppSegment
-      maxWidth="medium"
-      centered
-      headerProps={{
-        text: t('question.header'),
-        iconProps: { name: 'QUESTION_CIRCLE' },
-        marginBottom: 'xsmall',
-        rightSlot: (
-          <QuestionContextMenu
-            question={question}
-            isDisabled={isQuestionBeingFetched || isQuestionBeingSubmitted}
-            pointing="top right"
-          />
-        ),
-      }}
+    <Section
+      title={t('question.header')}
+      iconName="QUESTION_CIRCLE"
+      RightSlot={
+        <QuestionContextMenu
+          question={question}
+          isDisabled={isQuestionBeingFetched || isQuestionBeingSubmitted}
+          pointing="top right"
+        />
+      }
     >
       {renderQuestion}
-    </AppSegment>
+    </Section>
   )
 }
 

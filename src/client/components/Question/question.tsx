@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import isEmpty from 'lodash/isEmpty'
 
 import { IQuestion } from 'cat-shared/utils'
-import { AppDivider, AppLoader } from 'client/ui-building-blocks'
+import { AppLoader } from 'client/ui-building-blocks'
 import { startQuestionSocket, stopQuestionSocket } from 'client/services'
 import { QuestionSubmitFormValues } from 'client/utils'
 import { useAppContext } from 'client/hooks'
@@ -53,9 +53,7 @@ const Question = ({
   if (previewMode) {
     return (
       <>
-        <AppDivider size="xsmall" />
         <QuestionMeta question={question} />
-        <AppDivider size="xsmall" />
         <QuestionSubmitForm question={question} previewMode />
       </>
     )
@@ -68,12 +66,10 @@ const Question = ({
     return (
       <AppLoader active={!questionId || isBeingFetched}>
         <div>
-          <AppDivider size="xsmall" />
           <QuestionMeta
             question={question}
             areResultsBeingLoaded={areResultsBeingLoaded}
           />
-          <AppDivider size="small" />
           <AppLoader active={areResultsBeingLoaded}>
             {hasBeenAnswered ? (
               <QuestionVoteResults question={question} />

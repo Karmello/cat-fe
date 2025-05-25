@@ -2,18 +2,17 @@ import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
-  AppDivider,
   AppFlexContainer,
   AppFlexItem,
   AppParagraph,
   AppProgressBar,
-  AppSegment,
 } from 'client/ui-building-blocks'
 
 import { useGetQuestionCategories } from 'client/api'
 import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 
 import ResultsTypeSelect from '../ResultsTypeSelect/results-type-select'
+import { Section } from 'ui-bb-client'
 
 type Props = {
   getUserData: TGetUserData
@@ -86,12 +85,8 @@ const ResultsByCategory = ({ getUserData }: Props) => {
   if (QUESTION_CATEGORIES && answersStats.length > 0) {
     return (
       <>
-        <AppDivider size="large" />
-        <AppSegment
-          headerProps={{ text: 'Your results by category', marginBottom: 'small' }}
-        >
+        <Section title="Your results by category">
           <ResultsTypeSelect value={resultsType} onChange={onResultsTypeChange} />
-          <AppDivider size="small" />
           <AppFlexContainer flexFlow="column" rowGap="7px">
             {answersStats
               .sort(
@@ -99,7 +94,7 @@ const ResultsByCategory = ({ getUserData }: Props) => {
               )
               .map(Row)}
           </AppFlexContainer>
-        </AppSegment>
+        </Section>
       </>
     )
   }

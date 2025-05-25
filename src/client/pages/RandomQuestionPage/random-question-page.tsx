@@ -5,8 +5,6 @@ import { useTranslation } from 'react-i18next'
 
 import {
   AppButton,
-  AppDivider,
-  AppSegment,
   AppFlexContainer,
   AppFlexItem,
   AppProgressBar,
@@ -27,6 +25,7 @@ import { QuestionContextMenu } from 'client/components/Question'
 import { type TGetRandomQuestionData } from 'client/api/useGetRandomQuestion/use-get-random-question'
 
 import { RandomizerSummary } from './RandomizerSummary/randomizer-summary'
+import { Section } from 'ui-bb-client'
 
 const RandomQuestionPage = () => {
   const { t } = useTranslation('cat')
@@ -112,22 +111,13 @@ const RandomQuestionPage = () => {
   const answeringDone = count?.total && !count?.notAnsweredTotal
 
   return (
-    <AppSegment
-      maxWidth="medium"
-      centered
-      headerProps={{
-        text: t('randomQuestionPage.header'),
-        iconProps: { name: 'RANDOM' },
-        marginBottom: 'xsmall',
-      }}
-    >
+    <Section title={t('randomQuestionPage.header')} iconName="RANDOM">
       <AppProgressBar
         total={count?.total}
         value={count ? count.total - count.notAnsweredTotal : 0}
         label="Answered / Total"
         loading={!randomQuestionData}
       />
-      <AppDivider size="xxsmall" />
       <FormProvider {...form}>
         <AppFlexContainer verticalOnMobile>
           <AppFlexItem minWidth="225px">
@@ -143,24 +133,15 @@ const RandomQuestionPage = () => {
           </AppFlexItem>
         </AppFlexContainer>
       </FormProvider>
-      <AppDivider />
-      <AppSegment
-        headerProps={
-          !answeringDone
-            ? {
-                id: 'randomizer-question-header',
-                text: t('question.header'),
-                iconProps: { name: 'QUESTION_CIRCLE' },
-                marginBottom: 'xsmall',
-                rightSlot: (
-                  <QuestionContextMenu
-                    question={randomQuestion}
-                    isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
-                    pointing="top right"
-                  />
-                ),
-              }
-            : null
+      <Section
+        title={t('question.header')}
+        iconName="QUESTION_CIRCLE"
+        RightSlot={
+          <QuestionContextMenu
+            question={randomQuestion}
+            isDisabled={isRandomQuestionBeingFetched || isQuestionBeingSubmitted}
+            pointing="top right"
+          />
         }
       >
         <AppLoader active={isRandomQuestionBeingFetched}>
@@ -170,7 +151,6 @@ const RandomQuestionPage = () => {
                 userId={authUser._id.toString()}
                 categoryId={form.getValues().category}
               />
-              <AppDivider />
             </>
           ) : null}
           {randomQuestion ? (
@@ -179,7 +159,6 @@ const RandomQuestionPage = () => {
               {question && !answeringDone ? (
                 <AppFlexContainer verticalOnMobile justifyContent="flex-end">
                   <AppFlexItem>
-                    <AppDivider size="small" />
                     <AppButton
                       data-testid="question-nav-next"
                       id="question-nav-next"
@@ -196,8 +175,8 @@ const RandomQuestionPage = () => {
             </>
           ) : null}
         </AppLoader>
-      </AppSegment>
-    </AppSegment>
+      </Section>
+    </Section>
   )
 }
 

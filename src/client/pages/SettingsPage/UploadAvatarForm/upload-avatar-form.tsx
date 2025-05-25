@@ -10,8 +10,6 @@ import { useEnvContext } from 'client/hooks'
 import {
   AppHeader,
   AppButton,
-  AppDivider,
-  AppSegment,
   AppGroup,
   AppFlexContainer,
   AppFlexItem,
@@ -23,6 +21,7 @@ import getCroppedImg from './helpers/getCroppedImg'
 import base64ToFile from './helpers/base64ToFile'
 
 import styles from './upload-avatar-form.module.scss'
+import { Section } from 'ui-bb-client'
 
 export const IMAGE_INPUT_ID = 'upload-avatar-img-input'
 
@@ -134,7 +133,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
   const { minZoom, maxZoom } = cropperDefaults
 
   return (
-    <AppSegment maxWidth="large" centered>
+    <Section title="abc">
       <input
         id={IMAGE_INPUT_ID}
         type="file"
@@ -164,13 +163,11 @@ const UploadAvatarForm = ({ userId }: Props) => {
             onClick={onOpenClick}
             fullWidth
           />
-          <AppDivider size="large" />
           <AppHeader
             text={t('settingsPage.avatar.sliders.zoom')}
             size="small"
             disabled={disabled}
           />
-          <AppDivider size="small" />
           <div className={styles.slider}>
             <Slider
               value={cropper.zoom}
@@ -182,13 +179,11 @@ const UploadAvatarForm = ({ userId }: Props) => {
               onChange={onZoomChange}
             />
           </div>
-          <AppDivider />
           <AppHeader
             text={t('settingsPage.avatar.sliders.rotation')}
             size="small"
             disabled={disabled}
           />
-          <AppDivider size="small" />
           <div className={styles.slider}>
             <Slider
               value={cropper.rotation}
@@ -200,7 +195,6 @@ const UploadAvatarForm = ({ userId }: Props) => {
               onChange={onRotationChange}
             />
           </div>
-          <AppDivider size="large" />
           <AppGroup fullWidth gapSize="xsmall" alignment="verticalMobile">
             <AppButton
               variant="info"
@@ -224,7 +218,7 @@ const UploadAvatarForm = ({ userId }: Props) => {
           </AppGroup>
         </AppFlexItem>
       </AppFlexContainer>
-    </AppSegment>
+    </Section>
   )
 }
 

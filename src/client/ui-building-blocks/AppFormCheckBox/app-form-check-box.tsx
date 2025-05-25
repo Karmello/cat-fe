@@ -1,5 +1,5 @@
 import { Form } from 'client/semantic-imports'
-import { AppDivider, AppParagraph } from 'client/ui-building-blocks'
+import { AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './app-form-check-box.module.scss'
 import './app-form-check-box.scss'
@@ -49,7 +49,6 @@ const AppFormCheckBox = (props: AppFormCheckBoxProps) => {
               disabled={disabled}
               onChange={handleChange}
             />
-            <AppDivider size="xxsmall" />
           </>
         )
       })}

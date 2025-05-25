@@ -14,7 +14,6 @@ import {
 
 import {
   AppButton,
-  AppDivider,
   AppGroup,
   AppHeader,
   AppImage,
@@ -78,12 +77,10 @@ const NoAccessModal = () => {
           text={t('app.modals.noAccess.header')}
           iconProps={{ name: 'LOCK', variant: 'info' }}
           dividing
-          dividerProps={{ size: 'xsmall' }}
         />
       }
       Content={
         <>
-          <AppDivider size="small" />
           <AppImage
             src={getAssetUrl('cat-bot-small.jpg')}
             width="250px"
@@ -92,9 +89,7 @@ const NoAccessModal = () => {
             rounded
             alt="logo"
           />
-          <AppDivider />
           <AppParagraph text={MSG_TEXT[accountStatus]} />
-          <AppDivider border />
         </>
       }
       Actions={

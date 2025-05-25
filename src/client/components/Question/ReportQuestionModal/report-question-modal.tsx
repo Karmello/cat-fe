@@ -13,7 +13,6 @@ import { Form } from 'client/semantic-imports'
 import {
   AppButton,
   AppGroup,
-  AppDivider,
   AppHeader,
   AppModalDialog,
   AppParagraph,
@@ -100,13 +99,11 @@ const ReportQuestionModal = ({ questionId }: Props) => {
           text={t('app.modals.reportQuestion.header')}
           iconProps={{ name: 'BUG' }}
           dividing
-          dividerProps={{ size: 'xsmall' }}
         />
       }
       Content={
         <>
           <AppParagraph text={t('app.modals.reportQuestion.description')} />
-          <AppDivider size="small" />
           <Form>
             <Controller
               control={control}

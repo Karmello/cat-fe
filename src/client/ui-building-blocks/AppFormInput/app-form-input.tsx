@@ -4,12 +4,7 @@ import classNames from 'classnames'
 
 import { Form } from 'client/semantic-imports'
 
-import {
-  AppIcon,
-  AppFormFieldLabel,
-  AppParagraph,
-  AppDivider,
-} from 'client/ui-building-blocks'
+import { AppIcon, AppFormFieldLabel, AppParagraph } from 'client/ui-building-blocks'
 
 import styles from './app-form-input.module.scss'
 
@@ -82,7 +77,6 @@ const AppFormInput = (props: AppFormInputProps) => {
       />
       {info ? (
         <>
-          <AppDivider size="xxsmall" />
           <AppParagraph text={info} size="small" color="secondary" />
         </>
       ) : null}

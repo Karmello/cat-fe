@@ -1,7 +1,8 @@
 import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AppButton, AppDivider, AppLoader, AppParagraph, AppSegment } from '..'
+import { AppButton, AppLoader, AppParagraph } from '..'
+import { Section } from 'ui-bb-client'
 
 type Props = {
   id?: string
@@ -38,10 +39,7 @@ const AppList = ({
 
   return (
     <div id={id} data-testid="app-list">
-      <AppSegment
-        headerProps={{ id: `${id}-header` || undefined, text: title }}
-        marginBottom={false}
-      >
+      <Section title={title}>
         <AppLoader active={displayLoader}>
           {children}
           {displayNoItemsInfo && (
@@ -53,7 +51,6 @@ const AppList = ({
           )}
           {displayScrollTopBtn && (
             <>
-              <AppDivider size="large" />
               <AppButton
                 variant="outlined"
                 iconName="ANGLE_DOUBLE_UP"
@@ -65,7 +62,7 @@ const AppList = ({
             </>
           )}
         </AppLoader>
-      </AppSegment>
+      </Section>
     </div>
   )
 }

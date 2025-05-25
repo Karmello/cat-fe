@@ -3,7 +3,6 @@ import { useForm, FormProvider } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Filter, IQuestion, QuestionType } from 'cat-shared/utils'
-import { AppSegment } from 'client/ui-building-blocks'
 import { CreateQuestionFormValues } from 'client/utils'
 import { QuestionModal } from 'client/components'
 import { useCreateQuestion } from 'client/api'
@@ -26,6 +25,7 @@ import {
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
 import { fixScrollPosition } from 'client/helpers'
+import { Section } from 'ui-bb-client'
 
 export type View = 'FORM' | 'PREVIEW'
 
@@ -100,18 +100,13 @@ const CreateQuestionPage = () => {
 
   return (
     <FormProvider {...form}>
-      <AppSegment
-        headerProps={{
-          text:
-            activeView === 'PREVIEW'
-              ? t('createQuestionPage.headerPreview')
-              : t('createQuestionPage.header'),
-          iconProps: {
-            name: 'WRITE',
-          },
-        }}
-        maxWidth="medium"
-        centered
+      <Section
+        title={
+          activeView === 'PREVIEW'
+            ? t('createQuestionPage.headerPreview')
+            : t('createQuestionPage.header')
+        }
+        iconName="WRITE"
       >
         {activeView === 'PREVIEW' ? (
           <QuestionPreview
@@ -125,7 +120,7 @@ const CreateQuestionPage = () => {
             setActiveView={setActiveView}
           />
         )}
-      </AppSegment>
+      </Section>
       <QuestionModal
         question={createQuestionData?.question}
         open={showQuestionModal}

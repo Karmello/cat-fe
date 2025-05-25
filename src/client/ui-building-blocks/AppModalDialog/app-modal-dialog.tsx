@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 import classNames from 'classnames'
 
 import { Modal } from 'client/semantic-imports'
-import { AppDivider, AppLoader } from 'client/ui-building-blocks'
+import { AppLoader } from 'client/ui-building-blocks'
 
 import styles from './app-modal-dialog.module.scss'
 
@@ -46,7 +46,6 @@ const AppModalDialog = ({
           {Header && <div className={styles.header}>{Header}</div>}
           <div id="app-modal-content" className={styles.content}>
             {Content}
-            <AppDivider />
           </div>
           {Actions && <div className={styles.actions}>{Actions}</div>}
         </div>
