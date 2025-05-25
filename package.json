@@ -15,7 +15,7 @@
     "build-server": "webpack --config webpack/webpack.server.config",
     "build-client": "rimraf build/client && cross-env NODE_ENV=production webpack --config webpack/webpack.client.config",
     "build": "yarn build-server && yarn build-client",
-    "heroku-prebuild": "yarn clone-shared",
+    "heroku-prebuild": "yarn clone-shared && yarn clone-bb",
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "prettify": "prettier --write src/**/*.{ts,tsx}",
