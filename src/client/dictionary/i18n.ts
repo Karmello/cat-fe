@@ -26,7 +26,7 @@ import questionDict from './components/question.dict'
 
 const resources = {
   [Lang.EN]: {
-    translation: {
+    cat: {
       common: commonDict[Lang.EN],
       apiMsgs: apiMsgsDict[Lang.EN],
       apiValidationErrors: apiValidationErrors[Lang.EN],
@@ -58,9 +58,7 @@ if (!i18next.isInitialized && !i18next.isInitializing) {
     },
   })
 } else {
-  i18next
-    .use(initReactI18next)
-    .addResourceBundle(Lang.EN, 'cat', resources[Lang.EN].translation)
+  i18next.use(initReactI18next).addResourceBundle(Lang.EN, 'cat', resources[Lang.EN].cat)
 }
 
 export default i18next

@@ -4,11 +4,12 @@ import { useTranslation } from 'react-i18next'
 import {
   AppMsgCode,
   EMAIL_MAX_LENGTH,
+  Sex,
   USERNAME_MAX_LENGTH,
   USERNAME_MIN_LENGTH,
 } from 'cat-shared/utils'
 
-import { Form, FormFields, FormField, Button, Divider } from 'ui-bb-client'
+import { Form, FormFields, FormField, Button, Divider, FlexContainer } from 'ui-bb-client'
 import { UpdateUserDetailsFormValues } from 'client/utils'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useGetCountries, useUpdateUser } from 'client/api'
@@ -80,7 +81,13 @@ const UpdateUserDetailsForm = () => {
       loading={isUpdatingUser}
       style={{ maxWidth: '500px', margin: '0 auto' }}
     >
-      {({ formContext: { reset }, loading }) => {
+      {({
+        formContext: {
+          reset,
+          formState: { isDirty },
+        },
+        loading,
+      }) => {
         const onResetClick = e => {
           e.preventDefault()
           reset()
@@ -135,7 +142,32 @@ const UpdateUserDetailsForm = () => {
                 validation={{ required: true }}
                 disabled={loading || isLoadingCountries}
               />
+              <FormField
+                name="sex"
+                label={t('common.sex.label')}
+                checkBoxGroupProps={{
+                  options: [
+                    { value: Sex.Female, text: t('common.sex.female') },
+                    { value: Sex.Male, text: t('common.sex.male') },
+                  ],
+                }}
+                validation={{ required: true }}
+                disabled={loading}
+              />
             </FormFields>
+            <FlexContainer verticalOnMobile>
+              <Button
+                color="info"
+                loading={isUpdatingUser}
+                disabled={!isDirty}
+                type="submit"
+              >
+                {t('common.buttons.save')}
+              </Button>
+              <Button simple disabled={isUpdatingUser || !isDirty} onClick={onResetClick}>
+                {t('common.buttons.reset')}
+              </Button>
+            </FlexContainer>
           </>
         )
       }}
