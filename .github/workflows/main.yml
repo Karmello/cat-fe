@@ -29,6 +29,11 @@ jobs:
         env:
           PAT: ${{ secrets.PAT }}
 
+      - name: Clone UIBB repo
+        run: yarn clone-bb
+        env:
+          PAT: ${{ secrets.PAT }}
+
       - name: Install heroku client
         run: yarn global add heroku --ignore-engines
 
