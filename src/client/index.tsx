@@ -1,6 +1,4 @@
 import 'regenerator-runtime/runtime.js'
-import 'semantic-ui-css/semantic.min.css'
-import 'react-toastify/dist/ReactToastify.css'
 
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
