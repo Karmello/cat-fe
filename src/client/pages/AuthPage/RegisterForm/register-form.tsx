@@ -287,7 +287,7 @@ const RegisterForm = () => {
       </Paragraph>
       <Divider hidden size="xs" />
       <FlexContainer style={{ justifyContent: 'center' }}>
-        <Button color="info" onClick={onLoginClick}>
+        <Button size="s" color="info" onClick={onLoginClick}>
           {t('authPage.register.login')}
         </Button>
       </FlexContainer>

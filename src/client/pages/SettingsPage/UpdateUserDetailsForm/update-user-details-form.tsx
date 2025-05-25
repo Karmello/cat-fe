@@ -1,46 +1,37 @@
 import { useState } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { AppMsgCode } from 'cat-shared/utils'
+import {
+  AppMsgCode,
+  EMAIL_MAX_LENGTH,
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+} from 'cat-shared/utils'
+
+import { Form, FormFields, FormField, Button, Divider } from 'ui-bb-client'
 import { UpdateUserDetailsFormValues } from 'client/utils'
 import { displaySnackBar, parseApiErrors } from 'client/services'
-import { useUpdateUser } from 'client/api'
+import { useGetCountries, useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
-import { AppButton, AppForm, AppGroup, AppSegment } from 'client/ui-building-blocks'
-
-import {
-  NewEmailInput,
-  NewUsernameInput,
-  DateOfBirthPicker,
-  CountryAutocomplete,
-  SexCheckbox,
-} from 'client/components'
 
 const UpdateUserDetailsForm = () => {
-  const { t } = useTranslation('cat')
+  const { t, i18n } = useTranslation('cat')
   const { authUser, setAuthUser } = useAppContext()
 
   const { email, username, dateOfBirth, country, sex } = authUser
 
   const [apiErrors, setApiErrors] = useState(null)
 
-  const form = useForm<UpdateUserDetailsFormValues>({
-    mode: 'onChange',
-    defaultValues: {
-      email,
-      username,
-      dateOfBirth,
-      country,
-      sex,
+  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
+    onError: err => {
+      // if (err?.msg) {
+      //   setError('country', {
+      //     message: t(`apiMsgs.${err.msg.code}`),
+      //   })
+      //   displaySnackBar(err.msg)
+      // }
     },
   })
-
-  const {
-    handleSubmit,
-    formState: { isDirty },
-    reset,
-  } = form
 
   const { mutateAsync: updateUser, isLoading: isUpdatingUser } = useUpdateUser({
     onSuccess: data => {
@@ -51,7 +42,7 @@ const UpdateUserDetailsForm = () => {
       }
 
       const { email, username, dateOfBirth, country, sex } = data.user
-      reset({ email, username, dateOfBirth, country, sex })
+      // reset({ email, username, dateOfBirth, country, sex })
     },
     onError: err => {
       if (err?.valErr) {
@@ -60,46 +51,95 @@ const UpdateUserDetailsForm = () => {
     },
   })
 
-  const onResetClick = e => {
-    e.preventDefault()
-    reset()
-    setApiErrors(null)
-  }
-
-  const onSubmit = handleSubmit(async (data: UpdateUserDetailsFormValues) => {
-    return updateUser({
+  const handleSubmit = form => {
+    const data = form.getValues()
+    updateUser({
       ...data,
       dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
     }).catch(() => null)
-  })
+  }
+
+  const dobDate = new Date(dateOfBirth)
 
   return (
-    <FormProvider {...form}>
-      <AppSegment centered maxWidth="small">
-        <AppForm onSubmit={onSubmit}>
-          <NewEmailInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-          <NewUsernameInput isLoading={isUpdatingUser} apiErrors={apiErrors} />
-          <DateOfBirthPicker isLoading={isUpdatingUser} />
-          <CountryAutocomplete isLoading={isUpdatingUser} />
-          <SexCheckbox isLoading={isUpdatingUser} />
-          <AppGroup fullWidth="mobile" alignment="verticalMobile">
-            <AppButton
-              variant="info"
-              text={t('common.buttons.save')}
-              loading={isUpdatingUser}
-              disabled={!isDirty}
-              type="submit"
-            />
-            <AppButton
-              variant="blank"
-              text={t('common.buttons.reset')}
-              disabled={isUpdatingUser || !isDirty}
-              onClick={onResetClick}
-            />
-          </AppGroup>
-        </AppForm>
-      </AppSegment>
-    </FormProvider>
+    <Form
+      config={{
+        defaultValues: {
+          email,
+          username,
+          dateOfBirth: {
+            year: dobDate.getFullYear().toString(),
+            month: dobDate.getMonth().toString(),
+            day: dobDate.getDate().toString(),
+          },
+          country,
+          sex,
+        },
+      }}
+      handleSubmit={handleSubmit}
+      loading={isUpdatingUser}
+      style={{ maxWidth: '500px', margin: '0 auto' }}
+    >
+      {({ formContext: { reset }, loading }) => {
+        const onResetClick = e => {
+          e.preventDefault()
+          reset()
+          setApiErrors(null)
+        }
+
+        return (
+          <>
+            <FormFields>
+              <FormField
+                name="email"
+                label={t('common.email.label')}
+                info={t('authPage.register.email.info')}
+                inputProps={{
+                  width: '100%',
+                  placeholder: t('common.email.placeholder'),
+                }}
+                validation={{
+                  required: true,
+                  type: 'email',
+                  maxLength: EMAIL_MAX_LENGTH,
+                }}
+              />
+              <FormField
+                name="username"
+                label={t('common.username.label')}
+                inputProps={{
+                  width: '100%',
+                  placeholder: `${USERNAME_MIN_LENGTH} - ${USERNAME_MAX_LENGTH}`,
+                }}
+                validation={{
+                  required: true,
+                  type: 'username',
+                  minLength: USERNAME_MIN_LENGTH,
+                  maxLength: USERNAME_MAX_LENGTH,
+                }}
+              />
+              <FormField
+                name="dateOfBirth"
+                label={t('common.dateOfBirth.label')}
+                datePickerProps={{ width: '100%' }}
+                validation={{ required: true }}
+              />
+              <FormField
+                name="country"
+                label={t('common.country.label')}
+                autoCompleteProps={{
+                  options: countries ? countries[i18n.language.toLowerCase()] : [],
+                  width: '100%',
+                  placeholder: t('common.country.placeholder'),
+                }}
+                validation={{ required: true }}
+                disabled={loading || isLoadingCountries}
+              />
+            </FormFields>
+          </>
+        )
+      }}
+    </Form>
   )
 }
 
