@@ -34,7 +34,7 @@ module.exports = {
     },
     services: {
       import: 'src/client/services/index.ts',
-      dependOn: ['externals', 'dictionary', 'semantic'],
+      dependOn: ['externals', 'dictionary'],
     },
     api: {
       import: 'src/client/api/index.ts',
