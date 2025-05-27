@@ -26,6 +26,21 @@ module.exports = {
   module: {
     rules: [
       {
+        test: /\.css$/,
+        include:
+          /[/\\]node_modules[/\\](react-toastify|semantic-ui-css|@karmello\/ui-bb)[/\\]/,
+        use: [
+          {
+            loader: 'style-loader',
+            options: {
+              insert: 'head',
+              injectType: 'singletonStyleTag',
+            },
+          },
+          'css-loader',
+        ],
+      },
+      {
         test: /\.(ts|tsx)$/,
         include: path.resolve(__dirname, '../src'),
         exclude: [/node_modules/],
