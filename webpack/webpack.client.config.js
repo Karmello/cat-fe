@@ -133,7 +133,7 @@ module.exports = {
     rules: [
       {
         test: /\.css$/,
-        include: /[/\\]node_modules[/\\](react-toastify)[/\\]/,
+        include: /[/\\]node_modules[/\\](react-toastify|semantic-ui-css)[/\\]/,
         use: [
           {
             loader: 'style-loader',
