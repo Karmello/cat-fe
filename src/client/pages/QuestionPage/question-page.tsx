@@ -6,7 +6,7 @@ import qs from 'qs'
 import { GenericError, Question } from 'client/components'
 import { QuestionContextMenu } from 'client/components/Question'
 import { useQuestion } from 'client/hooks'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 const QuestionPage = () => {
   const { t } = useTranslation('cat')

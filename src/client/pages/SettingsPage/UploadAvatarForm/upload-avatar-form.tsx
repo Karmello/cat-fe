@@ -21,7 +21,7 @@ import getCroppedImg from './helpers/getCroppedImg'
 import base64ToFile from './helpers/base64ToFile'
 
 import styles from './upload-avatar-form.module.scss'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 export const IMAGE_INPUT_ID = 'upload-avatar-img-input'
 

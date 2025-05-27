@@ -1,9 +1,8 @@
-import 'regenerator-runtime/runtime.js'
+// import 'regenerator-runtime/runtime.js'
 
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
-import { UIBuildingBlocksProvider } from 'ui-bb-client'
 import App from './components/App/app'
 
 import {
@@ -43,9 +42,7 @@ const Node = () => (
       <AppContextProvider>
         <PageStateContextProvider>
           <ModalDialogContextProvider>
-            <UIBuildingBlocksProvider>
-              <App />
-            </UIBuildingBlocksProvider>
+            <App />
           </ModalDialogContextProvider>
         </PageStateContextProvider>
       </AppContextProvider>

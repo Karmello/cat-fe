@@ -10,7 +10,7 @@ import {
   Heading,
   Image,
   Stats,
-} from 'ui-bb-client'
+} from '@karmello/ui-bb'
 
 import { Filter, ApiUrlPath, READ_TOP_QUESTIONS_MAX } from 'cat-shared/utils'
 import { QuestionsList } from 'client/components'

@@ -1,7 +1,14 @@
 import { useTranslation } from 'react-i18next'
 
 import { Filter, PASSWORD_MAX_LENGTH, USERNAME_MAX_LENGTH } from 'cat-shared/utils'
-import { Form, FormFields, FormField, FlexContainer, Button, Divider } from 'ui-bb-client'
+import {
+  Form,
+  FormFields,
+  FormField,
+  FlexContainer,
+  Button,
+  Divider,
+} from '@karmello/ui-bb'
 import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
 import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'

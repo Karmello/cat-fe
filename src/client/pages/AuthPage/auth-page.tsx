@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Divider, Image, Section } from 'ui-bb-client'
+import { Divider, Image, Section } from '@karmello/ui-bb'
 import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePageStateContext } from 'client/hooks'

@@ -2,7 +2,7 @@ import { ReactElement, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
-import { MenuBar } from 'ui-bb-client'
+import { MenuBar } from '@karmello/ui-bb'
 import { AccountStatus, Filter } from 'cat-shared/utils'
 import { FormName } from 'client/utils'
 

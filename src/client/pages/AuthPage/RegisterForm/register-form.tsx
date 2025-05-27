@@ -11,7 +11,7 @@ import {
   FormField,
   MessageBox,
   Paragraph,
-} from 'ui-bb-client'
+} from '@karmello/ui-bb'
 
 import {
   Filter,

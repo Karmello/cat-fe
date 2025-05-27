@@ -8,7 +8,14 @@ import {
   ValidationErrorCode,
 } from 'cat-shared/utils'
 
-import { Button, Divider, FlexContainer, Form, FormFields, FormField } from 'ui-bb-client'
+import {
+  Button,
+  Divider,
+  FlexContainer,
+  Form,
+  FormFields,
+  FormField,
+} from '@karmello/ui-bb'
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext, usePageStateContext } from 'client/hooks'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'

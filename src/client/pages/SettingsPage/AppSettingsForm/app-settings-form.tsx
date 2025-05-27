@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Form, FormFields, FormField, Button, FlexContainer } from 'ui-bb-client'
+import { Form, FormFields, FormField, Button, FlexContainer } from '@karmello/ui-bb'
 import { Lang } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'

@@ -6,7 +6,7 @@ import { usePageStateContext } from 'client/hooks'
 import { AppButton, AppHeader, AppMessageBox } from 'client/ui-building-blocks'
 
 import AnswersListItem from '../QuestionAnswersListItem/question-answers-list-item'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 type Props = {
   question: IQuestion

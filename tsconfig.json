@@ -15,8 +15,6 @@
     "outDir": "dist",
     "paths": {
       "cat-shared/*": ["src/ext/cat-shared/source/*"],
-      "ui-bb-client/*": ["src/ext/ui-bb/source/client/*"],
-      "ui-bb-client": ["src/ext/ui-bb/source/index"],
       "client/*": ["src/client/*"]
     }
   },

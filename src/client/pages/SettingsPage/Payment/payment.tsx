@@ -4,7 +4,7 @@ import { STRIPE_HOME_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { useAppContext, useEnvContext } from 'client/hooks'
 import { AppButton, AppImage } from 'client/ui-building-blocks'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 const Payment = () => {
   const { t } = useTranslation('cat')

@@ -2,7 +2,7 @@ import { useMemo, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import { Section, HorizontalContainer, Button, Divider } from 'ui-bb-client'
+import { Section, HorizontalContainer, Button, Divider } from '@karmello/ui-bb'
 import { AccountStatus } from 'cat-shared/utils'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext, usePageStateContext } from 'client/hooks'

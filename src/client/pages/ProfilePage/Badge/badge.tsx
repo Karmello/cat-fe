@@ -8,7 +8,7 @@ import {
   Image,
   Paragraph,
   Popup,
-} from 'ui-bb-client'
+} from '@karmello/ui-bb'
 
 import {
   humanizeFromToNow,

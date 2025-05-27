@@ -10,7 +10,7 @@ import {
   useQuestion,
 } from 'client/hooks'
 
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 import { ApiUrlPath } from 'cat-shared/utils'
 import { useGetRandomQuestion } from 'client/api'
 import { Question, QuestionCategorySelect } from 'client/components'

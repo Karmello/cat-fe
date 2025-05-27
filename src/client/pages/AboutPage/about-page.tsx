@@ -11,7 +11,7 @@ import {
 
 import { getAssetUrl } from 'client/services'
 import { usePage } from 'client/hooks'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 type Section = {
   icon: IconName

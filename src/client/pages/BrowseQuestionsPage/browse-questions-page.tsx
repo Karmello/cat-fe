@@ -10,7 +10,7 @@ import { useAppContext, usePageStateContext } from 'client/hooks'
 import { displaySnackBar, isAccountFull, getAccountStatus } from 'client/services'
 
 import SearchForm from './SearchForm/search-form'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 const BrowseQuestionsPage = () => {
   const { t } = useTranslation('cat')

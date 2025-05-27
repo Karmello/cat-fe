@@ -9,7 +9,14 @@ import {
   USERNAME_MIN_LENGTH,
 } from 'cat-shared/utils'
 
-import { Form, FormFields, FormField, Button, Divider, FlexContainer } from 'ui-bb-client'
+import {
+  Form,
+  FormFields,
+  FormField,
+  Button,
+  Divider,
+  FlexContainer,
+} from '@karmello/ui-bb'
 import { UpdateUserDetailsFormValues } from 'client/utils'
 import { displaySnackBar, parseApiErrors } from 'client/services'
 import { useGetCountries, useUpdateUser } from 'client/api'

@@ -9,7 +9,7 @@ import { UpdatePasswordFormValues } from 'client/utils'
 
 import CurrentPasswordInput from './fields/current-password-input'
 import NewPasswordInput from './fields/new-password-input'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 const UpdatePasswordForm = () => {
   const { t } = useTranslation('cat')

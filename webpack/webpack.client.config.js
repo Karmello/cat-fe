@@ -40,7 +40,7 @@ module.exports = {
       import: 'src/client/api/index.ts',
       dependOn: ['services'],
     },
-    externals: ['src/ext/cat-shared/source/index.ts', 'src/ext/ui-bb/source/index.ts'],
+    externals: 'src/ext/cat-shared/source/index.ts',
     pages: {
       import: 'src/client/pages/index.ts',
       dependOn: ['externals', 'dictionary', 'uiBuildingBlocks', 'components'],
@@ -133,7 +133,7 @@ module.exports = {
     rules: [
       {
         test: /\.css$/,
-        include: /[/\\]node_modules[/\\](semantic-ui-css|react-toastify)[/\\]/,
+        include: /[/\\]node_modules[/\\](react-toastify)[/\\]/,
         use: [
           {
             loader: 'style-loader',
@@ -179,24 +179,6 @@ module.exports = {
         test: /\.(ts|tsx)$/,
         include: path.resolve(__dirname, '../src'),
         loader: 'ts-loader',
-      },
-      {
-        test: /\.(ttf|eot|woff|woff2)$/,
-        include: [/[/\\]node_modules[/\\](semantic-ui-css)[/\\]/],
-        type: 'asset/resource',
-      },
-      {
-        test: /\.(png|jpe?g|gif)$/,
-        include: [
-          path.resolve(__dirname, '../src/client/assets'),
-          /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
-        ],
-        type: 'asset/resource',
-      },
-      {
-        test: /\.svg$/,
-        include: /[/\\]node_modules[/\\](semantic-ui-css)[/\\]/,
-        type: 'asset/resource',
       },
     ],
   },

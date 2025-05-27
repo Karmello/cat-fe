@@ -7,7 +7,7 @@ import { AppMessageBox } from 'client/ui-building-blocks'
 import { useModalDialogContext } from 'client/hooks'
 
 import DeleteAccountModal from './DeleteAccountModal/delete-account-modal'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 const DeactivateAccounForm = () => {
   const { t } = useTranslation('cat')

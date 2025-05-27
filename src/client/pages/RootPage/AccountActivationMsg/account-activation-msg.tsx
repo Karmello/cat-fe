@@ -6,7 +6,7 @@ import { isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
 import { AppMessageBox, AppButton, AppHeader } from 'client/ui-building-blocks'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 const AccountActivationMsg = () => {
   const { t } = useTranslation('cat')

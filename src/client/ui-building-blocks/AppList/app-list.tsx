@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AppButton, AppParagraph } from '..'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 type Props = {
   id?: string

@@ -15,7 +15,7 @@
     "build-server": "webpack --config webpack/webpack.server.config",
     "build-client": "rimraf build/client && cross-env NODE_ENV=production webpack --config webpack/webpack.client.config",
     "build": "yarn build-server && yarn build-client",
-    "heroku-prebuild": "yarn clone-shared && yarn clone-bb",
+    "heroku-prebuild": "yarn clone-shared",
     "clean": "rimraf build",
     "prettier": "prettier --check src/**/*.{ts,tsx}",
     "prettify": "prettier --write src/**/*.{ts,tsx}",
@@ -25,10 +25,10 @@
     "test-ci": "cross-env NODE_ENV=test API_PATH=/api jest --silent",
     "cov": "cross-env NODE_ENV=test jest --watchAll --coverage -u",
     "clone-shared": "git clone https://$PAT@github.com/Karmello/cat-shared.git src/ext/cat-shared",
-    "clone-bb": "git clone https://$PAT@github.com/Karmello/ui-bb.git src/ext/ui-bb",
     "prepare": "husky install"
   },
   "dependencies": {
+    "@karmello/ui-bb": "^1.0.0",
     "@tanstack/react-query": "^4.29.7",
     "@tanstack/react-query-devtools": "^4.29.7",
     "axios": "^1.8.4",
@@ -52,8 +52,6 @@
     "react-router-dom": "^6.30.0",
     "react-toastify": "9.1.3",
     "rsuite": "^5.80.0",
-    "semantic-ui-css": "^2.5.0",
-    "semantic-ui-react": "^2.1.5",
     "socket.io-client": "^4.8.1"
   },
   "devDependencies": {

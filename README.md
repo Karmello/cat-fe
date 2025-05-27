@@ -10,7 +10,7 @@
 - typechecking - `TypeScript`
 - testing - `Jest`
 - main framework - `React.js`
-- UI framework - `React Semantic UI`
+- UI framework - `@karmello/ui-bb`
 - styles - `CSS modules`, `Sass`
 - translations - `React i18next`
 - data management - `React Context` (no Redux)

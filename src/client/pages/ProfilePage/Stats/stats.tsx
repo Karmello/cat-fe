@@ -7,7 +7,7 @@ import {
   FlexContainer,
   Divider,
   FlexItem,
-} from 'ui-bb-client'
+} from '@karmello/ui-bb'
 
 import { Filter } from 'cat-shared/utils'
 import { getAccountStatus, isAccountFull } from 'client/services'

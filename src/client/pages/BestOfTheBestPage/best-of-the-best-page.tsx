@@ -10,7 +10,7 @@ import {
   AppParagraph,
 } from 'client/ui-building-blocks'
 
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 import { UserAvatar } from 'client/components'
 import { useGetTopUsers } from 'client/api'

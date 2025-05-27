@@ -10,7 +10,7 @@ import {
   FlexContainer,
   FlexItem,
   Divider,
-} from 'ui-bb-client'
+} from '@karmello/ui-bb'
 
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
 import { GenericError, UserAvatar } from 'client/components'

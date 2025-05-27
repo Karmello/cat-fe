@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { Image, Paragraph, Button, Divider, Footer as UIBBFooter } from 'ui-bb-client'
+import { Image, Paragraph, Button, Divider, Footer as UIBBFooter } from '@karmello/ui-bb'
 
 import { APP_EMAIL, FB_FUN_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'

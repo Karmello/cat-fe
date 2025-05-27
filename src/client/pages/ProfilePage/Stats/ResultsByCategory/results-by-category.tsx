@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 import { AppFlexContainer, AppFlexItem, AppParagraph } from 'client/ui-building-blocks'
 
 import { useGetQuestionCategories } from 'client/api'

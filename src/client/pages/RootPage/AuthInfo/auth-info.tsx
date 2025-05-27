@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { Button, Divider, FlexContainer, Paragraph } from 'ui-bb-client'
+import { Button, Divider, FlexContainer, Paragraph } from '@karmello/ui-bb'
 import { useAppContext, usePage, usePageStateContext } from 'client/hooks'
 import { FormName } from 'client/utils'
 

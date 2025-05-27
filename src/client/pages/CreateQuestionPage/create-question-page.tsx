@@ -25,7 +25,7 @@ import {
 import NewQuestionForm from './NewQuestionForm/new-question-form'
 import QuestionPreview from './QuestionPreview/question-preview'
 import { fixScrollPosition } from 'client/helpers'
-import { Section } from 'ui-bb-client'
+import { Section } from '@karmello/ui-bb'
 
 export type View = 'FORM' | 'PREVIEW'
 
