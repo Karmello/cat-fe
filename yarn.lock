@@ -956,10 +956,15 @@
     "@babel/plugin-transform-modules-commonjs" "^7.27.1"
     "@babel/plugin-transform-typescript" "^7.27.1"
 
-"@babel/runtime@^7.0.0", "@babel/runtime@^7.10.4", "@babel/runtime@^7.10.5", "@babel/runtime@^7.12.5", "@babel/runtime@^7.20.0", "@babel/runtime@^7.20.1", "@babel/runtime@^7.21.0", "@babel/runtime@^7.25.0", "@babel/runtime@^7.27.1", "@babel/runtime@^7.7.6":
+"@babel/runtime@^7.0.0", "@babel/runtime@^7.12.5", "@babel/runtime@^7.20.0", "@babel/runtime@^7.20.1", "@babel/runtime@^7.21.0", "@babel/runtime@^7.25.0", "@babel/runtime@^7.27.1", "@babel/runtime@^7.7.6":
   version "7.27.1"
   resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.27.1.tgz#9fce313d12c9a77507f264de74626e87fd0dc541"
   integrity sha512-1x3D2xEk2fRo3PAhwQwu5UubzgiVWSXTBfWpVd2Mx2AzRqJuDJCsgaDVZ7HB5iGzDW1Hl1sWN2mFyKjmR9uAog==
+
+"@babel/runtime@^7.10.4", "@babel/runtime@^7.10.5":
+  version "7.27.3"
+  resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.27.3.tgz#10491113799fb8d77e1d9273384d5d68deeea8f6"
+  integrity sha512-7EYtGezsdiDMyY80+65EzwiGmcJqpmcZCojSXaRgdrBaGtWTgDZKq69cPIVped6MkIM78cTQ2GOiEYjwOlG4xw==
 
 "@babel/template@^7.27.1", "@babel/template@^7.3.3":
   version "7.27.2"
@@ -1369,8 +1374,8 @@
 
 "@karmello/ui-bb@^1.0.0":
   version "1.0.0"
-  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.0/325afc84ffe18b4ee86ca9694e435bd7ceaf8598#325afc84ffe18b4ee86ca9694e435bd7ceaf8598"
-  integrity sha512-YxT+xotnoHlzD2yydCOapSF2LliTtHfpbHG+axcV7R27Rj2CgWl2Pnp+sz46nlF+YlNur/n97KwR/sTLtpbieA==
+  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.0/f46a11498d27bfd01d15fe0acb40540dff8bea12#f46a11498d27bfd01d15fe0acb40540dff8bea12"
+  integrity sha512-Vp0X7mCid5mqAMT30oqhLmfHA5AfC+aZJB6STd5apT5tMJcBduUf7FXgAMj/SGxfija1NXLO87a8ZzDX5YfBWg==
   dependencies:
     classnames "^2.5.1"
     date-fns "^3.6.0"

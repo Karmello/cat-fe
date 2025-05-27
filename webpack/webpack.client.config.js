@@ -132,34 +132,9 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.css$/,
-        include:
-          /[/\\]node_modules[/\\](react-toastify|semantic-ui-css|@karmello\/ui-bb)[/\\]/,
-        use: [
-          {
-            loader: 'style-loader',
-            options: {
-              insert: 'head',
-              injectType: 'singletonStyleTag',
-            },
-          },
-          'css-loader',
-        ],
-      },
-      {
-        test: /\.less$/,
-        include: /[/\\]node_modules[/\\](rsuite)[/\\]/,
-        use: [
-          {
-            loader: 'style-loader',
-            options: {
-              insert: 'head',
-              injectType: 'singletonStyleTag',
-            },
-          },
-          'css-loader',
-          'less-loader',
-        ],
+        test: /\.(ts|tsx)$/,
+        include: path.resolve(__dirname, '../src'),
+        loader: 'ts-loader',
       },
       {
         test: /\.scss$/,
@@ -177,9 +152,18 @@ module.exports = {
         ],
       },
       {
-        test: /\.(ts|tsx)$/,
-        include: path.resolve(__dirname, '../src'),
-        loader: 'ts-loader',
+        test: /\.css$/,
+        include: /@karmello\/ui-bb/,
+        use: [
+          {
+            loader: 'style-loader',
+            options: {
+              insert: 'head',
+              injectType: 'singletonStyleTag',
+            },
+          },
+          'css-loader',
+        ],
       },
     ],
   },
