@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev-server": "nodemon -L --config nodemon.server.json",
-    "dev-client": "cross-env NODE_ENV=development webpack serve --config webpack/webpack.client.config",
+    "dev-client": "nodemon -L --config nodemon.client.json",
     "start-dev": "yarn dev-server & yarn dev-client",
     "start": "cross-env NODE_ENV=production node build/server.js",
     "start-local-prod": "cross-env SERVER_PORT=10100 NODE_ENV=production LOCAL_ENV=true node build/server.js",
