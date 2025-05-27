@@ -31,6 +31,8 @@ jobs:
 
       - name: Install heroku client
         run: yarn global add heroku --ignore-engines
+        env:
+          PAT: ${{ secrets.PAT }}
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
