@@ -133,7 +133,8 @@ module.exports = {
     rules: [
       {
         test: /\.css$/,
-        include: /[/\\]node_modules[/\\](react-toastify|semantic-ui-css)[/\\]/,
+        include:
+          /[/\\]node_modules[/\\](react-toastify|semantic-ui-css|@karmello\/ui-bb)[/\\]/,
         use: [
           {
             loader: 'style-loader',
