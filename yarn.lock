@@ -1374,8 +1374,8 @@
 
 "@karmello/ui-bb@^1.0.0":
   version "1.0.0"
-  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.0/f46a11498d27bfd01d15fe0acb40540dff8bea12#f46a11498d27bfd01d15fe0acb40540dff8bea12"
-  integrity sha512-Vp0X7mCid5mqAMT30oqhLmfHA5AfC+aZJB6STd5apT5tMJcBduUf7FXgAMj/SGxfija1NXLO87a8ZzDX5YfBWg==
+  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.0/dd9bf6ca13bc03d5c87967157ff1c73947962046#dd9bf6ca13bc03d5c87967157ff1c73947962046"
+  integrity sha512-wEsmqvJYHvE/zX56Pu4i2L3479IcMVZ1Bg0/iNtNlNtCjcfrU9xKTcHv5x36KVDvTvdDon7jjiBl5c2Uw8qK7A==
   dependencies:
     classnames "^2.5.1"
     date-fns "^3.6.0"
