@@ -1,5 +1,5 @@
 {
   "exec": "NODE_ENV=development webpack serve --config webpack/webpack.client.config",
   "verbose": true,
-  "watch": "./webpack/webpack.client.config"
+  "watch": "./webpack"
 }
