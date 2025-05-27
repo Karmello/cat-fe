@@ -12,6 +12,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    env:
+      PAT: ${{ secrets.PAT }}
+
     strategy:
       matrix:
         node-version: [22.13.1]
@@ -26,13 +29,9 @@ jobs:
 
       - name: Clone shared repo
         run: yarn clone-shared
-        env:
-          PAT: ${{ secrets.PAT }}
 
       - name: Install heroku client
         run: yarn global add heroku --ignore-engines
-        env:
-          PAT: ${{ secrets.PAT }}
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
