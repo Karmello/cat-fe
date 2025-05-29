@@ -1,5 +1,3 @@
-// import 'regenerator-runtime/runtime.js'
-
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 

@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 
-import { Filter, PASSWORD_MAX_LENGTH, USERNAME_MAX_LENGTH } from 'cat-shared/utils'
 import {
   Form,
   FormFields,
@@ -8,8 +7,11 @@ import {
   FlexContainer,
   Button,
   Divider,
+  useSnackBar,
 } from '@karmello/ui-bb'
-import { getLocalLastUserConfig, startUserSocket, displaySnackBar } from 'client/services'
+
+import { Filter, PASSWORD_MAX_LENGTH, USERNAME_MAX_LENGTH } from 'cat-shared/utils'
+import { getLocalLastUserConfig, startUserSocket } from 'client/services'
 import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { useAuthenticateUser } from 'client/api'
 import { DEFAULT_LANG, DEFAULT_THEME, FormName } from 'client/utils'
@@ -28,6 +30,7 @@ const LoginForm = () => {
   } = usePageStateContext()
 
   const { navigateTo } = usePage()
+  const { displayError } = useSnackBar()
 
   const { mutateAsync: authenticate, isLoading: isAuthenticating } = useAuthenticateUser({
     authType: 'CREDENTIALS',
@@ -53,8 +56,8 @@ const LoginForm = () => {
       }
     },
     onError: err => {
-      if (err?.msg) {
-        displaySnackBar(err.msg)
+      if (err) {
+        displayError(err.error)
       }
     },
   })

@@ -2,11 +2,11 @@ import { useMemo } from 'react'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
+import { SnackBar } from '@karmello/ui-bb'
 import { AppMsgCode, Filter } from 'cat-shared/utils'
 import { RootPage } from 'client/pages'
 import { getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 import { useAppContext, usePageStateContext, useModalDialogContext } from 'client/hooks'
-import { AppSnackBar } from 'client/ui-building-blocks'
 
 const App = () => {
   const { setAuthUser } = useAppContext()
@@ -56,7 +56,7 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <div id="App">
-        <AppSnackBar />
+        <SnackBar />
         <RootPage />
       </div>
       <ReactQueryDevtools />

@@ -6,13 +6,10 @@ import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { RecoverPasswordFormValues } from 'client/utils'
 
 type TData = {
-  msg: AppMsg
+  info: string
 }
 
-type TError = {
-  msg: AppMsg
-  valErr: Record<string, Error.ValidatorError>
-}
+type TError = { error: string } | { errors: Record<string, string> }
 
 export default () => {
   const getRecoveryLink = async ({ email }: RecoverPasswordFormValues) => {

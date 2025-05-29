@@ -1,11 +1,10 @@
+import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import isEmpty from 'lodash/isEmpty'
 
 import {
   EMAIL_MAX_LENGTH,
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
-  ValidationErrorCode,
 } from 'cat-shared/utils'
 
 import {
@@ -15,22 +14,21 @@ import {
   Form,
   FormFields,
   FormField,
+  useSnackBar,
 } from '@karmello/ui-bb'
+
 import { FormName, RecoverPasswordFormValues } from 'client/utils'
 import { useAppContext, usePageStateContext } from 'client/hooks'
 import { useGetRecoveryLink, useRecoverPassword } from 'client/api'
-
-import {
-  startRecoverEmailSocket,
-  killRecoverEmailSocket,
-  displaySnackBar,
-  displayFormValidationError,
-} from 'client/services'
+import { startRecoverEmailSocket, killRecoverEmailSocket } from 'client/services'
 
 const RecoverPasswordForm = () => {
   const { t } = useTranslation('cat')
   const { recoverPassToken, setRecoverPassToken } = useAppContext()
   const { setAuthForm } = usePageStateContext()
+  const { displaySuccess, displayInfo } = useSnackBar()
+
+  const [apiErrors, setApiErrors] = useState<Record<string, string>>(null)
 
   const {
     mutateAsync: getRecoveryLink,
@@ -44,8 +42,8 @@ const RecoverPasswordForm = () => {
   const handleGetRecoveryLink = (values: RecoverPasswordFormValues) => {
     return getRecoveryLink(values).then(data => {
       startRecoverEmailSocket(values.email, setRecoverPassToken)
-      if (data?.msg) {
-        displaySnackBar(data.msg)
+      if (data?.info) {
+        displayInfo(data.info)
       }
     })
   }
@@ -54,8 +52,8 @@ const RecoverPasswordForm = () => {
     return recoverPassword({ formValues, token: recoverPassToken }).then(data => {
       setRecoverPassToken('')
       setAuthForm(FormName.AuthenticationForm)
-      if (data?.msg) {
-        displaySnackBar(data.msg)
+      if (data?.success) {
+        displaySuccess(data.success)
       }
     })
   }
@@ -68,35 +66,34 @@ const RecoverPasswordForm = () => {
   }
 
   const handleApiError = err => {
-    if (err?.valErr) {
-      Object.keys(err.valErr).forEach(fieldName => {
-        displayFormValidationError(
-          fieldName,
-          null,
-          err.valErr[fieldName].message as ValidationErrorCode
-        )
-      })
+    if (err?.errors) {
+      setApiErrors(err.errors)
     }
   }
+
+  const handleSubmit = useCallback(
+    form => {
+      const data = form.getValues() as RecoverPasswordFormValues
+      !recoverPassToken
+        ? handleGetRecoveryLink(data).catch(handleApiError)
+        : handleRecoverPassword(data).catch(handleApiError)
+    },
+    [recoverPassToken]
+  )
 
   return (
     <Form
       config={{ defaultValues: { email: '', newPassword: '' } }}
-      handleSubmit={form => {
-        const data = form.getValues() as RecoverPasswordFormValues
-        !recoverPassToken
-          ? handleGetRecoveryLink(data).catch(handleApiError)
-          : handleRecoverPassword(data).catch(handleApiError)
-      }}
+      handleSubmit={handleSubmit}
       loading={isGettingRecoveryLink || isRecoveringPassword}
+      externalErrors={apiErrors}
     >
-      {({
-        formContext: {
-          reset,
-          formState: { isDirty, errors },
-        },
-        loading,
-      }) => {
+      {({ formContext: { reset }, loading }) => {
+        const onClearClick = () => {
+          reset()
+          setApiErrors(null)
+        }
+
         const isNewPasswordFieldDisabled =
           loading || !recoverPassToken || !getRecoveryLinkSuccess
 
@@ -111,7 +108,7 @@ const RecoverPasswordForm = () => {
                   placeholder: t('common.email.placeholder'),
                   maxLength: EMAIL_MAX_LENGTH,
                 }}
-                validation={{ required: true, type: 'email' }}
+                validation={{ required: !getRecoveryLinkSuccess, type: 'email' }}
                 disabled={loading || getRecoveryLinkSuccess}
               />
               <FormField
@@ -139,11 +136,7 @@ const RecoverPasswordForm = () => {
               <Button
                 color="info"
                 loading={loading}
-                disabled={
-                  !isDirty ||
-                  !isEmpty(errors) ||
-                  (!recoverPassToken && getRecoveryLinkSuccess)
-                }
+                disabled={!recoverPassToken && getRecoveryLinkSuccess}
                 type="submit"
               >
                 {recoverPassToken
@@ -152,10 +145,8 @@ const RecoverPasswordForm = () => {
               </Button>
               <Button
                 simple
-                onClick={() => reset()}
-                disabled={
-                  loading || !isDirty || (!recoverPassToken && getRecoveryLinkSuccess)
-                }
+                onClick={onClearClick}
+                disabled={loading || (!recoverPassToken && getRecoveryLinkSuccess)}
                 type="reset"
               >
                 {t('common.buttons.clear')}

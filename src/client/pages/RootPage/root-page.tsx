@@ -3,12 +3,11 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
-import { Loader } from '@karmello/ui-bb'
+import { Loader, useSnackBar } from '@karmello/ui-bb'
 import { Filter } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS, PAGES_CONFIG } from 'client/utils'
 import { useAuthenticateUser } from 'client/api'
 import { DataManager } from 'client/data-manager'
-import { NoAccessModal } from 'client/components'
 
 import {
   useAppContext,
@@ -31,7 +30,6 @@ import {
 } from 'client/pages'
 
 import {
-  displaySnackBar,
   getLocalAuthUser,
   getLocalLastUserConfig,
   startUserSocket,
@@ -39,11 +37,10 @@ import {
   killRecoverEmailSocket,
 } from 'client/services'
 
-import TopBar from './TopBar/top-bar'
-import Footer from './Footer/footer'
-import AuthInfo from './AuthInfo/auth-info'
+import { TopBar } from './TopBar'
+import { Footer } from './Footer'
+import { AuthInfo } from './AuthInfo'
 import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
-import PageContainer from './PageContainer/page-container'
 
 import styles from './root-page.module.scss'
 
@@ -53,6 +50,7 @@ const RootPage = () => {
   const { t, i18n } = useTranslation('cat')
   const { pathname, search } = useLocation()
   const { navigateTo, checkQueryParams } = usePage()
+  const { displayError } = useSnackBar()
 
   const { isAppLoading, setIsAppLoading, recoverPassToken, setAuthUser, authUser } =
     useAppContext()
@@ -80,8 +78,8 @@ const RootPage = () => {
     },
     onError: err => {
       navigateTo({ path: '/auth' })
-      if (err?.msg) {
-        displaySnackBar(err.msg)
+      if (err) {
+        displayError(err.error)
       }
     },
   })
@@ -186,34 +184,29 @@ const RootPage = () => {
 
     return (
       <>
-        <NoAccessModal />
-        <div className={styles.rootPage}>
-          <TopBar>
-            <div className={styles.mainContent}>
-              <AuthInfo />
-              <PageContainer>
-                <AccountActivationMsg />
-                <Routes>
-                  <Route path="/auth" element={<AuthPage />} />
-                  <Route path="/profile" element={<ProfilePage />} />
-                  <Route path="/settings" element={<SettingsPage />} />
-                  <Route path="/question" element={<QuestionPage />} />
-                  <Route path="/home" element={<HomePage />} />
-                  <Route path="/browse" element={<BrowseQuestionsPage />} />
-                  <Route path="/random" element={<RandomQuestionPage />} />
-                  <Route path="/create" element={<CreateQuestionPage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/best" element={<BestOfTheBestPage />} />
-                  {displayDataManager ? (
-                    <Route path="/data" element={<DataManager />} />
-                  ) : null}
-                  <Route path="/" element={null} />
-                </Routes>
-              </PageContainer>
-            </div>
-          </TopBar>
-          {displayFooter ? <Footer /> : null}
-        </div>
+        <TopBar>
+          <div className={styles.rootPageMainContent}>
+            <AuthInfo />
+            <AccountActivationMsg />
+            <Routes>
+              <Route path="/auth" element={<AuthPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/question" element={<QuestionPage />} />
+              <Route path="/home" element={<HomePage />} />
+              <Route path="/browse" element={<BrowseQuestionsPage />} />
+              <Route path="/random" element={<RandomQuestionPage />} />
+              <Route path="/create" element={<CreateQuestionPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/best" element={<BestOfTheBestPage />} />
+              {displayDataManager ? (
+                <Route path="/data" element={<DataManager />} />
+              ) : null}
+              <Route path="/" element={null} />
+            </Routes>
+          </div>
+        </TopBar>
+        {displayFooter ? <Footer /> : null}
       </>
     )
   }, [pathname, isAppLoading, t])

@@ -1,10 +1,4 @@
-.rootPage {
-  display: flex;
-  flex-flow: column nowrap;
-
-  div.mainContent {
-    flex: 1;
-    min-height: 100vh;
-    padding: 0 25px;
-  }
+.rootPageMainContent {
+  min-height: 100vh;
+  padding: 15px;
 }

@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'cat-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'cat-shared/utils'
 import { AuthType, AuthenticationFormValues } from 'client/utils'
 
 import {
@@ -16,7 +16,7 @@ type TData = {
 }
 
 type TError = {
-  msg: AppMsg
+  error: string
 }
 
 type TVariables = {

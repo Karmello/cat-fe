@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query'
-import { Error } from 'mongoose'
 
 import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'cat-shared/utils'
 import { RegisterFormValues } from 'client/utils'
@@ -10,17 +9,16 @@ type TData = {
 }
 
 type TError = {
-  valErr: Record<string, Error.ValidatorError>
+  errors: Record<string, string>
 }
 
 type TVariables = RegisterFormValues
 
 type Args = {
   onSuccess: (data: TData) => void
-  onError: (data: TError) => void
 }
 
-export default ({ onSuccess, onError }: Args) => {
+export default ({ onSuccess }: Args) => {
   const registerUser = async (formValues: TVariables) => {
     const abortController = getAbortController(25)
 
@@ -46,6 +44,5 @@ export default ({ onSuccess, onError }: Args) => {
 
   return useMutation<TData, TError, TVariables>(registerUser, {
     onSuccess,
-    onError,
   })
 }

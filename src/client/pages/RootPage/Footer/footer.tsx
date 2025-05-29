@@ -1,12 +1,19 @@
 import { useTranslation } from 'react-i18next'
 
-import { Image, Paragraph, Button, Divider, Footer as UIBBFooter } from '@karmello/ui-bb'
+import {
+  Image,
+  Paragraph,
+  Button,
+  Divider,
+  Footer as UIBBFooter,
+  FlexContainer,
+} from '@karmello/ui-bb'
 
 import { APP_EMAIL, FB_FUN_PAGE } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePage, useEnvContext } from 'client/hooks'
 
-const Footer = () => {
+export const Footer = () => {
   const { t } = useTranslation('cat')
   const { navigateTo } = usePage()
   const { donationPaymentLink } = useEnvContext()
@@ -36,22 +43,27 @@ const Footer = () => {
             <>
               <Paragraph size="s">{t('rootPage.footer.section2.content')}</Paragraph>
               <Divider hidden micro size="xxl" />
-              <Button
-                size="s"
-                color="info"
-                icon={{ position: 'right', iconProps: { name: 'SHARE_SQUARE' } }}
-                onClick={() => window.open(FB_FUN_PAGE, '_blank')}
+              <FlexContainer
+                rowGapSize="xs"
+                columnGapSize="xs"
+                style={{ justifyContent: 'center' }}
               >
-                {t('rootPage.footer.section3.fbBtn')}
-              </Button>
-              <Divider hidden micro />
-              <Button
-                size="s"
-                color="info"
-                onClick={() => window.open('mailto:' + APP_EMAIL, '_blank')}
-              >
-                {APP_EMAIL}
-              </Button>
+                <Button
+                  size="s"
+                  color="info"
+                  icon={{ position: 'right', iconProps: { name: 'SHARE_SQUARE' } }}
+                  onClick={() => window.open(FB_FUN_PAGE, '_blank')}
+                >
+                  {t('rootPage.footer.section3.fbBtn')}
+                </Button>
+                <Button
+                  size="s"
+                  color="info"
+                  onClick={() => window.open('mailto:' + APP_EMAIL, '_blank')}
+                >
+                  {APP_EMAIL}
+                </Button>
+              </FlexContainer>
             </>
           ),
         },
@@ -73,8 +85,7 @@ const Footer = () => {
           ),
         },
       ]}
+      sectionMaxWidth="300px"
     />
   )
 }
-
-export default Footer

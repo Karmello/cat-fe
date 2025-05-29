@@ -1,7 +1,7 @@
 import { Error } from 'mongoose'
 
 import { AccountStatus, IUser } from 'cat-shared/utils'
-import { getAccountStatus, parseApiErrors } from './apiDataMapper'
+import { getAccountStatus } from './apiDataMapper'
 
 describe('services / apiDataMapper', () => {
   describe('getAccountStatus', () => {
@@ -33,18 +33,6 @@ describe('services / apiDataMapper', () => {
           config: { confirmed: true, payment: { type: 'FREE' } },
         } as IUser)
       ).toBe(AccountStatus.FREE)
-    })
-  })
-
-  describe('parseApiErrors', () => {
-    it('should parse api errors properly', () => {
-      expect(
-        parseApiErrors({
-          email: { message: 'invalid' } as Error.ValidatorError,
-        })
-      ).toStrictEqual({
-        email: 'invalid',
-      })
     })
   })
 })

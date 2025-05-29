@@ -44,7 +44,7 @@ const UpdatePasswordForm = () => {
       },
       err => {
         if (err?.valErr) {
-          setApiErrors(parseApiErrors(err?.valErr))
+          setApiErrors(parseApiErrors(err?.valErr, t))
         }
       }
     )

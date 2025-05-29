@@ -6,13 +6,10 @@ import { fetch, getAbortController } from 'client/services'
 import { RecoverPasswordFormValues } from 'client/utils'
 
 type TData = {
-  msg: AppMsg
+  success: string
 }
 
-type TError = {
-  msg: AppMsg
-  valErr: Record<string, Error.ValidatorError>
-}
+type TError = { error: string } | { errors: Record<string, string> }
 
 type TArgs = {
   formValues: RecoverPasswordFormValues

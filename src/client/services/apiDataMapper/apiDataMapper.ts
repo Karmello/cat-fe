@@ -1,3 +1,4 @@
+import { TFunction } from 'i18next'
 import keys from 'lodash/keys'
 import values from 'lodash/values'
 
@@ -23,10 +24,16 @@ export const getAccountStatus = (user: IUser): AccountStatus => {
   return accountStatus
 }
 
-export const parseApiErrors = (errors: ApiErrors): Record<string, string> => {
+export const parseApiErrors = (
+  errors: ApiErrors,
+  t: TFunction
+): Record<string, string> => {
   const parsed = {}
   keys(errors).forEach(
-    key => (parsed[String(key)] = errors[key].properties?.message || errors[key].message)
+    key =>
+      (parsed[String(key)] = t('apiValidationErrors', { returnObjects: true })[
+        errors[key].message
+      ])
   )
   return parsed
 }

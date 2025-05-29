@@ -25,7 +25,7 @@ type Props = {
   children: ReactElement
 }
 
-const TopBar = ({ children }: Props) => {
+export const TopBar = ({ children }: Props) => {
   const { t } = useTranslation('cat')
   const { pathname, search } = useLocation()
 
@@ -158,5 +158,3 @@ const TopBar = ({ children }: Props) => {
     </MenuBar>
   )
 }
-
-export default TopBar

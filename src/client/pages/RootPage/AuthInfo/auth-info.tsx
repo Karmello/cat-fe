@@ -6,7 +6,7 @@ import { Button, Divider, FlexContainer, Paragraph } from '@karmello/ui-bb'
 import { useAppContext, usePage, usePageStateContext } from 'client/hooks'
 import { FormName } from 'client/utils'
 
-const AuthInfo = () => {
+export const AuthInfo = () => {
   const { t } = useTranslation('cat')
   const { pathname } = useLocation()
 
@@ -20,10 +20,9 @@ const AuthInfo = () => {
   }, [setAuthForm, navigateTo])
 
   return (
-    <div style={{ height: '125px', border: '1px solid transparent' }}>
+    <>
       {!authUser && (pathname !== '/auth' || authForm !== FormName.RegistrationForm) ? (
         <>
-          <Divider size="xs" hidden />
           <FlexContainer style={{ justifyContent: 'center' }}>
             <Button color="transparent" onClick={onRegisterBtnClick}>
               {t('rootPage.topBar.dontHaveAnAccount')}
@@ -33,14 +32,12 @@ const AuthInfo = () => {
       ) : null}
       {authUser ? (
         <>
-          <Divider micro size="m" hidden />
           <Paragraph size="s" style={{ textAlign: 'center' }}>
             {t('rootPage.topBar.loggedInAs') + ' ' + authUser.username}
           </Paragraph>
         </>
       ) : null}
-    </div>
+      <Divider hidden size="m" />
+    </>
   )
 }
-
-export default AuthInfo

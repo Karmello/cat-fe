@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { formatDate } from 'date-fns'
 import ReCAPTCHA from 'react-google-recaptcha'
 
 import {
@@ -11,6 +12,7 @@ import {
   FormField,
   MessageBox,
   Paragraph,
+  useSnackBar,
 } from '@karmello/ui-bb'
 
 import {
@@ -21,31 +23,25 @@ import {
   PASSWORD_MIN_LENGTH,
   USERNAME_MAX_LENGTH,
   USERNAME_MIN_LENGTH,
-  ValidationErrorCode,
 } from 'cat-shared/utils'
 
 import { DEFAULT_THEME, FormName } from 'client/utils'
 import { useEnvContext, useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { useGetCountries, useRegisterUser } from 'client/api'
-
-import {
-  getLocalLastUserConfig,
-  parseApiErrors,
-  startUserSocket,
-  displayFormValidationError,
-} from 'client/services'
+import { getLocalLastUserConfig, startUserSocket } from 'client/services'
 
 import styles from './register-form.module.scss'
 
 const RegisterForm = () => {
   const { t, i18n } = useTranslation('cat')
 
-  const [apiErrors, setApiErrors] = useState(null)
+  const [apiErrors, setApiErrors] = useState<Record<string, string>>(null)
   const [recaptchaSelected, setRecaptchaSelected] = useState<boolean>(false)
 
   const { setAuthUser } = useAppContext()
   const { recaptchaSiteKey } = useEnvContext()
   const { navigateTo } = usePage()
+  const { displayError } = useSnackBar()
 
   const {
     setBrowseQuestionsPageState,
@@ -55,15 +51,16 @@ const RegisterForm = () => {
     setRandomizerCategory,
   } = usePageStateContext()
 
-  const { data: countries, isLoading: isLoadingCountries } = useGetCountries({
-    // onError: err => {
-    //   if (err?.msg) {
-    //     setError('country', {
-    //       message: t(`apiMsgs.${err.msg.code}`),
-    //     })
-    //     displaySnackBar(err.msg)
-    //   }
-    // },
+  const {
+    data: countries,
+    isLoading: isLoadingCountries,
+    isError: isGetCountriesError,
+  } = useGetCountries({
+    onError: err => {
+      if (err?.msg) {
+        displayError(t('apiMsgs', { returnObjects: true })[err.msg.code])
+      }
+    },
   })
 
   const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
@@ -83,17 +80,6 @@ const RegisterForm = () => {
         navigateTo({ path: '/profile', query: { _id: data.user._id.toString() } })
       }
     },
-    onError: err => {
-      if (err.valErr) {
-        Object.keys(err.valErr).forEach(fieldName => {
-          displayFormValidationError(
-            fieldName,
-            null,
-            err.valErr[fieldName].message as ValidationErrorCode
-          )
-        })
-      }
-    },
   })
 
   const onLoginClick = () => {
@@ -105,34 +91,18 @@ const RegisterForm = () => {
     setRecaptchaSelected(!recaptchaSelected)
   }
 
-  // const handleSubmit = handleSubmit(
-  //   data => {
-  //     return register({
-  //       ...data,
-  //       dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
-  //     }).catch(err => {
-  //       if (err?.valErr) {
-  //         setApiErrors(parseApiErrors(err.valErr))
-  //       }
-  //     })
-  //   },
-  //   errors => {
-  //     if (errors) {
-  //       Object.keys(errors).forEach(fieldName => {
-  //         displayFormValidationError(fieldName, errors[fieldName].message)
-  //       })
-  //     }
-  //   }
-  // )
-
   const handleSubmit = form => {
     const values = form.getValues()
     return register({
       ...values,
-      dateOfBirth: new Date(values.dateOfBirth).toISOString().split('T')[0],
+      dateOfBirth: formatDate(
+        `${values.dateOfBirth.year}-${values.dateOfBirth.month}-${values.dateOfBirth.day}`,
+        'yyyy-MM-dd'
+      ),
+      sex: values.sex[0],
     }).catch(err => {
-      if (err?.valErr) {
-        setApiErrors(parseApiErrors(err.valErr))
+      if (err?.errors) {
+        setApiErrors(err.errors)
       }
     })
   }
@@ -153,11 +123,12 @@ const RegisterForm = () => {
             password: '',
             dateOfBirth: { year: '', month: '', day: '' },
             country: '',
-            sex: '',
+            sex: [],
           },
         }}
         handleSubmit={handleSubmit}
         loading={isRegistering}
+        externalErrors={apiErrors}
       >
         {({ formContext: { reset }, loading }) => {
           const onClearClick = () => {
@@ -237,7 +208,7 @@ const RegisterForm = () => {
                   validation={{
                     required: true,
                   }}
-                  disabled={isLoadingCountries || loading}
+                  disabled={isLoadingCountries || isGetCountriesError || loading}
                 />
                 <FormField
                   name="sex"
