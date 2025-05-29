@@ -2,23 +2,24 @@ import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
+  Divider,
+  Image,
+  Section,
+  Paragraph,
+  Button,
   IconName,
-  AppParagraph,
-  AppImage,
-  AppButton,
-  ButtonVariant,
-} from 'client/ui-building-blocks'
+  ButtonProps,
+} from '@karmello/ui-bb'
 
 import { getAssetUrl } from 'client/services'
 import { usePage } from 'client/hooks'
-import { Section } from '@karmello/ui-bb'
 
 type Section = {
   icon: IconName
   header: string
   content: {
     text: string
-    button: { variant: ButtonVariant; label: string; href: string; target: string }
+    button: ButtonProps
   }[]
 }
 
@@ -27,58 +28,70 @@ const AboutPage = () => {
 
   const { navigateTo } = usePage()
 
+  const onButtonClick = (button: ButtonProps) => () => {
+    if (button.link) {
+      if (button.link.target) {
+        window.open(button.link.href, button.link.target)
+      } else {
+        navigateTo({ path: button.link.href })
+      }
+    }
+  }
+
   return (
-    <div data-testid="about-page">
-      <Section title="abc">
-        <AppImage
-          src={getAssetUrl('cat-bot-small.jpg')}
-          width="250px"
-          height="250px"
-          rounded
-          centered
-          alt="logo"
-        />
-        <>
-          {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
-            (section: Section, i: number) => {
-              return (
-                <div key={i}>
-                  <Section title={section.header} iconName={section.icon}>
-                    {section.content.map(({ text, button }, i) => (
-                      <>
-                        <AppParagraph
-                          key={i}
-                          text={text}
-                          size="small"
-                          marginBottom="xsmall"
-                        />
-                        {button ? (
-                          <>
-                            <AppButton
-                              variant={button.variant || 'success'}
-                              text={button.label}
-                              onClick={
-                                !button.target
-                                  ? () => {
-                                      navigateTo({ path: button.href })
-                                    }
-                                  : undefined
-                              }
-                              href={button.target ? button.href : undefined}
-                              hrefTarget={button.target}
-                            />
-                          </>
-                        ) : null}
-                      </>
-                    ))}
-                  </Section>
-                </div>
-              )
-            }
-          )}
-        </>
-      </Section>
-      <AppParagraph text="Can Answer That ? © 2025" centered size="small" />
+    <div data-testid="about-page" style={{ maxWidth: '550px', margin: '0 auto' }}>
+      <Image
+        src={getAssetUrl('cat-bot-small.jpg')}
+        width="250px"
+        height="250px"
+        alt="logo"
+        style={{ borderRadius: '50%', margin: '0 auto' }}
+      />
+      <Divider hidden />
+      {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
+        (section: Section, i: number) => {
+          return (
+            <Section
+              key={i}
+              title={section.header}
+              iconName={section.icon}
+              scrollIntoView
+            >
+              {section.content.map(({ text, button }, i) => (
+                <>
+                  {text ? (
+                    <>
+                      <Paragraph key={i} size="s">
+                        {text}
+                      </Paragraph>
+                      <Divider hidden micro size="xl" />
+                    </>
+                  ) : null}
+                  {button ? (
+                    <>
+                      <Button
+                        color={button.color}
+                        size="s"
+                        onClick={onButtonClick(button)}
+                      >
+                        {button.children}
+                      </Button>
+                      {i < section.content.length - 1 ? (
+                        <Divider hidden size="xs" />
+                      ) : null}
+                    </>
+                  ) : null}
+                </>
+              ))}
+            </Section>
+          )
+        }
+      )}
+      <Divider hidden />
+      <Paragraph size="s" style={{ textAlign: 'center' }}>
+        {t('aboutPage.copyright')}
+      </Paragraph>
+      <Divider hidden />
     </div>
   )
 }

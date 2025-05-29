@@ -12,8 +12,10 @@ export default {
           },
           {
             button: {
-              label: 'Home page',
-              href: '/home',
+              children: 'Home page',
+              link: {
+                href: '/home',
+              },
             },
           },
         ],
@@ -25,22 +27,28 @@ export default {
           {
             text: 'You can use RANDOMIZER to quickly navigate through all questions in random order.',
             button: {
-              label: 'Randomizer',
-              href: '/random',
+              children: 'Randomizer',
+              link: {
+                href: '/random',
+              },
             },
           },
           {
             text: 'QUESTION BROWSER is for browsing through the whole database of questions using filters.',
             button: {
-              label: 'Browser',
-              href: '/browse',
+              children: 'Browser',
+              link: {
+                href: '/browse',
+              },
             },
           },
           {
             text: 'Use CREATOR if you want to add your own questions with answers.',
             button: {
-              label: 'Creator',
-              href: '/create',
+              children: 'Creator',
+              link: {
+                href: '/create',
+              },
             },
           },
         ],
@@ -67,19 +75,23 @@ export default {
           {
             text: "My name is Kamil. I'm polish. I've been Software Developer for around 8 years already.",
             button: {
-              variant: 'info',
-              label: 'My LinkedIn profile',
-              href: 'https://www.linkedin.com/in/nogakamil',
-              target: '_new',
+              color: 'info',
+              children: 'My LinkedIn profile',
+              link: {
+                href: 'https://www.linkedin.com/in/nogakamil',
+                target: '_new',
+              },
             },
           },
           {
             text: 'I mainly specially in web development using JavaScript technologies.',
             button: {
-              variant: 'info',
-              label: 'My GitHub profile',
-              href: 'https://github.com/Karmello',
-              target: '_new',
+              color: 'info',
+              children: 'My GitHub profile',
+              link: {
+                href: 'https://github.com/Karmello',
+                target: '_new',
+              },
             },
           },
         ],
@@ -94,5 +106,6 @@ export default {
         ],
       },
     ],
+    copyright: 'Can Answer That ? © 2025',
   },
 }
