@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "/usr/src/cat-fe"
+		},
+		{
+			"path": "src"
+		},
+		{
+			"path": "src/client"
+		}
+	],
+	"settings": {}
+}
