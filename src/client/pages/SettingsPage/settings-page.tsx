@@ -7,12 +7,12 @@ import { AccountStatus } from 'cat-shared/utils'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext, usePageStateContext } from 'client/hooks'
 
-import AppSettingsForm from './AppSettingsForm/app-settings-form'
-import UpdateUserDetailsForm from './UpdateUserDetailsForm/update-user-details-form'
-import DeactivateAccounForm from './DeactivateAccountForm/deactivate-account-form'
+import { AppSettingsForm } from './AppSettingsForm'
+import { UpdateUserDetailsForm } from './UpdateUserDetailsForm'
 import UpdatePasswordForm from './UpdatePasswordForm/update-password-form'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 import Payment from './Payment/payment'
+import DeactivateAccounForm from './DeactivateAccountForm/deactivate-account-form'
 
 const SettingsPage = () => {
   const { t } = useTranslation('cat')
@@ -46,23 +46,28 @@ const SettingsPage = () => {
     if (!authUser) return []
     return [
       {
+        key: 1,
         label: t('settingsPage.tabs.appSettings'),
         onClick: onTabSwitch(1),
       },
       {
+        key: 2,
         label: t('settingsPage.tabs.personalDetails'),
         onClick: onTabSwitch(2),
       },
       {
+        key: 3,
         label: t('settingsPage.tabs.password'),
         onClick: onTabSwitch(3),
       },
       {
+        key: 4,
         label: t('settingsPage.tabs.profilePicture'),
         onClick: onTabSwitch(4),
         disabled: !accountConfirmed,
       },
       {
+        key: 5,
         label: t('settingsPage.tabs.payment'),
         onClick: onTabSwitch(5),
         disabled:
@@ -70,29 +75,30 @@ const SettingsPage = () => {
         hide: true,
       },
       {
+        key: 6,
         label: t('settingsPage.tabs.deactivation'),
         onClick: onTabSwitch(6),
       },
-    ] as {
-      label: string
-      onClick: () => boolean
-      disabled?: boolean
-      hide?: boolean
-    }[]
+    ]
   }, [accountConfirmed, authUser, onTabSwitch, t])
 
   if (!authUser) return null
 
   return (
-    <Section title={t('settingsPage.header')} iconName="SETTING" scrollIntoView>
+    <Section
+      title={t('settingsPage.header')}
+      iconName="SETTING"
+      scrollIntoView
+      style={{ maxWidth: '700px', margin: '0 auto' }}
+    >
       <HorizontalContainer>
         {menuItems
           .filter(item => !item.hide)
-          .map((item, i) => {
+          .map(item => {
             return (
               <Button
-                key={i}
-                selected={i + 1 === tabNo}
+                key={item.key}
+                selected={item.key === tabNo}
                 disabled={item.disabled}
                 onClick={item.onClick}
               >

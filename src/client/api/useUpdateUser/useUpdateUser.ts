@@ -1,19 +1,15 @@
 import { useMutation } from '@tanstack/react-query'
-import { Error } from 'mongoose'
 
-import { ApiUrlPath, X_AUTH_TOKEN, IUser, AppMsg } from 'cat-shared/utils'
+import { ApiUrlPath, X_AUTH_TOKEN, IUser } from 'cat-shared/utils'
 import { fetch, getAbortController, getLocalAuthUser } from 'client/services'
 import { UpdateUserDetailsFormValues } from 'client/utils'
 
 type TData = {
   user: IUser
-  msg: AppMsg
+  success: string
 }
 
-type TError = {
-  msg: AppMsg
-  valErr: { [field: string]: Error.ValidatorError }
-}
+type TError = { error: string } | { errors: Record<string, string> }
 
 type TVariables = UpdateUserDetailsFormValues
 

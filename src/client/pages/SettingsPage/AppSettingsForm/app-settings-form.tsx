@@ -7,7 +7,7 @@ import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
-const AppSettingsForm = () => {
+export const AppSettingsForm = () => {
   const { t, i18n } = useTranslation('cat')
   const { authUser } = useAppContext()
 
@@ -110,5 +110,3 @@ const AppSettingsForm = () => {
     </Form>
   )
 }
-
-export default AppSettingsForm

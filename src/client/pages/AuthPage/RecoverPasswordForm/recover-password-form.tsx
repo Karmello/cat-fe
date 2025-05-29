@@ -118,11 +118,13 @@ const RecoverPasswordForm = () => {
                   width: '100%',
                   placeholder: `${PASSWORD_MIN_LENGTH} - ${PASSWORD_MAX_LENGTH}`,
                   maxLength: PASSWORD_MAX_LENGTH,
+                  type: 'password',
                 }}
                 validation={
                   !isNewPasswordFieldDisabled
                     ? {
                         required: true,
+                        type: 'password',
                         minLength: PASSWORD_MIN_LENGTH,
                         maxLength: PASSWORD_MAX_LENGTH,
                       }

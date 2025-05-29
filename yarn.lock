@@ -1372,10 +1372,10 @@
   resolved "https://registry.yarnpkg.com/@juggle/resize-observer/-/resize-observer-3.4.0.tgz#08d6c5e20cf7e4cc02fd181c4b0c225cd31dbb60"
   integrity sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==
 
-"@karmello/ui-bb@^1.0.5":
-  version "1.0.5"
-  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.5/127a1b7c8351ddaa9dfe1cc9dc97e6a62de14edc#127a1b7c8351ddaa9dfe1cc9dc97e6a62de14edc"
-  integrity sha512-9KLLT6U6UGZlrFCIeEn2YvzUDfDmKNGwYqV2s5HWXN7uGbiygowdfwE7BLnIuBNMvjEcHh6/DPl52AKSHKndHA==
+"@karmello/ui-bb@^1.0.6":
+  version "1.0.6"
+  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.6/8a168c01ae0c705f7f2dcfa62c36e4006c5f073c#8a168c01ae0c705f7f2dcfa62c36e4006c5f073c"
+  integrity sha512-ZeR6fxVWYzBUd0r+MkOjoKf0+YHWWlruUp78XEBCOkc1uH9sRtVWLzh2wAis0y0Kk9zktZvIjYqzR0O7fa2niA==
   dependencies:
     classnames "^2.5.1"
     date-fns "^3.6.0"

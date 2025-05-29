@@ -1,14 +1,17 @@
 {
-	"folders": [
-		{
-			"path": "/usr/src/cat-fe"
-		},
-		{
-			"path": "src"
-		},
-		{
-			"path": "src/client"
-		}
-	],
-	"settings": {}
+  "folders": [
+    {
+      "path": "/usr/src/cat-fe",
+    },
+    {
+      "path": "src",
+    },
+    {
+      "path": "src/client",
+    },
+    {
+      "path": "src/client/pages",
+    },
+  ],
+  "settings": {},
 }

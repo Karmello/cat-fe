@@ -4,12 +4,12 @@ export default {
   [Lang.EN]: {
     header: 'Settings',
     tabs: {
-      appSettings: 'App',
+      appSettings: 'Application',
       personalDetails: 'User details',
-      profilePicture: 'Avatar',
+      profilePicture: 'Profile picture',
       password: 'Password',
       payment: 'Payment info',
-      deactivation: 'Deactivation',
+      deactivation: 'Account deactivation',
     },
     appSettings: {
       fields: {

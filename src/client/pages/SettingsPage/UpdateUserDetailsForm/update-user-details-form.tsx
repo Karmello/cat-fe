@@ -1,30 +1,30 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-
-import {
-  AppMsgCode,
-  EMAIL_MAX_LENGTH,
-  Sex,
-  USERNAME_MAX_LENGTH,
-  USERNAME_MIN_LENGTH,
-} from 'cat-shared/utils'
+import { formatDate } from 'date-fns'
 
 import {
   Form,
   FormFields,
   FormField,
   Button,
-  Divider,
   FlexContainer,
+  useSnackBar,
 } from '@karmello/ui-bb'
-import { UpdateUserDetailsFormValues } from 'client/utils'
-import { displaySnackBar, parseApiErrors } from 'client/services'
+
+import {
+  EMAIL_MAX_LENGTH,
+  Sex,
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+} from 'cat-shared/utils'
+
 import { useGetCountries, useUpdateUser } from 'client/api'
 import { useAppContext } from 'client/hooks'
 
-const UpdateUserDetailsForm = () => {
+export const UpdateUserDetailsForm = () => {
   const { t, i18n } = useTranslation('cat')
   const { authUser, setAuthUser } = useAppContext()
+  const { displaySuccess, displayError } = useSnackBar()
 
   const { email, username, dateOfBirth, country, sex } = authUser
 
@@ -44,27 +44,43 @@ const UpdateUserDetailsForm = () => {
   const { mutateAsync: updateUser, isLoading: isUpdatingUser } = useUpdateUser({
     onSuccess: data => {
       setAuthUser(data.user)
-
-      if (data?.msg?.code === AppMsgCode.UserDetailsUpdated) {
-        displaySnackBar(data.msg)
-      }
-
-      const { email, username, dateOfBirth, country, sex } = data.user
-      // reset({ email, username, dateOfBirth, country, sex })
+      displaySuccess(data.success)
     },
     onError: err => {
-      if (err?.valErr) {
-        setApiErrors(parseApiErrors(err.valErr, t))
+      if ('errors' in err) {
+        setApiErrors(err.errors)
+      } else if ('error' in err) {
+        displayError(err.error)
       }
     },
   })
 
   const handleSubmit = form => {
-    const data = form.getValues()
+    const values = form.getValues()
     updateUser({
-      ...data,
-      dateOfBirth: new Date(data.dateOfBirth).toISOString().split('T')[0],
-    }).catch(() => null)
+      ...values,
+      dateOfBirth: formatDate(
+        `${values.dateOfBirth.year}-${values.dateOfBirth.month}-${values.dateOfBirth.day}`,
+        'yyyy-MM-dd'
+      ),
+      sex: values.sex[0],
+    })
+      .then(data => {
+        const { email, username, dateOfBirth, country, sex } = data.user
+        const dobDate = new Date(dateOfBirth)
+        form.reset({
+          email,
+          username,
+          dateOfBirth: {
+            year: dobDate.getFullYear().toString(),
+            month: dobDate.getMonth().toString(),
+            day: dobDate.getDate().toString(),
+          },
+          country,
+          sex: [sex],
+        })
+      })
+      .catch(() => null)
   }
 
   const dobDate = new Date(dateOfBirth)
@@ -81,12 +97,13 @@ const UpdateUserDetailsForm = () => {
             day: dobDate.getDate().toString(),
           },
           country,
-          sex,
+          sex: [sex],
         },
       }}
       handleSubmit={handleSubmit}
       loading={isUpdatingUser}
-      style={{ maxWidth: '500px', margin: '0 auto' }}
+      externalErrors={apiErrors}
+      style={{ maxWidth: '450px', margin: '0 auto' }}
     >
       {({
         formContext: {
@@ -181,5 +198,3 @@ const UpdateUserDetailsForm = () => {
     </Form>
   )
 }
-
-export default UpdateUserDetailsForm
