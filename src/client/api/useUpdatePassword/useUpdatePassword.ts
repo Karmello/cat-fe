@@ -9,13 +9,10 @@ type TData = {
   data: {
     user: IUser
   }
-  msg: AppMsg
+  success: string
 }
 
-type TError = {
-  msg: AppMsg
-  valErr: Record<string, Error.ValidatorError>
-}
+type TError = { error: string } | { errors: Record<string, string> }
 
 type TVariables = UpdatePasswordFormValues
 

@@ -88,14 +88,14 @@ const RecoverPasswordForm = () => {
       loading={isGettingRecoveryLink || isRecoveringPassword}
       externalErrors={apiErrors}
     >
-      {({ formContext: { reset }, loading }) => {
-        const onClearClick = () => {
-          reset()
-          setApiErrors(null)
-        }
-
+      {({ formContext: { resetField }, loading }) => {
         const isNewPasswordFieldDisabled =
           loading || !recoverPassToken || !getRecoveryLinkSuccess
+
+        const onClearClick = () => {
+          isNewPasswordFieldDisabled ? resetField('email') : resetField('newPassword')
+          setApiErrors(null)
+        }
 
         return (
           <>
@@ -149,7 +149,6 @@ const RecoverPasswordForm = () => {
                 simple
                 onClick={onClearClick}
                 disabled={loading || (!recoverPassToken && getRecoveryLinkSuccess)}
-                type="reset"
               >
                 {t('common.buttons.clear')}
               </Button>

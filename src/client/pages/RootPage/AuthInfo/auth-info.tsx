@@ -24,7 +24,7 @@ export const AuthInfo = () => {
       {!authUser && (pathname !== '/auth' || authForm !== FormName.RegistrationForm) ? (
         <>
           <FlexContainer style={{ justifyContent: 'center' }}>
-            <Button color="transparent" onClick={onRegisterBtnClick}>
+            <Button color="transparent" size="s" onClick={onRegisterBtnClick}>
               {t('rootPage.topBar.dontHaveAnAccount')}
             </Button>
           </FlexContainer>

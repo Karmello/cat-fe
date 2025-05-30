@@ -9,7 +9,7 @@ import { useAppContext, usePageStateContext } from 'client/hooks'
 
 import { AppSettingsForm } from './AppSettingsForm'
 import { UpdateUserDetailsForm } from './UpdateUserDetailsForm'
-import UpdatePasswordForm from './UpdatePasswordForm/update-password-form'
+import { UpdatePasswordForm } from './UpdatePasswordForm'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 import Payment from './Payment/payment'
 import DeactivateAccounForm from './DeactivateAccountForm/deactivate-account-form'
