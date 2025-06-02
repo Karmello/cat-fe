@@ -1,4 +1,3 @@
-export { default as useAuthenticateUser } from './useAuthenticateUser/useAuthenticateUser'
 export { default as useCreateAnswer } from './useCreateAnswer/useCreateAnswer'
 export { default as useCreateQuestion } from './useCreateQuestion/useCreateQuestion'
 export { default as useCreateReport } from './useCreateReport/useCreateReport'

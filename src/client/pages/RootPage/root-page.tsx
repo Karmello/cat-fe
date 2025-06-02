@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
 import { Loader, useSnackBar } from '@karmello/ui-bb'
-import { Filter } from 'cat-shared/utils'
+import { useAuthenticateUser } from '@karmello/wa-bb'
+import { ApiUrlPath, Filter, IUser, X_AUTH_TOKEN } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS, PAGES_CONFIG } from 'client/utils'
-import { useAuthenticateUser } from 'client/api'
 import { DataManager } from 'client/data-manager'
 
 import {
@@ -35,6 +35,7 @@ import {
   startUserSocket,
   stopQuestionSocket,
   killRecoverEmailSocket,
+  setLocalAuthUser,
 } from 'client/services'
 
 import { TopBar } from './TopBar'
@@ -59,27 +60,30 @@ const RootPage = () => {
   const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
 
   const { mutateAsync: authenticate } = useAuthenticateUser({
-    authType: 'TOKEN',
-    onSuccess: data => {
+    url: `/api/${ApiUrlPath.AuthenticateUser}`,
+    onSuccess: ({ body, token }) => {
+      const { user } = body as { user: IUser }
+
       const lastUserConfig = getLocalLastUserConfig()
       const html = document.querySelector('html')
       html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
       i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
 
-      if (data.user.config.confirmed) {
+      if (user.config.confirmed) {
         setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.Answered }))
       }
 
-      setAuthUser(data.user)
+      setAuthUser(user)
+      setLocalAuthUser({ id: user._id.toString(), token })
 
       if (['/', '/auth'].includes(pathname) || !PATHS.includes(pathname)) {
         navigateTo({ path: '/home' })
       }
     },
-    onError: err => {
+    onError: (err: object) => {
       navigateTo({ path: '/auth' })
-      if (err) {
-        displayError(err.error)
+      if (err && 'error' in err) {
+        displayError(err.error as string)
       }
     },
   })
@@ -105,17 +109,15 @@ const RootPage = () => {
         }, MIN_REQ_TIME_MS)
       }
     } else {
-      authenticate({
-        token,
-      }).then(
-        data => {
-          startUserSocket(data.user._id.toString())
+      authenticate({ token: { name: X_AUTH_TOKEN, value: token } })
+        .then(({ body, token }) => {
+          const { user } = body as { user: IUser }
+          startUserSocket(user._id.toString())
           setIsAppLoading(false)
-        },
-        () => {
+        })
+        .catch(() => {
           setIsAppLoading(false)
-        }
-      )
+        })
     }
   }, [])
 

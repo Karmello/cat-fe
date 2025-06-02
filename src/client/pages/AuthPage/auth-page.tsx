@@ -6,7 +6,7 @@ import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePageStateContext } from 'client/hooks'
 
-import LoginForm from './LoginForm/login-form'
+import { LoginForm } from './LoginForm'
 import RegisterForm from './RegisterForm/register-form'
 import RecoverPasswordForm from './RecoverPasswordForm/recover-password-form'
 

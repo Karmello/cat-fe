@@ -1372,10 +1372,10 @@
   resolved "https://registry.yarnpkg.com/@juggle/resize-observer/-/resize-observer-3.4.0.tgz#08d6c5e20cf7e4cc02fd181c4b0c225cd31dbb60"
   integrity sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==
 
-"@karmello/ui-bb@^1.0.6":
-  version "1.0.6"
-  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.6/8a168c01ae0c705f7f2dcfa62c36e4006c5f073c#8a168c01ae0c705f7f2dcfa62c36e4006c5f073c"
-  integrity sha512-ZeR6fxVWYzBUd0r+MkOjoKf0+YHWWlruUp78XEBCOkc1uH9sRtVWLzh2wAis0y0Kk9zktZvIjYqzR0O7fa2niA==
+"@karmello/ui-bb@^1.0.11":
+  version "1.0.11"
+  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.11/66c56f3dca39133259381d8f274b7a0ceaa94761#66c56f3dca39133259381d8f274b7a0ceaa94761"
+  integrity sha512-x0Y3Qa9h87oBxH3y7P2XEptXO/1rOS/F0NARkvOkjRvCnqbuiLSSj0p0ESL6Mo0skgokk9O7zJKLiiOI7Pe8WA==
   dependencies:
     classnames "^2.5.1"
     date-fns "^3.6.0"
@@ -1393,6 +1393,27 @@
     react-toastify "^9.1.3"
     semantic-ui-css "^2.5.0"
     semantic-ui-react "^2.1.5"
+
+"@karmello/wa-bb@^1.0.10":
+  version "1.0.10"
+  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.10/d16b4193ad670bd0a7d5289cc8ba5dda83427744#d16b4193ad670bd0a7d5289cc8ba5dda83427744"
+  integrity sha512-iQh0U4tXi4AN9AKq8AWdX83iMRENtFRzE0ttPC+ugcQcEfWTdA2drNwXK8filnmJEaUl+J75hAlybu3p62glQA==
+  dependencies:
+    "@karmello/ui-bb" "^1.0.11"
+    "@tanstack/react-query" "^5.79.0"
+    "@tanstack/react-query-devtools" "^5.79.0"
+    body-parser "^2.2.0"
+    classnames "^2.5.1"
+    date-fns "^3.6.0"
+    express "^5.1.0"
+    history "^5.3.0"
+    i18next "^25.0.1"
+    jest "^29.7.0"
+    lodash "^4.17.21"
+    react "18"
+    react-dom "18"
+    react-i18next "^15.4.1"
+    react-router-dom "^6.30.0"
 
 "@leichtgewicht/ip-codec@^2.0.1":
   version "2.0.5"
@@ -1583,6 +1604,16 @@
   resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-4.36.1.tgz#79f8c1a539d47c83104210be2388813a7af2e524"
   integrity sha512-DJSilV5+ytBP1FbFcEJovv4rnnm/CokuVvrBEtW/Va9DvuJ3HksbXUJEpI0aV1KtuL4ZoO9AVE6PyNLzF7tLeA==
 
+"@tanstack/query-core@5.79.0":
+  version "5.79.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-5.79.0.tgz#947e13c409555a8ca0a17abdf3dff9eb77af45e6"
+  integrity sha512-s+epTqqLM0/TbJzMAK7OEhZIzh63P9sWz5HEFc5XHL4FvKQXQkcjI8F3nee+H/xVVn7mrP610nVXwOytTSYd0w==
+
+"@tanstack/query-devtools@5.76.0":
+  version "5.76.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-devtools/-/query-devtools-5.76.0.tgz#ba43754ed8d23a265ed72f17de618fa9f9c7649d"
+  integrity sha512-1p92nqOBPYVqVDU0Ua5nzHenC6EGZNrLnB2OZphYw8CNA1exuvI97FVgIKON7Uug3uQqvH/QY8suUKpQo8qHNQ==
+
 "@tanstack/react-query-devtools@^4.29.7":
   version "4.36.1"
   resolved "https://registry.yarnpkg.com/@tanstack/react-query-devtools/-/react-query-devtools-4.36.1.tgz#7e63601135902a993ca9af73507b125233b1554e"
@@ -1592,6 +1623,13 @@
     superjson "^1.10.0"
     use-sync-external-store "^1.2.0"
 
+"@tanstack/react-query-devtools@^5.79.0":
+  version "5.79.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query-devtools/-/react-query-devtools-5.79.0.tgz#cac922af75d2d9624c3923f548fe48b55b7f9034"
+  integrity sha512-YVRWxjxsWycWChjKxvaIAPdNC5LX0zpiHoNyTB8teDZpQstM1b7mCuAp3x60cjX1MhLoO3vbaeY29EKst4D4ug==
+  dependencies:
+    "@tanstack/query-devtools" "5.76.0"
+
 "@tanstack/react-query@^4.29.7":
   version "4.36.1"
   resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-4.36.1.tgz#acb589fab4085060e2e78013164868c9c785e5d2"
@@ -1599,6 +1637,13 @@
   dependencies:
     "@tanstack/query-core" "4.36.1"
     use-sync-external-store "^1.2.0"
+
+"@tanstack/react-query@^5.79.0":
+  version "5.79.0"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-5.79.0.tgz#91a41d92dcd92b2cd544bafdcc2c2bd7d06396c6"
+  integrity sha512-DjC4JIYZnYzxaTzbg3osOU63VNLP67dOrWet2cZvXgmgwAXNxfS52AMq86M5++ILuzW+BqTUEVMTjhrZ7/XBuA==
+  dependencies:
+    "@tanstack/query-core" "5.79.0"
 
 "@testing-library/dom@^10.0.0":
   version "10.4.0"
