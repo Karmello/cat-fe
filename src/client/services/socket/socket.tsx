@@ -4,7 +4,6 @@ import { QueryClient } from '@tanstack/react-query'
 import { ApiUrlPath, IQuestion, SocketEvent } from 'cat-shared/utils'
 import { removeLocalAuthUser } from 'client/services'
 
-let recoverEmailSocket: Socket
 let userSocket: Socket
 let questionSocket: Socket
 
@@ -51,23 +50,6 @@ const resetQuestionEventListeners = (queryClient: QueryClient, questionId: strin
   })
 }
 
-export const startRecoverEmailSocket = async (
-  email: string,
-  setRecoverPassToken: (token: string) => void
-) => {
-  recoverEmailSocket = io(window.location.origin, {
-    path: process.env.API_PATH + '/socket.io/email',
-  })
-
-  recoverEmailSocket.on('connect', () => {
-    recoverEmailSocket.emit('room', 'email:' + email)
-  })
-
-  recoverEmailSocket.on(SocketEvent.EnablePasswordRecoveryField, data => {
-    setRecoverPassToken(data.token)
-  })
-}
-
 export const startUserSocket = async (userId: string) => {
   userSocket = io(window.location.origin, {
     path: process.env.API_PATH + '/socket.io/users',
@@ -104,10 +86,6 @@ export const startQuestionSocket = async (
 
 export const stopQuestionSocket = () => {
   questionSocket?.removeAllListeners()
-}
-
-export const killRecoverEmailSocket = () => {
-  recoverEmailSocket?.disconnect()
 }
 
 export const killUserSocket = () => {

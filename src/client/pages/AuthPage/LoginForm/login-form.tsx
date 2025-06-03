@@ -4,20 +4,12 @@ import { useSnackBar } from '@karmello/ui-bb'
 import { LoginForm as WABBLoginForm } from '@karmello/wa-bb'
 
 import {
-  ApiUrlPath,
-  Filter,
-  IUser,
-  PASSWORD_MAX_LENGTH,
-  USERNAME_MAX_LENGTH,
-  X_AUTH_TOKEN,
-} from 'cat-shared/utils'
-
-import {
   getLocalLastUserConfig,
   setLocalAuthUser,
   startUserSocket,
 } from 'client/services'
 
+import { ApiUrlPath, Filter, IUser, X_AUTH_TOKEN } from 'cat-shared/utils'
 import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { DEFAULT_LANG, DEFAULT_THEME, FormName } from 'client/utils'
 
@@ -41,8 +33,6 @@ export const LoginForm = () => {
     <WABBLoginForm
       url={`/api${ApiUrlPath.AuthenticateUser}`}
       token={{ name: X_AUTH_TOKEN }}
-      usernameMaxLength={USERNAME_MAX_LENGTH}
-      passwordMaxLength={PASSWORD_MAX_LENGTH}
       handleForgotPassBtnClick={() => {
         setAuthForm(FormName.RecoverPasswordForm)
         window.scrollTo(0, 0)

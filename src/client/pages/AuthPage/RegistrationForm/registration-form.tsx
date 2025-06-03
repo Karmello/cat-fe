@@ -30,9 +30,9 @@ import { useEnvContext, useAppContext, usePageStateContext, usePage } from 'clie
 import { useGetCountries, useRegisterUser } from 'client/api'
 import { getLocalLastUserConfig, startUserSocket } from 'client/services'
 
-import styles from './register-form.module.scss'
+import styles from './registration-form.module.scss'
 
-const RegisterForm = () => {
+export const RegistrationForm = () => {
   const { t, i18n } = useTranslation('cat')
 
   const [apiErrors, setApiErrors] = useState<Record<string, string>>(null)
@@ -265,5 +265,3 @@ const RegisterForm = () => {
     </>
   )
 }
-
-export default RegisterForm

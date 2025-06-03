@@ -34,7 +34,6 @@ import {
   getLocalLastUserConfig,
   startUserSocket,
   stopQuestionSocket,
-  killRecoverEmailSocket,
   setLocalAuthUser,
 } from 'client/services'
 
@@ -120,12 +119,6 @@ const RootPage = () => {
         })
     }
   }, [])
-
-  useEffect(() => {
-    if (!recoverPassToken) {
-      killRecoverEmailSocket()
-    }
-  }, [recoverPassToken])
 
   useEffect(() => {
     if (!['/home', '/browse', '/question'].includes(pathname) || !showQuestionModal) {

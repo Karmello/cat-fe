@@ -1,15 +1,23 @@
 {
   "folders": [
     {
-      "path": "/usr/src/cat-fe",
+      "name": "cat-fe",
+      "path": ".",
     },
     {
+      "name": "src",
       "path": "src",
     },
     {
+      "name": "client",
       "path": "src/client",
     },
     {
+      "name": "api",
+      "path": "src/client/api",
+    },
+    {
+      "name": "pages",
       "path": "src/client/pages",
     },
   ],

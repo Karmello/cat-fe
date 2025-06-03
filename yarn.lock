@@ -1394,10 +1394,10 @@
     semantic-ui-css "^2.5.0"
     semantic-ui-react "^2.1.5"
 
-"@karmello/wa-bb@^1.0.10":
-  version "1.0.10"
-  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.10/d16b4193ad670bd0a7d5289cc8ba5dda83427744#d16b4193ad670bd0a7d5289cc8ba5dda83427744"
-  integrity sha512-iQh0U4tXi4AN9AKq8AWdX83iMRENtFRzE0ttPC+ugcQcEfWTdA2drNwXK8filnmJEaUl+J75hAlybu3p62glQA==
+"@karmello/wa-bb@^1.0.14":
+  version "1.0.14"
+  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.14/d919b99a8979b8416863d47b08159536a0c96cd5#d919b99a8979b8416863d47b08159536a0c96cd5"
+  integrity sha512-TVlw+h4Dinm1d7aXBI5ihaFz3AHLnGYCI13r6hXXySp1RTJZM1IrgExn+6OwCNNOplefSZXpu5hSWJtIq/ACQA==
   dependencies:
     "@karmello/ui-bb" "^1.0.11"
     "@tanstack/react-query" "^5.79.0"
@@ -1414,6 +1414,7 @@
     react-dom "18"
     react-i18next "^15.4.1"
     react-router-dom "^6.30.0"
+    socket.io-client "^4.8.1"
 
 "@leichtgewicht/ip-codec@^2.0.1":
   version "2.0.5"
