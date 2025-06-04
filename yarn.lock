@@ -1394,14 +1394,13 @@
     semantic-ui-css "^2.5.0"
     semantic-ui-react "^2.1.5"
 
-"@karmello/wa-bb@^1.0.14":
-  version "1.0.14"
-  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.14/d919b99a8979b8416863d47b08159536a0c96cd5#d919b99a8979b8416863d47b08159536a0c96cd5"
-  integrity sha512-TVlw+h4Dinm1d7aXBI5ihaFz3AHLnGYCI13r6hXXySp1RTJZM1IrgExn+6OwCNNOplefSZXpu5hSWJtIq/ACQA==
+"@karmello/wa-bb@^1.0.18":
+  version "1.0.18"
+  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.18/ce35e9788c1211256f2751e39e08bbce1b388b8a#ce35e9788c1211256f2751e39e08bbce1b388b8a"
+  integrity sha512-E1gVIZGstI4el555oESOUgVNtV8tBzVwceQbuDntmPlI7nVkQ701N4VNj6f6rZosljHmmKQz2hL6h/nA26NAGQ==
   dependencies:
     "@karmello/ui-bb" "^1.0.11"
-    "@tanstack/react-query" "^5.79.0"
-    "@tanstack/react-query-devtools" "^5.79.0"
+    "@tanstack/react-query" "^5.80.3"
     body-parser "^2.2.0"
     classnames "^2.5.1"
     date-fns "^3.6.0"
@@ -1605,15 +1604,10 @@
   resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-4.36.1.tgz#79f8c1a539d47c83104210be2388813a7af2e524"
   integrity sha512-DJSilV5+ytBP1FbFcEJovv4rnnm/CokuVvrBEtW/Va9DvuJ3HksbXUJEpI0aV1KtuL4ZoO9AVE6PyNLzF7tLeA==
 
-"@tanstack/query-core@5.79.0":
-  version "5.79.0"
-  resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-5.79.0.tgz#947e13c409555a8ca0a17abdf3dff9eb77af45e6"
-  integrity sha512-s+epTqqLM0/TbJzMAK7OEhZIzh63P9sWz5HEFc5XHL4FvKQXQkcjI8F3nee+H/xVVn7mrP610nVXwOytTSYd0w==
-
-"@tanstack/query-devtools@5.76.0":
-  version "5.76.0"
-  resolved "https://registry.yarnpkg.com/@tanstack/query-devtools/-/query-devtools-5.76.0.tgz#ba43754ed8d23a265ed72f17de618fa9f9c7649d"
-  integrity sha512-1p92nqOBPYVqVDU0Ua5nzHenC6EGZNrLnB2OZphYw8CNA1exuvI97FVgIKON7Uug3uQqvH/QY8suUKpQo8qHNQ==
+"@tanstack/query-core@5.80.2":
+  version "5.80.2"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-5.80.2.tgz#1e0e2a35ff2a5f5a613706fbc6fafa395f1ec909"
+  integrity sha512-g2Es97uwFk7omkWiH9JmtLWSA8lTUFVseIyzqbjqJEEx7qN+Hg6jbBdDvelqtakamppaJtGORQ64hEJ5S6ojSg==
 
 "@tanstack/react-query-devtools@^4.29.7":
   version "4.36.1"
@@ -1624,13 +1618,6 @@
     superjson "^1.10.0"
     use-sync-external-store "^1.2.0"
 
-"@tanstack/react-query-devtools@^5.79.0":
-  version "5.79.0"
-  resolved "https://registry.yarnpkg.com/@tanstack/react-query-devtools/-/react-query-devtools-5.79.0.tgz#cac922af75d2d9624c3923f548fe48b55b7f9034"
-  integrity sha512-YVRWxjxsWycWChjKxvaIAPdNC5LX0zpiHoNyTB8teDZpQstM1b7mCuAp3x60cjX1MhLoO3vbaeY29EKst4D4ug==
-  dependencies:
-    "@tanstack/query-devtools" "5.76.0"
-
 "@tanstack/react-query@^4.29.7":
   version "4.36.1"
   resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-4.36.1.tgz#acb589fab4085060e2e78013164868c9c785e5d2"
@@ -1639,12 +1626,12 @@
     "@tanstack/query-core" "4.36.1"
     use-sync-external-store "^1.2.0"
 
-"@tanstack/react-query@^5.79.0":
-  version "5.79.0"
-  resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-5.79.0.tgz#91a41d92dcd92b2cd544bafdcc2c2bd7d06396c6"
-  integrity sha512-DjC4JIYZnYzxaTzbg3osOU63VNLP67dOrWet2cZvXgmgwAXNxfS52AMq86M5++ILuzW+BqTUEVMTjhrZ7/XBuA==
+"@tanstack/react-query@^5.80.3":
+  version "5.80.3"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-5.80.3.tgz#5637e3e7a45c4d42d347b4bcff2716bd8795eae1"
+  integrity sha512-psqr/QRzYfqJvgD8F2teMO6mL4hN4gzkOra9BlPplNhwByviZIhHUrWTXQEMmUdPWHNkGjA1SP6xG2+brhmIoQ==
   dependencies:
-    "@tanstack/query-core" "5.79.0"
+    "@tanstack/query-core" "5.80.2"
 
 "@testing-library/dom@^10.0.0":
   version "10.4.0"

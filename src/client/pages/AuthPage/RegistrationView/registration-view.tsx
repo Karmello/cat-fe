@@ -32,7 +32,7 @@ import { getLocalLastUserConfig, startUserSocket } from 'client/services'
 
 import styles from './registration-form.module.scss'
 
-export const RegistrationForm = () => {
+export const RegistrationView = () => {
   const { t, i18n } = useTranslation('cat')
 
   const [apiErrors, setApiErrors] = useState<Record<string, string>>(null)

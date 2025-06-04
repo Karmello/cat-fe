@@ -6,9 +6,9 @@ import { FormName } from 'client/utils'
 import { getAssetUrl } from 'client/services'
 import { usePageStateContext } from 'client/hooks'
 
-import { LoginForm } from './LoginForm'
-import { RegistrationForm } from './RegistrationForm'
-import { RecoveryForm } from './RecoveryForm'
+import { LoginView } from './LoginView'
+import { RegistrationView } from './RegistrationView'
+import { RecoveryView } from './RecoveryView'
 
 const AuthPage = () => {
   const { t } = useTranslation('cat')
@@ -48,9 +48,9 @@ const AuthPage = () => {
         style={{ borderRadius: '50%', margin: '0 auto' }}
       />
       <Divider hidden size="l" />
-      {authForm == FormName.AuthenticationForm && <LoginForm />}
-      {authForm === FormName.RegistrationForm && <RegistrationForm />}
-      {authForm === FormName.RecoverPasswordForm && <RecoveryForm />}
+      {authForm == FormName.AuthenticationForm && <LoginView />}
+      {authForm === FormName.RegistrationForm && <RegistrationView />}
+      {authForm === FormName.RecoverPasswordForm && <RecoveryView />}
     </Section>
   )
 }

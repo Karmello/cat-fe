@@ -3,7 +3,6 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 
 import { SnackBar } from '@karmello/ui-bb'
-import { WABBProvider } from '@karmello/wa-bb'
 import { AppMsgCode, Filter } from 'cat-shared/utils'
 import { RootPage } from 'client/pages'
 import { getLocalAuthUser, removeLocalAuthUser } from 'client/services'
@@ -58,9 +57,7 @@ const App = () => {
     <QueryClientProvider client={queryClient}>
       <div id="App">
         <SnackBar />
-        <WABBProvider>
-          <RootPage />
-        </WABBProvider>
+        <RootPage />
       </div>
       <ReactQueryDevtools />
     </QueryClientProvider>
