@@ -47,13 +47,11 @@ export default (category: string) => {
     }
   }
 
-  return useQuery<TGetRandomQuestionData, TError>(
-    [ApiUrlPath.GetRandomQuestion, category],
-    getRandomQuestion,
-    {
-      enabled: false,
-      keepPreviousData: false,
-      cacheTime: 0,
-    }
-  )
+  return useQuery<TGetRandomQuestionData, TError>({
+    queryKey: [ApiUrlPath.GetRandomQuestion, category],
+    queryFn: getRandomQuestion,
+    enabled: false,
+    placeholderData: (previousData, previousQuery) => previousData,
+    gcTime: 0,
+  })
 }

@@ -42,13 +42,11 @@ export const useGetQuestionProposal = (
     }
   }
 
-  return useQuery<IQuestion, TError>(
-    [ApiUrlPath.GetQuestionProposal],
-    getQuestionProposal,
-    {
-      enabled: false,
-      cacheTime: 0,
-      keepPreviousData: true,
-    }
-  )
+  return useQuery<IQuestion, TError>({
+    queryKey: [ApiUrlPath.GetQuestionProposal],
+    queryFn: getQuestionProposal,
+    enabled: false,
+    gcTime: 0,
+    placeholderData: (previousData, previousQuery) => previousData,
+  })
 }

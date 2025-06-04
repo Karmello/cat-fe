@@ -38,10 +38,12 @@ export default ({ onSuccess, onError }: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetActivationLink], getActivationLink, {
+  return useQuery<TData, TError>({
+    queryKey: [ApiUrlPath.GetActivationLink],
+    queryFn: getActivationLink,
     enabled: false,
-    cacheTime: 0,
-    onSuccess,
-    onError,
+    gcTime: 0,
+    // onSuccess,
+    // onError,
   })
 }

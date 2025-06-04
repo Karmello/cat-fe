@@ -34,7 +34,9 @@ export default () => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetStats], getStats, {
+  return useQuery<TData, TError>({
+    queryKey: [ApiUrlPath.GetStats],
+    queryFn: getStats,
     enabled: pathname === '/home',
     refetchInterval: TEN_MINUTES_IN_MS,
     refetchIntervalInBackground: true,

@@ -45,5 +45,7 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(followQuestion)
+  return useMutation<TData, TError, TVariables>({
+    mutationFn: followQuestion,
+  })
 }

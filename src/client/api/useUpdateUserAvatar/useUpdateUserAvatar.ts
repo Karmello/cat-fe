@@ -40,5 +40,7 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(updateUserAvatar)
+  return useMutation<TData, TError, TVariables>({
+    mutationFn: updateUserAvatar,
+  })
 }

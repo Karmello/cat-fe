@@ -33,7 +33,9 @@ export default () => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetUserActivity], getUserActivity, {
-    cacheTime: 0,
+  return useQuery<TData, TError>({
+    queryKey: [ApiUrlPath.GetUserActivity],
+    queryFn: getUserActivity,
+    gcTime: 0,
   })
 }

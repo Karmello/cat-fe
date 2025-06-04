@@ -42,7 +42,8 @@ export default ({ onSuccess }: Args) => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(registerUser, {
+  return useMutation<TData, TError, TVariables>({
+    mutationFn: registerUser,
     onSuccess,
   })
 }

@@ -49,7 +49,9 @@ const HomePage = () => {
 
   useEffect(() => {
     if (showQuestionModal) {
-      queryClient.cancelQueries([API_PATH + ApiUrlPath.GetQuestions, Filter.Top])
+      queryClient.cancelQueries({
+        queryKey: [API_PATH + ApiUrlPath.GetQuestions, Filter.Top],
+      })
     }
   }, [showQuestionModal, queryClient])
 

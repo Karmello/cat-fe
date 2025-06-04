@@ -11,7 +11,7 @@ export const UpdatePasswordForm = () => {
 
   const [apiErrors, setApiErrors] = useState(null)
 
-  const { mutateAsync: updatePassword, isLoading: isUpdatingPassword } =
+  const { mutateAsync: updatePassword, isPending: isUpdatingPassword } =
     useUpdatePassword()
 
   const handleSubmit = form => {

@@ -49,11 +49,13 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetQuestions, Filter.Top], getTopQuestions, {
+  return useQuery<TData, TError>({
+    queryKey: [ApiUrlPath.GetQuestions, Filter.Top],
+    queryFn: getTopQuestions,
     enabled: pathname === '/home',
-    keepPreviousData: true,
+    placeholderData: (previousData, previousQuery) => previousData,
     refetchInterval: TEN_MINUTES_IN_MS,
     refetchIntervalInBackground: true,
-    onError: args.onError,
+    // onError: args.onError,
   })
 }

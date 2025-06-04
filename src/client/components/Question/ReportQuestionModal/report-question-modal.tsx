@@ -35,7 +35,7 @@ const ReportQuestionModal = ({ questionId }: Props) => {
     },
   })
 
-  const { mutateAsync: createReport, isLoading: isCreatingReport } = useCreateReport()
+  const { mutateAsync: createReport, isPending: isCreatingReport } = useCreateReport()
 
   useEffect(() => {
     if (!showReportQuestionModal) {

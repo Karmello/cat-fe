@@ -40,5 +40,5 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(updatePassword)
+  return useMutation<TData, TError, TVariables>({ mutationFn: updatePassword })
 }

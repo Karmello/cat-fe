@@ -45,15 +45,13 @@ export default (destination: 'HOME' | 'BEST') => {
     }
   }
 
-  return useQuery<TGetTopUsersData, TError>(
-    [ApiUrlPath.GetTopUsers, Filter.Top, destination],
-    getTopUsers,
-    {
-      enabled: ['/home', '/best'].includes(pathname),
-      keepPreviousData: true,
-      refetchInterval: TEN_MINUTES_IN_MS,
-      refetchIntervalInBackground: true,
-      staleTime: pathname === '/home' ? TEN_MINUTES_IN_MS : 0,
-    }
-  )
+  return useQuery<TGetTopUsersData, TError>({
+    queryKey: [ApiUrlPath.GetTopUsers, Filter.Top, destination],
+    queryFn: getTopUsers,
+    enabled: ['/home', '/best'].includes(pathname),
+    placeholderData: (previousData, previousQuery) => previousData,
+    refetchInterval: TEN_MINUTES_IN_MS,
+    refetchIntervalInBackground: true,
+    staleTime: pathname === '/home' ? TEN_MINUTES_IN_MS : 0,
+  })
 }

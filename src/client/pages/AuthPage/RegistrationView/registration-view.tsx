@@ -63,7 +63,7 @@ export const RegistrationView = () => {
     },
   })
 
-  const { mutateAsync: register, isLoading: isRegistering } = useRegisterUser({
+  const { mutateAsync: register, isPending: isRegistering } = useRegisterUser({
     onSuccess: data => {
       if (data.user.config.confirmed) {
         setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.Answered }))

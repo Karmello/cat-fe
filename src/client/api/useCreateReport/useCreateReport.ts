@@ -48,5 +48,7 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(createReport)
+  return useMutation<TData, TError, TVariables>({
+    mutationFn: createReport,
+  })
 }

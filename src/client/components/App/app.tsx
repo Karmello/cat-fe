@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
+import { QueryClientProvider, QueryClient, QueryCache } from '@tanstack/react-query'
 
 import { SnackBar } from '@karmello/ui-bb'
 import { AppMsgCode, Filter } from 'cat-shared/utils'
@@ -43,13 +43,15 @@ const App = () => {
         queries: {
           refetchOnWindowFocus: false,
           retry: false,
-          onSettled,
         },
         mutations: {
           retry: false,
           onSettled,
         },
       },
+      // queryCache: new QueryCache({
+      //   onSettled
+      // })
     })
   }, [])
 

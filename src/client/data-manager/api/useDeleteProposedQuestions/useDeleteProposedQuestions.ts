@@ -39,5 +39,7 @@ export const useDeleteProposedQuestions = () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(deleteProposedQuestions)
+  return useMutation<TData, TError, TVariables>({
+    mutationFn: deleteProposedQuestions,
+  })
 }

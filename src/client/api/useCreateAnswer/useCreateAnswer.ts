@@ -48,5 +48,7 @@ export default () => {
     }
   }
 
-  return useMutation<TCreateAnswerData, TError, TVariables>(createAnswer)
+  return useMutation<TCreateAnswerData, TError, TVariables>({
+    mutationFn: createAnswer,
+  })
 }

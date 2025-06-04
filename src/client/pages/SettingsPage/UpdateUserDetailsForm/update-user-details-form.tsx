@@ -41,7 +41,7 @@ export const UpdateUserDetailsForm = () => {
     },
   })
 
-  const { mutateAsync: updateUser, isLoading: isUpdatingUser } = useUpdateUser({
+  const { mutateAsync: updateUser, isPending: isUpdatingUser } = useUpdateUser({
     onSuccess: data => {
       setAuthUser(data.user)
       displaySuccess(data.success)

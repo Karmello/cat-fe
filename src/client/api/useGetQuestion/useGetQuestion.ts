@@ -42,9 +42,11 @@ export default (id: string) => {
     }
   }
 
-  return useQuery<TGetQuestionData, TError>([ApiUrlPath.GetQuestion, id], getQuestion, {
+  return useQuery<TGetQuestionData, TError>({
+    queryKey: [ApiUrlPath.GetQuestion, id],
+    queryFn: getQuestion,
     enabled: false,
-    keepPreviousData: false,
-    cacheTime: 0,
+    placeholderData: (previousData, previousQuery) => previousData,
+    gcTime: 0,
   })
 }

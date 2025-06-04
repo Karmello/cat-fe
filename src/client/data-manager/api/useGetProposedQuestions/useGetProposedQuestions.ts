@@ -35,13 +35,11 @@ export const useGetProposedQuestions = () => {
     }
   }
 
-  return useQuery<TGetProposedQuestionsData, TError>(
-    [ApiUrlPath.GetProposedQuestions],
-    getProposedQuestions,
-    {
-      enabled: false,
-      keepPreviousData: true,
-      cacheTime: 0,
-    }
-  )
+  return useQuery<TGetProposedQuestionsData, TError>({
+    queryKey: [ApiUrlPath.GetProposedQuestions],
+    queryFn: getProposedQuestions,
+    enabled: false,
+    placeholderData: (previousData, previousQuery) => previousData,
+    gcTime: 0,
+  })
 }

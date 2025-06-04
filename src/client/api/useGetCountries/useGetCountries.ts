@@ -61,8 +61,10 @@ export default ({ onError }: Args) => {
     }
   }
 
-  return useQuery<TData, TError>([ApiUrlPath.GetCountries], getCountries, {
+  return useQuery<TData, TError>({
+    queryKey: [ApiUrlPath.GetCountries],
+    queryFn: getCountries,
     staleTime: 1000 * 60 * 60 * 24 * 30,
-    onError,
+    // onError,
   })
 }

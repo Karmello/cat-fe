@@ -66,7 +66,8 @@ export default ({ onSuccess, onError }: Args) => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(deleteQuestion, {
+  return useMutation<TData, TError, TVariables>({
+    mutationFn: deleteQuestion,
     onSuccess,
     onError,
   })

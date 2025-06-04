@@ -63,13 +63,15 @@ export default (args: Args) => {
     }
   }
 
-  return useQuery<TGetQuestionsData, TError>([ApiUrlPath.GetQuestions], getQuestions, {
+  return useQuery<TGetQuestionsData, TError>({
+    queryKey: [ApiUrlPath.GetQuestions],
+    queryFn: getQuestions,
     enabled: false,
-    keepPreviousData: true,
-    cacheTime: 0,
+    placeholderData: (previousData, previousQuery) => previousData,
+    gcTime: 0,
     refetchInterval: TEN_MINUTES_IN_MS,
     refetchIntervalInBackground: true,
-    onSuccess: args.onSuccess,
-    onError: args.onError,
+    // onSuccess: args.onSuccess,
+    // onError: args.onError,
   })
 }

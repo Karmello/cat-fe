@@ -53,7 +53,7 @@ export const DataManager = () => {
   const { isFetching: isFetchingQuestionProposal, refetch: fetchQuestionProposal } =
     useGetQuestionProposal(() => formContext.getValues())
 
-  const { mutateAsync: deleteProposedQuestions, isLoading: isDeletingProposedQuestions } =
+  const { mutateAsync: deleteProposedQuestions, isPending: isDeletingProposedQuestions } =
     useDeleteProposedQuestions()
 
   useEffect(() => {

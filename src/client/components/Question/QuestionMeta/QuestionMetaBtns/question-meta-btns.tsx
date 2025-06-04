@@ -24,10 +24,10 @@ export const QuestionMetaBtns = ({ question, disabled = false }: Props) => {
   const { authUser } = useAppContext()
   const { showQuestionVoteStats, toggleQuestionVoteStats } = usePageStateContext()
 
-  const { mutateAsync: followQuestion, isLoading: isLoadingFollowQuestion } =
+  const { mutateAsync: followQuestion, isPending: isLoadingFollowQuestion } =
     useFollowQuestion()
 
-  const { mutateAsync: unfollowQuestion, isLoading: isLoadingUnfollowQuestion } =
+  const { mutateAsync: unfollowQuestion, isPending: isLoadingUnfollowQuestion } =
     useUnfollowQuestion()
 
   const onFollowBtnClick = () => {

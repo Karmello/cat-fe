@@ -57,8 +57,10 @@ export default (args?: TArgs) => {
     }
   }
 
-  return useQuery<TGetUserData, TError>([ApiUrlPath.GetUser, _id], getUser, {
+  return useQuery<TGetUserData, TError>({
+    queryKey: [ApiUrlPath.GetUser, _id],
+    queryFn: getUser,
     enabled: false,
-    cacheTime: 0,
+    gcTime: 0,
   })
 }

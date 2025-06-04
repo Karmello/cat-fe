@@ -19,7 +19,7 @@ const DeleteQuestionModal = ({ questionId }: Props) => {
   const { setListActiveQuestionId } = usePageStateContext()
   const { showDeleteQuestionModal, toggleDeleteQuestionModal } = useModalDialogContext()
 
-  const { mutateAsync: deleteQuestion, isLoading: isDeleting } = useDeleteQuestion({
+  const { mutateAsync: deleteQuestion, isPending: isDeleting } = useDeleteQuestion({
     onSuccess: data => {
       if (data?.msg) {
         displaySnackBar(data.msg)

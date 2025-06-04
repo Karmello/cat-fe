@@ -44,7 +44,7 @@ const CreateQuestionPage = () => {
   const {
     data: createQuestionData,
     mutateAsync: createQuestion,
-    isLoading: isCreatingQuestion,
+    isPending: isCreatingQuestion,
   } = useCreateQuestion()
 
   const defaultValues = getCreateQuestionInitialValues(QuestionType.SingleChoice)

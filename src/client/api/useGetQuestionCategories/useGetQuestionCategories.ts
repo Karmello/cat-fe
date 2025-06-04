@@ -62,12 +62,10 @@ export default ({ onError }: Args) => {
     }
   }
 
-  return useQuery<TData, TError>(
-    [ApiUrlPath.GetQuestionCategories],
-    getQuestionCategories,
-    {
-      staleTime: 1000 * 60 * 60 * 24 * 30,
-      onError,
-    }
-  )
+  return useQuery<TData, TError>({
+    queryKey: [ApiUrlPath.GetQuestionCategories],
+    queryFn: getQuestionCategories,
+    staleTime: 1000 * 60 * 60 * 24 * 30,
+    // onError,
+  })
 }

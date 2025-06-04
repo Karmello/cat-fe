@@ -45,5 +45,7 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, TVariables>(unfollowQuestion)
+  return useMutation<TData, TError, TVariables>({
+    mutationFn: unfollowQuestion,
+  })
 }

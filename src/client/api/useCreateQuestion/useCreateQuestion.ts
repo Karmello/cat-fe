@@ -40,5 +40,7 @@ export default () => {
     }
   }
 
-  return useMutation<TData, TError, IQuestion>(createQuestion)
+  return useMutation<TData, TError, IQuestion>({
+    mutationFn: createQuestion,
+  })
 }
