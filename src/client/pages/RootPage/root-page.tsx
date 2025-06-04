@@ -5,8 +5,8 @@ import qs from 'qs'
 
 import { useAuthenticateUser } from '@karmello/wa-bb'
 import { Loader, useSnackBar } from '@karmello/ui-bb'
-import { ApiUrlPath, Filter, IUser, X_AUTH_TOKEN } from 'cat-shared/utils'
-import { DEFAULT_LANG, DEFAULT_THEME, MIN_REQ_TIME_MS, PAGES_CONFIG } from 'client/utils'
+import { ApiUrlPath, IUser, X_AUTH_TOKEN } from 'cat-shared/utils'
+import { DEFAULT_LANG, MIN_REQ_TIME_MS, PAGES_CONFIG } from 'client/utils'
 import { DataManager } from 'client/data-manager'
 
 import {
@@ -14,6 +14,7 @@ import {
   usePageStateContext,
   useModalDialogContext,
   usePage,
+  useAuthHelpers,
 } from 'client/hooks'
 
 import {
@@ -32,9 +33,7 @@ import {
 import {
   getLocalAuthUser,
   getLocalLastUserConfig,
-  startUserSocket,
   stopQuestionSocket,
-  setLocalAuthUser,
 } from 'client/services'
 
 import { TopBar } from './TopBar'
@@ -52,40 +51,14 @@ const RootPage = () => {
   const { navigateTo, checkQueryParams } = usePage()
   const { displayError } = useSnackBar()
 
-  const { isAppLoading, setIsAppLoading, recoverPassToken, setAuthUser, authUser } =
-    useAppContext()
-
-  const { setBrowseQuestionsPageState, setListActiveQuestionId } = usePageStateContext()
+  const { isAppLoading, setIsAppLoading, authUser } = useAppContext()
+  const { setListActiveQuestionId } = usePageStateContext()
   const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
+  const { handleAuthSuccess } = useAuthHelpers()
 
-  const { mutateAsync: authenticate } = useAuthenticateUser({
-    url: `/api/${ApiUrlPath.AuthenticateUser}`,
-    onSuccess: ({ body, token }) => {
-      const { user } = body as { user: IUser }
-
-      const lastUserConfig = getLocalLastUserConfig()
-      const html = document.querySelector('html')
-      html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
-      i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
-
-      if (user.config.confirmed) {
-        setBrowseQuestionsPageState(state => ({ ...state, filter: Filter.Answered }))
-      }
-
-      setAuthUser(user)
-      setLocalAuthUser({ id: user._id.toString(), token })
-
-      if (['/', '/auth'].includes(pathname) || !PATHS.includes(pathname)) {
-        navigateTo({ path: '/home' })
-      }
-    },
-    onError: (err: object) => {
-      navigateTo({ path: '/auth' })
-      if (err && 'error' in err) {
-        displayError(err.error as string)
-      }
-    },
-  })
+  const { mutateAsync: authenticate } = useAuthenticateUser(
+    `/api/${ApiUrlPath.AuthenticateUser}`
+  )
 
   useEffect(() => {
     const token = getLocalAuthUser().token
@@ -111,11 +84,18 @@ const RootPage = () => {
       authenticate({ token: { name: X_AUTH_TOKEN, value: token } })
         .then(({ body, token }) => {
           const { user } = body as { user: IUser }
-          startUserSocket(user._id.toString())
           setIsAppLoading(false)
+          handleAuthSuccess(user, token)
+          if (['/', '/auth'].includes(pathname) || !PATHS.includes(pathname)) {
+            navigateTo({ path: '/home' })
+          }
         })
-        .catch(() => {
+        .catch(err => {
           setIsAppLoading(false)
+          if (err && 'error' in err) {
+            displayError(err.error as string)
+          }
+          navigateTo({ path: '/auth' })
         })
     }
   }, [])
