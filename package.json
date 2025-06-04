@@ -30,7 +30,7 @@
   "dependencies": {
     "@karmello/ui-bb": "^1.0.11",
     "@karmello/wa-bb": "^1.0.18",
-    "@tanstack/react-query": "^4.29.7",
+    "@tanstack/react-query": "^5.80.3",
     "@tanstack/react-query-devtools": "^4.29.7",
     "axios": "^1.8.4",
     "classnames": "^2.5.1",
