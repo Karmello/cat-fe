@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
+import { THEME } from '@karmello/wa-bb'
 import { Filter, IUser } from 'cat-shared/utils'
 import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
 import { useAppContext, usePageStateContext } from 'client/hooks'
@@ -13,13 +14,12 @@ import {
 export const useAuthHelpers = () => {
   const { i18n } = useTranslation('cat')
 
-  const { setAuthUser } = useAppContext()
+  const { setAuthUser, setTheme } = useAppContext()
   const { setBrowseQuestionsPageState, setRandomizerCategory } = usePageStateContext()
 
   const handleAuthSuccess = (user: IUser, token: string) => {
     const lastUserConfig = getLocalLastUserConfig()
-    const html = document.querySelector('html')
-    html.setAttribute('data-theme', lastUserConfig?.theme || DEFAULT_THEME)
+    setTheme((lastUserConfig?.theme || DEFAULT_THEME) as THEME)
     i18n.changeLanguage(lastUserConfig?.lang || DEFAULT_LANG)
 
     if (user.config.confirmed) {

@@ -9,7 +9,7 @@ import { useAppContext } from 'client/hooks'
 
 export const AppSettingsForm = () => {
   const { t, i18n } = useTranslation('cat')
-  const { authUser } = useAppContext()
+  const { authUser, setTheme } = useAppContext()
 
   const localUserConfig = getLocalUserConfig(authUser._id.toString())
 
@@ -41,15 +41,9 @@ export const AppSettingsForm = () => {
 
   const handleSubmit = form => {
     const { reset, getValues } = form
-
     const { theme, lang } = getValues()
-
-    reset({
-      theme,
-      lang,
-    })
-    const html = document.querySelector('html')
-    html.dataset.theme = theme
+    reset({ theme, lang })
+    setTheme(theme)
     i18n.changeLanguage(lang)
     setLocalUserConfig(authUser._id.toString(), lang, theme)
   }

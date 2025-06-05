@@ -2,14 +2,14 @@ import { useMemo } from 'react'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { QueryClientProvider, QueryClient, QueryCache } from '@tanstack/react-query'
 
-import { SnackBar } from '@karmello/ui-bb'
+import { WABBProvider } from '@karmello/wa-bb'
 import { AppMsgCode, Filter } from 'cat-shared/utils'
 import { RootPage } from 'client/pages'
 import { getLocalAuthUser, removeLocalAuthUser } from 'client/services'
 import { useAppContext, usePageStateContext, useModalDialogContext } from 'client/hooks'
 
 const App = () => {
-  const { setAuthUser } = useAppContext()
+  const { theme, setAuthUser } = useAppContext()
   const { setSettingsPageState, setBrowseQuestionsPageState, setRandomizerCategory } =
     usePageStateContext()
   const { closeAllModals } = useModalDialogContext()
@@ -57,10 +57,11 @@ const App = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div id="App">
-        <SnackBar />
-        <RootPage />
-      </div>
+      <WABBProvider theme={theme}>
+        <div id="App">
+          <RootPage />
+        </div>
+      </WABBProvider>
       <ReactQueryDevtools />
     </QueryClientProvider>
   )

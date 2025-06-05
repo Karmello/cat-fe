@@ -28,8 +28,8 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@karmello/ui-bb": "^1.0.11",
-    "@karmello/wa-bb": "^1.0.21",
+    "@karmello/ui-bb": "^1.0.17",
+    "@karmello/wa-bb": "^1.0.25",
     "@tanstack/react-query": "^5.80.3",
     "@tanstack/react-query-devtools": "^5.80.3",
     "axios": "^1.8.4",

@@ -1,8 +1,11 @@
 import { createContext, useContext, useState, ReactNode } from 'react'
 
+import { THEME } from '@karmello/wa-bb'
 import { AccountStatus, IUser } from 'cat-shared/utils'
 
 type TAppContext = {
+  theme: THEME
+  setTheme: (theme: THEME) => void
   isAppLoading: boolean
   setIsAppLoading: (isLoading: boolean) => void
   showAppDimmer: boolean
@@ -13,8 +16,6 @@ type TAppContext = {
   setAccountStatus: (status: AccountStatus) => void
   authUser: IUser | null
   setAuthUser: (user: IUser) => void
-  recoverPassToken: string
-  setRecoverPassToken: (token: string) => void
 }
 
 const AppContext = createContext<TAppContext>({} as TAppContext)
@@ -24,16 +25,20 @@ type Props = {
 }
 
 export const AppContextProvider = ({ children }: Props) => {
+  const [theme, setTheme] = useState<THEME>(
+    document.querySelector('html').getAttribute('data-theme') as THEME
+  )
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true)
   const [showAppDimmer, setShowAppDimmer] = useState<boolean>(false)
   const [showAppNotifications, setShowAppNotifications] = useState<boolean>(false)
   const [accountStatus, setAccountStatus] = useState<AccountStatus | null>(null)
   const [authUser, setAuthUser] = useState<IUser | null>(null)
-  const [recoverPassToken, setRecoverPassToken] = useState<string>('')
 
   return (
     <AppContext.Provider
       value={{
+        theme,
+        setTheme,
         isAppLoading,
         setIsAppLoading,
         showAppDimmer,
@@ -44,8 +49,6 @@ export const AppContextProvider = ({ children }: Props) => {
         setAccountStatus,
         authUser,
         setAuthUser,
-        recoverPassToken,
-        setRecoverPassToken,
       }}
     >
       {children}

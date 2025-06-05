@@ -1372,10 +1372,10 @@
   resolved "https://registry.yarnpkg.com/@juggle/resize-observer/-/resize-observer-3.4.0.tgz#08d6c5e20cf7e4cc02fd181c4b0c225cd31dbb60"
   integrity sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==
 
-"@karmello/ui-bb@^1.0.11":
-  version "1.0.11"
-  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.11/66c56f3dca39133259381d8f274b7a0ceaa94761#66c56f3dca39133259381d8f274b7a0ceaa94761"
-  integrity sha512-x0Y3Qa9h87oBxH3y7P2XEptXO/1rOS/F0NARkvOkjRvCnqbuiLSSj0p0ESL6Mo0skgokk9O7zJKLiiOI7Pe8WA==
+"@karmello/ui-bb@^1.0.17":
+  version "1.0.17"
+  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.17/0f1784292398b9060d74fb02e647d6a84473259e#0f1784292398b9060d74fb02e647d6a84473259e"
+  integrity sha512-KNXvLuv+aOlt2rgy79h/vn0ZFW7dgu1A6rvvqP4MXYg8Cv7euXw2m7YYXGNSG+l8nXZuqAR+ZoEjETrhif8F2A==
   dependencies:
     classnames "^2.5.1"
     date-fns "^3.6.0"
@@ -1394,12 +1394,12 @@
     semantic-ui-css "^2.5.0"
     semantic-ui-react "^2.1.5"
 
-"@karmello/wa-bb@^1.0.21":
-  version "1.0.21"
-  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.21/723f7d65346658bd9662f4806a2ab0bc4c4ddc2c#723f7d65346658bd9662f4806a2ab0bc4c4ddc2c"
-  integrity sha512-ikMJZn2umdVq8EdFG55XXGcqM7bZMSa9wc49nqSmZSv0ou99Q1kx7YRWUPm0bEKJH1RJccHVApCT+FVBGOMtdg==
+"@karmello/wa-bb@^1.0.25":
+  version "1.0.25"
+  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.25/674f06c9b5157d69b5d8bd5f3a1d4dc6cbd12703#674f06c9b5157d69b5d8bd5f3a1d4dc6cbd12703"
+  integrity sha512-lWMcYKYoUEDqRUd7BW5PV6iLbT23Arni0YR2A0iEEvr9UM6vii2Tusmj6NSg+405zbEfAeOGTsJsnSyzFP5A6Q==
   dependencies:
-    "@karmello/ui-bb" "^1.0.11"
+    "@karmello/ui-bb" "^1.0.17"
     "@tanstack/react-query" "^5.80.3"
     body-parser "^2.2.0"
     classnames "^2.5.1"
@@ -1411,6 +1411,7 @@
     lodash "^4.17.21"
     react "18"
     react-dom "18"
+    react-google-recaptcha "^3.1.0"
     react-i18next "^15.4.1"
     react-router-dom "^6.30.0"
     socket.io-client "^4.8.1"
