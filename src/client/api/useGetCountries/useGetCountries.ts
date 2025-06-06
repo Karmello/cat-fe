@@ -46,25 +46,22 @@ const transformData = (body: TBody): TData => {
   }
 }
 
-export default ({ onError }: Args) => {
-  const getCountries = async () => {
-    const abortController = getAbortController(25)
-    const res = await fetch(ApiUrlPath.GetCountries, { signal: abortController.signal })
-    abortController.clear()
-
-    if (res.ok) {
-      const body = (await res.json()) as TBody
-      return Promise.resolve(transformData(body))
-    } else {
-      const err = (await res.json()) as TError
-      return Promise.reject(err)
-    }
-  }
-
+export const useGetCountries = () => {
   return useQuery<TData, TError>({
     queryKey: [ApiUrlPath.GetCountries],
-    queryFn: getCountries,
+    queryFn: async () => {
+      const abortController = getAbortController(25)
+      const res = await fetch(ApiUrlPath.GetCountries, { signal: abortController.signal })
+      abortController.clear()
+
+      if (res.ok) {
+        const body = (await res.json()) as TBody
+        return Promise.resolve(transformData(body))
+      } else {
+        const err = (await res.json()) as TError
+        return Promise.reject(err)
+      }
+    },
     staleTime: 1000 * 60 * 60 * 24 * 30,
-    // onError,
   })
 }

@@ -29,6 +29,11 @@ export default {
         },
       },
     },
+    updateDetails: {
+      email: {
+        info: 'We need your email for identification purpose.',
+      },
+    },
     avatar: {
       sliders: {
         zoom: 'Zoom',

@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "@karmello/ui-bb": "^1.0.17",
-    "@karmello/wa-bb": "^1.0.25",
+    "@karmello/wa-bb": "^1.0.29",
     "@tanstack/react-query": "^5.80.3",
     "@tanstack/react-query-devtools": "^5.80.3",
     "axios": "^1.8.4",
@@ -47,7 +47,6 @@
     "react": "18",
     "react-dom": "18",
     "react-easy-crop": "^5.4.1",
-    "react-google-recaptcha": "^3.1.0",
     "react-hook-form": "^7.55.0",
     "react-i18next": "^15.4.0",
     "react-router-dom": "^6.30.0",

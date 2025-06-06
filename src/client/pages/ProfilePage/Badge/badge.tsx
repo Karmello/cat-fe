@@ -24,7 +24,7 @@ import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 const Badge = ({ data }: TGetUserData) => {
   const { t, i18n } = useTranslation('cat')
 
-  const { data: countries } = useGetCountries({})
+  const { data: countries } = useGetCountries()
   const { authUser } = useAppContext()
 
   const accountStatus = getAccountStatus(authUser)

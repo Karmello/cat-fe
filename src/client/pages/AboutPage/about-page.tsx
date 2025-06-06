@@ -58,12 +58,10 @@ const AboutPage = () => {
               scrollIntoView
             >
               {section.content.map(({ text, button }, i) => (
-                <>
+                <div key={i}>
                   {text ? (
                     <>
-                      <Paragraph key={i} size="s">
-                        {text}
-                      </Paragraph>
+                      <Paragraph size="s">{text}</Paragraph>
                       <Divider hidden micro size="xl" />
                     </>
                   ) : null}
@@ -81,7 +79,7 @@ const AboutPage = () => {
                       ) : null}
                     </>
                   ) : null}
-                </>
+                </div>
               ))}
             </Section>
           )

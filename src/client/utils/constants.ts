@@ -25,6 +25,11 @@ export const DEFAULT_LANG = Lang.EN
 export const YES = 'yes'
 export const NO = 'no'
 
+export const GENDERS = [
+  { value: 'F', text: 'Female' },
+  { value: 'M', text: 'Male' },
+]
+
 export const PAGES_CONFIG = {
   '/': {
     path: '/',

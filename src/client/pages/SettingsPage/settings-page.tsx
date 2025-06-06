@@ -8,7 +8,7 @@ import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext, usePageStateContext } from 'client/hooks'
 
 import { AppSettingsForm } from './AppSettingsForm'
-import { UpdateUserDetailsForm } from './UpdateUserDetailsForm'
+import { UserUpdateView } from './UserUpdateView'
 import { UpdatePasswordForm } from './UpdatePasswordForm'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 import Payment from './Payment/payment'
@@ -109,7 +109,7 @@ const SettingsPage = () => {
       </HorizontalContainer>
       <Divider hidden />
       {tabNo === 1 ? <AppSettingsForm /> : null}
-      {tabNo === 2 ? <UpdateUserDetailsForm /> : null}
+      {tabNo === 2 ? <UserUpdateView /> : null}
       {tabNo === 3 ? <UpdatePasswordForm /> : null}
       {tabNo === 4 ? <UploadAvatarForm userId={authUser._id.toString()} /> : null}
       {tabNo === 5 ? <Payment /> : null}

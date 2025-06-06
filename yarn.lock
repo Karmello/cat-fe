@@ -1394,10 +1394,10 @@
     semantic-ui-css "^2.5.0"
     semantic-ui-react "^2.1.5"
 
-"@karmello/wa-bb@^1.0.25":
-  version "1.0.25"
-  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.25/674f06c9b5157d69b5d8bd5f3a1d4dc6cbd12703#674f06c9b5157d69b5d8bd5f3a1d4dc6cbd12703"
-  integrity sha512-lWMcYKYoUEDqRUd7BW5PV6iLbT23Arni0YR2A0iEEvr9UM6vii2Tusmj6NSg+405zbEfAeOGTsJsnSyzFP5A6Q==
+"@karmello/wa-bb@^1.0.29":
+  version "1.0.29"
+  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.29/7710a845948da694a65ac19299e015911190fe75#7710a845948da694a65ac19299e015911190fe75"
+  integrity sha512-HFrWEOZGSnlK4fwDlhQzmq+m7dHo6of8L2SRe5LGtApEwdslEKUw2JswJ81DnSUZrVu4c4mKiB/X0StNbLUyXA==
   dependencies:
     "@karmello/ui-bb" "^1.0.17"
     "@tanstack/react-query" "^5.80.3"
