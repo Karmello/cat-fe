@@ -1372,10 +1372,10 @@
   resolved "https://registry.yarnpkg.com/@juggle/resize-observer/-/resize-observer-3.4.0.tgz#08d6c5e20cf7e4cc02fd181c4b0c225cd31dbb60"
   integrity sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==
 
-"@karmello/ui-bb@^1.0.17":
-  version "1.0.17"
-  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.17/0f1784292398b9060d74fb02e647d6a84473259e#0f1784292398b9060d74fb02e647d6a84473259e"
-  integrity sha512-KNXvLuv+aOlt2rgy79h/vn0ZFW7dgu1A6rvvqP4MXYg8Cv7euXw2m7YYXGNSG+l8nXZuqAR+ZoEjETrhif8F2A==
+"@karmello/ui-bb@^1.0.25":
+  version "1.0.25"
+  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.25/b3cb497dafec91ae1021ef07c6d8ad5f19125a90#b3cb497dafec91ae1021ef07c6d8ad5f19125a90"
+  integrity sha512-qXDFZyrNWMG9P84RGxkKzscPKtvMG40i2tjDs6ICLovdxRSBKTS2jS1uTS6dUwRZIo/lW3LVGrD49sguYDS02A==
   dependencies:
     classnames "^2.5.1"
     date-fns "^3.6.0"
@@ -1394,13 +1394,12 @@
     semantic-ui-css "^2.5.0"
     semantic-ui-react "^2.1.5"
 
-"@karmello/wa-bb@^1.0.29":
-  version "1.0.29"
-  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.29/7710a845948da694a65ac19299e015911190fe75#7710a845948da694a65ac19299e015911190fe75"
-  integrity sha512-HFrWEOZGSnlK4fwDlhQzmq+m7dHo6of8L2SRe5LGtApEwdslEKUw2JswJ81DnSUZrVu4c4mKiB/X0StNbLUyXA==
+"@karmello/wa-bb@^1.0.37":
+  version "1.0.37"
+  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.37/bcac8fa9adb3217632497cf5c97474b38d06f0dc#bcac8fa9adb3217632497cf5c97474b38d06f0dc"
+  integrity sha512-Vj0A3JvqOa7IeHg0K3EEcMxr5qPMcApjciDHxlfR4qsLx4tJKWDKtblOZ+yNjDO5eceS9g/LYcbdVDqA6GwCOw==
   dependencies:
-    "@karmello/ui-bb" "^1.0.17"
-    "@tanstack/react-query" "^5.80.3"
+    "@karmello/ui-bb" "^1.0.25"
     body-parser "^2.2.0"
     classnames "^2.5.1"
     date-fns "^3.6.0"

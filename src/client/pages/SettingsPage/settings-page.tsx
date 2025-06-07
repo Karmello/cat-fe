@@ -7,9 +7,9 @@ import { AccountStatus } from 'cat-shared/utils'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext, usePageStateContext } from 'client/hooks'
 
-import { AppSettingsForm } from './AppSettingsForm'
+import { AppSettingsView } from './AppSettingsView'
 import { UserUpdateView } from './UserUpdateView'
-import { UpdatePasswordForm } from './UpdatePasswordForm'
+import { PasswordUpdateView } from './PasswordUpdateView'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 import Payment from './Payment/payment'
 import DeactivateAccounForm from './DeactivateAccountForm/deactivate-account-form'
@@ -108,9 +108,9 @@ const SettingsPage = () => {
           })}
       </HorizontalContainer>
       <Divider hidden />
-      {tabNo === 1 ? <AppSettingsForm /> : null}
+      {tabNo === 1 ? <AppSettingsView /> : null}
       {tabNo === 2 ? <UserUpdateView /> : null}
-      {tabNo === 3 ? <UpdatePasswordForm /> : null}
+      {tabNo === 3 ? <PasswordUpdateView /> : null}
       {tabNo === 4 ? <UploadAvatarForm userId={authUser._id.toString()} /> : null}
       {tabNo === 5 ? <Payment /> : null}
       {tabNo === 6 ? <DeactivateAccounForm /> : null}

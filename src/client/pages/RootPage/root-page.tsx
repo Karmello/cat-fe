@@ -3,7 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
-import { useAuthenticateUser } from '@karmello/wa-bb'
+import { useMakeRequest } from '@karmello/wa-bb'
 import { Loader, useSnackBar } from '@karmello/ui-bb'
 import { ApiUrlPath, IUser, X_AUTH_TOKEN } from 'cat-shared/utils'
 import { DEFAULT_LANG, MIN_REQ_TIME_MS, PAGES_CONFIG } from 'client/utils'
@@ -56,9 +56,7 @@ const RootPage = () => {
   const { showQuestionModal, toggleQuestionModal } = useModalDialogContext()
   const { handleAuthSuccess } = useAuthHelpers()
 
-  const { mutateAsync: authenticate } = useAuthenticateUser(
-    `/api/${ApiUrlPath.AuthenticateUser}`
-  )
+  const { makeRequest, isRequestPending } = useMakeRequest()
 
   useEffect(() => {
     const token = getLocalAuthUser().token
@@ -81,21 +79,28 @@ const RootPage = () => {
         }, MIN_REQ_TIME_MS)
       }
     } else {
-      authenticate({ token: { name: X_AUTH_TOKEN, value: token } })
-        .then(({ body, token }) => {
-          const { user } = body as { user: IUser }
-          setIsAppLoading(false)
-          handleAuthSuccess(user, token)
+      makeRequest({
+        url: `/api/${ApiUrlPath.AuthenticateUser}`,
+        method: 'POST',
+        headers: {
+          [X_AUTH_TOKEN]: token,
+        },
+      })
+        .then(async res => {
+          const body: { user: IUser } = await res.json()
           if (['/', '/auth'].includes(pathname) || !PATHS.includes(pathname)) {
             navigateTo({ path: '/home' })
           }
-        })
-        .catch(err => {
+          handleAuthSuccess(body.user, res.headers.get(X_AUTH_TOKEN))
           setIsAppLoading(false)
-          if (err && 'error' in err) {
-            displayError(err.error as string)
+        })
+        .catch(async res => {
+          const err = await res.json()
+          if ('error' in err) {
+            displayError(err.error)
           }
           navigateTo({ path: '/auth' })
+          setIsAppLoading(false)
         })
     }
   }, [])

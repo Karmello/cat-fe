@@ -1,13 +1,21 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Form, FormFields, FormField, Button, FlexContainer } from '@karmello/ui-bb'
+import {
+  Form,
+  FormFields,
+  FormField,
+  Button,
+  FlexContainer,
+  THEME,
+} from '@karmello/ui-bb'
+
 import { Lang } from 'cat-shared/utils'
-import { DEFAULT_LANG, DEFAULT_THEME, Theme } from 'client/utils'
+import { DEFAULT_LANG, DEFAULT_THEME } from 'client/utils'
 import { setLocalUserConfig, getLocalUserConfig } from 'client/services'
 import { useAppContext } from 'client/hooks'
 
-export const AppSettingsForm = () => {
+export const AppSettingsView = () => {
   const { t, i18n } = useTranslation('cat')
   const { authUser, setTheme } = useAppContext()
 
@@ -39,24 +47,25 @@ export const AppSettingsForm = () => {
     ]
   }, [t])
 
-  const handleSubmit = form => {
-    const { reset, getValues } = form
-    const { theme, lang } = getValues()
-    reset({ theme, lang })
-    setTheme(theme)
-    i18n.changeLanguage(lang)
-    setLocalUserConfig(authUser._id.toString(), lang, theme)
-  }
-
   return (
     <Form
       config={{
         defaultValues: {
-          theme: (localUserConfig?.theme || DEFAULT_THEME) as Theme,
+          theme: (localUserConfig?.theme || DEFAULT_THEME) as THEME,
           lang: localUserConfig?.lang || DEFAULT_LANG,
         },
       }}
-      handleSubmit={handleSubmit}
+      handleSubmit={formContext => {
+        return new Promise<void>(resolve => {
+          const { reset, getValues } = formContext
+          const { theme, lang } = getValues()
+          reset({ theme, lang })
+          setTheme(theme)
+          i18n.changeLanguage(lang)
+          setLocalUserConfig(authUser._id.toString(), lang, theme)
+          resolve()
+        })
+      }}
       style={{ maxWidth: '250px', margin: '0 auto' }}
     >
       {({
