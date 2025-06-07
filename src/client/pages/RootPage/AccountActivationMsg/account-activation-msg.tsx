@@ -1,60 +1,58 @@
 import { useTranslation } from 'react-i18next'
+import { useMakeRequest } from '@karmello/wa-bb'
 
-import { useGetActivationLink } from 'client/api'
-import { displaySnackBar, getAccountStatus } from 'client/services'
-import { isAccountConfirmed } from 'client/services'
+import {
+  MessageBox,
+  Button,
+  Paragraph,
+  Divider,
+  FlexContainer,
+  useSnackBar,
+} from '@karmello/ui-bb'
+
+import { getAccountStatus, getLocalAuthUser, isAccountConfirmed } from 'client/services'
 import { useAppContext } from 'client/hooks'
+import { ApiUrlPath, X_AUTH_TOKEN } from 'cat-shared/utils'
 
-import { AppMessageBox, AppButton, AppHeader } from 'client/ui-building-blocks'
-import { Section } from '@karmello/ui-bb'
-
-const AccountActivationMsg = () => {
+export const AccountActivationMsg = () => {
   const { t } = useTranslation('cat')
+
   const { authUser } = useAppContext()
+  const { makeRequest, isRequestPending } = useMakeRequest()
+  const { displayInfo, displayError } = useSnackBar()
 
   const accountStatus = getAccountStatus(authUser)
+  const { token } = getLocalAuthUser()
 
-  const { refetch: getActivationLink, isFetching } = useGetActivationLink({
-    onSuccess: data => {
-      if (data?.msg) {
-        displaySnackBar(data.msg)
-      }
-    },
-    onError: err => {
-      if (err?.msg) {
-        displaySnackBar(err.msg)
-      }
-    },
-  })
+  const onClick = async () => {
+    const res = await makeRequest({
+      url: `/api${ApiUrlPath.GetActivationLink}`,
+      headers: { [X_AUTH_TOKEN]: token },
+    })
 
-  const onClick = () => {
-    getActivationLink()
+    if (res.ok) {
+      const body = await res.json()
+      displayInfo(body.info)
+    } else {
+      const err = await res.json()
+      displayError(err.error)
+    }
   }
 
   if (!authUser || isAccountConfirmed(accountStatus)) return null
 
   return (
-    <Section title="abc">
-      <AppMessageBox
-        headerNode={
-          <AppHeader
-            text={t('rootPage.activationBox.header')}
-            iconProps={{ name: 'INFO', variant: 'info' }}
-          />
-        }
-        paragraphs={[t('rootPage.activationBox.description')]}
-        buttonNode={
-          <AppButton
-            variant="info"
-            text={t('rootPage.activationBox.buttons.send')}
-            loading={isFetching}
-            onClick={onClick}
-            position="center"
-          />
-        }
-      />
-    </Section>
+    <>
+      <MessageBox title={t('rootPage.activationBox.header')}>
+        <Paragraph size="s">{t('rootPage.activationBox.description')}</Paragraph>
+        <Divider hidden size="xs" />
+        <FlexContainer style={{ justifyContent: 'center' }}>
+          <Button size="s" color="info" loading={isRequestPending} onClick={onClick}>
+            {t('rootPage.activationBox.buttons.send')}
+          </Button>
+        </FlexContainer>
+      </MessageBox>
+      <Divider hidden />
+    </>
   )
 }
-
-export default AccountActivationMsg

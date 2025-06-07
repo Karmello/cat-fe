@@ -12,7 +12,7 @@ import { UserUpdateView } from './UserUpdateView'
 import { PasswordUpdateView } from './PasswordUpdateView'
 import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
 import Payment from './Payment/payment'
-import DeactivateAccounForm from './DeactivateAccountForm/deactivate-account-form'
+import { AccountDeactivateView } from './AccountDeactivateView/account-deactivate-view'
 
 const SettingsPage = () => {
   const { t } = useTranslation('cat')
@@ -113,7 +113,7 @@ const SettingsPage = () => {
       {tabNo === 3 ? <PasswordUpdateView /> : null}
       {tabNo === 4 ? <UploadAvatarForm userId={authUser._id.toString()} /> : null}
       {tabNo === 5 ? <Payment /> : null}
-      {tabNo === 6 ? <DeactivateAccounForm /> : null}
+      {tabNo === 6 ? <AccountDeactivateView /> : null}
     </Section>
   )
 }

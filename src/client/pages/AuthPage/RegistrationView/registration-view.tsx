@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { formatDate } from 'date-fns'
 import get from 'lodash/get'
 
 import { RegistrationForm, useMakeRequest } from '@karmello/wa-bb'
@@ -34,22 +35,30 @@ export const RegistrationView = () => {
 
   return (
     <RegistrationForm
-      handleSubmit={async formContext =>
-        makeRequest({
+      handleSubmit={async formContext => {
+        const formValues = formContext.getValues()
+        return makeRequest({
           url: `/api${ApiUrlPath.RegisterUser}`,
           method: 'POST',
-          body: formContext.getValues(),
+          body: {
+            ...formValues,
+            dateOfBirth: formatDate(
+              `${formValues.dateOfBirth.year}-${Number(formValues.dateOfBirth.month) + 1}-${formValues.dateOfBirth.day}`,
+              'yyyy-MM-dd'
+            ),
+            sex: formValues.sex[0],
+          },
         })
-      }
+      }}
       onSuccess={async res => {
         const body: { user: IUser } = await res.json()
+        handleAuthSuccess(body.user, res.headers.get(X_AUTH_TOKEN))
         if (redirectQuestionId) {
-          navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
           setRedirectQuestionId(null)
+          navigateTo({ path: '/question', query: { _id: redirectQuestionId } })
         } else {
           navigateTo({ path: '/profile', query: { _id: body.user._id.toString() } })
         }
-        handleAuthSuccess(body.user, res.headers.get(X_AUTH_TOKEN))
       }}
       onError={async res => {
         const err = await res.json()

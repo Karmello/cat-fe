@@ -39,7 +39,7 @@ import {
 import { TopBar } from './TopBar'
 import { Footer } from './Footer'
 import { AuthInfo } from './AuthInfo'
-import AccountActivationMsg from './AccountActivationMsg/account-activation-msg'
+import { AccountActivationMsg } from './AccountActivationMsg'
 
 import styles from './root-page.module.scss'
 
@@ -80,11 +80,9 @@ const RootPage = () => {
       }
     } else {
       makeRequest({
-        url: `/api/${ApiUrlPath.AuthenticateUser}`,
+        url: `/api${ApiUrlPath.AuthenticateUser}`,
         method: 'POST',
-        headers: {
-          [X_AUTH_TOKEN]: token,
-        },
+        headers: { [X_AUTH_TOKEN]: token },
       })
         .then(async res => {
           const body: { user: IUser } = await res.json()
