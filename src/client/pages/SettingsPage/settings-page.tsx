@@ -2,7 +2,7 @@ import { useMemo, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import { Section, HorizontalContainer, Button, Divider } from '@karmello/ui-bb'
+import { Section, HorizontalMenu, Button, Divider } from '@karmello/ui-bb'
 import { AccountStatus } from 'cat-shared/utils'
 import { getAccountStatus, isAccountConfirmed } from 'client/services'
 import { useAppContext, usePageStateContext } from 'client/hooks'
@@ -87,11 +87,11 @@ const SettingsPage = () => {
   return (
     <Section
       title={t('settingsPage.header')}
-      iconName="SETTING"
+      iconName="setting"
       scrollIntoView
       style={{ maxWidth: '700px', margin: '0 auto' }}
     >
-      <HorizontalContainer>
+      <HorizontalMenu>
         {menuItems
           .filter(item => !item.hide)
           .map(item => {
@@ -106,8 +106,8 @@ const SettingsPage = () => {
               </Button>
             )
           })}
-      </HorizontalContainer>
-      <Divider hidden />
+      </HorizontalMenu>
+      <Divider size="m" />
       {tabNo === 1 ? <AppSettingsView /> : null}
       {tabNo === 2 ? <UserUpdateView /> : null}
       {tabNo === 3 ? <PasswordUpdateView /> : null}

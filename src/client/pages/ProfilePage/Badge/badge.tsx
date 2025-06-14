@@ -47,7 +47,7 @@ const Badge = ({ data }: TGetUserData) => {
   return (
     <>
       <FlexContainer
-        columnGapSize="m"
+        hGapSize="xxl_micro"
         style={{ alignItems: 'flex-end', flexWrap: 'nowrap' }}
       >
         <Heading size="xl">{data?.user.username}</Heading>
@@ -56,11 +56,11 @@ const Badge = ({ data }: TGetUserData) => {
         </Popup>
         {displayEmailConfirmedIcon ? (
           <Popup text={t('profilePage.badge.emailStatus.confirmed')}>
-            <Icon name="CHECK" size="xl" />
+            <Icon name="check" size="xl" color="success" />
           </Popup>
         ) : null}
       </FlexContainer>
-      <Divider hidden micro size="s" />
+      <Divider size="s_micro" />
       <Paragraph size="s">
         {t('profilePage.badge.userSinceInfo', { timePassed })}
       </Paragraph>

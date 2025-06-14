@@ -22,10 +22,11 @@ export const AccountDeactivateView = () => {
 
   return (
     <>
-      <MessageBox color="transparent" style={{ maxWidth: '500px', margin: '0 auto' }}>
-        <Paragraph size="s">{t('settingsPage.deactivation.info')}</Paragraph>
-      </MessageBox>
-      <Divider hidden />
+      <MessageBox
+        paragraphText={t('settingsPage.deactivation.info')}
+        boxProps={{ style: { maxWidth: '500px', margin: '0 auto' } }}
+      ></MessageBox>
+      <Divider size="xs" />
       <Form
         config={{
           defaultValues: {
@@ -55,12 +56,13 @@ export const AccountDeactivateView = () => {
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}
-                  rowGapSize="xxl"
-                  columnGapSize="xxl"
+                  vGapSize="xxl"
+                  hGapSize="xxl"
                 >
                   <FormField
                     name="deactivate"
-                    checkBoxProps={{
+                    componentName="CheckBox"
+                    componentProps={{
                       label: t('settingsPage.deactivation.label'),
                     }}
                   />

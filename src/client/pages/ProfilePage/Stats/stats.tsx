@@ -103,11 +103,11 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
       </FlexItem>
       {displayGoToQuestionsButton ? (
         <FlexItem style={{ textAlign: 'center' }}>
-          <Divider hidden size="s" />
+          <Divider size="s" />
           <Button size="s" color="success" onClick={onUserQuestionsClick}>
             {t('profilePage.buttons.goToQuestions')}
           </Button>
-          <Divider hidden size="s" />
+          <Divider size="s" />
         </FlexItem>
       ) : null}
       {/* <ResultsByCategory getUserData={data} /> */}

@@ -30,7 +30,7 @@ export const Footer = () => {
           content: (
             <>
               <Paragraph size="s">{t('rootPage.footer.section1.content')}</Paragraph>
-              <Divider hidden micro size="xxl" />
+              <Divider size="xxl_micro" />
               <Button size="s" onClick={onAboutMoreClick}>
                 {t('common.buttons.more')}
               </Button>
@@ -42,16 +42,16 @@ export const Footer = () => {
           content: (
             <>
               <Paragraph size="s">{t('rootPage.footer.section2.content')}</Paragraph>
-              <Divider hidden micro size="xxl" />
+              <Divider size="xxl_micro" />
               <FlexContainer
-                rowGapSize="xs"
-                columnGapSize="xs"
+                vGapSize="xs"
+                hGapSize="xs"
                 style={{ justifyContent: 'center' }}
               >
                 <Button
                   size="s"
                   color="info"
-                  icon={{ position: 'right', iconProps: { name: 'SHARE_SQUARE' } }}
+                  icon={{ position: 'right', iconProps: { name: 'share square' } }}
                   onClick={() => window.open(FB_FUN_PAGE, '_blank')}
                 >
                   {t('rootPage.footer.section3.fbBtn')}
@@ -72,7 +72,7 @@ export const Footer = () => {
           content: (
             <>
               <Paragraph size="s">{t('rootPage.footer.section3.content')}</Paragraph>
-              <Divider hidden micro size="xxl" />
+              <Divider size="xxl_micro" />
               <Image
                 src={getAssetUrl('stripe-logo.png')}
                 width="200"

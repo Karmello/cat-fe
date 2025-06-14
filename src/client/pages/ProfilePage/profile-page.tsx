@@ -81,7 +81,7 @@ const ProfilePage = () => {
     <Loader active={isLoading || isFetching} verticallyCentered>
       <Section
         title={t('profilePage.header')}
-        iconName="USER"
+        iconName="user"
         scrollIntoView
         RightSlot={
           isProfileUserAuthUser ? (
@@ -93,13 +93,14 @@ const ProfilePage = () => {
             />
           ) : null
         }
+        style={{ maxWidth: '750px', margin: '0 auto' }}
       >
-        <Divider hidden size="xs" />
+        <Divider size="xs" />
         <Badge data={profilePageData?.data} />
-        <Divider hidden size="s" />
+        <Divider size="s" />
         <FlexContainer
-          rowGapSize="xxl"
-          columnGapSize="xxl"
+          vGapSize="xxl"
+          hGapSize="xxl"
           style={{ justifyContent: 'space-around' }}
         >
           <FlexItem>
@@ -107,7 +108,7 @@ const ProfilePage = () => {
               userId={profilePageData?.data?.user._id.toString()}
               size="large"
             />
-            <Divider hidden size="s" />
+            <Divider size="s" />
           </FlexItem>
           <FlexItem>
             <Stats data={profilePageData} isProfileUserAuthUser={isProfileUserAuthUser} />

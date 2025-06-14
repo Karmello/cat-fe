@@ -43,16 +43,18 @@ export const AccountActivationMsg = () => {
 
   return (
     <>
-      <MessageBox title={t('rootPage.activationBox.header')}>
-        <Paragraph size="s">{t('rootPage.activationBox.description')}</Paragraph>
-        <Divider hidden size="xs" />
-        <FlexContainer style={{ justifyContent: 'center' }}>
-          <Button size="s" color="info" loading={isRequestPending} onClick={onClick}>
-            {t('rootPage.activationBox.buttons.send')}
-          </Button>
-        </FlexContainer>
-      </MessageBox>
-      <Divider hidden />
+      <MessageBox
+        headingText={t('rootPage.activationBox.header')}
+        paragraphText={t('rootPage.activationBox.description')}
+        extraContent={
+          <FlexContainer style={{ justifyContent: 'center' }}>
+            <Button size="s" color="info" loading={isRequestPending} onClick={onClick}>
+              {t('rootPage.activationBox.buttons.send')}
+            </Button>
+          </FlexContainer>
+        }
+      />
+      <Divider size="xs" />
     </>
   )
 }

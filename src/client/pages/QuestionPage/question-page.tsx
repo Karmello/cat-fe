@@ -42,7 +42,7 @@ const QuestionPage = () => {
   return (
     <Section
       title={t('question.header')}
-      iconName="QUESTION_CIRCLE"
+      iconName="question circle"
       RightSlot={
         <QuestionContextMenu
           question={question}

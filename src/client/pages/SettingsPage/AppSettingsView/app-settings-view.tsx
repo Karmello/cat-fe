@@ -83,20 +83,22 @@ export const AppSettingsView = () => {
             <FormFields>
               <FormField
                 name="lang"
-                label={t('settingsPage.appSettings.fields.lang.label')}
-                selectProps={{
+                componentName="Select"
+                componentProps={{
                   options: langOptions,
                   width: '100%',
                 }}
+                label={t('settingsPage.appSettings.fields.lang.label')}
                 disabled
               />
               <FormField
                 name="theme"
-                label={t('settingsPage.appSettings.fields.theme.label')}
-                selectProps={{
+                componentName="Select"
+                componentProps={{
                   options: themeOptions,
                   width: '100%',
                 }}
+                label={t('settingsPage.appSettings.fields.theme.label')}
               />
             </FormFields>
             <FlexContainer verticalOnMobile>

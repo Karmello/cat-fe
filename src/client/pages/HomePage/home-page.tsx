@@ -65,11 +65,7 @@ const HomePage = () => {
     }
 
     return (
-      <FlexContainer
-        rowGapSize="xxl"
-        columnGapSize="xxl"
-        style={{ justifyContent: 'center' }}
-      >
+      <FlexContainer vGapSize="xxl" hGapSize="xxl" style={{ justifyContent: 'center' }}>
         <FlexItem>
           <Image
             src={getAssetUrl('cat-bot-small.jpg')}
@@ -84,21 +80,21 @@ const HomePage = () => {
             <Heading size="xxl" style={{ textAlign: 'center' }}>
               {t('homePage.intro.header')}
             </Heading>
-            <Divider hidden micro size="l" />
+            <Divider size="l_micro" />
             <Heading color="info" size="l">
               {t('homePage.intro.subheader1')}
             </Heading>
             <Heading color="info" size="l">
               {t('homePage.intro.subheader2')}
             </Heading>
-            <Divider hidden size="xs" />
+            <Divider size="xs" />
             <FlexItem>
               <Button color="success" onClick={onStartAnsweringClick}>
                 {t('homePage.startAnswering.button')}
               </Button>
             </FlexItem>
-            <Divider hidden size="s" />
             <Divider size="s" />
+            <Divider size="s" visible />
             <Stats
               centered
               commas
@@ -123,9 +119,9 @@ const HomePage = () => {
                 },
               ]}
             />
-            <Divider hidden size="s" />
+            <Divider size="s" />
             <FlexItem>
-              <Button size="s" color="transparent" onClick={onAboutClick}>
+              <Button size="s" color="background" onClick={onAboutClick}>
                 {t('homePage.about.button')}
               </Button>
             </FlexItem>

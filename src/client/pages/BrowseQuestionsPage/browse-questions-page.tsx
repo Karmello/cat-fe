@@ -85,7 +85,7 @@ const BrowseQuestionsPage = () => {
 
   return (
     <FormProvider {...form}>
-      <Section title={t('browseQuestionsPage.header')} iconName="SEARCH">
+      <Section title={t('browseQuestionsPage.header')} iconName="search">
         <SearchForm
           activePage={pageNo}
           totalPages={Math.ceil(data?.count / READ_QUESTIONS_MAX) || 1}

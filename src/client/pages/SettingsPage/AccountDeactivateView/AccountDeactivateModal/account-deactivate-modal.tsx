@@ -50,8 +50,8 @@ export const AccountDeactivateModal = ({ onClose }: Props) => {
       freeze={isRequestPending}
       close={onClose}
       title={t('app.modals.deleteAccount.header')}
-      iconName="WARNING_SIGN"
-      iconColor="error"
+      iconName="warning sign"
+      iconProps={{ color: 'error' }}
       width="500px"
       Footer={({ close }) => (
         <FlexContainer>

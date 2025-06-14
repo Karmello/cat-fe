@@ -116,7 +116,7 @@ const BestOfTheBestPage = () => {
     data?.data.filter(FILTER_METHODS[selectValue]).sort(SORT_METHODS[selectValue]) || []
 
   return (
-    <Section title={t('bestOfTheBestPage.pageHeaderText')} iconName="CHART_BAR">
+    <Section title={t('bestOfTheBestPage.pageHeaderText')} iconName="chart bar">
       {/* <AppFlexContainer verticalOnMobile>
         <AppFlexItem minWidth="220px">
           <AppFormSelect

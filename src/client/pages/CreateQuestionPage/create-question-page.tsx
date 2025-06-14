@@ -106,7 +106,7 @@ const CreateQuestionPage = () => {
             ? t('createQuestionPage.headerPreview')
             : t('createQuestionPage.header')
         }
-        iconName="WRITE"
+        iconName="write"
       >
         {activeView === 'PREVIEW' ? (
           <QuestionPreview

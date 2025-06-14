@@ -39,7 +39,7 @@ const AuthPage = () => {
       scrollIntoView
       style={{ maxWidth: '450px', margin: '0 auto' }}
     >
-      <Divider hidden size="xs" />
+      <Divider size="xs" />
       <Image
         src={getAssetUrl('cat-bot-small.jpg')}
         width="250px"
@@ -47,7 +47,7 @@ const AuthPage = () => {
         alt="logo"
         style={{ borderRadius: '50%', margin: '0 auto' }}
       />
-      <Divider hidden size="l" />
+      <Divider size="l" />
       {authForm == FormName.AuthenticationForm && <LoginView />}
       {authForm === FormName.RegistrationForm && <RegistrationView />}
       {authForm === FormName.RecoverPasswordForm && <RecoveryView />}

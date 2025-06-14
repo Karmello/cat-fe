@@ -47,7 +47,7 @@ const AboutPage = () => {
         alt="logo"
         style={{ borderRadius: '50%', margin: '0 auto' }}
       />
-      <Divider hidden />
+      <Divider size="m" />
       {(t('aboutPage.sections', { returnObjects: true }) as Section[]).map(
         (section: Section, i: number) => {
           return (
@@ -62,7 +62,7 @@ const AboutPage = () => {
                   {text ? (
                     <>
                       <Paragraph size="s">{text}</Paragraph>
-                      <Divider hidden micro size="xl" />
+                      <Divider size="xl_micro" />
                     </>
                   ) : null}
                   {button ? (
@@ -74,9 +74,7 @@ const AboutPage = () => {
                       >
                         {button.children}
                       </Button>
-                      {i < section.content.length - 1 ? (
-                        <Divider hidden size="xs" />
-                      ) : null}
+                      {i < section.content.length - 1 ? <Divider size="xs" /> : null}
                     </>
                   ) : null}
                 </div>
@@ -85,11 +83,11 @@ const AboutPage = () => {
           )
         }
       )}
-      <Divider hidden />
+      <Divider size="m_micro" />
       <Paragraph size="s" style={{ textAlign: 'center' }}>
         {t('aboutPage.copyright')}
       </Paragraph>
-      <Divider hidden />
+      <Divider size="m_micro" />
     </div>
   )
 }

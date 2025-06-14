@@ -4,7 +4,7 @@ export default {
   [Lang.EN]: {
     sections: [
       {
-        icon: 'IDEA',
+        icon: 'idea',
         header: 'What is the purpose of this app ?',
         content: [
           {
@@ -21,7 +21,7 @@ export default {
         ],
       },
       {
-        icon: 'HAND_POINTER',
+        icon: 'hand pointer',
         header: 'What exactly can you do here ?',
         content: [
           {
@@ -54,7 +54,7 @@ export default {
         ],
       },
       {
-        icon: 'WRITE',
+        icon: 'write',
         header: 'When creating new question ...',
         content: [
           {
@@ -69,7 +69,7 @@ export default {
         ],
       },
       {
-        icon: 'USER',
+        icon: 'user',
         header: 'About the author',
         content: [
           {
@@ -97,7 +97,7 @@ export default {
         ],
       },
       {
-        icon: 'SETTING',
+        icon: 'setting',
         header: 'Technologies used',
         content: [
           {
