@@ -165,6 +165,11 @@ module.exports = {
           'css-loader',
         ],
       },
+      {
+        test: /\.png$/,
+        include: /@karmello\/ui-bb/,
+        type: 'asset/resource',
+      },
     ],
   },
 }

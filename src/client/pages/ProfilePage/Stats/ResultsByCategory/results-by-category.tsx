@@ -1,27 +1,25 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-
-import { Section } from '@karmello/ui-bb'
-import { AppFlexContainer, AppFlexItem, AppParagraph } from 'client/ui-building-blocks'
+import { Section, ProgressBar, Labels, Divider, DataGrid } from '@karmello/ui-bb'
 
 import { useGetQuestionCategories } from 'client/api'
 import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 
-import ResultsTypeSelect from '../ResultsTypeSelect/results-type-select'
+import { ResultsTypeSelect } from '../ResultsTypeSelect'
 
 type Props = {
   getUserData: TGetUserData
 }
 
-const ResultsByCategory = ({ getUserData }: Props) => {
-  const { i18n } = useTranslation('cat')
+export const ResultsByCategory = ({ getUserData }: Props) => {
+  const { t, i18n } = useTranslation('cat')
 
   const [resultsType, setResultsType] = useState<'top' | 'popular'>('popular')
 
   const { data: questionCategories } = useGetQuestionCategories({})
 
-  const onResultsTypeChange = useCallback(e => {
-    setResultsType(e.target.value)
+  const onResultsTypeChange = useCallback((value: string) => {
+    setResultsType(value as never)
   }, [])
 
   const QUESTION_CATEGORIES = useMemo(() => {
@@ -57,40 +55,45 @@ const ResultsByCategory = ({ getUserData }: Props) => {
     }: { category: string; count: number; correctCount: number },
     i: number
   ) => (
-    <>
-      <AppFlexItem>
-        <AppParagraph
-          size="small"
-          text={`${QUESTION_CATEGORIES[category].text} (${correctCount}/${count})`}
-        />
-      </AppFlexItem>
-      {/* <AppFlexItem key={i} width="100%">
-        <AppProgressBar
-          total={count}
-          value={correctCount}
-          progress="percent"
-          indicating={false}
-        />
-      </AppFlexItem> */}
-    </>
+    <Labels label={`${QUESTION_CATEGORIES[category].text} (${correctCount}/${count})`}>
+      <ProgressBar
+        key={i}
+        total={count}
+        value={correctCount}
+        progress="percent"
+        indicating={false}
+      />
+    </Labels>
   )
+
+  if (!getUserData) {
+    return null
+  }
 
   const { answersStats } = getUserData.data.count
 
   if (QUESTION_CATEGORIES && answersStats.length > 0) {
+    const gridData = answersStats.sort(
+      resultsType === 'top' ? sortAnswerStatsByTop : sortAnswerStatsByPopular
+    )
+
     return (
-      <Section title="Your results by category">
+      <Section
+        title={t('profilePage.results.title')}
+        iconName="chart line"
+        scrollIntoView
+      >
         <ResultsTypeSelect value={resultsType} onChange={onResultsTypeChange} />
-        <AppFlexContainer flexFlow="column" rowGap="7px">
-          {answersStats
-            .sort(resultsType === 'top' ? sortAnswerStatsByTop : sortAnswerStatsByPopular)
-            .map(Row)}
-        </AppFlexContainer>
+        <Divider size="m" />
+        <DataGrid<(typeof gridData)[number]>
+          type="list"
+          data={gridData}
+          Item={itemData => <Row {...itemData} />}
+          flexContainerProps={{ vGapSize: 'xs' }}
+        />
       </Section>
     )
   }
 
   return null
 }
-
-export default ResultsByCategory

@@ -46,15 +46,23 @@ export const AccountActivationMsg = () => {
       <MessageBox
         headingText={t('rootPage.activationBox.header')}
         paragraphText={t('rootPage.activationBox.description')}
+        iconName="mail"
         extraContent={
           <FlexContainer style={{ justifyContent: 'center' }}>
-            <Button size="s" color="info" loading={isRequestPending} onClick={onClick}>
+            <Button
+              size="s"
+              color="text_light"
+              loading={isRequestPending}
+              onClick={onClick}
+            >
               {t('rootPage.activationBox.buttons.send')}
             </Button>
           </FlexContainer>
         }
+        boxProps={{ color: 'info', style: { maxWidth: '1000px', margin: '0 auto' } }}
+        iconProps={{ color: 'text_light' }}
       />
-      <Divider size="xs" />
+      <Divider size="xl" />
     </>
   )
 }

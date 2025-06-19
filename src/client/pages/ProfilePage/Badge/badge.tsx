@@ -21,7 +21,7 @@ import { useAppContext } from 'client/hooks'
 import { useGetCountries } from 'client/api'
 import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 
-const Badge = ({ data }: TGetUserData) => {
+export const Badge = ({ data }: TGetUserData) => {
   const { t, i18n } = useTranslation('cat')
 
   const { data: countries } = useGetCountries()
@@ -52,7 +52,7 @@ const Badge = ({ data }: TGetUserData) => {
       >
         <Heading size="xl">{data?.user.username}</Heading>
         <Popup text={countryLabel} position="top left">
-          <Image src={src} height="30px" />
+          <Image src={src} style={{ height: '36px' }} />
         </Popup>
         {displayEmailConfirmedIcon ? (
           <Popup text={t('profilePage.badge.emailStatus.confirmed')}>
@@ -67,5 +67,3 @@ const Badge = ({ data }: TGetUserData) => {
     </>
   )
 }
-
-export default Badge

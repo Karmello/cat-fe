@@ -28,10 +28,11 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@karmello/ui-bb": "^1.0.57",
-    "@karmello/wa-bb": "^1.0.43",
+    "@karmello/ui-bb": "^1.0.107",
+    "@karmello/wa-bb": "^1.0.56",
     "@tanstack/react-query": "^5.80.3",
     "@tanstack/react-query-devtools": "^5.80.3",
+    "add": "^2.0.6",
     "axios": "^1.8.4",
     "classnames": "^2.5.1",
     "cross-env": "^7.0.3",
@@ -52,7 +53,8 @@
     "react-router-dom": "^6.30.0",
     "react-toastify": "9.1.3",
     "rsuite": "^5.80.0",
-    "socket.io-client": "^4.8.1"
+    "socket.io-client": "^4.8.1",
+    "yarn": "^1.22.22"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",

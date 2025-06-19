@@ -26,7 +26,7 @@ export const AccountDeactivateView = () => {
         paragraphText={t('settingsPage.deactivation.info')}
         boxProps={{ style: { maxWidth: '500px', margin: '0 auto' } }}
       ></MessageBox>
-      <Divider size="xs" />
+      <Divider size="s" />
       <Form
         config={{
           defaultValues: {
@@ -56,8 +56,7 @@ export const AccountDeactivateView = () => {
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}
-                  vGapSize="xxl"
-                  hGapSize="xxl"
+                  vGapSize="xs"
                 >
                   <FormField
                     name="deactivate"

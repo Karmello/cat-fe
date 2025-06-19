@@ -10,17 +10,18 @@ import {
   FlexContainer,
   FlexItem,
   Divider,
+  Avatar,
 } from '@karmello/ui-bb'
 
 import { removeBlob, getUserAvatarUrl, displaySnackBar } from 'client/services'
-import { GenericError, UserAvatar } from 'client/components'
+import { GenericError } from 'client/components'
 import { useGetUser } from 'client/api'
 import { usePage, useAppContext, useEnvContext, usePageStateContext } from 'client/hooks'
 
-import Badge from './Badge/badge'
-import Stats from './Stats/stats'
+import { Badge } from './Badge'
+import { Stats } from './Stats'
 
-const ProfilePage = () => {
+export const ProfilePage = () => {
   const { t } = useTranslation('cat')
   const { pathname, search } = useLocation()
 
@@ -97,16 +98,19 @@ const ProfilePage = () => {
       >
         <Divider size="xs" />
         <Badge data={profilePageData?.data} />
-        <Divider size="s" />
+        <Divider size="m" />
         <FlexContainer
-          vGapSize="xxl"
-          hGapSize="xxl"
+          vGapSize="xs"
+          hGapSize="xs"
           style={{ justifyContent: 'space-around' }}
         >
           <FlexItem>
-            <UserAvatar
-              userId={profilePageData?.data?.user._id.toString()}
-              size="large"
+            <Avatar
+              size="xl"
+              src={getUserAvatarUrl(
+                awsBucketUrl,
+                profilePageData?.data?.user._id.toString()
+              )}
             />
             <Divider size="s" />
           </FlexItem>
@@ -118,5 +122,3 @@ const ProfilePage = () => {
     </Loader>
   )
 }
-
-export default ProfilePage

@@ -14,14 +14,14 @@ import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { type TGetUserData } from 'client/api/useGetUser/useGetUser'
 
-import ResultsByCategory from './ResultsByCategory/results-by-category'
+import { ResultsByCategory } from './ResultsByCategory'
 
 type Props = {
   data: TGetUserData
   isProfileUserAuthUser: boolean
 }
 
-const Stats = ({ data, isProfileUserAuthUser }: Props) => {
+export const Stats = ({ data, isProfileUserAuthUser }: Props) => {
   const { t } = useTranslation('cat')
 
   const { authUser } = useAppContext()
@@ -110,19 +110,8 @@ const Stats = ({ data, isProfileUserAuthUser }: Props) => {
           <Divider size="s" />
         </FlexItem>
       ) : null}
-      {/* <ResultsByCategory getUserData={data} /> */}
+      <Divider size="s" />
+      <ResultsByCategory getUserData={data} />
     </FlexContainer>
   )
 }
-
-Stats.defaultProps = {
-  data: {
-    count: {
-      questionsTotal: 0,
-      questionsByUser: 0,
-      answersStats: [],
-    },
-  },
-}
-
-export default Stats

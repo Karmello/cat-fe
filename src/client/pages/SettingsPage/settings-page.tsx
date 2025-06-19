@@ -10,9 +10,10 @@ import { useAppContext, usePageStateContext } from 'client/hooks'
 import { AppSettingsView } from './AppSettingsView'
 import { UserUpdateView } from './UserUpdateView'
 import { PasswordUpdateView } from './PasswordUpdateView'
-import UploadAvatarForm from './UploadAvatarForm/upload-avatar-form'
+import { AvatarUploadView } from './AvatarUploadView'
+import { AccountDeactivateView } from './AccountDeactivateView'
+
 import Payment from './Payment/payment'
-import { AccountDeactivateView } from './AccountDeactivateView/account-deactivate-view'
 
 const SettingsPage = () => {
   const { t } = useTranslation('cat')
@@ -111,7 +112,7 @@ const SettingsPage = () => {
       {tabNo === 1 ? <AppSettingsView /> : null}
       {tabNo === 2 ? <UserUpdateView /> : null}
       {tabNo === 3 ? <PasswordUpdateView /> : null}
-      {tabNo === 4 ? <UploadAvatarForm userId={authUser._id.toString()} /> : null}
+      {tabNo === 4 ? <AvatarUploadView userId={authUser._id.toString()} /> : null}
       {tabNo === 5 ? <Payment /> : null}
       {tabNo === 6 ? <AccountDeactivateView /> : null}
     </Section>

@@ -29,11 +29,8 @@ export default {
       changeAvatar: 'Change avatar',
       updatePersonalDetails: 'Update details',
     },
-    activity: {
-      title: 'Latest activity',
-      createdAt: 'Created',
-      answeredAt: 'Answered',
-      reportedAt: 'Reported',
+    results: {
+      title: 'Your results by category',
     },
   },
 }
