@@ -69,7 +69,6 @@ const QuestionsList = ({
 
           return (
             <QuestionListItem
-              key={item._id.toString()}
               activePage={activePage}
               item={item}
               isFetching={isLoading || isFetching}
