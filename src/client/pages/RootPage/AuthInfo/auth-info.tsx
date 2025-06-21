@@ -20,7 +20,7 @@ export const AuthInfo = () => {
   }, [setAuthForm, navigateTo])
 
   return (
-    <>
+    <div style={{ minHeight: '70px' }}>
       {!authUser && (pathname !== '/auth' || authForm !== FormName.RegistrationForm) ? (
         <>
           <FlexContainer style={{ justifyContent: 'center' }}>
@@ -38,6 +38,6 @@ export const AuthInfo = () => {
         </>
       ) : null}
       <Divider size="m" />
-    </>
+    </div>
   )
 }

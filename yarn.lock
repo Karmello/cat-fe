@@ -1372,10 +1372,10 @@
   resolved "https://registry.yarnpkg.com/@juggle/resize-observer/-/resize-observer-3.4.0.tgz#08d6c5e20cf7e4cc02fd181c4b0c225cd31dbb60"
   integrity sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==
 
-"@karmello/ui-bb@^1.0.107":
-  version "1.0.107"
-  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.107/6c622b4ac8f89cf5de0d99187cc1ef23528ae283#6c622b4ac8f89cf5de0d99187cc1ef23528ae283"
-  integrity sha512-T9k7Vpxz702/jL5hD+4wAMctv8cJyaIcOeU3yRGYojJZHGLLQZJ3VzgvGDAgnyzaeLxS0CkN1EleK30ahczdwQ==
+"@karmello/ui-bb@^1.0.112":
+  version "1.0.112"
+  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.112/e2047b68b487256182672749bd1a6b824952be86#e2047b68b487256182672749bd1a6b824952be86"
+  integrity sha512-J1igSJqNFRilEEdlKCB7ZAwMut4GKvPpltc2K5WPvQxCMl8RDFXbtrg8SqNDFxub5d4a6ffvmJlw7tW5Afbo3Q==
   dependencies:
     classnames "^2.5.1"
     date-fns "^3.6.0"
@@ -1394,34 +1394,12 @@
     semantic-ui-css "^2.5.0"
     semantic-ui-react "^2.1.5"
 
-"@karmello/ui-bb@^1.0.85":
-  version "1.0.85"
-  resolved "https://npm.pkg.github.com/download/@karmello/ui-bb/1.0.85/a63ac935a257dc3b57dc28bf99fe3e6ca829e519#a63ac935a257dc3b57dc28bf99fe3e6ca829e519"
-  integrity sha512-V1Droc2ouiS/ZRuzlBT+b86YCk2H2LZiqWiiiiXGSKQ1gEYmYrT/qjNlwwbGaK5dpo2dgwGI2v9cPuHXljbwJA==
+"@karmello/wa-bb@^1.0.57":
+  version "1.0.57"
+  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.57/71194b3c588d3ba05a3b5c78f1277ea521afde33#71194b3c588d3ba05a3b5c78f1277ea521afde33"
+  integrity sha512-hlZssI6Sow0KKm17Bxbvz7Hs5diSt8dNt/1dkn8yhqDw3Zgmv2ZAUu6Bp6fknlY4uHCmDGr257unAf6dpplSgg==
   dependencies:
-    classnames "^2.5.1"
-    date-fns "^3.6.0"
-    express "^5.1.0"
-    helmet "^8.1.0"
-    history "^5.3.0"
-    i18next "^25.0.1"
-    jest "^29.7.0"
-    lodash "^4.17.21"
-    react "18"
-    react-dom "18"
-    react-hook-form "^7.56.0"
-    react-i18next "^15.4.1"
-    react-router-dom "^6.30.0"
-    react-toastify "^9.1.3"
-    semantic-ui-css "^2.5.0"
-    semantic-ui-react "^2.1.5"
-
-"@karmello/wa-bb@^1.0.56":
-  version "1.0.56"
-  resolved "https://npm.pkg.github.com/download/@karmello/wa-bb/1.0.56/eb690f7ba68efb97f22dc1c599eff057caf2d7a1#eb690f7ba68efb97f22dc1c599eff057caf2d7a1"
-  integrity sha512-4+znc5NA1/refL4/0tRcMsD/hJvNKMfa24CIKvhnwSvNvHXyY/vKuucdJXUbp/bjmDXGRT0Jn2YxtYzaINN45A==
-  dependencies:
-    "@karmello/ui-bb" "^1.0.85"
+    "@karmello/ui-bb" "^1.0.112"
     body-parser "^2.2.0"
     classnames "^2.5.1"
     date-fns "^3.6.0"

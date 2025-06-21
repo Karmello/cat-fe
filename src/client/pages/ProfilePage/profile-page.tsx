@@ -3,6 +3,8 @@ import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import qs from 'qs'
 
+import { ScrollTopButton } from '@karmello/wa-bb'
+
 import {
   ContextMenu,
   Section,
@@ -20,6 +22,7 @@ import { usePage, useAppContext, useEnvContext, usePageStateContext } from 'clie
 
 import { Badge } from './Badge'
 import { Stats } from './Stats'
+import { ResultsByCategory } from './ResultsByCategory'
 
 export const ProfilePage = () => {
   const { t } = useTranslation('cat')
@@ -94,15 +97,15 @@ export const ProfilePage = () => {
             />
           ) : null
         }
-        style={{ maxWidth: '750px', margin: '0 auto' }}
+        style={{ maxWidth: '900px', margin: '0 auto' }}
       >
         <Divider size="xs" />
         <Badge data={profilePageData?.data} />
-        <Divider size="m" />
+        <Divider size="s" />
         <FlexContainer
-          vGapSize="xs"
-          hGapSize="xs"
-          style={{ justifyContent: 'space-around' }}
+          vGapSize="m"
+          hGapSize="s"
+          style={{ justifyContent: 'space-around', alignItems: 'center' }}
         >
           <FlexItem>
             <Avatar
@@ -112,11 +115,15 @@ export const ProfilePage = () => {
                 profilePageData?.data?.user._id.toString()
               )}
             />
-            <Divider size="s" />
           </FlexItem>
           <FlexItem>
             <Stats data={profilePageData} isProfileUserAuthUser={isProfileUserAuthUser} />
           </FlexItem>
+        </FlexContainer>
+        <Divider size="xl" />
+        <ResultsByCategory getUserData={profilePageData} />
+        <FlexContainer style={{ justifyContent: 'center' }}>
+          <ScrollTopButton />
         </FlexContainer>
       </Section>
     </Loader>

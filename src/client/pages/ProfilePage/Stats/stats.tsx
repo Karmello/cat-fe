@@ -14,8 +14,6 @@ import { getAccountStatus, isAccountFull } from 'client/services'
 import { useAppContext, usePageStateContext, usePage } from 'client/hooks'
 import { type TGetUserData } from 'client/api/useGetUser/useGetUser'
 
-import { ResultsByCategory } from './ResultsByCategory'
-
 type Props = {
   data: TGetUserData
   isProfileUserAuthUser: boolean
@@ -107,11 +105,8 @@ export const Stats = ({ data, isProfileUserAuthUser }: Props) => {
           <Button size="s" color="success" onClick={onUserQuestionsClick}>
             {t('profilePage.buttons.goToQuestions')}
           </Button>
-          <Divider size="s" />
         </FlexItem>
       ) : null}
-      <Divider size="s" />
-      <ResultsByCategory getUserData={data} />
     </FlexContainer>
   )
 }

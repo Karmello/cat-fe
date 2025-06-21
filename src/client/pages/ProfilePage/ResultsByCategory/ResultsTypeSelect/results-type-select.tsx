@@ -13,7 +13,7 @@ type Props = {
 export const ResultsTypeSelect = ({ value, onChange }: Props) => {
   return (
     <FlexContainer style={{ justifyContent: 'flex-end' }} verticalOnMobile>
-      <Select options={OPTIONS} value={value} onChange={onChange} />
+      <Select options={OPTIONS} value={value} onChange={onChange} width="100%" />
     </FlexContainer>
   )
 }

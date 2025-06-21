@@ -1,74 +1,68 @@
 import { useTranslation } from 'react-i18next'
 
 import {
-  AppButton,
-  AppFlexContainer,
-  AppFlexItem,
-  AppList,
-} from 'client/ui-building-blocks'
+  Button,
+  DataGrid,
+  Section,
+  Avatar,
+  FlexContainer,
+  Divider,
+} from '@karmello/ui-bb'
 
 import { useGetTopUsers } from 'client/api'
-import { UserAvatar } from 'client/components'
-import { usePage } from 'client/hooks'
+import { usePage, useEnvContext } from 'client/hooks'
+import { getUserAvatarUrl } from 'client/services'
+import { TGetTopUsersData } from 'client/api/useGetTopUsers/useGetTopUsers'
 
-type TRenderItemArgs = {
-  _id: string
-  username: string
-  answeredCount: number
-  answeredCorrectCount: number
-}
-
-const UsersList = () => {
+export const UsersList = () => {
   const { t } = useTranslation('cat')
 
   const { navigateTo } = usePage()
+  const { awsBucketUrl } = useEnvContext()
 
   const { data, isLoading, isFetching } = useGetTopUsers('HOME')
-
-  const renderItem = ({ _id, username, answeredCorrectCount }: TRenderItemArgs) => {
-    return (
-      <AppFlexItem key={_id}>
-        <UserAvatar
-          userId={_id}
-          popupContent={`${username} (${answeredCorrectCount})`}
-          profileLink="NAVIGATE"
-          rounded
-        />
-      </AppFlexItem>
-    )
-  }
 
   const onMoreUserStatsBtnClick = () => {
     navigateTo({ path: '/best' })
   }
 
+  const gridData = data?.data
+    .filter(item => item.answeredCorrectCount)
+    .sort((a, b) => b.answeredCorrectCount - a.answeredCorrectCount)
+
   return (
-    <>
-      <AppList
-        data={{ count: data?.data.length || 0, data: data?.data || [] }}
-        title={t('homePage.topUsers.header')}
-        isLoading={isLoading || isFetching}
-        isFetching={isFetching}
-      >
-        <AppFlexContainer justifyContent="center" rowGap="15px" columnGap="15px">
-          {data?.data
-            .filter(item => item.answeredCorrectCount)
-            ?.sort((a, b) => b.answeredCorrectCount - a.answeredCorrectCount)
-            .map(renderItem)}
-        </AppFlexContainer>
-      </AppList>
+    <Section
+      title={t('homePage.topUsers.header')}
+      iconName="rocket"
+      style={{ width: '100%' }}
+    >
+      <DataGrid<TGetTopUsersData['data'][number]>
+        type="grid"
+        data={gridData || []}
+        loading={isLoading || isFetching}
+        loaderProps={{ size: 's' }}
+        centerItems
+        Item={({ _id, username, answeredCorrectCount }) => {
+          return (
+            <Avatar
+              src={getUserAvatarUrl(awsBucketUrl, _id)}
+              popupText={`${username} (${answeredCorrectCount})`}
+              linkProps={{ href: `/profile?_id=${_id}`, pushToHistory: true }}
+            />
+          )
+        }}
+        flexContainerProps={{ vGapSize: 'xxl_micro', hGapSize: 'xxl_micro' }}
+      />
       {data?.data.length ? (
         <>
-          <AppButton
-            variant="outlined"
-            text="More user stats"
-            position="center"
-            onClick={onMoreUserStatsBtnClick}
-          />
+          <Divider size="s" />
+          <FlexContainer style={{ justifyContent: 'center' }}>
+            <Button size="s" color="background" onClick={onMoreUserStatsBtnClick}>
+              {t('homePage.topUsers.moreUserStats')}
+            </Button>
+          </FlexContainer>
         </>
       ) : null}
-    </>
+    </Section>
   )
 }
-
-export default UsersList

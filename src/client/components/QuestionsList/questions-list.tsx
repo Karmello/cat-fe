@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
+import { DataGrid } from '@karmello/ui-bb'
 
-import { AppList, AppFlexContainer, AppFlexItem } from 'client/ui-building-blocks'
 import { IQuestion } from 'cat-shared/utils'
 import { QuestionModal } from 'client/components'
 import { useModalDialogContext, usePage, usePageStateContext } from 'client/hooks'
@@ -51,53 +51,33 @@ const QuestionsList = ({
     }
   }
 
-  const renderItem = (item: IQuestion) => {
-    const onItemClick = () => {
-      if (!isLoading && !isFetching) {
-        navigateTo({
-          path: pathname,
-          query: { questionId: item._id.toString() },
-          preventScroll: true,
-        })
-      }
-    }
-
-    return (
-      <AppFlexItem
-        key={item._id.toString()}
-        flexGrow={1}
-        flexBasis="calc(100% / 3 - 15px)"
-        minWidth="275px"
-        maxWidth="550px"
-      >
-        <QuestionListItem
-          key={item._id.toString()}
-          activePage={activePage}
-          item={item}
-          isFetching={isLoading || isFetching}
-          onItemClick={onItemClick}
-        />
-      </AppFlexItem>
-    )
-  }
-
   return (
     <>
-      <AppList
-        id="questions-list"
-        data={questionsData}
-        title={title}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        noItemsMsg={t('common.info.nothingToDisplay')}
-        pageSize={pageSize}
-        activePage={activePage}
-        onPageChange={onPageChange}
-      >
-        <AppFlexContainer justifyContent="center" rowGap="15px" columnGap="15px">
-          {questionsData.data?.map(renderItem)}
-        </AppFlexContainer>
-      </AppList>
+      <DataGrid<TGetQuestionsData['data'][number]>
+        type="grid"
+        data={questionsData.data}
+        Item={item => {
+          const onItemClick = () => {
+            if (!isLoading && !isFetching) {
+              navigateTo({
+                path: pathname,
+                query: { questionId: item._id.toString() },
+                preventScroll: true,
+              })
+            }
+          }
+
+          return (
+            <QuestionListItem
+              key={item._id.toString()}
+              activePage={activePage}
+              item={item}
+              isFetching={isLoading || isFetching}
+              onItemClick={onItemClick}
+            />
+          )
+        }}
+      />
       <QuestionModal
         questionsData={questionsData}
         question={questionsData.data.find(q => q._id.toString() === listActiveQuestionId)}

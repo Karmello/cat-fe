@@ -5,7 +5,7 @@ import { Section, ProgressBar, Labels, Divider, DataGrid } from '@karmello/ui-bb
 import { useGetQuestionCategories } from 'client/api'
 import { TGetUserData } from 'client/api/useGetUser/useGetUser'
 
-import { ResultsTypeSelect } from '../ResultsTypeSelect'
+import { ResultsTypeSelect } from './ResultsTypeSelect'
 
 type Props = {
   getUserData: TGetUserData
@@ -84,7 +84,7 @@ export const ResultsByCategory = ({ getUserData }: Props) => {
         scrollIntoView
       >
         <ResultsTypeSelect value={resultsType} onChange={onResultsTypeChange} />
-        <Divider size="m" />
+        <Divider size="s" />
         <DataGrid<(typeof gridData)[number]>
           type="list"
           data={gridData}

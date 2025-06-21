@@ -29,6 +29,7 @@ export default {
     },
     topUsers: {
       header: 'Users with most correct answers',
+      moreUserStats: 'More user stats',
     },
     topQuestions: {
       header: 'Most popular questions',

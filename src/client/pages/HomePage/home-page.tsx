@@ -24,11 +24,11 @@ import {
   usePageStateContext,
 } from 'client/hooks'
 
-import UsersList from './UsersList/users-list'
+import { UsersList } from './UsersList'
 
 const API_PATH = process.env.API_PATH
 
-const HomePage = () => {
+export const HomePage = () => {
   const { t } = useTranslation('cat')
   const queryClient = useQueryClient()
 
@@ -65,14 +65,17 @@ const HomePage = () => {
     }
 
     return (
-      <FlexContainer vGapSize="xxl" hGapSize="xxl" style={{ justifyContent: 'center' }}>
+      <FlexContainer
+        vGapSize="s"
+        hGapSize="s"
+        style={{ justifyContent: 'space-evenly', maxWidth: '900px', margin: '0 auto' }}
+      >
         <FlexItem>
           <Image
             src={getAssetUrl('cat-bot-small.jpg')}
             width="250px"
             height="250px"
-            alt="logo"
-            style={{ borderRadius: '50%' }}
+            rounded
           />
         </FlexItem>
         <FlexItem>
@@ -127,14 +130,14 @@ const HomePage = () => {
             </FlexItem>
           </FlexContainer>
         </FlexItem>
-        {/* <UsersList />
+        <UsersList />
         <QuestionsList
           questionsData={topQuestions.data}
           title={t('homePage.topQuestions.header')}
           isLoading={topQuestions.isLoading}
           isFetching={topQuestions.isFetching}
           pageSize={READ_TOP_QUESTIONS_MAX}
-        /> */}
+        />
       </FlexContainer>
     )
   }, [
@@ -148,5 +151,3 @@ const HomePage = () => {
     setBrowseQuestionsPageState,
   ])
 }
-
-export default HomePage
