@@ -956,12 +956,7 @@
     "@babel/plugin-transform-modules-commonjs" "^7.27.1"
     "@babel/plugin-transform-typescript" "^7.27.1"
 
-"@babel/runtime@^7.0.0", "@babel/runtime@^7.12.5", "@babel/runtime@^7.20.0", "@babel/runtime@^7.20.1", "@babel/runtime@^7.21.0", "@babel/runtime@^7.25.0", "@babel/runtime@^7.27.1", "@babel/runtime@^7.7.6":
-  version "7.27.1"
-  resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.27.1.tgz#9fce313d12c9a77507f264de74626e87fd0dc541"
-  integrity sha512-1x3D2xEk2fRo3PAhwQwu5UubzgiVWSXTBfWpVd2Mx2AzRqJuDJCsgaDVZ7HB5iGzDW1Hl1sWN2mFyKjmR9uAog==
-
-"@babel/runtime@^7.10.4", "@babel/runtime@^7.10.5":
+"@babel/runtime@^7.0.0", "@babel/runtime@^7.10.4", "@babel/runtime@^7.10.5", "@babel/runtime@^7.12.5", "@babel/runtime@^7.20.0", "@babel/runtime@^7.20.1", "@babel/runtime@^7.21.0", "@babel/runtime@^7.25.0", "@babel/runtime@^7.27.1", "@babel/runtime@^7.7.6":
   version "7.27.3"
   resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.27.3.tgz#10491113799fb8d77e1d9273384d5d68deeea8f6"
   integrity sha512-7EYtGezsdiDMyY80+65EzwiGmcJqpmcZCojSXaRgdrBaGtWTgDZKq69cPIVped6MkIM78cTQ2GOiEYjwOlG4xw==
@@ -7813,10 +7808,10 @@ rsuite-table@^5.19.1:
     lodash "^4.17.21"
     react-is "^17.0.2"
 
-rsuite@^5.80.0:
-  version "5.81.0"
-  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.81.0.tgz#49541d393334844583e62d9754c55539b8ec847a"
-  integrity sha512-tifA9wxdYYw4rEEIvUocHNHs3MRiu6lq46iZUCuj2h/JS2sI/GpHyQ+8J9SVD936r253r1v7v0elPILlHS+02Q==
+rsuite@^5.83.1:
+  version "5.83.1"
+  resolved "https://registry.yarnpkg.com/rsuite/-/rsuite-5.83.1.tgz#24fc2acd85ec018ee34594d33bb4df74e52efa41"
+  integrity sha512-dYQcShx3eNJ6IPTagYIz/UIXEegKiOG0/xMqNxDK1AaVrpIALsTiA1+PigHH9TFACseFrNahhRmRbtoOQf0o7Q==
   dependencies:
     "@babel/runtime" "^7.20.1"
     "@juggle/resize-observer" "^3.4.0"
